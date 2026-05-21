@@ -27,5 +27,24 @@ window.GAMES = [
     youtube: [
       { id: "XolcPhJhPrc", label: "Tanks Game - Rayden & Tyler" }
     ]
+  },
+  {
+    id: "f-the-dealer",
+    title: "F*** The Dealer",
+    desc: "Dealer/player card tracker with hidden dealer view, shuffle reset support, and mobile-friendly game display.",
+    tags: ["JavaScript", "Card Game", "Mobile", "Dealer"],
+    repo: "https://github.com/RaydenDodd/CardGames",
+    play: "https://raydendodd.github.io/CardGames/FTheDealer.html",
+    category: "Card Games",
+    sections: [
+      {
+        heading: "Overview",
+        body: "A compact dealer-mode card tracker built for one user. Dealer mode draws cards privately, and player mode reveals the seen board state without showing the current dealer card."
+      },
+      {
+        heading: "How to Play",
+        body: "Use Dealer mode to draw a shuffled card into the current dealer hand. Switch to Player mode to show the board state and rank counts. Reset shuffles the deck and clears board progress."
+      }
+    ]
   }
 ];

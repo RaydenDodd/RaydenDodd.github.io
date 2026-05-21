@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
@@ -23,6 +23,7 @@
   <h1 style="margin:6px 0 10px;">Games</h1>
   <p class="muted" style="margin:0 0 18px;">Playable JavaScript games and demos.</p>
 
+  <div id="tabs" class="tab-controls"></div>
   <div id="grid" class="card-grid"></div>
 </main>
 
@@ -34,23 +35,56 @@
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
 
+  const tabsEl = document.getElementById("tabs");
   const grid = document.getElementById("grid");
   const items = (window.GAMES || []).filter(g => g.id);
+  const categories = [
+    "All",
+    ...new Set(items.map(g => g.category || "Other"))
+  ];
+  let activeCategory = "All";
 
-  grid.innerHTML = items.map(g => {
-    const tags = (g.tags || []).slice(0, 8).map(t => `<span class="tag">${t}</span>`).join("");
-    const href = `./game.html?id=${encodeURIComponent(g.id)}`;
-    return `
-      <a class="card" href="${href}">
-        <h3>${g.title || ""}</h3>
-        <p class="muted">${g.desc || ""}</p>
-        <div class="tag-row">${tags}</div>
-        <div class="card-actions">
-          <span class="btn small">Open</span>
-        </div>
-      </a>
-    `;
-  }).join("");
+  function renderTabs() {
+    tabsEl.innerHTML = categories.map(cat => `
+      <button type="button" class="${cat === activeCategory ? "active" : ""}" data-category="${cat}">
+        ${cat}
+      </button>
+    `).join("");
+
+    tabsEl.querySelectorAll("button").forEach(button => {
+      button.addEventListener("click", () => {
+        activeCategory = button.dataset.category;
+        renderTabs();
+        renderGrid();
+      });
+    });
+  }
+
+  function renderGrid() {
+    const filtered = activeCategory === "All"
+      ? items
+      : items.filter(g => (g.category || "Other") === activeCategory);
+
+    grid.innerHTML = filtered.length
+      ? filtered.map(g => {
+          const tags = (g.tags || []).slice(0, 8).map(t => `<span class="tag">${t}</span>`).join("");
+          const href = `./game.html?id=${encodeURIComponent(g.id)}`;
+          return `
+            <a class="card" href="${href}">
+              <h3>${g.title || ""}</h3>
+              <p class="muted">${g.desc || ""}</p>
+              <div class="tag-row">${tags}</div>
+              <div class="card-actions">
+                <span class="btn small">Open</span>
+              </div>
+            </a>
+          `;
+        }).join("")
+      : `<div class="card" style="text-align:center;"><p class="muted">No games found in this category.</p></div>`;
+  }
+
+  renderTabs();
+  renderGrid();
 </script>
 
 </body>

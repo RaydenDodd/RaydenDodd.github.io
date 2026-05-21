@@ -323,3 +323,26 @@ h1{ margin:16px 0 6px; font-size:clamp(30px,3vw,44px) }
   display:flex;
   justify-content:flex-end;
 }
+
+.tab-controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:18px;
+}
+
+.tab-controls button{
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:10px 14px;
+  background:rgba(255,255,255,.06);
+  color:var(--text);
+  cursor:pointer;
+  transition:transform .15s ease, background .15s ease;
+}
+
+.tab-controls button:hover,
+.tab-controls button.active{
+  background:rgba(255,255,255,.14);
+  transform:translateY(-1px);
+}
