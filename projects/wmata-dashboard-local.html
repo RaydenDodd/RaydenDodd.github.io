@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WMATA Local Dashboard</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-left">
+    <a class="brand" href="../index.html">Rayden Dodd</a>
+  </div>
+  <nav class="nav-right">
+    <a class="active" href="./index.html">Projects</a>
+    <a href="../games/">Games</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main class="page">
+
+  <a class="muted" href="./project.html?id=wmata-visualization" style="display:inline-block;margin-bottom:18px;">
+    &larr; Back to WMATA Ridership Dashboard
+  </a>
+
+  <section class="teaser">
+    <div class="teaser-inner" style="--panel-bg:none;">
+      <h1 style="margin:0 0 6px;">WMATA Local Dashboard</h1>
+      <p class="muted" style="margin:0 0 14px;">
+        This page embeds the Dash app from your own machine after the Python server is running in sample-data mode.
+      </p>
+      <div class="card-actions" style="margin-top:14px;">
+        <a class="btn small" href="http://127.0.0.1:8035/" target="_blank" rel="noopener noreferrer">Open Local App</a>
+        <a class="btn small" href="https://dashapp-278644791327.us-east1.run.app" target="_blank" rel="noopener noreferrer">&#9654; Live Site</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="teaser">
+    <div class="teaser-inner" style="--panel-bg:none;">
+      <h2>Local Server</h2>
+      <p class="muted">
+        From the WMATA-Visualization repository, run the dashboard script and then reload this page.
+      </p>
+      <pre style="white-space:pre-wrap;margin:0 0 16px;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.28);overflow:auto;"><code>git clone https://github.com/RaydenDodd/WMATA-Visualization.git
+cd WMATA-Visualization
+python Dashboard.py --sample-data</code></pre>
+      <div class="player" style="aspect-ratio:auto;height:min(82vh,900px);">
+        <iframe
+          src="http://127.0.0.1:8035/"
+          title="WMATA local Dash app"
+          loading="lazy"
+          style="width:100%;height:100%;border:0;"></iframe>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>&copy; <span id="year"></span> Rayden Dodd</span>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

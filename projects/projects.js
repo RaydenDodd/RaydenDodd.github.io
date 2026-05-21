@@ -29,15 +29,23 @@ window.PROJECTS = [
     tags: ["Python", "Dash", "Plotly", "Data Visualization", "Docker", "Cloud"],
     repo: "https://github.com/RaydenDodd/WMATA-Visualization",
     live: "https://dashapp-278644791327.us-east1.run.app",
+    localDashboard: "./wmata-dashboard-local.html",
     sections: [
       { heading: "Overview", body: "Interactive visualization of WMATA ridership data from 2012–2025, including cleaning, outlier detection, dimensionality reduction, transformations, and statistical summaries." },
-      { heading: "Deliverables", body: "Final report embedded below. Presentation slides will be added." }
+      { heading: "Deliverables", body: "Final report and presentation slides are embedded below. A local dashboard page is also available for the sample-data Dash app." }
     ],
     pdfs: [
       {
         label: "Final Report",
-        url: "https://raw.githubusercontent.com/RaydenDodd/WMATA-Visualization/main/Project_Report_Rayden_Dodd.pdf",
-        open: "https://github.com/RaydenDodd/WMATA-Visualization/blob/main/Project_Report_Rayden_Dodd.pdf"
+        url: "https://raw.githubusercontent.com/RaydenDodd/WMATA-Visualization/main/Deliverables/Project_Report_Rayden_Dodd.pdf",
+        open: "https://github.com/RaydenDodd/WMATA-Visualization/blob/main/Deliverables/Project_Report_Rayden_Dodd.pdf"
+      }
+    ],
+    slides: [
+      {
+        label: "Presentation Slides",
+        url: "https://raw.githubusercontent.com/RaydenDodd/WMATA-Visualization/main/Deliverables/Presentation.pptx",
+        open: "https://github.com/RaydenDodd/WMATA-Visualization/blob/main/Deliverables/Presentation.pptx"
       }
     ]
   },
