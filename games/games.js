@@ -46,5 +46,24 @@ window.GAMES = [
         body: "Use Dealer mode to draw a shuffled card into the current dealer hand. Switch to Player mode to show the board state and rank counts. Reset shuffles the deck and clears board progress."
       }
     ]
+  },
+  {
+    id: "thirty-one",
+    title: "31 / Blitz",
+    desc: "A mobile-first multiplayer 31 table with room-code joining, host controls, live draw/discard turns, and reusable realistic card rendering.",
+    tags: ["JavaScript", "Multiplayer", "Card Game", "WebSocket"],
+    repo: "https://github.com/RaydenDodd/CardGames",
+    play: "https://raydendodd.github.io/CardGames/Games/31/",
+    category: "Card Games",
+    sections: [
+      {
+        heading: "Overview",
+        body: "A Jackbox-style 31 card game where one player creates a room and everyone else joins from their phone or computer with a code and name. The table is live through a WebSocket server while the frontend stays on GitHub Pages."
+      },
+      {
+        heading: "How to Play",
+        body: "Each player starts with 3 cards. On your turn, draw from the deck or the discard pile, then discard one card. Your best score is the highest same-suit total, with aces worth 11 and face cards worth 10."
+      }
+    ]
   }
 ];
