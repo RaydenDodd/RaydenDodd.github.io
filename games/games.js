@@ -34,7 +34,7 @@ window.GAMES = [
     desc: "Dealer/player card tracker with hidden dealer view, shuffle reset support, and mobile-friendly game display.",
     tags: ["JavaScript", "Card Game", "Mobile", "Dealer"],
     repo: "https://github.com/RaydenDodd/CardGames",
-    play: "https://raydendodd.github.io/CardGames/FTheDealer.html",
+    play: "https://raydendodd.github.io/CardGames/Games/FTheDealer/",
     category: "Card Games",
     sections: [
       {
