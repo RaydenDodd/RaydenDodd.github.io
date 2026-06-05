@@ -28,7 +28,7 @@ window.PROJECTS = [
     desc: "Interactive Dash and Plotly dashboard for WMATA ridership analysis, deployed as a containerized web application.",
     tags: ["Python", "Dash", "Plotly", "Data Visualization", "Docker", "Cloud"],
     repo: "https://github.com/RaydenDodd/WMATA-Visualization",
-    live: "https://dashapp-278644791327.us-east1.run.app",
+    live: "https://wmatavisualization.duckdns.org",
     localDashboard: "./wmata-dashboard-local.html",
     sections: [
       { heading: "Overview", body: "Interactive visualization of WMATA ridership data from 2012–2025, including cleaning, outlier detection, dimensionality reduction, transformations, and statistical summaries." },
