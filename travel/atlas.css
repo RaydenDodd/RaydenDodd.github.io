@@ -65,6 +65,11 @@ option{color:var(--ink);background:#1b3038}
 .map-stage{position:relative;isolation:isolate;overflow:hidden;flex:1;min-height:320px;height:clamp(355px,32vw,485px);background:radial-gradient(ellipse at 49% 42%,#1d353f,#101f29 68%,#101d25)}
 .map-stage canvas,#overlay,#map-interaction{position:absolute;inset:0;width:100%;height:100%;display:block}
 #overlay{pointer-events:none;overflow:hidden}
+.pin-bubble{fill:#e1e9cf;stroke:#395953;stroke-width:1.25}
+[data-layer="venues"] .pin-bubble{fill:#f3dfbd;stroke:#926e55}
+.connection-dot .pin-bubble{fill:#d3ded4;stroke:#4b6864;stroke-width:1}
+.active-pin .pin-bubble{stroke:#733f28;stroke-width:2.3;fill:#ffe3ac}
+.pin-leader{stroke:#325950;stroke-width:1;fill:#365b52;opacity:.68}
 #map-interaction{touch-action:none;cursor:grab}
 .map-stage{-webkit-user-select:none;user-select:none}
 .place-history{-webkit-user-select:text;user-select:text}
@@ -183,6 +188,8 @@ tfoot th,tfoot td{border:0;font-weight:700;color:#f5dfc3}
 @media(max-width:390px){.wrap{padding-inline:11px}.site-header nav{gap:.6rem}.intro{align-items:center}.year-control{min-width:93px}.year-control select{padding-left:.55rem}.year-control .select-wrap>svg:first-child{display:none}.deck{max-width:205px}.play{padding-inline:.65rem}.speed{min-width:32px}.player{gap:.5rem}.map-stage{height:310px;min-height:310px}}
 
 .place-card{position:absolute;z-index:3;left:12px;bottom:12px;width:min(294px,calc(100% - 70px));max-height:70%;display:flex;flex-direction:column;overflow:hidden;border:1px solid #83988a;border-radius:10px;background:#172e34f7;box-shadow:0 5px 20px #08191e77}
+.place-card:not(.is-pinned){pointer-events:none}
+@media(min-width:701px){.place-card-right{left:auto;right:12px}}
 .place-head{display:flex;align-items:center;gap:9px;padding:9px 10px;border-bottom:1px solid var(--line)}
 .place-head>svg{width:39px;height:39px;flex:none}
 .place-head>div{flex:1;min-width:0}.place-head small{display:block;color:#bacbc5;font-size:.69rem}

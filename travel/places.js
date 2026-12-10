@@ -1,5 +1,5 @@
 import {entryDate, showDate} from "./journal.js";
-import {placeImage} from "./markers.js";
+import {placeImage,venueKey} from "./markers.js";
 
 function node(tag, text, className) {
   const el=document.createElement(tag);
@@ -52,11 +52,13 @@ export class PlaceCard {
     clearTimeout(this.timer);
     if (!pins.length) {if (pinned) this.close();else this.leave();return;}
     const ids=[...new Set(pins.map(p=>p.id))], active=pins[0];
-    const signature=[...ids,active.venue || "",pinned].join("/");
+    const signature=[...ids,active.key || "",pinned].join("/");
     if (this.signature===signature) return;
     this.signature=signature;this.pinned=pinned;this.trigger=trigger;
     const place=this.places[active.id], history=placeHistory(active.id,place,this.records());
     const el=this.el;el.replaceChildren();el.hidden=false;
+    el.classList.toggle("is-pinned",pinned);
+    el.classList.toggle("place-card-right",!!active.layout && active.layout.x<el.parentElement.clientWidth/2);
     const head=node("div",null,"place-head"), art=miniature(placeImage(place));
     const title=node("div");
     title.append(node("small",[place.state,place.country].filter(Boolean).join(" · ")),node("h3",place.name));
@@ -75,9 +77,11 @@ export class PlaceCard {
     }
     if (history.events.length) {
       const list=node("ul");
-      for (const event of [...history.events].reverse()) {
+      const events=[...history.events].reverse();
+      if (active.venue) events.sort((a,b)=>Number(venueKey(b)===active.key)-Number(venueKey(a)===active.key));
+      for (const event of events) {
         const li=node("li");
-        if (event.venue===active.venue) li.classList.add("selected-venue");
+        if (active.venue && venueKey(event)===active.key) li.classList.add("selected-venue");
         li.append(node("strong",event.title),node("small",event.venue+" · "+entryDate(event)));
         list.append(li);
       }

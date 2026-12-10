@@ -38,6 +38,7 @@ async function start() {
   let announcements=[], announced=0;
   const regions={
     east:["new-york","pittsburgh","corolla","blacksburg"],
+    dc:["washington","arlington","alexandria","landover","college-park","bristow"],
     south:["durban","mphaki","maseru","johannesburg"],
     alaska:["seattle","skagway","ketchikan","victoria"],
     caribbean:["orlando","miami","cococay","nassau"],
@@ -241,7 +242,7 @@ async function start() {
         label.append(element("strong",null,place.name),element("small",null,[place.state || place.country,count?count+(count===1?" visit":" visits"):"Route connection"].join(" · ")));
         row.append(art,label);row.onclick=()=>{
           if (frameIndex>=0) {playing=false;go(-1,0,false);syncPlayer();}
-          globe.cameraTo({lon:place.point[0],lat:place.point[1],zoom:15});
+          globe.focusPlace(place.point,true,"city/"+id);
           card.open([{id}],true,row);
           byId("place-card").querySelector("button").focus({preventScroll:true});
         };
@@ -336,7 +337,7 @@ async function start() {
     playing=!playing; lastFrameTime=0;syncPlayer();schedule();
   };
   byId("timeline").oninput=e=>{playing=false;go(Number(e.target.value),.55,false);syncPlayer();};
-  byId("timeline").onchange=()=>globe.focus(frames[frameIndex]?.entry || null);
+  byId("timeline").onchange=()=>{const frame=frames[frameIndex];if (!frame || frame.entry) globe.focus(frame?.entry);};
   byId("speed").onclick=e=>{
     speed=speed===4?1:speed*2; const button=e.currentTarget;
     button.textContent=speed+"×";button.setAttribute("aria-label","Playback speed "+speed+" times");

@@ -334,6 +334,14 @@
           ]
         },
         {
+          "month": "2025-03",
+          "entries": [
+            "miami-return-home",
+            "miami-return-stop",
+            "road-15"
+          ]
+        },
+        {
           "month": "2025-06",
           "entries": [
             "bb-rail-south"
@@ -358,6 +366,14 @@
             "event-11",
             "rail-15",
             "rail-16"
+          ]
+        },
+        {
+          "month": "2026-11",
+          "throughMonth": "2026-12",
+          "entries": [
+            "bburg-nov-home",
+            "rivalry-to-fredericksburg"
           ]
         }
       ],
@@ -1020,6 +1036,30 @@
       "country": "United States",
       "point": [-77.461, 38.303],
       "state": "Virginia",
+      "stays": [
+        {
+          "month": "2025-04",
+          "entries": [
+            "newport-news-home"
+          ]
+        },
+        {
+          "month": "2025-11",
+          "entries": [
+            "fredericksburg-weekend-out",
+            "fredericksburg-autumn",
+            "fredericksburg-weekend-home"
+          ]
+        },
+        {
+          "month": "2026-11",
+          "throughMonth": "2026-12",
+          "entries": [
+            "road-51",
+            "rivalry-to-fredericksburg"
+          ]
+        }
+      ],
       "landmark": "fredericksburg"
     },
     "wilmington-nc": {
@@ -3211,32 +3251,6 @@
       "miles": 341,
       "minutes": 397
     },
-    "road-miami-dc": {
-      "mode": "road",
-      "from": "miami",
-      "to": "washington",
-      "path": [
-        [-80.192, 25.775],
-        [-80.13, 26.878],
-        [-81.647, 30.463],
-        [-81.577, 31.231],
-        [-80.549, 33.315],
-        [-80.858, 33.557],
-        [-81.107, 33.979],
-        [-80.955, 34.094],
-        [-81.038, 34.788],
-        [-80.841, 35.26],
-        [-80.705, 36.653],
-        [-80.919, 36.946],
-        [-79.921, 37.368],
-        [-79.231, 37.935],
-        [-78.359, 39.014],
-        [-77.583, 38.797],
-        [-77.04, 38.9]
-      ],
-      "miles": 1162,
-      "minutes": 1330
-    },
     "road-orlando-miami": {
       "mode": "road",
       "from": "orlando",
@@ -4933,6 +4947,184 @@
       ],
       "minutes": 209,
       "miles": 178.5
+    },
+    "road-miami-charlottesville": {
+      "mode": "road",
+      "from": "miami",
+      "to": "charlottesville",
+      "path": [
+        [-80.19, 25.77],
+        [-80.229, 25.955],
+        [-80.22, 26.175],
+        [-80.166, 26.249],
+        [-80.174, 26.663],
+        [-80.136, 26.718],
+        [-80.13, 26.88],
+        [-80.326, 27.193],
+        [-80.395, 27.451],
+        [-80.515, 27.616],
+        [-80.548, 27.814],
+        [-80.591, 27.863],
+        [-80.616, 27.978],
+        [-80.705, 28.073],
+        [-80.707, 28.189],
+        [-80.734, 28.285],
+        [-80.82, 28.406],
+        [-80.939, 28.925],
+        [-81.089, 29.178],
+        [-81.206, 29.534],
+        [-81.321, 29.685],
+        [-81.413, 29.921],
+        [-81.496, 30.043],
+        [-81.525, 30.317],
+        [-81.568, 30.422],
+        [-81.646, 30.462],
+        [-81.645, 30.604],
+        [-81.676, 30.697],
+        [-81.651, 30.753],
+        [-81.686, 30.948],
+        [-81.65, 31.045],
+        [-81.521, 31.221],
+        [-81.549, 31.248],
+        [-81.579, 31.229],
+        [-81.549, 31.248],
+        [-81.562, 31.272],
+        [-81.49, 31.293],
+        [-81.462, 31.347],
+        [-81.443, 31.553],
+        [-81.323, 31.897],
+        [-81.335, 31.953],
+        [-81.238, 32.09],
+        [-81.237, 32.152],
+        [-81.069, 32.284],
+        [-80.938, 32.571],
+        [-80.882, 32.63],
+        [-80.878, 32.694],
+        [-80.718, 32.875],
+        [-80.549, 33.316],
+        [-80.85, 33.586],
+        [-81.112, 33.98],
+        [-81.094, 33.955],
+        [-81.105, 33.981],
+        [-81.047, 34.002],
+        [-80.955, 34.094],
+        [-81.0, 34.244],
+        [-80.992, 34.453],
+        [-81.038, 34.789],
+        [-80.971, 34.935],
+        [-80.988, 34.979],
+        [-80.957, 35.059],
+        [-80.841, 35.26],
+        [-80.875, 35.465],
+        [-80.866, 35.881],
+        [-80.812, 36.095],
+        [-80.825, 36.273],
+        [-80.741, 36.495],
+        [-80.74, 36.617],
+        [-80.705, 36.653],
+        [-80.853, 36.808],
+        [-80.876, 36.901],
+        [-80.919, 36.945],
+        [-80.739, 37.013],
+        [-80.691, 37.079],
+        [-80.368, 37.13],
+        [-80.233, 37.237],
+        [-79.921, 37.368],
+        [-79.861, 37.445],
+        [-79.689, 37.531],
+        [-79.437, 37.723],
+        [-79.362, 37.85],
+        [-79.228, 37.932],
+        [-79.049, 38.119],
+        [-78.866, 38.033],
+        [-78.735, 38.047],
+        [-78.51, 38.007],
+        [-78.49, 38.03]
+      ],
+      "minutes": 1185,
+      "miles": 1040.7
+    },
+    "road-blacksburg-charlottesville": {
+      "mode": "road",
+      "from": "blacksburg",
+      "to": "charlottesville",
+      "path": [
+        [-80.414, 37.23],
+        [-80.412, 37.154],
+        [-80.356, 37.136],
+        [-80.233, 37.237],
+        [-79.921, 37.368],
+        [-79.861, 37.445],
+        [-79.689, 37.531],
+        [-79.437, 37.723],
+        [-79.362, 37.85],
+        [-79.228, 37.932],
+        [-79.049, 38.119],
+        [-78.866, 38.033],
+        [-78.735, 38.047],
+        [-78.51, 38.007],
+        [-78.49, 38.03]
+      ],
+      "minutes": 175,
+      "miles": 148.0
+    },
+    "road-charlottesville-fredericksburg": {
+      "mode": "road",
+      "from": "charlottesville",
+      "to": "fredericksburg",
+      "path": [
+        [-78.49, 38.03],
+        [-78.335, 38.122],
+        [-78.229, 38.226],
+        [-77.898, 38.272],
+        [-77.728, 38.326],
+        [-77.561, 38.291],
+        [-77.461, 38.303]
+      ],
+      "minutes": 107,
+      "miles": 67.6
+    },
+    "road-newport-fredericksburg-washington": {
+      "mode": "road",
+      "from": "newport-news",
+      "to": "washington",
+      "path": [
+        [-76.52, 37.12],
+        [-76.57, 37.202],
+        [-76.792, 37.41],
+        [-76.923, 37.481],
+        [-77.265, 37.52],
+        [-77.372, 37.629],
+        [-77.447, 37.662],
+        [-77.459, 37.917],
+        [-77.517, 38.091],
+        [-77.513, 38.273],
+        [-77.46, 38.304],
+        [-77.488, 38.343],
+        [-77.276, 38.663],
+        [-77.231, 38.68],
+        [-77.167, 38.799],
+        [-77.034, 38.88],
+        [-77.04, 38.91]
+      ],
+      "minutes": 210,
+      "miles": 171.9
+    },
+    "road-washington-fredericksburg": {
+      "mode": "road",
+      "from": "washington",
+      "to": "fredericksburg",
+      "path": [
+        [-77.04, 38.91],
+        [-77.034, 38.88],
+        [-77.167, 38.8],
+        [-77.231, 38.681],
+        [-77.277, 38.663],
+        [-77.466, 38.377],
+        [-77.461, 38.303]
+      ],
+      "minutes": 73,
+      "miles": 53.1
     }
   },
   "entries": [
@@ -6001,12 +6193,45 @@
     {
       "id": "road-15",
       "month": "2025-03",
-      "route": "road-miami-dc",
-      "basis": "Inferred drive",
+      "route": "road-miami-charlottesville",
+      "basis": "Traveler-confirmed",
       "visits": [
-        "miami"
+        "miami",
+        "charlottesville"
       ],
-      "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route."
+      "note": "The drive north after the Bahamas cruise included a stop in Charlottesville. The road line and time are estimates.",
+      "title": "Miami → Charlottesville"
+    },
+    {
+      "id": "miami-return-stop",
+      "kind": "visit",
+      "place": "charlottesville",
+      "title": "Charlottesville · stop on the drive from Miami",
+      "visits": [
+        "charlottesville"
+      ],
+      "basis": "Traveler-confirmed",
+      "note": "A break in Charlottesville before continuing to the Washington area.",
+      "month": "2025-03",
+      "connections": {
+        "in": [
+          "road-15"
+        ],
+        "out": [
+          "miami-return-home"
+        ]
+      }
+    },
+    {
+      "id": "miami-return-home",
+      "route": "road-dc-cville",
+      "visits": [
+        "charlottesville"
+      ],
+      "basis": "Traveler-confirmed",
+      "note": "The last leg home from Miami. Estimated travel time covers driving only.",
+      "back": true,
+      "month": "2025-03"
     },
     {
       "id": "bb-march-25",
@@ -6115,14 +6340,15 @@
     },
     {
       "id": "newport-news-home",
-      "route": "road-washington-newport-news",
+      "route": "road-newport-fredericksburg-washington",
       "visits": [
-        "newport-news"
+        "newport-news",
+        "fredericksburg"
       ],
       "basis": "Inferred drive",
-      "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
-      "back": true,
-      "month": "2025-04"
+      "note": "A Fredericksburg stop fits the return corridor. The stop day and road are approximate.",
+      "month": "2025-04",
+      "title": "Newport News → Washington via Fredericksburg"
     },
     {
       "id": "road-22",
@@ -6703,6 +6929,47 @@
         "jacksonville-nc"
       ],
       "note": "The Jacksonville road trips are traveler-confirmed. This leg is reconstructed from destination and corridor records. Mileage and time follow the modeled road route."
+    },
+    {
+      "id": "fredericksburg-weekend-out",
+      "route": "road-washington-fredericksburg",
+      "visits": [
+        "fredericksburg"
+      ],
+      "basis": "Inferred drive",
+      "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
+      "month": "2025-11"
+    },
+    {
+      "id": "fredericksburg-autumn",
+      "kind": "visit",
+      "place": "fredericksburg",
+      "title": "Fredericksburg weekend",
+      "visits": [
+        "fredericksburg"
+      ],
+      "basis": "Corroborated",
+      "note": "A weekend visit in Fredericksburg, Virginia.",
+      "month": "2025-11",
+      "connections": {
+        "in": [
+          "fredericksburg-weekend-out"
+        ],
+        "out": [
+          "fredericksburg-weekend-home"
+        ]
+      }
+    },
+    {
+      "id": "fredericksburg-weekend-home",
+      "route": "road-washington-fredericksburg",
+      "visits": [
+        "fredericksburg"
+      ],
+      "basis": "Inferred drive",
+      "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
+      "back": true,
+      "month": "2025-11"
     },
     {
       "id": "sneads-november",
@@ -8549,6 +8816,7 @@
       "route": "road-fb-bburg",
       "basis": "Inferred drive",
       "visits": [
+        "fredericksburg",
         "blacksburg"
       ],
       "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route."
@@ -8573,19 +8841,35 @@
           "road-51"
         ],
         "out": [
-          "bburg-nov-home"
+          "bburg-nov-home",
+          "rivalry-to-fredericksburg"
         ]
       }
     },
     {
       "id": "bburg-nov-home",
-      "route": "road-bburg-dc",
+      "route": "road-blacksburg-charlottesville",
       "visits": [
-        "blacksburg"
+        "blacksburg",
+        "charlottesville"
       ],
-      "basis": "Inferred drive",
-      "note": "The road corridor supplies estimated miles and travel time.",
-      "month": "2026-11"
+      "basis": "Traveler-confirmed",
+      "note": "The first leg after the Virginia–Virginia Tech game at Lane Stadium.",
+      "month": "2026-11",
+      "title": "Blacksburg → Charlottesville",
+      "throughMonth": "2026-12"
+    },
+    {
+      "id": "rivalry-to-fredericksburg",
+      "route": "road-charlottesville-fredericksburg",
+      "visits": [
+        "charlottesville",
+        "fredericksburg"
+      ],
+      "basis": "Traveler-confirmed",
+      "note": "From Charlottesville to Fredericksburg after the rivalry game. Driving time and mileage are modeled.",
+      "month": "2026-11",
+      "throughMonth": "2026-12"
     }
   ],
   "sources": [
