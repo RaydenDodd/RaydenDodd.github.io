@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6.6q7 3.8 14 0M5 17.4q7-3.8 14 0"/></symbol>
+  <symbol id="passport" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="10" r="4"/><path d="M8 10h8m-4-4q-3 4 0 8 3-4 0-8m-3 11h6"/></symbol>
+  <symbol id="route" viewBox="0 0 24 24"><circle cx="5" cy="17" r="2.5"/><circle cx="19" cy="7" r="2.5"/><path d="M5 14.5V10a3 3 0 0 1 6 0v4a3 3 0 0 0 6 0v-2"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v5m10-5v5M3 11h18m-13 4h2m3 0h2"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5.5 5.5"/></symbol>
+  <symbol id="art-country" viewBox="0 0 48 48"><g stroke="#30483d" stroke-width="1.6"><path fill="#a6c69f" d="m3 34 12-17 9 8 6-15 15 21-18 10Z"/><path fill="#d7d2a2" d="m15 17-4 10 6-3 5 4Zm15-7-5 14 6-5 6 5Z"/><path d="M22 33V6l11 3-11 4" fill="#f6ad7e"/><path d="m8 35 13 3 18-7" stroke="#688e79"/></g></symbol>
+  <symbol id="locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.8"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
+  <symbol id="drag" viewBox="0 0 24 24"><path d="M4 12h16m-4-4 4 4-4 4M8 8l-4 4 4 4"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.8v16.4L20 12z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="city" viewBox="0 0 24 24"><path d="M2 21h20M4 21V10h6v11m0-15h6v15m0-8h4v8M13 3v3M6 13h1m-1 3h1m5-7h1m-1 3h1m-1 3h1"/></symbol>
+  <symbol id="states" viewBox="0 0 24 24"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2ZM8 3v15m8-12v15"/></symbol>
+  <symbol id="football" viewBox="0 0 24 24"><path d="M3 21C1 9 9 1 21 3c2 12-6 20-18 18Z"/><path d="m8 16 8-8m-6 2 4 4m-1-7 4 4m-10 2 4 4"/></symbol>
+  <symbol id="concert" viewBox="0 0 24 24"><path d="M9 17V6l11-3v12M9 9l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></symbol>
+  <symbol id="air" viewBox="0 0 24 24"><path d="m3 15 7-4-6-6 2-1 9 4 4-3q2-1 2 1l-3 5 1 9-2 1-3-7-6 3-1 3-2-3-3-1Z"/></symbol>
+  <symbol id="rail" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="4"/><path d="M5 10h14m-7-7v7m-5 5h1m8 0h1M8 18l-3 4m11-4 3 4M6 21h12"/></symbol>
+  <symbol id="road" viewBox="0 0 24 24"><path d="M3 16v-5l2-1 3-5h7l4 5 2 2v4h-3m-10 0h7m-9-6h13"/><circle cx="6" cy="16" r="2.5"/><circle cx="17" cy="16" r="2.5"/></symbol>
+  <symbol id="sea" viewBox="0 0 24 24"><path d="M3 14l9-3 9 3-3 5H7ZM6 13V7h12v6M9 7V4h6v3M2 21q2-2 4 0 2-2 4 0 2-2 4 0 2-2 4 0 2-2 4 0"/></symbol>
+  <symbol id="coach" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="12" rx="3"/><path d="M2 12h20M7 5v7m5-7v7m5-7v7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="art-coach" viewBox="0 0 48 48"><g stroke="#2b434b" stroke-width="1.7"><path fill="#a2cada" d="m4 16 28-7 11 7v17l-29 8-10-7Z"/><path fill="#d3e4da" d="m4 16 28-7 11 7-29 8Z"/><path fill="#7cacca" d="m14 24 29-8v17l-29 8Z"/><path fill="#e4eddd" d="m7 20 5 4v6l-5-3Zm10 5 5-1v6l-5 1Zm8-2 6-2v6l-6 2Zm9-3 6-2v6l-6 2Z"/><ellipse cx="18" cy="37" rx="2.8" ry="3.9" fill="#30444b"/><ellipse cx="37" cy="32" rx="2.8" ry="3.9" fill="#30444b"/></g></symbol>
+
+  <symbol id="art-air" viewBox="0 0 48 48">
+    <g stroke="#29383d" stroke-width="1.6"><path fill="#e49874" d="m17 24-4-17 4-2 11 15 9-4q5-2 7 1t-3 6l-13 4-7 16-4 1 2-15-9 1-4 5-3-1 2-8-3-5 3-1 7 4Z"/><path fill="#ffe4be" d="m9 27 27-10q6-3 8 0t-5 6l-27 6Z"/><path fill="#95c2b7" d="m34 18 4-2 3 1-4 2Z"/><path d="m25 22 1 1m3-3 1 1" stroke="#4f6a6d"/></g>
+  </symbol>
+  <symbol id="art-rail" viewBox="0 0 48 48">
+    <g stroke="#23383a" stroke-width="1.7"><path fill="#78baa9" d="m5 15 27-7q3-1 6 2l5 6v16L13 41l-8-6Z"/><path fill="#b7e0c5" d="m5 15 28-7q3-1 5 2l4 5-29 8Z"/><path fill="#4d7b76" d="m13 23 29-8v17l-29 9Z"/><path fill="#e6f0cb" d="m16 24 6-2v6l-6 2Zm9-3 6-2v6l-6 2Zm9-3 6-2v6l-6 2ZM7 19l4 4v7l-4-3Z"/><path d="m14 35 27-8" stroke="#ecbe75" stroke-width="2"/><path d="m5 42 37-10m-30 13 32-9" stroke="#c1a782"/><circle cx="10" cy="33" r="1.5" fill="#f7d68a"/></g>
+  </symbol>
+  <symbol id="art-road" viewBox="0 0 48 48">
+    <g stroke="#383c35" stroke-width="1.8"><path fill="#d09d53" d="m3 28 4-7 9-2 5-8 12-2 8 9 4 4v10l-31 7-10-5Z"/><path fill="#f6cb75" d="m4 26 12-4 26-4 4 5-32 9Z"/><path fill="#b7d6ca" d="m17 20 5-7 5-1v6Zm12-8 4-1 6 6-10 1Z"/><path fill="#e3ac61" d="m14 32 31-9v9l-31 7Z"/><ellipse cx="18" cy="35" rx="3" ry="4.3" fill="#283838"/><ellipse cx="39" cy="29.6" rx="3" ry="4.1" fill="#283838"/><path d="m6 29 4 2m28-7 4-1" stroke="#fff0ba" stroke-width="2.4"/></g>
+  </symbol>
+  <symbol id="art-sea" viewBox="0 0 48 48">
+    <g stroke="#34394b" stroke-width="1.6"><path fill="#dfa68d" d="m16 14 1-7 5-1 1 7m3-2 1-7 5-1 1 7"/><path fill="#eadfca" d="M8 23v-6l24-7 7 3v8Zm4-9v-3l19-5 4 3v3"/><path fill="#b3b4d7" d="m3 25 32-9 10 3-6 13-25 9-8-7Z"/><path fill="#777fa8" d="m3 25 12 5 30-11-6 13-25 9-8-7Z"/><path d="m15 30-1 10m-3-19 22-6" stroke="#f1e4bf"/><path d="m21 30 2-.7m4-1.3 2-.7m4-1.4 2-.7" stroke="#f3edd7" stroke-width="2"/><path d="m5 39 5 2m10 0 18-6m-10 7 13-4" stroke="#a2d7ce"/></g>
+  </symbol>
+  <symbol id="art-football" viewBox="0 0 48 48">
+    <g stroke="#354439" stroke-width="1.6"><path fill="#a8c69a" d="m3 26 14-12 16-3 12 7-2 12-17 11-16-4Z"/><path fill="#e4caa1" d="m3 26 15 5 27-13-2 12-17 11-16-4Z"/><path fill="#638a68" d="m9 24 10-7 14-2 7 4-20 10Z"/><path d="m16 23 5 2 13-6-5-1Zm7-3 5 2" stroke="#e2e3bb" stroke-width="1.1"/><path d="M8 23V11m1 0 8 2-8 3" fill="#ed996a"/><path d="M34 14V5l7 2-7 3" fill="#ed996a"/><path d="m12 30 2 4m5-2 1 4m5-5 1 4m5-7 1 4m5-8 1 4" stroke="#937d64"/></g>
+  </symbol>
+  <symbol id="art-concert" viewBox="0 0 48 48">
+    <g stroke="#4b3a50" stroke-width="1.7"><path fill="#a87999" d="m4 30 28-9 12 5-29 12-11-4Z"/><path fill="#e4a4c4" d="m4 30 11 5 29-9v6L15 43 4 38Z"/><path d="M9 31V14l26-7v17" stroke="#dfcaba" stroke-width="2.5"/><path d="m13 15-3 14 11-3Zm17-5-6 16 11-4Z" fill="#f4cd89" stroke="none" opacity=".8"/><path d="M22 18V8l10-4v9" stroke="#f6c5dd" stroke-width="2.6"/><ellipse cx="19" cy="19" rx="3.5" ry="2.3" fill="#f3bdd6"/><ellipse cx="29" cy="14" rx="3.5" ry="2.3" fill="#f3bdd6"/></g>
+  </symbol>
+  <symbol id="art-city" viewBox="0 0 48 48">
+    <g stroke="#30443e" stroke-width="1.5"><path fill="#b2c5a1" d="m2 35 24-10 20 7-24 11Z"/><path fill="#e3c49c" d="M7 34V21l8-3 6 3v13l-8 3Z"/><path fill="#e2ad80" d="M17 32V12l9-4 7 4v19l-9 4Z"/><path fill="#97beae" d="m17 12 9-4 7 4-9 4Z"/><path fill="#efdab4" d="M29 33V20l7-3 6 3v12l-8 4Z"/><path d="m10 24 3-1m-3 5 3-1m7-9 3-1m-3 6 3-1m3-4 3-1m-3 6 3-1m4 1 3-1m-3 5 3-1" stroke="#64837b"/></g>
+  </symbol>
+  <symbol id="art-capital" viewBox="0 0 48 48">
+    <g stroke="#344b46" stroke-width="1.5"><path fill="#b4c99e" d="m2 36 21-7 23 5-21 9Z"/><path fill="#ebd9af" d="M5 32v-9l17-5 20 4v11l-18 6Z"/><path d="m5 24 19 5 18-6m-31 4v5m5-4v5m11-4v6m5-8v6m5-8v6" stroke="#8e9982"/><path fill="#c6d8bd" d="M14 21q0-6 6-8l3-7 3 6q7 2 8 9l-10 4Z"/><path d="M23 5V2" stroke="#ddb68b"/></g>
+  </symbol>
+  <symbol id="art-island" viewBox="0 0 48 48">
+    <g stroke="#384f44" stroke-width="1.6"><path fill="#80c2b0" d="M2 35q8-6 18-7 13-4 25 5-4 7-24 9Z"/><path fill="#e4c58a" d="M6 33q13-10 29-5l8 4q-13 7-27 6Z"/><path d="M22 32q7-12 3-21" stroke="#a67b52" stroke-width="3"/><path fill="#94bc8d" d="M25 12q-8-13-17-3 9-2 16 5-12-4-13 7 6-6 14-7 0-10 9-11-1 5-6 9 10-6 15 2-8-2-16 1 8-1 9 8-4-5-11-8Z"/></g>
+  </symbol>
+</svg>

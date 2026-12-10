@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101e26">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="Explore Rayden Dodd’s travel journal on an illustrated globe. Replay the journeys by road, rail, air, and sea.">
+  <title>Away Days · Rayden Dodd’s travel atlas</title>
+  <link rel="icon" href="compass.svg" type="image/svg+xml">
+  <link rel="preload" href="vendor/instrument-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="atlas.css">
+  <script type="module" src="atlas.js"></script>
+</head>
+<body>
+  <a class="skip" href="#atlas">Skip to the map</a>
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../"><img src="compass.svg" width="32" height="32" alt=""> Rayden Dodd</a>
+      <nav aria-label="Site"><a href="../projects/">Projects</a><a href="../games/">Games</a><a href="./" aria-current="page">Travel</a><a href="../#contact">Contact</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <p class="eyebrow"><span class="ink-rule"></span> The travel atlas</p>
+        <h1 id="title">Away <em>Days.</em></h1>
+        <p class="deck">My journeys by road, rail, air, and sea.</p>
+      </div>
+      <label class="year-control" for="year"><span class="eyebrow">Journal period</span><span class="select-wrap"><svg aria-hidden="true"><use href="icons.svg#calendar"/></svg><select id="year"><option value="">All years</option></select><svg class="chevron" aria-hidden="true"><use href="icons.svg#down"/></svg></span></label>
+    </section>
+    <section id="atlas" class="atlas" aria-label="Interactive travel atlas">
+      <div class="map-column">
+        <div class="map-head">
+          <h2><svg aria-hidden="true"><use href="icons.svg#globe"/></svg> World map</h2>
+          <div class="map-views"><button id="fit" class="fit-view" type="button" title="Zoom to the routes in this view"><svg aria-hidden="true"><use href="icons.svg#locate"/></svg> Fit routes</button>
+            <button id="all-time" class="all-time" type="button" aria-pressed="true" title="Show all entries in the current filters">Overview</button></div>
+        </div>
+        <div id="map" class="map-stage">
+          <canvas id="earth" aria-hidden="true"></canvas>
+          <svg id="overlay" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div id="map-interaction" tabindex="0" role="group" aria-label="Travel globe. Drag or use arrow keys to rotate. Use plus and minus to zoom. The journal provides a text list."></div>
+          <div id="date-card" class="date-card"><span class="live-dot"></span><span id="map-date">All time</span></div>
+          <div class="map-buttons" aria-label="Map controls">
+            <button type="button" id="zoom-in" aria-label="Zoom in"><svg aria-hidden="true"><use href="icons.svg#plus"/></svg></button>
+            <button type="button" id="zoom-out" aria-label="Zoom out"><svg aria-hidden="true"><use href="icons.svg#minus"/></svg></button>
+            <button type="button" id="recenter" aria-label="Recenter globe" title="Recenter globe"><svg aria-hidden="true"><use href="icons.svg#locate"/></svg></button>
+            <button type="button" id="motion" aria-label="Pause map motion"><svg aria-hidden="true"><use href="icons.svg#pause"/></svg></button>
+          </div>
+          <div class="map-caption" id="map-caption" hidden></div>
+          <div class="map-hint" id="map-hint"><svg aria-hidden="true"><use href="icons.svg#drag"/></svg> Drag to explore</div>
+          <div class="compass" aria-hidden="true"><span>N</span><svg viewBox="0 0 22 30"><path d="M11 2L18 24L11 20Z" fill="#f2b884"/><path d="M11 2L4 24L11 20Z" fill="#94b6b6"/></svg></div>
+        </div>
+        <div class="player">
+          <button id="play" class="play" type="button"><svg aria-hidden="true"><use href="icons.svg#play"/></svg><span>Play timeline</span></button>
+          <div class="scrub"><input id="timeline" type="range" min="0" max="0" value="0" aria-label="Travel timeline"><div class="endpoints"><span id="first-date"></span><span id="last-date"></span></div></div>
+          <button id="speed" class="speed" type="button" aria-label="Playback speed 1 times">1×</button>
+        </div>
+      </div>
+      <aside class="journal" aria-label="Journal entries">
+        <div class="journal-title"><p class="eyebrow"><span class="ink-rule"></span> Field notes</p><h2>The journal</h2></div>
+        <div class="journal-tabs" role="group" aria-label="Journal list"><button id="log-tab" type="button" aria-pressed="true">Entries</button><button id="routes-tab" type="button" aria-pressed="false">Repeated routes</button></div>
+        <div class="filter-wrap"><label for="kind">Show</label><span class="select-wrap"><select id="kind"><option value="">All entries</option><option value="air">Flights</option><option value="rail">Train rides</option><option value="road">Drives</option><option value="sea">Cruises</option><option value="coach">Coach rides</option><option value="football">Football games</option><option value="concert">Concerts</option><option value="visit">Other stops</option></select><svg class="chevron" aria-hidden="true"><use href="icons.svg#down"/></svg></span></div>
+        <label class="journal-search"><svg aria-hidden="true"><use href="icons.svg#search"/></svg><input id="search" type="search" placeholder="Find a place or event" aria-label="Find a place, route or event" autocomplete="off"></label>
+        <div id="journal-list" class="journal-list" tabindex="0" aria-label="Scrollable journal"></div>
+        <p id="list-count" class="list-count"></p>
+      </aside>
+    </section>
+    <div id="entry-details" class="entry-details" hidden></div>
+    <p id="status" role="status" class="sr-only"></p>
+    <noscript><p>Enable JavaScript to explore the globe and play the travel journal.</p></noscript>
+    <div class="lower">
+      <section class="totals" aria-labelledby="totals-title"><div class="section-heading"><svg aria-hidden="true"><use href="icons.svg#route"/></svg><h2 id="totals-title">Distance &amp; time</h2></div>
+        <table><thead><tr><th scope="col">Transport</th><th scope="col">Journeys</th><th scope="col">Miles</th><th scope="col">Travel time</th></tr></thead><tbody id="mode-totals"></tbody><tfoot id="grand-total"></tfoot></table>
+        <p class="fine" id="total-note"></p>
+      </section>
+      <section class="passport" aria-labelledby="passport-title"><div class="section-heading"><svg aria-hidden="true"><use href="icons.svg#passport"/></svg><h2 id="passport-title">Passport</h2></div><div id="stamps" class="stamps"></div><div id="stamp-list" class="stamp-list" aria-live="polite" hidden></div></section>
+    </div>
+    <details class="methods">
+      <summary>About the travel records <svg aria-hidden="true"><use href="icons.svg#down"/></svg></summary>
+      <div class="method-body">
+        <div><h3>What counts</h3><p>Each travel entry represents a journey of at least one hour that extends beyond the Washington, DC metro area. Return journeys count separately when there is evidence for them. Ticketed and inferred journeys are labeled in the journal.</p>
+        <p>Passport stamps mark visits. A venue stamp needs corroborated or probable attendance. Connections and towns passed en route stay off the stamp list. Local games and concerts can add a venue stamp without adding a journey.</p></div>
+        <div><h3>Reading the map</h3><p>Roads, railways, and sea lanes follow simplified corridors. Flight miles use airport-to-airport distances. Train times use archived runs or period schedules. Driving time is a route estimate. Cruise totals use scheduled time at sea and minimum port-to-port miles.</p>
+        <p id="source-links"></p></div>
+        <div><h3>Private replay</h3><p>The public journal shows travel months and public event dates. Open a personal dates file for day-by-day playback on this device.</p>
+        <label class="file-button"><svg aria-hidden="true"><use href="icons.svg#calendar"/></svg> Open private dates <input id="private-dates" type="file" accept=".json,application/json"></label>
+        <span id="private-status" class="fine" role="status"></span></div>
+      </div>
+    </details>
+  </main>
+  <footer class="wrap atlas-footer"><a class="brand" href="../"><img src="compass.svg" width="24" height="24" alt=""> Rayden Dodd</a><span>Away Days · Travel atlas</span></footer>
+</body>
+</html>

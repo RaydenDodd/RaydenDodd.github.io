@@ -56,6 +56,11 @@ a:hover{ opacity:.92 }
   color:var(--text);
   background:rgba(255,255,255,.07);
 }
+@media(max-width:540px){
+  .nav{padding:12px 10px;gap:6px}
+  .nav-right{display:flex;align-items:center}
+  .nav-right a{margin-left:0;padding:6px 5px;font-size:.83rem}
+}
 
 .hero{
   min-height:calc(100vh - 58px);
