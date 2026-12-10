@@ -56,8 +56,12 @@ export function buildJourney(entries, places, links) {
         group:groups.get(entry.id),...(record?{entry:item}:{transfer:item})};
       steps.push(step);previous=step;
     };
+    // A verified one-day visit can date its access rides after private import.
+    const span=entry.atPlaces?.[entry.place];
+    const datedVisit=span && span[0]===entry.when && span[1]===entry.when && !entry.date &&
+      !entry.approximateDay && !entry.dateWindow && !entry.endDay;
     const addAccess=side=>(access[side] || []).forEach((piece,i)=>{
-      add(transfer(piece,entry.month,entry.id+"/"+side+"/"+i),false,piece.from,piece.to);
+      add(transfer(piece,datedVisit?entry.when:entry.month,entry.id+"/"+side+"/"+i),false,piece.from,piece.to);
     });
     addAccess("in");
     add(entry,true,entry.route?name(entry.from):entry.venue || name(entry.place),
@@ -146,4 +150,17 @@ export function slideIndex(frames) {
     byFrame.push(Math.max(0,starts.length-1));
   }
   return {starts,byFrame};
+}
+
+// Draw shared track once on the overview. The replay keeps each traversal.
+export function localRailRoutes(journey,entries) {
+  const owners=entries && new Set(entries.map(e=>e.id)),drawn=new Set(),routes=[];
+  for (const {owner,transfer} of journey) {
+    if (!owner || transfer?.kind!=="rail" || (owners && !owners.has(owner))) continue;
+    const route=transfer.route,path=route.points.join(";");
+    if (drawn.has(path)) continue;
+    drawn.add(path);drawn.add([...route.points].reverse().join(";"));
+    routes.push(route);
+  }
+  return routes;
 }

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {prepare,sortedEntries,totals} from "./journal.js";
-import {buildJourney,replayFrames,slideIndex} from "./replay.js";
+import {buildJourney,replayFrames,slideIndex,localRailRoutes} from "./replay.js";
 
 const {entries, places, routes} = JSON.parse(await readFile(new URL("./data/journal.json", import.meta.url), "utf8"));
 const sprite=await readFile(new URL("./landmarks.svg",import.meta.url),"utf8");
@@ -112,6 +112,38 @@ const mall=outing("mall-bloomington").flatMap(f=>f.entry?[f.entry.id]:[]);
 assert.ok(mall.indexOf("air-01")<mall.indexOf("mall-bloomington") && mall.at(-1)==="air-02");
 const regional=outing("baltimore-feb").flatMap(f=>f.transfer?[f.transfer.kind]:[]);
 assert.deepEqual(regional,["connection","rail","connection","connection","rail","connection"]);
+function layover(arrival,departure) {
+  const start=all.findIndex(f=>f.entry?.id===arrival),end=all.findIndex(f=>f.entry?.id===departure);
+  assert.ok(start>=0 && end>start);
+  const steps=all.slice(start+1,end);
+  assert.deepEqual(steps[0].start,all[start].end);
+  assert.deepEqual(steps.at(-1).end,all[end].start);
+  assert.ok(steps.every(f=>months.test(f.date) && f.transfer?.basis!=="Route unrecorded"));
+  return steps.filter(f=>!f.quiet);
+}
+const swiss=layover("africa-out","africa-south"),german=layover("africa-return-europe","africa-home");
+assert.deepEqual(swiss.map(f=>f.entry?.id || f.transfer.title),[
+  "Zürich Airport station → Zürich HB","zurich-layover","Zürich HB → Uetliberg station","uetliberg-overlook",
+  "Uetliberg station → Zürich HB","Zürich HB → Zürich Airport station"]);
+assert.deepEqual(german.map(f=>f.entry?.id || f.transfer.title),[
+  "Frankfurt Airport regional station → Frankfurt Hauptbahnhof","frankfurt-layover","Frankfurt Hauptbahnhof → Frankfurt Airport regional station"]);
+for (const [trip,tracks] of [[swiss,2],[german,1]]) {
+  const visits=trip.filter(f=>f.entry).map(f=>f.entry),rides=trip.filter(f=>f.transfer);
+  assert.ok(rides.every(f=>f.transfer.kind==="rail" && f.transfer.route.points.length>=5));
+  assert.equal(localRailRoutes(journey,visits).length,tracks);
+  for (let i=0;i<tracks;i++) assert.deepEqual(rides[i].transfer.route.points,[...rides.at(-1-i).transfer.route.points].reverse());
+  assert.equal(totals(trip.map(f=>f.entry || f.transfer)).count,0);
+}
+assert.ok(swiss.slice(-2).every(f=>f.transfer.basis.includes("Inferred")));
+assert.ok(german.filter(f=>f.transfer).every(f=>f.transfer.basis.includes("Confirmed")));
+for (const pid of ["zurich","uetliberg","frankfurt"]) assert.equal(places[pid].stays.length,1);
+assert.equal(places.uetliberg.city,false);
+for (const [airport,inbound,outbound] of [["zurich-airport","africa-out","africa-south"],
+  ["frankfurt-airport","africa-return-europe","africa-home"]]) {
+  assert.equal(logged.find(e=>e.id===inbound).to,airport);
+  assert.equal(logged.find(e=>e.id===outbound).from,airport);
+  assert.ok(!places[airport].stays);
+}
 const slides=slideIndex(all),visible=slides.starts.map(i=>all[i]);
 assert.equal(places.eudora.stays.length,1);
 assert.deepEqual(places.eudora.stays[0].entries,["spring-eudora"]);

@@ -2,9 +2,10 @@ import {PlaceCard, placeHistory, miniature} from "./places.js";
 import {placeImage, venueImage} from "./markers.js";
 import {Globe} from "./globe.js";
 import {prepare, modes, transport, otherGames, totals, routeGroups, passport, sortedEntries, showDate, entryDate, replayDay, formatNumber, formatTime} from "./journal.js";
-import {buildJourney,replayFrames,slideIndex} from "./replay.js";
+import {buildJourney,replayFrames,slideIndex,localRailRoutes} from "./replay.js";
 
 const byId = id => document.getElementById(id);
+const searchText=value=>value.normalize("NFD").replace(/\p{M}/gu,"").toLocaleLowerCase();
 function element(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -40,6 +41,7 @@ async function start() {
   }
   let filtered=[], frames=[], frameIndex=-1, progress=0, speed=1, playing=false, tab="log", openStamp=-1, groupFilter=null, matchedPlace=null;
   let slides={starts:[],byFrame:[]};
+  let overviewRail=[];
   let raf=0, lastFrameTime=0, lastAmbientDraw=0, ambientTime=0, mapOnscreen=true;
   let priorEntries=[], unlocks=[], appliedUnlocks=-1;
   const card=new PlaceCard(byId("place-card"),places,()=>globe.seen);
@@ -51,7 +53,7 @@ async function start() {
     south:["durban","mphaki","maseru","johannesburg"],
     alaska:["seattle","skagway","ketchikan","victoria"],
     caribbean:["orlando","miami","cococay","nassau"],
-    europe:["zurich","frankfurt"]
+    europe:["zurich","uetliberg","frankfurt"]
   };
   byId("region").onchange=event=>{
     const ids=regions[event.target.value];
@@ -76,8 +78,8 @@ async function start() {
     card.close();globe.markers.clearLabel();
     byId("region").value="";
     const year=byId("year").value, kind=byId("kind").value;
-    const terms=byId("search").value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
-    matchedPlace=terms.length?Object.values(places).find(p=>p.stays && terms.every(t=>p.name.toLocaleLowerCase().includes(t))):null;
+    const terms=searchText(byId("search").value.trim()).split(/\s+/).filter(Boolean);
+    matchedPlace=terms.length?Object.values(places).find(p=>p.stays && terms.every(t=>searchText(p.name).includes(t))):null;
     filtered=sortedEntries(entries.filter(e=>{
       const matchesKind=!kind || (kind==="sports" ? otherGames.includes(e.kind) : e.kind===kind) ||
         (e.kind==="visit" && localModes.get(e.id)?.has(kind));
@@ -85,10 +87,11 @@ async function start() {
       if (!terms.length) return true;
       const stops=[e.from,e.to,e.place,...e.visits].filter(Boolean).map(id=>[places[id].name,places[id].state,places[id].country].filter(Boolean).join(" "));
       const accessModes=[...(localModes.get(e.id) || [])].map(mode=>modes[mode].name);
-      const haystack=[e.title,e.venue,modes[e.kind].name,e.note,...accessModes,...stops].filter(Boolean).join(" ").toLocaleLowerCase();
+      const haystack=searchText([e.title,e.venue,modes[e.kind].name,e.note,...accessModes,...stops].filter(Boolean).join(" "));
       return terms.every(term=>haystack.includes(term));
     }));
     frames=replayFrames(journey,filtered); slides=slideIndex(frames); frameIndex=-1; playing=false; progress=0; openStamp=-1; groupFilter=null;
+    overviewRail=localRailRoutes(journey,filtered);globe.localRail=overviewRail;
     globe.quiet=false;globe.brief=false;globe.group=null;
     byId("timeline").max=String(Math.max(0,slides.starts.length-1));
     byId("first-date").textContent=frames.length?showDate(frames[0].date.slice(0,7)):"";
@@ -113,7 +116,7 @@ async function start() {
     details.replaceChildren();details.hidden=!entry?.note && !entry?.source && !entry?.connections && !local;
     if (!entry) return;
     if (entry.note) details.append(entry.note);
-    if (entry.source) { const link=element("a",null,entry.route?"Route source":"Event listing");link.href=entry.source;details.append(" ",link); }
+    if (entry.source) { const link=element("a",null,entry.route?"Route source":entry.kind==="visit"?"Visit source":"Event listing");link.href=entry.source;details.append(" ",link); }
     if (entry.connections || local) {
       for (const [side,label] of [["in","Getting there"],["out","Leaving"]]) {
         const logged=(entry.connections?.[side] || []).map(id=>entriesById.get(id));
@@ -142,6 +145,7 @@ async function start() {
     if (focus || index>=0) byId("region").value="";
     frameIndex=Math.min(frames.length-1,Math.max(-1,index)); progress=fraction;
     const frame=frames[frameIndex];
+    globe.localRail=frame ? localRailRoutes(frames.slice(0,frameIndex)) : overviewRail;
     globe.quiet=!!frame?.quiet;globe.brief=!!frame?.brief;globe.group=frame?.group;
     const seen=frame ? frames.slice(0,frameIndex+1).map(f=>f.entry).filter(Boolean) : filtered;
     priorEntries=frame?.entry?seen.slice(0,-1):seen;

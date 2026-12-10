@@ -76,11 +76,8 @@ export class Globe {
   }
   setView(seen, active, overview, progress=0, hold=null) {
     this.seen = seen; this.active = active; this.overview = overview; this.progress=progress;this.hold=hold;
-    this.routeList = [...new Set([...seen.map(e=>e.route),this.quiet?null:active?.route].filter(Boolean))];
-    if (overview) {
-      this.ambientRoutes=["air","sea","rail","road"].map(mode=>this.routeList
-        .filter(r=>r.mode===mode).sort((a,b)=>(b.miles || 0)-(a.miles || 0))[0]);
-    }
+    this.routeList = [...new Set([...seen.map(e=>e.route),...(this.localRail || []),this.quiet?null:active?.route].filter(Boolean))];
+    this.chooseTraffic=overview;
     this.areas = new Set(seen.flatMap(e=>e.visits).map(id=>this.places[id].area).filter(Boolean));
     this.visitedStates = new Set(seen.flatMap(e=>e.visits).map(id=>this.places[id].state).filter(Boolean));
     this.markers.setRecords(seen,active);
@@ -89,13 +86,14 @@ export class Globe {
   cameraTo(target, animate = true, duration=285) {
     cancelAnimationFrame(this.cameraFrame);
     this.target=target;
-    if (!animate || this.reduced.matches) { this.camera = {...target}; this.draw(); return; }
+    if (!animate || this.reduced.matches) { this.camera = {...target};this.chooseTraffic=this.overview;this.draw();return; }
     const start = {...this.camera}, time = performance.now();
     const center = geoInterpolate([start.lon,start.lat],[target.lon,target.lat]);
     const step = now => {
       const t = clamp((now-time)/duration, 0, 1), ease = t*t*(3-2*t);
       const [lon,lat] = center(ease);
       this.camera = this.keepTravelerVisible({lon,lat,zoom:Math.exp(Math.log(start.zoom)*(1-ease)+Math.log(target.zoom)*ease)});
+      if (t===1) this.chooseTraffic=this.overview;
       this.draw();
       if (t < 1) this.cameraFrame = requestAnimationFrame(step);
     };
@@ -149,7 +147,7 @@ export class Globe {
     this.cameraTo({lon:point[0],lat:point[1],zoom:Math.max(zoom,this.camera.zoom)},animate,165);
   }
   fit(entries) {
-    const routes=[...new Set(entries.map(e=>e.route).filter(Boolean))];
+    const routes=[...new Set([...entries.map(e=>e.route),...(this.localRail || [])].filter(Boolean))];
     const pts=routes.flatMap(r=>[...r.points,r.at(.25),r.at(.5),r.at(.75)]);
     for (const e of entries) if (e.place) pts.push(e.point || this.places[e.place].point);
     this.fitPoints(pts);
@@ -283,6 +281,14 @@ export class Globe {
     const cx = this.w*.5, cy = this.h*.51;
     this.r = this.baseRadius * zoom;
     this.project.translate([cx,cy]).scale(this.r).rotate([-lon,-lat,0]).clipExtent([[-4,-4],[this.w+4,this.h+4]]);
+    if (this.chooseTraffic) {
+      this.chooseTraffic=false;
+      this.ambientRoutes=["air","sea","rail","road"].map(mode=>{
+        const routes=this.routeList.filter(r=>r.mode===mode).sort((a,b)=>b.length-a.length);
+        return routes.find(r=>this.screen(r.at(0)) && this.screen(r.at(.5)) && this.screen(r.at(1))) ||
+          routes.find(r=>this.screen(r.at(.5)));
+      });
+    }
     c.clearRect(0,0,this.w,this.h);
     for (const [x,y,size] of starPoints) {
       const sx=x*this.w, sy=y*this.h;

@@ -562,6 +562,13 @@
       "art": "air",
       "landmark": "washington-dulles"
     },
+    "frankfurt-airport": {
+      "name": "Frankfurt Airport",
+      "point": [8.57, 50.033],
+      "country": "Germany",
+      "area": "276",
+      "city": false
+    },
     "atlanta": {
       "name": "Atlanta",
       "country": "United States",
@@ -1159,7 +1166,7 @@
         {
           "month": "2025-11",
           "entries": [
-            "africa-out"
+            "zurich-layover"
           ]
         }
       ],
@@ -1304,7 +1311,7 @@
         {
           "month": "2025-12",
           "entries": [
-            "africa-return-europe"
+            "frankfurt-layover"
           ]
         }
       ],
@@ -2154,6 +2161,29 @@
           ]
         }
       ]
+    },
+    "uetliberg": {
+      "name": "Uetliberg",
+      "point": [8.4915, 47.3495],
+      "country": "Switzerland",
+      "area": "756",
+      "city": false,
+      "landmark": "uetliberg",
+      "stays": [
+        {
+          "month": "2025-11",
+          "entries": [
+            "uetliberg-overlook"
+          ]
+        }
+      ]
+    },
+    "zurich-airport": {
+      "name": "Zürich Airport",
+      "point": [8.549, 47.458],
+      "country": "Switzerland",
+      "area": "756",
+      "city": false
     }
   },
   "routes": {
@@ -3501,7 +3531,7 @@
     "flight-washington-dulles-zurich": {
       "mode": "air",
       "from": "washington-dulles",
-      "to": "zurich",
+      "to": "zurich-airport",
       "path": [
         [-77.4565, 38.9531],
         [8.549, 47.458]
@@ -3511,7 +3541,7 @@
     },
     "flight-zurich-johannesburg": {
       "mode": "air",
-      "from": "zurich",
+      "from": "zurich-airport",
       "to": "johannesburg",
       "path": [
         [8.549, 47.458],
@@ -3686,7 +3716,7 @@
     "flight-johannesburg-frankfurt": {
       "mode": "air",
       "from": "johannesburg",
-      "to": "frankfurt",
+      "to": "frankfurt-airport",
       "path": [
         [28.246, -26.139],
         [8.57, 50.033]
@@ -4137,7 +4167,7 @@
     },
     "flight-frankfurt-washington-dulles": {
       "mode": "air",
-      "from": "frankfurt",
+      "from": "frankfurt-airport",
       "to": "washington-dulles",
       "path": [
         [8.57, 50.033],
@@ -7374,12 +7404,36 @@
     {
       "id": "africa-out",
       "route": "flight-washington-dulles-zurich",
-      "visits": [
-        "zurich"
-      ],
+      "visits": [],
       "basis": "Corroborated",
       "note": "Mileage uses the airport pair. Time is a representative elapsed time from a 2025 archived flight on this route. The passenger’s flight number is unverified.",
       "source": "https://planefinder.net/data/flight/UA52",
+      "month": "2025-11"
+    },
+    {
+      "id": "zurich-layover",
+      "kind": "visit",
+      "place": "zurich",
+      "title": "Zürich by train",
+      "visits": [
+        "zurich"
+      ],
+      "basis": "Traveler-confirmed",
+      "source": "https://www.flughafen-zuerich.ch/en/passengers/practical/parking-and-transport/train-tram-and-bus",
+      "note": "The airport train brought the traveler into Zürich. The map uses Zürich Hauptbahnhof as the city station. The service and boarding time are unknown.",
+      "month": "2025-11"
+    },
+    {
+      "id": "uetliberg-overlook",
+      "kind": "visit",
+      "place": "uetliberg",
+      "title": "Uetliberg · the overlook above Zürich",
+      "visits": [
+        "uetliberg"
+      ],
+      "basis": "Traveler & photos",
+      "source": "https://www.zuerich.com/en/visit/nature/uetliberg-zurichs-very-own-mountain",
+      "note": "A train ride from Zürich led to the Uetliberg mountain overlook. The drawing follows the S10 Uetlibergbahn corridor to its upper station and the short summit path. The train rides back to the city and airport are inferred.",
       "month": "2025-11"
     },
     {
@@ -7473,12 +7527,23 @@
     {
       "id": "africa-return-europe",
       "route": "flight-johannesburg-frankfurt",
-      "visits": [
-        "frankfurt"
-      ],
+      "visits": [],
       "basis": "Corroborated",
       "note": "Mileage uses the airport pair. Time is a representative elapsed time from a 2025 archived flight on this route. The passenger’s flight number is unverified.",
       "source": "https://planefinder.net/data/flight/LH573",
+      "month": "2025-12"
+    },
+    {
+      "id": "frankfurt-layover",
+      "kind": "visit",
+      "place": "frankfurt",
+      "title": "Frankfurt by train · old-town visit",
+      "visits": [
+        "frankfurt"
+      ],
+      "basis": "Traveler-confirmed",
+      "source": "https://www.rmv.de/c/fileadmin/documents/PDFs/_RMV_DE/Fahrplan/Buch_-_R_-_RegionaleSchienenverb_-_2025_web_DS_final.pdf#page=165",
+      "note": "The traveler took the train from Frankfurt Airport into the city and back. The map uses Hauptbahnhof for the rail stop and Römerberg for the old-town visit. The exact stations and service are unknown.",
       "month": "2025-12"
     },
     {
