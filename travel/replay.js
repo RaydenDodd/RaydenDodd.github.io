@@ -1,7 +1,10 @@
 import {makeTrack, sortedEntries} from "./journal.js";
+import {geoDistance} from "./vendor/geo.js";
 
 const samePoint=(a,b)=>a[0]===b[0] && a[1]===b[1];
 const keyOf=p=>p.join(",");
+const roadOrGround=mode=>mode==="road" || mode==="connection";
+const localHopMiles=18;
 
 function transfer(piece, date, id) {
   const route={...makeTrack(piece.path),mode:piece.mode};
@@ -15,18 +18,36 @@ export function buildJourney(entries, places, links) {
   const steps=[];
   const brief=new Set(links.briefStops),byId=new Map(entries.map(e=>[e.id,e]));
   const groups=new Map(),ordered=sortedEntries(entries),localGroups=[...(links.localGroups || [])];
+  const assigned=new Set(localGroups.flat());
+  const stopPoint=e=>e.point || places[e.place].point;
   for (let i=0;i<ordered.length;) {
     const first=ordered[i],ids=[first.id];
     i++;
-    if (!first.place || links.access[first.id]) continue;
-    while (i<ordered.length && ordered[i].place===first.place && ordered[i].month===first.month && !links.access[ordered[i].id]) {
-      ids.push(ordered[i++].id);
+    if (!first.place || assigned.has(first.id)) continue;
+    const access=links.access[first.id];
+    if (access) {
+      const legs=Object.values(access).flat();
+      if (legs.length && legs.every(leg=>roadOrGround(leg.mode) && makeTrack(leg.path).length*3959<localHopMiles)) localGroups.push(ids);
+      continue;
+    }
+    while (i<ordered.length) {
+      const next=ordered[i];
+      if (!next.place || next.month!==first.month || assigned.has(next.id) || links.access[next.id]) break;
+      if (!ids.every(id=>geoDistance(stopPoint(byId.get(id)),stopPoint(next))*3959<=30)) break;
+      ids.push(next.id);i++;
     }
     if (ids.length>1) localGroups.push(ids);
   }
   for (const ids of localGroups) {
-    const stops=ids.map(id=>byId.get(id)),placesInGroup=new Set(stops.map(e=>e.place));
-    const group={places:placesInGroup,points:stops.map(e=>e.point || places[e.place].point)};
+    const stops=ids.map(id=>byId.get(id));
+    const placesInGroup=new Set(stops.flatMap(e=>e.route?[e.from,e.to]:[e.place]));
+    const points=stops.flatMap(e=>e.route?e.route.points:[stopPoint(e)]);
+    for (const id of ids) {
+      for (const parts of Object.values(links.access[id] || {})) {
+        for (const part of parts) points.push(...part.path);
+      }
+    }
+    const group={places:placesInGroup,points};
     for (const id of ids) groups.set(id,group);
   }
   let previous=null;
@@ -71,9 +92,11 @@ export function buildJourney(entries, places, links) {
   // Nearby activity is one city scene. Keep its continuous geographic path
   // underneath the stop cards without presenting each gate or turn as a drive.
   for (const step of steps) {
-    const t=step.transfer;
-    step.quiet=!!t && ["connection","road"].includes(t.kind) &&
-      (!!step.group || t.route.length*3959<6);
+    const item=step.transfer || step.entry;
+    const miles=item.route?.length*3959;
+    if (miles>85) step.group=null;
+    step.quiet=!!item.route && roadOrGround(item.kind) &&
+      (!!step.group || (!!step.transfer && miles<localHopMiles));
   }
   return steps;
 }
@@ -140,7 +163,32 @@ export function replayFrames(journey, selected) {
     }
     frames.push(step);month=current;
   }
-  return frames;
+  // A road-only search can consist entirely of local legs. Keep it playable.
+  return frames.length && frames.every(f=>f.quiet)?frames.map(f=>({...f,group:null,quiet:false})):frames;
+}
+
+export function playbackTiming(frame,places) {
+  const entry=frame.entry || frame.transfer;
+  if (entry?.kind==="sea" && entry.route) {
+    const calls=[...new Set(entry.visits.filter(id=>id!==entry.from && id!==entry.to)
+      .map(id=>entry.route.fractionNear(places[id].point))
+      .map(f=>entry.back?1-f:f).filter(f=>f>0 && f<1))].sort((a,b)=>a-b);
+    const sailing=Math.min(26000,6500+240*Math.sqrt(entry.route.length*3959)+1000*calls.length);
+    const dwell=1000,duration=sailing+calls.length*dwell;
+    return {duration,progressAt(elapsed) {
+      for (const stop of calls) {
+        const arrive=stop*sailing;
+        if (elapsed<arrive) break;
+        if (elapsed<arrive+dwell) return stop;
+        elapsed-=dwell;
+      }
+      return Math.min(1,elapsed/sailing);
+    }};
+  }
+  const duration=frame.quiet?Math.min(420,110+entry.route.length*43000):
+    frame.brief?850:frame.group?1400:frame.transfer?Math.min(3000,950+entry.route.length*48000):
+    entry?(entry.route?3850:entry.kind==="visit"?1650:2500):325;
+  return {duration,progressAt:elapsed=>Math.min(1,elapsed/duration)};
 }
 
 export function slideIndex(frames) {

@@ -142,12 +142,12 @@ export class AtlasMarkers {
     for (const pin of this.pins.values()) {
       const anchor=this.screen(pin.point),featured=pin.key===this.selected || pin.key===this.focusKey;
       if (!anchor || (pin.venue && resolution<60 && pin.id!==this.activeCity && !featured)) {
-        pin.el.setAttribute("visibility","hidden");pin.stem?.setAttribute("visibility","hidden");pin.layout=null;continue;
+        pin.el.setAttribute("display","none");pin.stem?.setAttribute("display","none");pin.layout=null;continue;
       }
       const offset=this.layout.offsets.get(pin.key);
       const x=anchor[0]+(offset?.dx || 0),y=anchor[1]+(offset?.dy || 0);
       const showArt=pin.art && (pin.venue || featured || resolution>=this.layout.levels.get(pin.id));
-      pin.el.removeAttribute("visibility");pin.el.setAttribute("transform",translate(x,y));
+      pin.el.removeAttribute("display");pin.el.setAttribute("transform",translate(x,y));
       pin.dot.setAttribute("visibility",showArt?"hidden":"visible");
       if (pin.art) {
         pin.art.setAttribute("visibility",showArt?"visible":"hidden");
@@ -157,7 +157,7 @@ export class AtlasMarkers {
         const city=this.screen(this.places[pin.id].point);
         const origin=city && Math.hypot(city[0]-x,city[1]-y)<105?city:anchor;
         pin.stem.setAttribute("d",`M${origin[0]} ${origin[1]} L${anchor[0]} ${anchor[1]} L${x} ${y}`);
-        pin.stem.removeAttribute("visibility");
+        pin.stem.removeAttribute("display");
       }
       const r=showArt?(pin.venue?12.5:16*cityScale):2.5;
       pin.layout={x,y,r};this.hits.push({x,y,r,pin});

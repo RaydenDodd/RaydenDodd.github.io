@@ -2,7 +2,7 @@ import {PlaceCard, placeHistory, miniature} from "./places.js";
 import {placeImage, venueImage} from "./markers.js";
 import {Globe} from "./globe.js";
 import {prepare, modes, transport, otherGames, totals, routeGroups, passport, sortedEntries, showDate, entryDate, replayDay, formatNumber, formatTime} from "./journal.js";
-import {buildJourney,replayFrames,slideIndex,localRailRoutes} from "./replay.js";
+import {buildJourney,replayFrames,slideIndex,localRailRoutes,playbackTiming} from "./replay.js";
 
 const byId = id => document.getElementById(id);
 const searchText=value=>value.normalize("NFD").replace(/\p{M}/gu,"").toLocaleLowerCase();
@@ -41,6 +41,7 @@ async function start() {
   }
   let filtered=[], frames=[], frameIndex=-1, progress=0, speed=1, playing=false, tab="log", openStamp=-1, groupFilter=null, matchedPlace=null;
   let slides={starts:[],byFrame:[]};
+  let timing=null,elapsed=0,inspectLocalRoad=false;
   let overviewRail=[];
   let raf=0, lastFrameTime=0, lastAmbientDraw=0, ambientTime=0, mapOnscreen=true;
   let priorEntries=[], unlocks=[], appliedUnlocks=-1;
@@ -72,7 +73,7 @@ async function start() {
     links.append(a);
   }
   function selectEntry(entry) {
-    playing=false; go(frames.findIndex(f=>f.entry===entry),0,true); syncPlayer();
+    playing=false; go(frames.findIndex(f=>f.entry===entry),0,true,true); syncPlayer();
   }
   function showFilters() {
     card.close();globe.markers.clearLabel();
@@ -90,7 +91,7 @@ async function start() {
       const haystack=searchText([e.title,e.venue,modes[e.kind].name,e.note,...accessModes,...stops].filter(Boolean).join(" "));
       return terms.every(term=>haystack.includes(term));
     }));
-    frames=replayFrames(journey,filtered); slides=slideIndex(frames); frameIndex=-1; playing=false; progress=0; openStamp=-1; groupFilter=null;
+    frames=replayFrames(journey,filtered); slides=slideIndex(frames); frameIndex=-1; playing=false; progress=0; inspectLocalRoad=false; openStamp=-1; groupFilter=null;
     overviewRail=localRailRoutes(journey,filtered);globe.localRail=overviewRail;
     globe.quiet=false;globe.brief=false;globe.group=null;
     byId("timeline").max=String(Math.max(0,slides.starts.length-1));
@@ -101,7 +102,7 @@ async function start() {
     renderList(); drawTotals(); drawPassport(filtered); drawCaption(); syncPlayer(); schedule();
   }
   function displayedFrame() {
-    return frames[slides.starts[slides.byFrame[frameIndex]]];
+    return inspectLocalRoad?frames[frameIndex]:frames[slides.starts[slides.byFrame[frameIndex]]];
   }
   function drawCaption() {
     const frame=displayedFrame(), entry=frame?.entry || frame?.transfer, caption=byId("map-caption"), date=byId("map-date");
@@ -138,15 +139,18 @@ async function start() {
     const metric=[entry.venue || modes[entry.kind].single,...printedMetrics(entry),entry.basis].filter(Boolean);
     caption.append(element("small",null,metric.join(" · ")));
   }
-  function go(index,fraction=0,focus=true) {
+  function go(index,fraction=0,focus=true,inspect=false) {
     card.close();if (!playing || index<0) globe.markers.clearLabel();
-    const previous=frames[frameIndex],continuing=playing && frameIndex>=0 && index===frameIndex+1;
+    const previous=frames[frameIndex],previousGroup=globe.group,continuing=playing && frameIndex>=0 && index===frameIndex+1;
     globe.tracking=continuing;
     if (focus || index>=0) byId("region").value="";
     frameIndex=Math.min(frames.length-1,Math.max(-1,index)); progress=fraction;
     const frame=frames[frameIndex];
+    inspectLocalRoad=!!(inspect && frame?.quiet && frame.entry?.route);
+    timing=frame && playbackTiming(inspectLocalRoad?{entry:frame.entry}:frame,places);
+    elapsed=timing?fraction*timing.duration:0;
     globe.localRail=frame ? localRailRoutes(frames.slice(0,frameIndex)) : overviewRail;
-    globe.quiet=!!frame?.quiet;globe.brief=!!frame?.brief;globe.group=frame?.group;
+    globe.quiet=!!frame?.quiet && !inspectLocalRoad;globe.brief=!!frame?.brief;globe.group=inspectLocalRoad?null:frame?.group;
     const seen=frame ? frames.slice(0,frameIndex+1).map(f=>f.entry).filter(Boolean) : filtered;
     priorEntries=frame?.entry?seen.slice(0,-1):seen;
     const known=new Set(priorEntries.flatMap(e=>e.visits));
@@ -170,14 +174,14 @@ async function start() {
     announced=0;
     appliedUnlocks=-1;
     globe.recentUnlock=null;
-    if (!frame?.quiet || !continuing) drawCaption();
+    if (!globe.quiet || !continuing) drawCaption();
     updateStamps(entry,fraction);
     if (focus) {
       if (!frame) globe.focus(null);
-      else if (frame.group) {
-        if (!continuing || previous?.group!==frame.group) globe.focusGroup(frame.group,continuing);
-      } else if (!frame.quiet && entry) globe.focus(entry,true,continuing,frame.brief);
-      else if (frame.quiet && !previous) globe.focusPlace(frame.start,false);
+      else if (globe.group) {
+        if (!continuing || previousGroup!==globe.group) globe.focusGroup(globe.group,continuing);
+      } else if (!globe.quiet && entry) globe.focus(entry,true,continuing,frame.brief);
+      else if (globe.quiet && !previous) globe.focusPlace(frame.start,false);
     }
     globe.drawTraffic(fraction,ambientTime);
     const list=byId("journal-list");
@@ -193,7 +197,7 @@ async function start() {
     const shown=displayedFrame(),item=shown?.entry || shown?.transfer;
     byId("timeline").value=String(slides.byFrame[frameIndex] || 0);
     byId("timeline").setAttribute("aria-valuetext", item ? entryDate(item)+", "+item.title : frame?showDate(frame.date):"Overview");
-    if (item && !frame.quiet) byId("status").textContent=entryDate(item)+". "+item.title+". "+(item.basis || "");
+    if (item && !globe.quiet) byId("status").textContent=entryDate(item)+". "+item.title+". "+(item.basis || "");
   }
   function updateStamps(entry,fraction) {
     while (announced<announcements.length && announcements[announced].at<=fraction) {
@@ -234,10 +238,8 @@ async function start() {
         else { playing=false; syncPlayer(); }
       } else {
         const frame=frames[frameIndex],entry=frame.entry || frame.transfer;
-        const duration=frame.quiet?Math.min(420,110+entry.route.length*43000):
-          frame.brief?850:frame.group?1400:frame.transfer?Math.min(3000,950+entry.route.length*48000):
-          entry?(entry.route?3850:entry.kind==="visit"?1650:2500):325;
-        progress=Math.min(1,progress+delta*speed/duration);
+        elapsed=Math.min(timing.duration,elapsed+delta*speed);
+        progress=elapsed>=timing.duration?1:timing.progressAt(elapsed);
         updateStamps(entry,progress);
         const day=replayDay(entry,progress);
         if (day) byId("map-date").textContent=showDate(day);

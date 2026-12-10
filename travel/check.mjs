@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {prepare,sortedEntries,totals} from "./journal.js";
-import {buildJourney,replayFrames,slideIndex,localRailRoutes} from "./replay.js";
+import {buildJourney,replayFrames,slideIndex,localRailRoutes,playbackTiming} from "./replay.js";
 
 const {entries, places, routes} = JSON.parse(await readFile(new URL("./data/journal.json", import.meta.url), "utf8"));
 const sprite=await readFile(new URL("./landmarks.svg",import.meta.url),"utf8");
@@ -153,10 +153,32 @@ const tampa=visible.filter(f=>f.group?.places.has("tampa"));
 assert.deepEqual(tampa.map(f=>f.entry?.id),["stop-tampa","clearwater-spring","treasure-island-spring"]);
 assert.ok(tampa.every(f=>f.group===tampa[0].group));
 for (const id of ["pembroke-may","floyd-june","floyd-weekend","galax-summer","cville-may-24"]) {
-  const trip=outing(id),drives=trip.filter(f=>!f.quiet && (f.entry || f.transfer)?.kind==="road");
+  const trip=outing(id),drives=trip.filter(f=>(f.entry || f.transfer)?.kind==="road");
   assert.equal(drives.length,2,id+" has an approach and return by road");
   assert.deepEqual(drives[0].start,drives[1].end);
-  assert.ok(drives[0].end[0]!==drives[0].start[0]);
+  assert.ok(drives.every(f=>Boolean(f.quiet)===(id!=="cville-may-24")),id+" regional presentation");
+}
+const valley=visible.filter(f=>f.group?.places.has("galax"));
+assert.deepEqual(valley.map(f=>f.entry?.id),["bb-may-24","pembroke-may","floyd-june","galax-summer"]);
+assert.ok(valley.every(f=>f.group===valley[0].group));
+const early=outing("bb-winter-visit").find(f=>f.entry?.kind==="road");
+assert.equal(early.entry.from,"washington");assert.equal(early.entry.to,"blacksburg");
+assert.ok(!early.quiet && early.entry.basis==="Inferred drive" && early.entry.route.points.length>5);
+assert.ok(!all.some(f=>f.date.startsWith("2024") && f.transfer?.kind==="connection" && f.transfer.route.length*3959>45));
+assert.deepEqual(places.pittsburgh.stays.map(s=>s.month),["2026-04"]);
+assert.ok(!logged.some(e=>e.kind==="road" && e.to==="pittsburgh"));
+assert.equal(logged.find(e=>e.id==="rail-04").to,"pittsburgh");
+assert.equal(playbackTiming(early,places).duration,3850);
+for (const frame of all.filter(f=>f.entry?.kind==="sea")) {
+  const e=frame.entry,timing=playbackTiming(frame,places);
+  assert.ok(timing.duration>6500);
+  if (e.visits.length>1) assert.ok(timing.duration>12000);
+  const samples=Array.from({length:Math.ceil(timing.duration/100)+1},(_,i)=>timing.progressAt(i*100));
+  assert.equal(samples[0],0);assert.equal(samples.at(-1),1);
+  assert.ok(samples.every((p,i)=>!i || p>=samples[i-1]));
+  for (const id of e.visits.filter(id=>id!==e.from && id!==e.to)) {
+    assert.ok(samples.filter(p=>p===e.route.fractionNear(places[id].point)).length>=9,"Ship should linger at "+id);
+  }
 }
 // An empty month holds the traveler's last location. A new unmodeled gap
 // still gets exact endpoints, including when the second route is reversed.

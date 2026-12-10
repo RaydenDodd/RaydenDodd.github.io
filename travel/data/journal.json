@@ -168,14 +168,6 @@
       "state": "Pennsylvania",
       "stays": [
         {
-          "month": "2025-12",
-          "entries": [
-            "pittsburgh-december",
-            "pittsburgh-winter-home",
-            "pittsburgh-winter-out"
-          ]
-        },
-        {
           "month": "2026-04",
           "entries": [
             "rail-04",
@@ -5321,6 +5313,14 @@
       "note": "The stadium was named FedExField during this game. The round trip from the Washington area is local on the regional road model."
     },
     {
+      "id": "winter-bburg-approach",
+      "route": "road-dc-bburg",
+      "visits": [],
+      "basis": "Inferred drive",
+      "note": "The February approach follows a modeled Washington–Blacksburg road corridor. The travel day is unknown.",
+      "month": "2024-02"
+    },
+    {
       "id": "bb-winter-visit",
       "kind": "visit",
       "place": "blacksburg",
@@ -5330,7 +5330,13 @@
       ],
       "basis": "Traveler-confirmed",
       "note": "The traveler confirmed this visit during the trip review.",
-      "month": "2024-02"
+      "month": "2024-02",
+      "connections": {
+        "in": [
+          "winter-bburg-approach"
+        ],
+        "out": []
+      }
     },
     {
       "id": "spring-blacksburg-safari",
@@ -7554,38 +7560,6 @@
       "note": "The traveler confirmed Frankfurt to Dulles. Time uses a same-day historical service on this route. The passenger’s flight number is unknown.",
       "month": "2025-12",
       "source": "https://planefinder.net/data/flight/LH418"
-    },
-    {
-      "id": "pittsburgh-winter-out",
-      "route": "road-pittsburgh-washington",
-      "visits": [
-        "pittsburgh"
-      ],
-      "basis": "Inferred drive",
-      "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
-      "back": true,
-      "month": "2025-12"
-    },
-    {
-      "id": "pittsburgh-december",
-      "kind": "visit",
-      "place": "pittsburgh",
-      "title": "Pittsburgh in December",
-      "visits": [
-        "pittsburgh"
-      ],
-      "basis": "Traveler-confirmed",
-      "month": "2025-12"
-    },
-    {
-      "id": "pittsburgh-winter-home",
-      "route": "road-pittsburgh-washington",
-      "visits": [
-        "pittsburgh"
-      ],
-      "basis": "Inferred drive",
-      "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
-      "month": "2025-12"
     },
     {
       "id": "frederick-december-out",
