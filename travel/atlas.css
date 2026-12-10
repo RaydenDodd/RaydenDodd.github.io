@@ -68,7 +68,14 @@ option{color:var(--ink);background:#1b3038}
 .map-anchor{fill:#e9dab3;stroke:#37584e;stroke-width:1}
 .venue-stem{fill:none;stroke:#426355;stroke-width:1;stroke-linecap:round;opacity:.65}
 [data-vehicle] use,.active-pin use{filter:drop-shadow(0 1px 1px #213f4780)}
-#map-interaction{touch-action:none;cursor:grab}
+.map-pin.is-hovered .pin-artwork{filter:drop-shadow(0 0 1.5px #fff1ce) drop-shadow(0 1px 1px #14343d)}
+.map-pin.is-hovered .map-anchor{fill:#fff1ce;stroke:#26443e;stroke-width:1.5}
+@media (prefers-reduced-motion:no-preference){
+  .map-pin.is-hovered .pin-artwork{animation:landmark-hop 220ms ease-out;transform:translateY(-2px)}
+  @keyframes landmark-hop{from{transform:translateY(0)}50%{transform:translateY(-4px)}to{transform:translateY(-2px)}}
+}
+#map-interaction{touch-action:none;cursor:default}
+#map-interaction.over-landmark{cursor:pointer}
 .map-stage{-webkit-user-select:none;user-select:none}
 .place-history{-webkit-user-select:text;user-select:text}
 #map-interaction.is-dragging{cursor:grabbing}

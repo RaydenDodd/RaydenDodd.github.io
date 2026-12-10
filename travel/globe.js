@@ -206,6 +206,13 @@ export class Globe {
     this.camera.lat = clamp(this.camera.lat + dy*scale,-85,85);
     this.draw();
   }
+  hoverAt(point) {
+    this.hoverPoint=point;
+    const pins=point?this.markers.near(...point):[];
+    const changed=this.markers.highlight(pins[0]);
+    if (changed) this.layer.classList.toggle("over-landmark",pins.length>0);
+    if (changed || pins.length) this.onHover(pins);
+  }
   controls() {
     const el = this.layer;
     const point = event => [event.clientX,event.clientY];
@@ -214,15 +221,27 @@ export class Globe {
       if (this.pointers.size < 2) this.pinch = 0;
       if (!this.pointers.size) el.classList.remove("is-dragging");
     };
-    const hits = event => {
-      const box=el.getBoundingClientRect();
-      return this.markers.near(event.clientX-box.left,event.clientY-box.top);
-    };
-    el.addEventListener("pointerleave", () => this.onHover([]));
-    el.addEventListener("dragstart", e => e.preventDefault());
     const gap = () => { const [a,b] = [...this.pointers.values()]; return Math.hypot(a[0]-b[0],a[1]-b[1]); };
     const local=(x,y)=>{const r=el.getBoundingClientRect();return [x-r.left,y-r.top];};
     const midpoint=()=>{const [a,b]=this.pointers.values();return local((a[0]+b[0])/2,(a[1]+b[1])/2);};
+    let hoverClient=null;
+    const trackHover=e=>{
+      hoverClient=e && e.pointerType!=="touch"?point(e):null;
+      this.hoverAt(hoverClient?local(...hoverClient):null);
+    };
+    const followLayout=()=>{
+      if (!hoverClient) return;
+      if (document.elementFromPoint(...hoverClient)===el) this.hoverAt(local(...hoverClient));
+      else trackHover(null);
+    };
+    const hover=e=>{
+      if (!e.buttons && !this.pointers.size) trackHover(e);
+    };
+    window.addEventListener("scroll",followLayout,{passive:true,capture:true});
+    window.addEventListener("resize",followLayout);
+    el.addEventListener("pointerenter",hover);
+    el.addEventListener("pointerleave",()=>trackHover(null));
+    el.addEventListener("dragstart", e => e.preventDefault());
     el.addEventListener("pointerdown", e => {
       if (e.button !== 0) return;
       // Keep the browser's text/image drag from taking over the globe gesture.
@@ -231,15 +250,20 @@ export class Globe {
       this.tracking=false;
       cancelAnimationFrame(this.cameraFrame);
       el.setPointerCapture(e.pointerId);
-      this.pointers.set(e.pointerId,point(e)); this.down = point(e);
-      this.dragged = this.pointers.size > 1;
-      el.classList.add("is-dragging");
-      if (this.pointers.size === 2) this.pinch = gap();
+      this.pointers.set(e.pointerId,point(e));
+      if (this.pointers.size === 1) {
+        this.down=point(e);this.dragged=false;
+        trackHover(e);
+      } else {
+        this.dragged=true;
+        trackHover(null);
+        if (this.pointers.size===2) this.pinch=gap();
+      }
     });
     el.addEventListener("pointermove", e => {
       const previous = this.pointers.get(e.pointerId);
       if (!previous) {
-        if (e.pointerType==="mouse") this.onHover(hits(e));
+        hover(e);
         return;
       }
       const before=this.pointers.size===2?midpoint():null;
@@ -247,17 +271,28 @@ export class Globe {
       if (this.pointers.size === 2) {
         const next = gap(); if (this.pinch && next) this.zoomBy((next/this.pinch)**2.4,before,midpoint()); this.pinch = next; return;
       }
-      if (Math.hypot(e.clientX-this.down[0],e.clientY-this.down[1]) > 3) this.dragged = true;
+      if (!this.dragged && Math.hypot(e.clientX-this.down[0],e.clientY-this.down[1])>3) {
+        this.dragged=true;
+        if (e.pointerType!=="touch") el.classList.add("is-dragging");
+        trackHover(null);
+      }
       if (this.dragged) this.rotate(e.clientX-previous[0],e.clientY-previous[1]);
+      else trackHover(e);
     });
     el.addEventListener("pointerup", e => {
       if (!this.pointers.has(e.pointerId)) return;
       endPointer(e.pointerId);
-      if (this.dragged || this.pointers.size) return;
-      this.onPick(hits(e));
+      if (this.pointers.size) return;
+      const onMap=document.elementFromPoint(e.clientX,e.clientY)===el;
+      trackHover(onMap?e:null);
+      if (!this.dragged) this.onPick(onMap?this.markers.near(...local(e.clientX,e.clientY)):[]);
     });
     for (const event of ["pointercancel", "lostpointercapture"]) {
-      el.addEventListener(event, e => endPointer(e.pointerId));
+      el.addEventListener(event, e => {
+        if (!this.pointers.has(e.pointerId)) return;
+        endPointer(e.pointerId);
+        trackHover(null);
+      });
     }
     el.addEventListener("wheel", e => {
       if (!e.ctrlKey && document.activeElement !== el) return;
@@ -332,6 +367,7 @@ export class Globe {
       c.setLineDash([]); c.globalAlpha=1;
     }
     this.markers.draw(zoom,this.w,this.h,this.r);
+    if (this.hoverPoint) this.hoverAt(this.hoverPoint);
     this.drawTraffic(this.progress,this.clock || 0,true);
   }
   paint(shape,fill,stroke,width) {

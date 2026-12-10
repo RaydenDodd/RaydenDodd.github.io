@@ -90,6 +90,7 @@ export class AtlasMarkers {
   constructor(parent,places,screen,entries) {
     this.places=places;this.screen=screen;this.pins=new Map();this.hits=[];
     this.layout=mapLayout(entries,places);
+    this.hoverSlot=document.createComment("Landmark paint order");
     this.stems=node("g",{"data-layer":"anchors","aria-hidden":"true"});
     this.cities=node("g",{"data-layer":"cities"});this.venues=node("g",{"data-layer":"venues"});
     this.label=node("g",{"data-layer":"arrival","pointer-events":"none",visibility:"hidden"});
@@ -119,15 +120,17 @@ export class AtlasMarkers {
       let pin=this.pins.get(key);
       if (!pin) {
         const el=node("g",{"data-pin":key,class:"map-pin"});
-        const dot=node("circle",{r:2,class:"map-anchor"});el.append(dot);
+        const artwork=node("g",{class:"pin-artwork"});
+        const dot=node("circle",{r:2,class:"map-anchor"});
+        artwork.append(dot);el.append(artwork);
         const stem=spec.venue?node("path",{class:"venue-stem"}):null;
         if (stem) this.stems.append(stem);
         (spec.venue?this.venues:this.cities).append(el);
-        pin={el,dot,stem};this.pins.set(key,pin);
+        pin={el,artwork,dot,stem};this.pins.set(key,pin);
       }
       if (spec.href!==pin.href) {
         pin.art?.remove();pin.art=spec.href?use(spec.href,spec.venue?25:32):null;
-        if (pin.art) pin.el.append(pin.art);
+        if (pin.art) pin.artwork.append(pin.art);
       }
       pin.el.classList.toggle("active-pin",key===this.selected);
       Object.assign(pin,spec);
@@ -165,6 +168,23 @@ export class AtlasMarkers {
     const hits=this.hits.map(h=>({...h,d:Math.hypot(x-h.x,y-h.y)}))
       .filter(h=>h.d<=Math.max(7,h.r+2)).sort((a,b)=>a.d-b.d);
     return hits.map(h=>h.pin);
+  }
+  highlight(pin) {
+    if (pin===this.hovered) return false;
+    if (this.hovered) {
+      const el=this.hovered.el;
+      el.classList.remove("is-hovered");
+      if (el.parentNode) this.hoverSlot.replaceWith(el);
+      else this.hoverSlot.remove();
+    }
+    if (pin) {
+      // Paint the target above neighboring pins, keeping its original slot for mouseout.
+      pin.el.replaceWith(this.hoverSlot);
+      this.label.before(pin.el);
+      pin.el.classList.add("is-hovered");
+    }
+    this.hovered=pin;
+    return true;
   }
   positionFor(entry) {
     return this.pins.get(venueKey(entry))?.layout || this.pins.get("city/"+entry.place)?.layout;
