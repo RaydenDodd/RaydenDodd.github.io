@@ -29,6 +29,7 @@ async function getJSON(url) {
 async function start() {
   const [source,world,states] = await Promise.all(["data/journal.json","vendor/world.json","vendor/states.json"].map(getJSON));
   const {places,entries,sources} = prepare(source);
+  const entriesById=new Map(entries.map(entry=>[entry.id,entry]));
   let filtered=[], frames=[], frameIndex=-1, progress=0, speed=1, playing=false, tab="log", openStamp=-1, groupFilter=null, matchedPlace=null;
   let raf=0, lastFrameTime=0, lastAmbientDraw=0, ambientTime=0, mapOnscreen=true;
   let priorEntries=[], unlocks=[], appliedUnlocks=-1;
@@ -75,7 +76,15 @@ async function start() {
       const haystack=[e.title,e.venue,modes[e.kind].name,e.note,...stops].filter(Boolean).join(" ").toLocaleLowerCase();
       return terms.every(term=>haystack.includes(term));
     }));
-    frames=makeFrames(filtered); frameIndex=-1; playing=false; progress=0; openStamp=-1; groupFilter=null;
+    const playback=new Set(filtered);
+    for (const entry of filtered) {
+      if (!entry.connections) continue;
+      for (const id of [...entry.connections.in,...entry.connections.out]) {
+        const leg=entriesById.get(id);
+        if (leg && (!year || leg.month.startsWith(year))) playback.add(leg);
+      }
+    }
+    frames=makeFrames([...playback]); frameIndex=-1; playing=false; progress=0; openStamp=-1; groupFilter=null;
     byId("timeline").max=String(Math.max(0,frames.length-1));
     byId("first-date").textContent=frames.length?showDate(frames[0].date.slice(0,7)):"";
     byId("last-date").textContent=frames.length?showDate(frames.at(-1).date.slice(0,7)):"";
@@ -92,10 +101,23 @@ async function start() {
     byId("map-hint").hidden=!!entry;
     caption.hidden=!entry; caption.replaceChildren();
     const details=byId("entry-details");
-    details.replaceChildren();details.hidden=!entry?.note && !entry?.source;
+    details.replaceChildren();details.hidden=!entry?.note && !entry?.source && !entry?.connections;
     if (!entry) return;
     if (entry.note) details.append(entry.note);
     if (entry.source) { const link=element("a",null,entry.route?"Route source":"Event listing");link.href=entry.source;details.append(" ",link); }
+    if (entry.connections) {
+      for (const [side,label] of [["in","Getting there"],["out","Leaving"]]) {
+        const legs=entry.connections[side].map(id=>entriesById.get(id)).filter(leg=>frames.some(f=>f.entry===leg));
+        if (!legs.length) continue;
+        const row=element("div","connection-list");
+        row.append(element("strong",null,label));
+        for (const leg of legs) {
+          const button=element("button",null,modes[leg.kind].single+" · "+places[leg.from].name+" → "+places[leg.to].name);
+          button.type="button";button.onclick=()=>selectEntry(leg);row.append(button);
+        }
+        details.append(row);
+      }
+    }
     caption.append(element("strong",null,entry.title));
     const metric=[entry.venue || modes[entry.kind].single,...printedMetrics(entry),entry.basis].filter(Boolean);
     caption.append(element("small",null,metric.join(" · ")));

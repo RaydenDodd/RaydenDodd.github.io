@@ -1224,4 +1224,170 @@
       <path d="m10 15 9-4 9 2m-6 12v4" stroke="#689c91" stroke-width="1.2"/>
     </g>
   </symbol>
+  <defs>
+    <ellipse id="river-bank" cx="20" cy="32" rx="17.6" ry="3" fill="#89bbbc" stroke="#56888c"/>
+    <ellipse id="green-bank" cx="20" cy="32" rx="17.6" ry="3" fill="#a5b88e" stroke="#638475"/>
+  </defs>
+
+  <symbol id="sail250" viewBox="0 0 40 40">
+    <title>Norfolk’s tall ships under full sail</title>
+    <g fill="none" stroke="#344b4b" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#river-bank"/><path d="M11 27V10m10 18V3m9 23V10m-19 2 10-8 9 7" stroke="#876844"/>
+      <path fill="#d8795c" d="M21 3q4-2 8 0l-3 2-5-1z"/>
+      <path fill="#fff0cb" d="M7 13h9l-1 5H6q3-2 1-5zm0 7h9l-1 5H5q4-2 2-5zM17 7h10l-1 5H16q3-2 1-5zm0 7h10l-1 6H15q4-2 2-6zm11 0h6l2 8-8-2z"/>
+      <path fill="#4c737a" d="m3 25 10 2 13-1 12-4-5 8-9 2-16-2z"/><path d="m9 28 14 2 10-3" stroke="#edc16e"/>
+      <path d="m3 33 6-1m4 2 6-1m8 0 8-2" stroke="#cce2db"/>
+    </g>
+  </symbol>
+  <symbol id="canal-boat" viewBox="0 0 40 40">
+    <title>A canal tour boat in Richmond’s Turning Basin</title>
+    <g stroke="#344b4b" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#river-bank"/><path fill="#c99576" d="M3 21V10h34v11h-4v-5a5 5 0 0 0-10 0v5h-5v-5a5 5 0 0 0-10 0v5z"/>
+      <path fill="#f4dfb3" d="m8 22 23-1 2 3-26 1z"/><path d="M10 24v4m19-5v4" fill="none"/>
+      <path fill="#b9674e" d="m3 27 13 2 21-4-5 6-15 2-10-2z"/>
+    </g>
+  </symbol>
+  <symbol id="pembroke" viewBox="0 0 40 40">
+    <title>The Cascades near Pembroke</title>
+    <g stroke="#3e5951" stroke-width="1.4" stroke-linejoin="round">
+      <use href="#green-bank"/><path fill="#729788" d="m2 27 8-18 6 6 6-10 6 6 4-3 6 17-13 7z"/>
+      <path fill="#a0c7c3" d="m12 18 4-6 8-1-2 7 3 9-8 4-6-2 5-8z"/><path d="m19 14-1 6 1 5m3-9-1 5" fill="none" stroke="#fff1ce"/>
+      <path fill="#759c92" d="m5 30 7-4 6 3-4 3zm19 0 6-5 6 5-8 2z"/>
+    </g>
+  </symbol>
+  <symbol id="galax" viewBox="0 0 40 40">
+    <title>An old-time fiddle in Galax</title>
+    <g stroke="#4b554b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#green-bank"/><path fill="#d69a61" d="M11 21c-6-1-9 5-5 9s10 5 12 0c1-3-1-4 1-6 2 1 5-2 5-4s-2-4-5-4c-2-1-4 1-4 4z"/>
+      <path d="m13 26 13-15 3-6 4 2-4 6-14 15z" fill="#90674c"/><path d="m13 25 16-17m-1 0 4 3m-3-6 5 3M20 31 37 9" stroke="#f4dfb3"/>
+    </g>
+  </symbol>
+  <symbol id="harrisonburg" viewBox="0 0 40 40">
+    <title>Wilson Hall’s clock tower in Harrisonburg</title>
+    <g stroke="#495455" stroke-width="1.4" stroke-linejoin="round">
+      <use href="#green-bank"/><path fill="#bea9a0" d="M4 30V21l8-4 4 2V13h9v6l4-2 7 4v9z"/>
+      <path fill="#e8d3aa" d="M15 14v-4l5-5 6 5v4z"/><path fill="#788e85" d="m14 10 6-8 7 8z"/>
+      <circle cx="20" cy="16" r="2.7" fill="#fff1ce"/><path d="M20 14v2l2 1m-14 6v4m5-4v4m15-4v4m5-4v4"/>
+    </g>
+  </symbol>
+  <symbol id="lynchburg" viewBox="0 0 40 40">
+    <title>Lynchburg’s Monument Terrace steps</title>
+    <g stroke="#4c5b54" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#green-bank"/><path fill="#83a18a" d="m3 28 6-12 7-1 4-5 9 5 8 12-6 4z"/>
+      <path fill="#e1c19a" d="m11 31 7-16h5l8 16z"/><path d="M13 28h16m-15-3h13m-12-3h11m-9-3h7" stroke="#a4775f"/>
+      <path fill="#9a8678" d="M18 15v-3h1V6l1-2 2 2v6h2v3z"/>
+    </g>
+  </symbol>
+  <symbol id="shenandoah-shores" viewBox="0 0 40 40">
+    <title>A bend of the Shenandoah River beneath the Blue Ridge</title>
+    <g stroke="#42645b" stroke-width="1.4" stroke-linejoin="round">
+      <use href="#green-bank"/><path fill="#88a89f" d="m2 23 8-11 5 6 7-12 13 14 3 7-13 5z"/>
+      <path fill="#749781" d="m3 27 10-8 6 5 10-8 9 12-8 4-20-1z"/>
+      <path d="M24 20c-16 5 8 5-6 10l-8 3" fill="none" stroke="#b5d8d2" stroke-width="3.4"/>
+    </g>
+  </symbol>
+  <symbol id="north-topsail" viewBox="0 0 40 40">
+    <title>The high-rise bridge at North Topsail Beach</title>
+    <g stroke="#435b59" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#river-bank"/><path fill="#e1c596" d="m2 29 9-3 5 4-11 2zm27 0 5-4 4 4-6 2z"/>
+      <path d="M3 23q9 0 14-7 4-6 9-3l11 6v3l-12-6q-4-2-7 3-6 7-15 7z" fill="#b0b9aa"/>
+      <path d="M12 23v7m7-12v11m7-13v14m7-10v9"/>
+    </g>
+  </symbol>
+  <symbol id="sneads-ferry" viewBox="0 0 40 40">
+    <title>A shrimp trawler on the New River at Sneads Ferry</title>
+    <g stroke="#38575a" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#river-bank"/><path d="M3 22h6V12h5v12h3" fill="#ba9978"/><path d="M19 26V6l15 9m-15-6-8 6m8-3 13 10" fill="none"/>
+      <path d="m34 15-3 8-4-6z" fill="#d4cba6"/><path fill="#fff0cc" d="M13 25v-6h9l4 5z"/>
+      <path fill="#bb785d" d="m8 25 14 2 14-4-5 7-12 2-8-3z"/><path d="M16 21h4" stroke="#638e96"/>
+    </g>
+  </symbol>
+  <symbol id="southern-shores" viewBox="0 0 40 40">
+    <title>Beach grass and dune fences in Southern Shores</title>
+    <g stroke="#6a7864" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#river-bank"/><path fill="#dfc79b" d="M2 31q6-14 14-10 7 2 12-4l10 13q-15 5-36 1z"/>
+      <path d="m6 25 1-9m1 8 3-10m-3 9-4-8m24 7 1-9m0 8 4-10" stroke="#749575"/>
+      <path d="m12 28 17-5m-16 8 16-5m-14-6v10m4-12v11m5-13v12m4-13v11" fill="none" stroke="#9b7454"/>
+    </g>
+  </symbol>
+  <symbol id="greenville-nc" viewBox="0 0 40 40">
+    <title>East Carolina’s campus cupola in Greenville</title>
+    <g stroke="#4b5558" stroke-width="1.35" stroke-linejoin="round">
+      <use href="#green-bank"/><path fill="#b67c65" d="M4 30V21h9v-3h14v3h9v9z"/>
+      <path fill="#f5ddae" d="M15 18v-6h10v6zm-2 12v-8l7-4 7 4v8z"/>
+      <path fill="#817c8d" d="M13 12q2-5 7-6 5 1 7 6z"/><path d="M20 7V3m-9 20v4m7-4v7m4-7v7m8-7v4"/>
+    </g>
+  </symbol>
+  <symbol id="richlands-nc" viewBox="0 0 40 40">
+    <title>A tobacco barn in Richlands</title>
+    <g stroke="#536058" stroke-width="1.4" stroke-linejoin="round">
+      <use href="#green-bank"/><path fill="#ae775b" d="M7 28V15l12-7 12 7v14z"/><path fill="#8b9690" d="m4 16 7-8 8-4 15 10-3 3-12-8-11 9z"/>
+      <path fill="#735f4d" d="M17 29V18h7v11z"/><path d="M10 20h4m-4 4h4m16 7 4-11m-2 5-4-3m5 1 4-5" fill="none" stroke="#769367"/>
+    </g>
+  </symbol>
+  <symbol id="cape-carteret" viewBox="0 0 40 40">
+    <title>Marsh grasses on Bogue Sound at Cape Carteret</title>
+    <g stroke="#4b6964" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#river-bank"/><path d="M2 26q8-6 17-3 9-5 18-2v5q-11 5-32 4z" fill="#9fb795"/>
+      <path d="m5 27 2-12m0 10 4-9m-4 9-4-7m24 8 3-10m-2 9 6-7" fill="none"/>
+      <path d="M15 20q3-4 6-1-3-8 4-9l4 1-4 1q-4 4 0 7l-5 5z" fill="#fff0c9"/><path d="m22 23 1 5m-4-4v4"/>
+    </g>
+  </symbol>
+  <symbol id="ogden-nc" viewBox="0 0 40 40">
+    <title>The pond and pines at Ogden Park</title>
+    <g stroke="#496b61" stroke-width="1.3" stroke-linejoin="round">
+      <use href="#green-bank"/><path fill="#7ba08a" d="M3 26q7-10 15-3 10-6 19 2l-4 6-27 1z"/>
+      <path fill="#a6c9c9" d="M8 29q4-4 11-2 7-3 13 0-6 5-24 2z"/><path d="M9 23V12m16 11V9" fill="none"/>
+      <path fill="#759787" d="m4 18 5-11 6 11zm15-2 6-13 6 13z"/>
+    </g>
+  </symbol>
+  <symbol id="harrisburg" viewBox="0 0 40 40">
+    <title>Pennsylvania’s green Capitol dome in Harrisburg</title>
+    <g stroke="#485955" stroke-width="1.35" stroke-linejoin="round">
+      <use href="#river-bank"/><path fill="#ebd2a7" d="M3 30v-9h10v-3h14v3h10v9z"/>
+      <path fill="#85aa97" d="M12 18q0-7 6-10h4q6 4 6 10z"/><path d="M18 8V5h4v3z" fill="#cfaa69"/>
+      <path d="M20 5V2m-4 20v7m4-7v7m4-7v7m-18-5h4m20 0h4M11 21h18"/>
+    </g>
+  </symbol>
+  <symbol id="muncy" viewBox="0 0 40 40">
+    <title>A canal lock beside the Susquehanna at Muncy</title>
+    <g stroke="#526256" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#river-bank"/><path fill="#a6ad87" d="m2 23 12-7 7 3 7-5 10 8-9 7-26 1z"/>
+      <path fill="#b7a48a" d="m4 23 8-4 4 2-6 9-6-1zm20-1 10-4 3 3-8 10-7 1z"/>
+      <path d="m12 25 6 2 9-4v4l-9 3-8-2z" fill="#9b795f"/><path d="m13 24 2-6m9 6 2-6"/>
+    </g>
+  </symbol>
+  <symbol id="hanover-md" viewBox="0 0 40 40">
+    <title>The Maryland Castle at Arundel Mills</title>
+    <g stroke="#545953" stroke-width="1.4" stroke-linejoin="round">
+      <use href="#green-bank"/><path fill="#dbccb0" d="M5 31V13h4v3h3v-3h4v7h8v-7h4v3h3v-3h4v18z"/>
+      <path fill="#8e7e75" d="M16 31v-6q4-6 8 0v6z"/><path d="M9 21v4m21-4v4M10 13V5l8 2-8 3" fill="#c78062"/>
+    </g>
+  </symbol>
+  <symbol id="campus-cupola" viewBox="0 0 40 40">
+    <title>Miami University’s red brick and white cupola</title>
+    <g stroke="#505851" stroke-width="1.4" stroke-linejoin="round">
+      <use href="#green-bank"/><path fill="#b47860" d="M4 31V20l16-6 16 6v11z"/>
+      <path fill="#f4e2b8" d="M16 18v-7h8v7zm-5 13v-8l9-4 9 4v8z"/>
+      <path fill="#6d8985" d="m15 11 5-8 5 8z"/><path d="M15 23v7m5-7v7m5-7v7m-6-17h2"/>
+    </g>
+  </symbol>
+  <symbol id="eudora-safari" viewBox="0 0 40 40">
+    <title>A curious giraffe at the drive-through safari</title>
+    <g stroke="#5f604d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#green-bank"/><path fill="#7c9b78" d="M2 24q5-6 11-3l6 8-12 2z"/>
+      <path fill="#deb87b" d="m10 31 3-8 6-1 3-13-1-4 3 2 3-1 4 2 4 1-1 4-7 1-3 13-4 4z"/>
+      <path d="m26 7 1-4m2 4 2-4" fill="none"/><path d="m20 24 3 1m-2-6 3 1m-2-6 3 1m-11 9 2 3" stroke="#a56a49" stroke-width="2.2"/>
+      <circle cx="29" cy="9" r=".85" fill="#374b49" stroke="none"/>
+    </g>
+  </symbol>
+  <symbol id="florida-travel-stop" viewBox="0 0 40 40">
+    <title>A Florida roadside canopy and fuel pumps</title>
+    <g stroke="#4b5b55" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#green-bank"/><path fill="#c18361" d="M4 16 9 9h24l4 6-5 2H7z"/>
+      <path fill="#e0b877" d="m4 16 29-1 4-1v3l-5 2H5z"/><path d="M9 18v11m21-11v11"/>
+      <path fill="#d3a16f" d="M14 29v-9h7v9z"/><path fill="#b3c9c5" d="M15 21h5v3h-5z"/>
+      <path d="m21 22 3 2v3q2 2 2-1v-3m-14 8h13" fill="none"/><path d="M6 30h3m19 0h6" stroke="#dad8b9"/>
+    </g>
+  </symbol>
 </svg>

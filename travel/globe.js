@@ -122,18 +122,28 @@ export class Globe {
   controls() {
     const el = this.layer;
     const point = event => [event.clientX,event.clientY];
+    const endPointer = id => {
+      this.pointers.delete(id);
+      if (this.pointers.size < 2) this.pinch = 0;
+      if (!this.pointers.size) el.classList.remove("is-dragging");
+    };
     const hits = event => {
       const box=el.getBoundingClientRect();
       return this.markers.near(event.clientX-box.left,event.clientY-box.top);
     };
     el.addEventListener("pointerleave", () => this.onHover([]));
+    el.addEventListener("dragstart", e => e.preventDefault());
     const gap = () => { const [a,b] = [...this.pointers.values()]; return Math.hypot(a[0]-b[0],a[1]-b[1]); };
     el.addEventListener("pointerdown", e => {
       if (e.button !== 0) return;
+      // Keep the browser's text/image drag from taking over the globe gesture.
+      e.preventDefault();
+      el.focus({preventScroll:true});
       cancelAnimationFrame(this.cameraFrame);
       el.setPointerCapture(e.pointerId);
       this.pointers.set(e.pointerId,point(e)); this.down = point(e);
       this.dragged = this.pointers.size > 1;
+      el.classList.add("is-dragging");
       if (this.pointers.size === 2) this.pinch = gap();
     });
     el.addEventListener("pointermove", e => {
@@ -151,11 +161,13 @@ export class Globe {
     });
     el.addEventListener("pointerup", e => {
       if (!this.pointers.has(e.pointerId)) return;
-      this.pointers.delete(e.pointerId);
+      endPointer(e.pointerId);
       if (this.dragged || this.pointers.size) return;
       this.onPick(hits(e));
     });
-    el.addEventListener("pointercancel", e => this.pointers.delete(e.pointerId));
+    for (const event of ["pointercancel", "lostpointercapture"]) {
+      el.addEventListener(event, e => endPointer(e.pointerId));
+    }
     el.addEventListener("wheel", e => {
       if (!e.ctrlKey && document.activeElement !== el) return;
       e.preventDefault(); this.zoomBy(Math.exp(-clamp(e.deltaY,-120,120)*.002));

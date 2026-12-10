@@ -7,7 +7,7 @@ const symbols=new Set([...sprite.matchAll(/<symbol id="([^"]+)"/g)].map(m=>m[1])
 const transport = new Set(["road","rail","air","sea","coach"]);
 const events = new Set(["football","concert","baseball","rugby","hockey","basketball"]);
 const months = /^\d{4}-(0[1-9]|1[0-2])$/;
-const publicFields = new Set(["id","date","month","throughMonth","route","back","kind","place","point","title","venue","venueType","source","basis","note","visits","miles","minutes"]);
+const publicFields = new Set(["id","date","month","throughMonth","route","back","kind","place","point","title","venue","venueType","source","basis","note","visits","miles","minutes","connections"]);
 function coordinate(point) {
   assert.ok(Array.isArray(point) && point.length === 2 && point.every(Number.isFinite));
   assert.ok(Math.abs(point[0])<=180 && Math.abs(point[1])<=90);
@@ -23,6 +23,7 @@ for (const r of Object.values(routes)) {
   if (r.path) {assert.ok(r.path.length>=2);r.path.forEach(coordinate);}
 }
 const ids=new Set();
+const transportIds=new Set(entries.filter(e=>e.route).map(e=>e.id));
 for (const e of entries) {
   assert.ok(e.id && !ids.has(e.id), "Duplicate or missing ID");
   ids.add(e.id);
@@ -36,6 +37,12 @@ for (const e of entries) {
     assert.ok(!/\b\d{4}-\d{2}-\d{2}\b/.test(JSON.stringify(e)), "Travel day in "+e.id);
   }
   assert.ok(e.visits.every(id=>places[id]));
+  if (e.connections) {
+    assert.ok(!e.route && Array.isArray(e.connections.in) && Array.isArray(e.connections.out));
+    assert.deepEqual(Object.keys(e.connections).sort(),["in","out"]);
+    const legs=[...e.connections.in,...e.connections.out];
+    assert.ok(legs.length && legs.every(id=>transportIds.has(id)) && new Set(legs).size===legs.length,"Invalid transport connections in "+e.id);
+  }
   if (e.route) {
     const route=routes[e.route];
     assert.ok(route && !e.kind && !e.place);

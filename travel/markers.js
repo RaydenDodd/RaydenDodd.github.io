@@ -16,7 +16,9 @@ export function venueImage(entry) {
   }
   if (entry.venueType==="stadium" && /rugby/i.test(entry.title)) return "landmarks.svg#rugby";
   const symbol={stadium:"stadium",arena:"arena",baseball:"baseball",music:"arts",festival:"festival",
-    motorsport:"race",aquarium:"aquarium",theater:"theater",museum:"museum",fair:"wheel",market:"market"}[entry.venueType];
+    motorsport:"race",aquarium:"aquarium",theater:"theater",museum:"museum",fair:"wheel",market:"market",
+    tallship:"sail250",castle:"hanover-md",campus:"campus-cupola","boat-tour":"canal-boat",
+    safari:"eudora-safari","travel-stop":"florida-travel-stop"}[entry.venueType];
   return symbol ? "landmarks.svg#"+symbol : "icons.svg#art-city";
 }
 
