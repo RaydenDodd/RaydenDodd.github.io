@@ -5,7 +5,7 @@ import {AtlasMarkers,venueKey} from "./markers.js";
 const NS = "http://www.w3.org/2000/svg";
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 const home = {lon:-34, lat:17, zoom:1};
-const cityZoom=190, maxZoom=520;
+const routeZoom=260, cityZoom=155, maxZoom=4600;
 const graticule = geoGraticule10();
 const sphere = {type:"Sphere"};
 const coasts = ["#739f91","#83a99a","#789e92","#8bab99","#719a8e","#85aa99"];
@@ -24,7 +24,7 @@ function illustration(kind, x, y, size) {
 }
 
 export class Globe {
-  constructor(places, world, states, onPick, onHover) {
+  constructor(places, world, states, onPick, onHover, entries) {
     this.places = places;
     this.countries = feature(world, world.objects.countries).features;
     this.borders = mesh(world, world.objects.countries, (a,b) => a !== b);
@@ -39,23 +39,21 @@ export class Globe {
     this.effectsLayer = svg("g",{"data-layer":"celebrations"});
     this.overlay.append(this.effectsLayer,this.pinLayer,this.trafficLayer);
     this.project = geoOrthographic().precision(.4);
+    this.probe=geoOrthographic().translate([0,0]);
     this.path = geoPath(this.project, this.ctx);
     this.camera = {...home};
     this.seen = [];
     this.active = null;
     this.overview = true;
     this.progress = 0;
-    this.markers = new AtlasMarkers(this.pinLayer,places,point=>this.screen(point));
+    this.markers = new AtlasMarkers(this.pinLayer,places,point=>this.screen(point),entries);
     this.pointers = new Map();
     this.onPick = onPick;
     this.onHover = onHover;
     this.reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    this.furniture=[...this.layer.parentElement.querySelectorAll(".map-buttons,.date-card,.map-caption,.map-hint,.compass")];
-    this.vehiclePositions=new Map();
     this.controls();
     this.resizeObserver = new ResizeObserver(() => this.resize());
     this.resizeObserver.observe(this.layer);
-    for (const el of this.furniture) this.resizeObserver.observe(el);
     this.resize();
   }
   resize() {
@@ -70,47 +68,85 @@ export class Globe {
       this.ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       this.overlay.setAttribute("viewBox", "0 0 " + this.w + " " + this.h);
     }
-    this.boxes=this.furniture.filter(el=>el.offsetWidth && el.offsetHeight).map(el=>({
-      left:el.offsetLeft,top:el.offsetTop,right:el.offsetLeft+el.offsetWidth,bottom:el.offsetTop+el.offsetHeight
-    }));
-    if (resized && this.active && this.autoFocus) {this.focus(this.active,false);return;}
+    if (resized && this.active && this.autoFocus && !this.quiet) {
+      if (this.group) this.focusGroup(this.group,true,false);else this.focus(this.active,false,true,this.brief);
+      return;
+    }
     this.draw();
   }
-  setView(seen, active, overview) {
-    this.seen = seen; this.active = active; this.overview = overview;
-    this.routeList = [...new Set(seen.map(e => e.route).filter(Boolean))];
+  setView(seen, active, overview, progress=0, hold=null) {
+    this.seen = seen; this.active = active; this.overview = overview; this.progress=progress;this.hold=hold;
+    this.routeList = [...new Set([...seen.map(e=>e.route),this.quiet?null:active?.route].filter(Boolean))];
+    if (overview) {
+      this.ambientRoutes=["air","sea","rail","road"].map(mode=>this.routeList
+        .filter(r=>r.mode===mode).sort((a,b)=>(b.miles || 0)-(a.miles || 0))[0]);
+    }
     this.areas = new Set(seen.flatMap(e=>e.visits).map(id=>this.places[id].area).filter(Boolean));
     this.visitedStates = new Set(seen.flatMap(e=>e.visits).map(id=>this.places[id].state).filter(Boolean));
     this.markers.setRecords(seen,active);
     this.draw();
   }
-  cameraTo(target, animate = true) {
+  cameraTo(target, animate = true, duration=285) {
     cancelAnimationFrame(this.cameraFrame);
+    this.target=target;
     if (!animate || this.reduced.matches) { this.camera = {...target}; this.draw(); return; }
     const start = {...this.camera}, time = performance.now();
     const center = geoInterpolate([start.lon,start.lat],[target.lon,target.lat]);
     const step = now => {
-      const t = clamp((now-time)/640, 0, 1), ease = t*t*(3-2*t);
+      const t = clamp((now-time)/duration, 0, 1), ease = t*t*(3-2*t);
       const [lon,lat] = center(ease);
-      this.camera = {lon,lat,zoom:Math.exp(Math.log(start.zoom)*(1-ease)+Math.log(target.zoom)*ease)};
+      this.camera = this.keepTravelerVisible({lon,lat,zoom:Math.exp(Math.log(start.zoom)*(1-ease)+Math.log(target.zoom)*ease)});
       this.draw();
       if (t < 1) this.cameraFrame = requestAnimationFrame(step);
     };
     this.cameraFrame = requestAnimationFrame(step);
   }
-  focus(entry, animate = true) {
-    this.autoFocus=!!entry;
-    if (!entry) { this.markers.focusKey=null;this.cameraTo(home, animate); return; }
-    if (!entry.route) { this.focusPlace(entry.point || this.places[entry.place].point,animate,venueKey(entry) || "city/"+entry.place); return; }
-    const route=entry.route;
-    this.fitPoints([...route.points,route.at(.25),route.at(.5),route.at(.75)],animate,route.at(.5));
+  keepTravelerVisible(camera) {
+    if (!this.tracking || !this.active) return camera;
+    const e=this.active, point=e.route?e.at(this.progress):e.point || this.places[e.place].point;
+    const center=[camera.lon,camera.lat],projection=this.probe.scale(this.baseRadius*camera.zoom);
+    const fits=([lon,lat])=>{
+      if (geoDistance([lon,lat],point)>1.5) return false;
+      const [x,y]=projection.rotate([-lon,-lat])(point);
+      return Math.abs(x)<this.w*.40 && Math.abs(y)<this.h*.31;
+    };
+    if (fits(center)) return camera;
+    // During a long departure, a pan toward the whole-route view can get
+    // ahead of the zoom-out. Keep the traveler in the viewport throughout.
+    const line=geoInterpolate(point,center);
+    let low=0,high=1;
+    for (let i=0;i<14;i++) {
+      const mid=(low+high)/2;
+      if (fits(line(mid))) low=mid;else high=mid;
+    }
+    const [lon,lat]=line(low);
+    return {lon,lat,zoom:camera.zoom};
   }
-  focusPlace(point,animate=true,key=null) {
+  focus(entry, animate = true, continuing=false, brief=false) {
+    this.autoFocus=!!entry;
+    if (!entry) { this.routeScale=null;this.markers.focusKey=null;this.cameraTo(home, animate); return; }
+    if (!entry.route) {
+      const point=entry.point || this.places[entry.place].point;
+      if (continuing && brief && this.screen(point)) return;
+      const base=this.routeScale || this.camera.zoom;
+      const zoom=continuing?clamp(base*(brief?1:1.18),25,cityZoom):cityZoom;
+      this.focusPlace(point,animate,venueKey(entry) || "city/"+entry.place,zoom);
+      return;
+    }
+    const route=entry.route;
+    this.fitPoints([...route.points,route.at(.25),route.at(.5),route.at(.75)],animate,route.at(.5),routeZoom);
+    this.routeScale=this.target.zoom;
+  }
+  focusGroup(group,continuing,animate=true) {
+    this.autoFocus=true;
+    const limit=continuing?clamp((this.routeScale || this.camera.zoom)*1.18,30,cityZoom):cityZoom;
+    this.fitPoints(group.points,animate,null,limit);
+  }
+  focusPlace(point,animate=true,key=null,zoom=cityZoom) {
     this.markers.focusKey=key;
-    const current=this.camera, distance=geoDistance([current.lon,current.lat],point);
-    // Arriving at an event on a short trip keeps the close-up already on screen.
-    const nearby=distance<=Math.max(.014,1.8/current.zoom);
-    this.cameraTo({lon:point[0],lat:point[1],zoom:nearby?Math.max(cityZoom,current.zoom):cityZoom},animate);
+    // A venue is a close-up, including when the preceding road fit or a
+    // manual pinch was already tighter than the usual city view.
+    this.cameraTo({lon:point[0],lat:point[1],zoom:Math.max(zoom,this.camera.zoom)},animate,165);
   }
   fit(entries) {
     const routes=[...new Set(entries.map(e=>e.route).filter(Boolean))];
@@ -118,7 +154,7 @@ export class Globe {
     for (const e of entries) if (e.place) pts.push(e.point || this.places[e.place].point);
     this.fitPoints(pts);
   }
-  fitPoints(pts,animate=true,center) {
+  fitPoints(pts,animate=true,center,limit=routeZoom) {
     this.markers.focusKey=null;
     if (!pts.length) {this.cameraTo(home,animate);return;}
     if (!center) {
@@ -135,23 +171,37 @@ export class Globe {
       const [x,y]=projection(pt);
       left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);
     }
-    if (Math.max(right-left,bottom-top)<.00001) {this.focusPlace(center,animate);return;}
+    if (Math.max(right-left,bottom-top)<.00001) {this.focusPlace(center,animate,null,Math.min(limit,cityZoom));return;}
     center=projection.invert([(left+right)/2,(top+bottom)/2]);
     projection.rotate([-center[0],-center[1]]);
     let dx=0,dy=0;
     for (const pt of pts) {const [x,y]=projection(pt);dx=Math.max(dx,Math.abs(x));dy=Math.max(dy,Math.abs(y));}
     // Fit the actual road or rail shape to this viewport, leaving space for the caption and controls.
     const halfWidth=this.w*.5-Math.min(56,this.w*.12), halfHeight=this.h*.49-Math.min(80,this.h*.21);
-    const zoom=clamp(Math.min(halfWidth/(this.baseRadius*dx),halfHeight/(this.baseRadius*dy)),1,maxZoom);
+    const zoom=clamp(Math.min(halfWidth/(this.baseRadius*dx),halfHeight/(this.baseRadius*dy)),1,limit);
     this.cameraTo({lon:center[0],lat:center[1],zoom},animate);
   }
-  zoomBy(factor) {
-    this.autoFocus=false;
+  zoomBy(factor,from,to=from) {
+    this.autoFocus=false;this.tracking=false;
     cancelAnimationFrame(this.cameraFrame);
-    this.camera.zoom = clamp(this.camera.zoom*factor,.75,maxZoom); this.draw();
+    const center=this.project.translate(), inside=from && Math.hypot(from[0]-center[0],from[1]-center[1])<this.r;
+    const anchor=inside?this.project.invert(from):null;
+    this.camera.zoom = clamp(this.camera.zoom*factor,.75,maxZoom);
+    if (anchor) {
+      this.project.scale(this.baseRadius*this.camera.zoom);
+      for (let i=0;i<3;i++) {
+        const point=this.project.invert(to);
+        if (!point?.every(Number.isFinite)) break;
+        this.camera.lon=(this.camera.lon+anchor[0]-point[0]+540)%360-180;
+        this.camera.lat=clamp(this.camera.lat+anchor[1]-point[1],-89,89);
+        this.project.rotate([-this.camera.lon,-this.camera.lat]);
+      }
+    }
+    this.target=null;this.draw();
   }
   rotate(dx,dy) {
-    this.autoFocus=false;
+    this.autoFocus=false;this.tracking=false;
+    this.target=null;
     cancelAnimationFrame(this.cameraFrame);
     const scale = 54 / this.r;
     this.camera.lon = (this.camera.lon - dx*scale + 540)%360-180;
@@ -173,11 +223,14 @@ export class Globe {
     el.addEventListener("pointerleave", () => this.onHover([]));
     el.addEventListener("dragstart", e => e.preventDefault());
     const gap = () => { const [a,b] = [...this.pointers.values()]; return Math.hypot(a[0]-b[0],a[1]-b[1]); };
+    const local=(x,y)=>{const r=el.getBoundingClientRect();return [x-r.left,y-r.top];};
+    const midpoint=()=>{const [a,b]=this.pointers.values();return local((a[0]+b[0])/2,(a[1]+b[1])/2);};
     el.addEventListener("pointerdown", e => {
       if (e.button !== 0) return;
       // Keep the browser's text/image drag from taking over the globe gesture.
       e.preventDefault();
       el.focus({preventScroll:true});
+      this.tracking=false;
       cancelAnimationFrame(this.cameraFrame);
       el.setPointerCapture(e.pointerId);
       this.pointers.set(e.pointerId,point(e)); this.down = point(e);
@@ -191,9 +244,10 @@ export class Globe {
         if (e.pointerType==="mouse") this.onHover(hits(e));
         return;
       }
+      const before=this.pointers.size===2?midpoint():null;
       this.pointers.set(e.pointerId,point(e));
       if (this.pointers.size === 2) {
-        const next = gap(); if (this.pinch && next) this.zoomBy(next/this.pinch); this.pinch = next; return;
+        const next = gap(); if (this.pinch && next) this.zoomBy((next/this.pinch)**2.4,before,midpoint()); this.pinch = next; return;
       }
       if (Math.hypot(e.clientX-this.down[0],e.clientY-this.down[1]) > 3) this.dragged = true;
       if (this.dragged) this.rotate(e.clientX-previous[0],e.clientY-previous[1]);
@@ -209,16 +263,18 @@ export class Globe {
     }
     el.addEventListener("wheel", e => {
       if (!e.ctrlKey && document.activeElement !== el) return;
-      e.preventDefault(); this.zoomBy(Math.exp(-clamp(e.deltaY,-120,120)*.002));
+      e.preventDefault();
+      const pixels=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?this.h:1);
+      this.zoomBy(Math.exp(-clamp(pixels*(e.ctrlKey ? .026 : .008),-1.2,1.2)),local(e.clientX,e.clientY));
     }, {passive:false});
     el.addEventListener("keydown", e => {
       const keys = {ArrowLeft:[28,0],ArrowRight:[-28,0],ArrowUp:[0,28],ArrowDown:[0,-28]};
       if (keys[e.key]) { e.preventDefault(); this.rotate(...keys[e.key]); }
-      else if (["+", "=", "-"].includes(e.key)) { e.preventDefault(); this.zoomBy(e.key === "-" ? 1/1.5 : 1.5); }
+      else if (["+", "=", "-"].includes(e.key)) { e.preventDefault(); this.zoomBy(e.key === "-" ? 1/2.25 : 2.25); }
       else if (e.key === "Home") { e.preventDefault(); this.focus(this.active); }
     });
-    document.getElementById("zoom-in").onclick = () => this.zoomBy(1.6);
-    document.getElementById("zoom-out").onclick = () => this.zoomBy(1/1.6);
+    document.getElementById("zoom-in").onclick = () => this.zoomBy(2.25);
+    document.getElementById("zoom-out").onclick = () => this.zoomBy(1/2.25);
     document.getElementById("recenter").onclick = () => this.focus(this.active);
   }
   draw() {
@@ -263,11 +319,13 @@ export class Globe {
     for (const route of this.routeList || []) {
       const selected = this.active?.route === route;
       c.globalAlpha = this.active && !selected ? .4 : .92;
-      this.paint(route.line,null,"#163a43",selected ? 4.6 : 3.5);
+      if (route.mode==="connection") c.setLineDash([1.5,4.5]);
+      this.paint(route.line,null,"#163a43",route.mode==="connection" ? 2.8 : selected ? 4.6 : 3.5);
       if (route.mode==="air" || route.mode==="sea") c.setLineDash(route.mode==="air" ? [5,3] : [2,3]);
       this.paint(route.line,null,modes[route.mode].color,selected ? 2.65 : 1.9);
       c.setLineDash([]); c.globalAlpha=1;
     }
+    this.markers.draw(zoom,this.w,this.h,this.r);
     this.drawTraffic(this.progress,this.clock || 0,true);
   }
   paint(shape,fill,stroke,width) {
@@ -280,36 +338,29 @@ export class Globe {
     const p=this.project(pt);
     return p[0]>-15 && p[0]<this.w+15 && p[1]>-15 && p[1]<this.h+15 ? p : null;
   }
-  drawTraffic(progress,time,cameraDraw=false) {
+  drawTraffic(progress,time,fromCamera=false) {
     if (!this.w) return;
     this.progress=progress; this.clock=time;
+    if (!fromCamera && this.tracking) {
+      const camera=this.keepTravelerVisible(this.camera);
+      if (camera!==this.camera) {this.camera=camera;this.draw();return;}
+    }
     const group=this.trafficLayer; group.replaceChildren();
     const effects=this.effectsLayer;effects.replaceChildren();
     const selected=this.active;
-    const vehicles=[];
-    const addVehicle=(entry,f,size)=>{
-      const anchor=this.screen(entry.at(f));
-      if (!anchor) return false;
-      const kind=entry.kind || entry.mode;
-      const badge=this.markers.vehiclePosition(anchor,size*.5,vehicles,this.vehiclePositions.get(kind),this.w,this.h,this.boxes);
-      vehicles.push({...badge,anchor,entry,f,size,kind});this.vehiclePositions.set(kind,badge);
-      return true;
-    };
-    if (selected?.route) addVehicle(selected,progress,34);
+    if (selected?.route && !this.quiet) this.vehicle(group,selected,progress,35);
+    else if (this.hold || selected?.place || selected?.route) {
+      const point=this.hold || (selected.route?selected.at(progress):selected.point || this.places[selected.place].point),pos=this.screen(point);
+      if (pos) group.append(svg("circle",{cx:pos[0],cy:pos[1],r:3.2,fill:"#ffdea0",stroke:"#3e5044","stroke-width":1.4,"data-traveler":"stopped"}));
+    }
     if (this.overview) {
-      // Choose the longest visible route in each mode so vehicles remain legible at globe scale.
-      for (const [i,mode] of ["air","sea","rail","road"].entries()) {
-        const choices=(this.routeList || []).filter(r=>r.mode===mode).sort((a,b)=>(b.miles||0)-(a.miles||0));
-        for (const r of choices) {
-          const f=(time/19500+i*.217+.39)%1;
-          if (addVehicle(r,f,25)) break;
-        }
+      for (const [i,route] of (this.ambientRoutes || []).entries()) {
+        if (!route) continue;
+        const phase=(time/19500+i*.217+.39)%2,reverse=phase>1;
+        this.vehicle(group,route,reverse?2-phase:phase,26,reverse);
       }
     }
-    const makeRoom=vehicles.some(v=>this.markers.hits.some(b=>Math.hypot(v.x-b.x,v.y-b.y)<v.r+b.r+1.2));
-    if (cameraDraw || makeRoom) this.markers.draw(this.camera.zoom,this.w,this.h,this.boxes,vehicles,makeRoom);
-    for (const v of vehicles) this.vehicle(group,v);
-    if (!selected || this.overview) return;
+    if (!selected || this.overview || this.quiet || this.brief || this.reduced.matches) return;
     if (selected.kind==="visit") {
       const badge=this.markers.positionFor(selected);
       if (badge && progress<.75) effects.append(svg("circle",{cx:badge.x,cy:badge.y,r:badge.r+3+21*progress,fill:"none",stroke:"#efd19b","stroke-width":1.5,opacity:.9-progress}));
@@ -336,18 +387,15 @@ export class Globe {
     }
     effects.append(wave);
   }
-  vehicle(group,{entry,anchor,f,size,kind,r,x,y}) {
-    const [ax,ay]=anchor,dx=x-ax,dy=y-ay,dist=Math.hypot(dx,dy);
-    if (dist>r) {
-      group.append(svg("line",{x1:ax,y1:ay,x2:x-r*dx/dist,y2:y-r*dy/dist,stroke:"#27454a","stroke-width":1.2}),
-        svg("circle",{cx:ax,cy:ay,r:2,fill:modes[kind].color,stroke:"#27454a","stroke-width":1}));
-    }
+  vehicle(group,entry,f,size,reverse=false) {
+    const pos=this.screen(entry.at(f));
+    if (!pos) return;
+    const [x,y]=pos,kind=entry.kind || entry.mode;
     const g=svg("g",{transform:`translate(${x} ${y})`,"data-vehicle":kind});
-    g.append(svg("circle",{r,fill:"#102a32","fill-opacity":.95,stroke:modes[kind].color,"stroke-width":1}));
-    const icon=illustration(kind,0,-1,size);
+    const icon=illustration(kind,0,0,size);
     if (kind==="air") {
       const ahead=this.project(entry.at(clamp(f+.012,0,1))), behind=this.project(entry.at(clamp(f-.012,0,1)));
-      icon.setAttribute("transform","rotate("+(Math.atan2(ahead[1]-behind[1],ahead[0]-behind[0])*180/Math.PI+18)+")");
+      icon.setAttribute("transform","rotate("+(Math.atan2(ahead[1]-behind[1],ahead[0]-behind[0])*180/Math.PI+18+(reverse?180:0))+")");
     }
     g.append(icon);group.append(g);
   }

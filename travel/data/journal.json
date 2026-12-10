@@ -324,13 +324,17 @@
         {
           "month": "2024-05",
           "entries": [
-            "cville-may-24"
+            "cville-may-24",
+            "may-cville-home",
+            "may-cville-out"
           ]
         },
         {
           "month": "2024-07",
           "entries": [
-            "cville-summer-24"
+            "july-cville-out",
+            "cville-summer-24",
+            "july-cville-home"
           ]
         },
         {
@@ -698,13 +702,16 @@
         {
           "month": "2025-03",
           "entries": [
+            "florida-bburg-approach",
             "road-13"
           ]
         },
         {
           "month": "2025-03",
           "entries": [
-            "bb-march-25"
+            "march-bburg-out",
+            "bb-march-25",
+            "march-bburg-home"
           ]
         },
         {
@@ -942,6 +949,7 @@
         {
           "month": "2025-08",
           "entries": [
+            "august-coast-return",
             "jax-august-out"
           ]
         },
@@ -962,7 +970,7 @@
         {
           "month": "2025-11",
           "entries": [
-            "road-31",
+            "ball-coastal-drive",
             "road-32"
           ]
         },
@@ -1992,13 +2000,17 @@
         {
           "month": "2025-05",
           "entries": [
-            "sneads-may"
+            "sneads-may",
+            "sneads-spring-out",
+            "sneads-spring-home"
           ]
         },
         {
           "month": "2025-11",
           "entries": [
-            "sneads-november"
+            "sneads-fall-out",
+            "sneads-november",
+            "sneads-fall-home"
           ]
         }
       ]
@@ -2014,7 +2026,8 @@
           "month": "2025-11",
           "entries": [
             "greenville-marine-ball",
-            "road-31"
+            "road-31",
+            "ball-coastal-drive"
           ]
         }
       ]
@@ -2121,7 +2134,6 @@
         {
           "month": "2024-03",
           "entries": [
-            "spring-blacksburg-safari",
             "spring-eudora"
           ]
         }
@@ -3421,38 +3433,6 @@
       ],
       "miles": 344,
       "minutes": 404
-    },
-    "road-dc-jax-greenville": {
-      "mode": "road",
-      "from": "washington",
-      "to": "jacksonville-nc",
-      "path": [
-        [-77.04, 38.9],
-        [-77.176, 38.791],
-        [-77.504, 38.32],
-        [-77.517, 38.088],
-        [-77.459, 37.917],
-        [-77.448, 37.661],
-        [-77.271, 37.524],
-        [-77.347, 37.39],
-        [-77.294, 37.22],
-        [-77.352, 37.161],
-        [-77.404, 36.878],
-        [-77.557, 36.69],
-        [-77.586, 36.52],
-        [-77.824, 36.064],
-        [-77.807, 35.963],
-        [-77.374, 35.834],
-        [-77.377, 35.573],
-        [-77.452, 35.378],
-        [-77.624, 35.213],
-        [-77.643, 35.126],
-        [-77.633, 34.973],
-        [-77.486, 34.761],
-        [-77.429, 34.751]
-      ],
-      "miles": 348,
-      "minutes": 423
     },
     "road-jax-dc-kinston": {
       "mode": "road",
@@ -5125,6 +5105,172 @@
       ],
       "minutes": 73,
       "miles": 53.1
+    },
+    "road-washington-greenville": {
+      "mode": "road",
+      "from": "washington",
+      "to": "greenville-nc",
+      "path": [
+        [-77.04, 38.91],
+        [-77.035, 38.88],
+        [-77.176, 38.791],
+        [-77.504, 38.32],
+        [-77.517, 38.088],
+        [-77.459, 37.917],
+        [-77.448, 37.661],
+        [-77.372, 37.629],
+        [-77.271, 37.524],
+        [-77.347, 37.39],
+        [-77.331, 37.274],
+        [-77.294, 37.22],
+        [-77.352, 37.161],
+        [-77.404, 36.878],
+        [-77.464, 36.771],
+        [-77.557, 36.69],
+        [-77.586, 36.52],
+        [-77.824, 36.064],
+        [-77.807, 35.963],
+        [-77.374, 35.834],
+        [-77.373, 35.613]
+      ],
+      "minutes": 317,
+      "miles": 275.7
+    },
+    "road-greenville-nc-jacksonville-nc": {
+      "mode": "road",
+      "from": "greenville-nc",
+      "to": "jacksonville-nc",
+      "path": [
+        [-77.373, 35.613],
+        [-77.26, 35.422],
+        [-77.089, 35.25],
+        [-77.132, 35.196],
+        [-77.106, 35.144],
+        [-77.153, 35.134],
+        [-77.224, 35.036],
+        [-77.253, 34.87],
+        [-77.429, 34.751]
+      ],
+      "minutes": 104,
+      "miles": 76.2
+    },
+    "road-washington-charlottesville": {
+      "mode": "road",
+      "from": "washington",
+      "to": "charlottesville",
+      "path": [
+        [-77.04, 38.91],
+        [-77.129, 38.88],
+        [-77.192, 38.901],
+        [-77.738, 38.759],
+        [-77.781, 38.726],
+        [-77.822, 38.527],
+        [-77.929, 38.497],
+        [-77.991, 38.446],
+        [-78.12, 38.457],
+        [-78.241, 38.392],
+        [-78.353, 38.269],
+        [-78.504, 38.048],
+        [-78.49, 38.03]
+      ],
+      "minutes": 163,
+      "miles": 116.2
+    },
+    "road-washington-blacksburg": {
+      "mode": "road",
+      "from": "washington",
+      "to": "blacksburg",
+      "path": [
+        [-77.04, 38.91],
+        [-77.129, 38.88],
+        [-77.192, 38.901],
+        [-77.581, 38.798],
+        [-77.873, 38.861],
+        [-77.927, 38.902],
+        [-78.123, 38.92],
+        [-78.297, 39.01],
+        [-78.412, 38.99],
+        [-78.601, 38.808],
+        [-78.65, 38.748],
+        [-78.682, 38.64],
+        [-78.825, 38.462],
+        [-78.908, 38.401],
+        [-78.939, 38.268],
+        [-79.021, 38.142],
+        [-79.227, 37.934],
+        [-79.363, 37.85],
+        [-79.436, 37.724],
+        [-79.67, 37.544],
+        [-79.861, 37.446],
+        [-79.917, 37.371],
+        [-80.233, 37.238],
+        [-80.358, 37.137],
+        [-80.412, 37.154],
+        [-80.414, 37.23]
+      ],
+      "minutes": 312,
+      "miles": 268.5
+    },
+    "road-washington-sneads-ferry": {
+      "mode": "road",
+      "from": "washington",
+      "to": "sneads-ferry",
+      "path": [
+        [-77.04, 38.91],
+        [-77.035, 38.88],
+        [-77.176, 38.791],
+        [-77.504, 38.321],
+        [-77.517, 38.088],
+        [-77.459, 37.917],
+        [-77.448, 37.661],
+        [-77.372, 37.629],
+        [-77.271, 37.524],
+        [-77.347, 37.39],
+        [-77.331, 37.274],
+        [-77.294, 37.219],
+        [-77.352, 37.161],
+        [-77.404, 36.878],
+        [-77.465, 36.771],
+        [-77.554, 36.695],
+        [-77.566, 36.572],
+        [-77.633, 36.422],
+        [-78.014, 35.735],
+        [-77.956, 35.664],
+        [-77.99, 35.583],
+        [-77.994, 35.426],
+        [-77.872, 35.399],
+        [-77.839, 35.324],
+        [-77.786, 35.288],
+        [-77.766, 35.179],
+        [-77.7, 35.161],
+        [-77.73, 35.087],
+        [-77.642, 35.084],
+        [-77.633, 34.973],
+        [-77.458, 34.744],
+        [-77.481, 34.711],
+        [-77.48, 34.589],
+        [-77.435, 34.549],
+        [-77.397, 34.554]
+      ],
+      "minutes": 423,
+      "miles": 359.1
+    },
+    "road-blacksburg-galax": {
+      "mode": "road",
+      "from": "blacksburg",
+      "to": "galax",
+      "path": [
+        [-80.414, 37.23],
+        [-80.423, 37.117],
+        [-80.692, 37.079],
+        [-80.74, 37.013],
+        [-80.926, 36.95],
+        [-80.876, 36.901],
+        [-80.822, 36.72],
+        [-80.924, 36.661]
+      ],
+      "minutes": 93,
+      "miles": 68.3
     }
   },
   "entries": [
@@ -5159,9 +5305,7 @@
     {
       "id": "spring-blacksburg-safari",
       "route": "road-blacksburg-eudora",
-      "visits": [
-        "eudora"
-      ],
+      "visits": [],
       "basis": "Traveler-confirmed",
       "note": "Distance and time follow the modeled road corridor.",
       "month": "2024-03",
@@ -5489,6 +5633,16 @@
       "month": "2024-04"
     },
     {
+      "id": "may-cville-out",
+      "route": "road-blacksburg-charlottesville",
+      "visits": [
+        "charlottesville"
+      ],
+      "basis": "Inferred drive",
+      "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
+      "month": "2024-05"
+    },
+    {
       "id": "cville-may-24",
       "kind": "visit",
       "place": "charlottesville",
@@ -5497,6 +5651,25 @@
         "charlottesville"
       ],
       "basis": "Traveler-confirmed",
+      "month": "2024-05",
+      "connections": {
+        "in": [
+          "may-cville-out"
+        ],
+        "out": [
+          "may-cville-home"
+        ]
+      }
+    },
+    {
+      "id": "may-cville-home",
+      "route": "road-blacksburg-charlottesville",
+      "visits": [
+        "charlottesville"
+      ],
+      "basis": "Inferred drive",
+      "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
+      "back": true,
       "month": "2024-05"
     },
     {
@@ -5535,6 +5708,14 @@
       "month": "2024-06"
     },
     {
+      "id": "galax-drive-out",
+      "route": "road-blacksburg-galax",
+      "visits": [],
+      "basis": "Inferred drive",
+      "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
+      "month": "2024-06"
+    },
+    {
       "id": "galax-summer",
       "kind": "visit",
       "place": "galax",
@@ -5543,6 +5724,23 @@
         "galax"
       ],
       "basis": "Traveler-confirmed",
+      "month": "2024-06",
+      "connections": {
+        "in": [
+          "galax-drive-out"
+        ],
+        "out": [
+          "galax-drive-home"
+        ]
+      }
+    },
+    {
+      "id": "galax-drive-home",
+      "route": "road-blacksburg-galax",
+      "visits": [],
+      "basis": "Inferred drive",
+      "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
+      "back": true,
       "month": "2024-06"
     },
     {
@@ -5648,6 +5846,16 @@
       "month": "2024-07"
     },
     {
+      "id": "july-cville-out",
+      "route": "road-washington-charlottesville",
+      "visits": [
+        "charlottesville"
+      ],
+      "basis": "Inferred drive",
+      "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
+      "month": "2024-07"
+    },
+    {
       "id": "cville-summer-24",
       "kind": "visit",
       "place": "charlottesville",
@@ -5656,6 +5864,25 @@
         "charlottesville"
       ],
       "basis": "Corroborated",
+      "month": "2024-07",
+      "connections": {
+        "in": [
+          "july-cville-out"
+        ],
+        "out": [
+          "july-cville-home"
+        ]
+      }
+    },
+    {
+      "id": "july-cville-home",
+      "route": "road-washington-charlottesville",
+      "visits": [
+        "charlottesville"
+      ],
+      "basis": "Inferred drive",
+      "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
+      "back": true,
       "month": "2024-07"
     },
     {
@@ -5778,6 +6005,16 @@
       "month": "2024-09"
     },
     {
+      "id": "gt-2024-drive",
+      "route": "road-dc-bburg",
+      "visits": [
+        "blacksburg"
+      ],
+      "basis": "Inferred drive",
+      "note": "The road corridor supplies estimated miles and travel time.",
+      "month": "2024-10"
+    },
+    {
       "id": "bb-oct-24",
       "kind": "visit",
       "place": "blacksburg",
@@ -5786,16 +6023,6 @@
         "blacksburg"
       ],
       "basis": "Corroborated",
-      "month": "2024-10"
-    },
-    {
-      "id": "gt-2024-drive",
-      "route": "road-dc-bburg",
-      "visits": [
-        "blacksburg"
-      ],
-      "basis": "Inferred drive",
-      "note": "The road corridor supplies estimated miles and travel time.",
       "month": "2024-10"
     },
     {
@@ -6052,17 +6279,6 @@
       "note": "The Jacksonville road trips are traveler-confirmed. This leg is reconstructed from destination and corridor records. Mileage and time follow the modeled road route."
     },
     {
-      "id": "road-09",
-      "month": "2025-01",
-      "route": "road-jax-charlotte",
-      "basis": "Inferred drive",
-      "visits": [
-        "jacksonville-nc",
-        "charlotte"
-      ],
-      "note": "The Jacksonville road trips are traveler-confirmed. This leg is reconstructed from destination and corridor records. Mileage and time follow the modeled road route."
-    },
-    {
       "id": "sneads-new-year",
       "kind": "visit",
       "place": "sneads-ferry",
@@ -6072,6 +6288,17 @@
       ],
       "basis": "Traveler-confirmed",
       "month": "2025-01"
+    },
+    {
+      "id": "road-09",
+      "month": "2025-01",
+      "route": "road-jax-charlotte",
+      "basis": "Inferred drive",
+      "visits": [
+        "jacksonville-nc",
+        "charlotte"
+      ],
+      "note": "The Jacksonville road trips are traveler-confirmed. This leg is reconstructed from destination and corridor records. Mileage and time follow the modeled road route."
     },
     {
       "id": "event-03",
@@ -6157,6 +6384,16 @@
       "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route."
     },
     {
+      "id": "florida-bburg-approach",
+      "route": "road-dc-bburg",
+      "visits": [
+        "blacksburg"
+      ],
+      "basis": "Inferred drive",
+      "note": "The road corridor supplies estimated miles and travel time.",
+      "month": "2025-03"
+    },
+    {
       "id": "road-13",
       "month": "2025-03",
       "route": "road-bburg-orlando",
@@ -6234,6 +6471,16 @@
       "month": "2025-03"
     },
     {
+      "id": "march-bburg-out",
+      "route": "road-washington-blacksburg",
+      "visits": [
+        "blacksburg"
+      ],
+      "basis": "Inferred drive",
+      "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
+      "month": "2025-03"
+    },
+    {
       "id": "bb-march-25",
       "kind": "visit",
       "place": "blacksburg",
@@ -6242,6 +6489,25 @@
         "blacksburg"
       ],
       "basis": "Corroborated",
+      "month": "2025-03",
+      "connections": {
+        "in": [
+          "march-bburg-out"
+        ],
+        "out": [
+          "march-bburg-home"
+        ]
+      }
+    },
+    {
+      "id": "march-bburg-home",
+      "route": "road-washington-blacksburg",
+      "visits": [
+        "blacksburg"
+      ],
+      "basis": "Inferred drive",
+      "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
+      "back": true,
       "month": "2025-03"
     },
     {
@@ -6395,6 +6661,16 @@
       "month": "2025-05"
     },
     {
+      "id": "sneads-spring-out",
+      "route": "road-washington-sneads-ferry",
+      "visits": [
+        "sneads-ferry"
+      ],
+      "basis": "Inferred drive",
+      "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
+      "month": "2025-05"
+    },
+    {
       "id": "sneads-may",
       "kind": "visit",
       "place": "sneads-ferry",
@@ -6403,6 +6679,25 @@
         "sneads-ferry"
       ],
       "basis": "Traveler-confirmed",
+      "month": "2025-05",
+      "connections": {
+        "in": [
+          "sneads-spring-out"
+        ],
+        "out": [
+          "sneads-spring-home"
+        ]
+      }
+    },
+    {
+      "id": "sneads-spring-home",
+      "route": "road-washington-sneads-ferry",
+      "visits": [
+        "sneads-ferry"
+      ],
+      "basis": "Inferred drive",
+      "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
+      "back": true,
       "month": "2025-05"
     },
     {
@@ -6662,6 +6957,16 @@
       "month": "2025-08"
     },
     {
+      "id": "august-coast-return",
+      "route": "road-jax-dc",
+      "visits": [
+        "jacksonville-nc"
+      ],
+      "basis": "Inferred drive",
+      "note": "The road corridor supplies estimated miles and travel time.",
+      "month": "2025-08"
+    },
+    {
       "id": "bb-late-summer",
       "kind": "visit",
       "place": "blacksburg",
@@ -6695,6 +7000,19 @@
       "month": "2025-09"
     },
     {
+      "id": "richmond-canal-train",
+      "route": "rail-alx-rvr",
+      "visits": [
+        "richmond"
+      ],
+      "basis": "Traveler-confirmed",
+      "title": "Alexandria → Richmond · rail corridor",
+      "note": "The mapped portion covers the common Alexandria–Richmond corridor. The traveler’s boarding station and train number are unknown. Time uses a same-day comparison service.",
+      "source": "https://asm.transitdocs.com/",
+      "month": "2025-09",
+      "minutes": 101
+    },
+    {
       "id": "richmond-autumn",
       "kind": "visit",
       "place": "richmond",
@@ -6717,19 +7035,6 @@
           "richmond-canal-home"
         ]
       }
-    },
-    {
-      "id": "richmond-canal-train",
-      "route": "rail-alx-rvr",
-      "visits": [
-        "richmond"
-      ],
-      "basis": "Traveler-confirmed",
-      "title": "Alexandria → Richmond · rail corridor",
-      "note": "The mapped portion covers the common Alexandria–Richmond corridor. The traveler’s boarding station and train number are unknown. Time uses a same-day comparison service.",
-      "source": "https://asm.transitdocs.com/",
-      "month": "2025-09",
-      "minutes": 101
     },
     {
       "id": "richmond-canal-home",
@@ -6887,14 +7192,13 @@
     {
       "id": "road-31",
       "month": "2025-11",
-      "route": "road-dc-jax-greenville",
+      "route": "road-washington-greenville",
       "basis": "Traveler-confirmed",
       "visits": [
-        "jacksonville-nc",
         "greenville-nc"
       ],
-      "note": "The trip included Greenville for the Marine Corps Ball and a separate Jacksonville stop. The road line and time are modeled.",
-      "title": "Carolina road trip · Greenville and Jacksonville"
+      "note": "The Carolina drive reached Greenville for the ball before continuing to Jacksonville.",
+      "title": "Washington → Greenville · Marine Corps Ball"
     },
     {
       "id": "greenville-marine-ball",
@@ -6916,9 +7220,21 @@
           "road-31"
         ],
         "out": [
+          "ball-coastal-drive",
           "road-32"
         ]
       }
+    },
+    {
+      "id": "ball-coastal-drive",
+      "route": "road-greenville-nc-jacksonville-nc",
+      "visits": [
+        "greenville-nc",
+        "jacksonville-nc"
+      ],
+      "basis": "Inferred drive",
+      "note": "The onward drive from Greenville to Jacksonville. The road corridor and departure time are estimates.",
+      "month": "2025-11"
     },
     {
       "id": "road-32",
@@ -6972,6 +7288,16 @@
       "month": "2025-11"
     },
     {
+      "id": "sneads-fall-out",
+      "route": "road-washington-sneads-ferry",
+      "visits": [
+        "sneads-ferry"
+      ],
+      "basis": "Inferred drive",
+      "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
+      "month": "2025-11"
+    },
+    {
       "id": "sneads-november",
       "kind": "visit",
       "place": "sneads-ferry",
@@ -6980,6 +7306,25 @@
         "sneads-ferry"
       ],
       "basis": "Traveler-confirmed",
+      "month": "2025-11",
+      "connections": {
+        "in": [
+          "sneads-fall-out"
+        ],
+        "out": [
+          "sneads-fall-home"
+        ]
+      }
+    },
+    {
+      "id": "sneads-fall-home",
+      "route": "road-washington-sneads-ferry",
+      "visits": [
+        "sneads-ferry"
+      ],
+      "basis": "Inferred drive",
+      "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
+      "back": true,
       "month": "2025-11"
     },
     {
@@ -7475,16 +7820,6 @@
       "title": "Coastal North Carolina · outbound drive"
     },
     {
-      "id": "road-44",
-      "month": "2026-04",
-      "route": "road-jax-dc",
-      "basis": "Inferred drive",
-      "visits": [
-        "jacksonville-nc"
-      ],
-      "note": "The Jacksonville road trips are traveler-confirmed. This leg is reconstructed from destination and corridor records. Mileage and time follow the modeled road route."
-    },
-    {
       "id": "cape-carteret-spring",
       "kind": "visit",
       "place": "cape-carteret",
@@ -7505,6 +7840,16 @@
       ],
       "basis": "Traveler-confirmed",
       "month": "2026-04"
+    },
+    {
+      "id": "road-44",
+      "month": "2026-04",
+      "route": "road-jax-dc",
+      "basis": "Inferred drive",
+      "visits": [
+        "jacksonville-nc"
+      ],
+      "note": "The Jacksonville road trips are traveler-confirmed. This leg is reconstructed from destination and corridor records. Mileage and time follow the modeled road route."
     },
     {
       "id": "nationals-cardinals",
@@ -8281,17 +8626,6 @@
       }
     },
     {
-      "id": "air-02",
-      "month": "2026-09",
-      "route": "air-msp-iad",
-      "minutes": 153,
-      "visits": [
-        "minneapolis-saint-paul"
-      ],
-      "basis": "Corroborated",
-      "note": "SkyWest for Delta · MSP to IAD. Travel time uses scheduled gate-to-gate time. Mileage is the nonstop airport-pair estimate."
-    },
-    {
       "id": "mall-bloomington",
       "kind": "visit",
       "place": "bloomington",
@@ -8303,7 +8637,26 @@
       "venue": "Mall of America",
       "point": [-93.242, 44.855],
       "venueType": "market",
-      "month": "2026-09"
+      "month": "2026-09",
+      "connections": {
+        "in": [
+          "air-01"
+        ],
+        "out": [
+          "air-02"
+        ]
+      }
+    },
+    {
+      "id": "air-02",
+      "month": "2026-09",
+      "route": "air-msp-iad",
+      "minutes": 153,
+      "visits": [
+        "minneapolis-saint-paul"
+      ],
+      "basis": "Corroborated",
+      "note": "SkyWest for Delta · MSP to IAD. Travel time uses scheduled gate-to-gate time. Mileage is the nonstop airport-pair estimate."
     },
     {
       "id": "marc-was-camden",
@@ -8315,6 +8668,20 @@
       "title": "Washington → Baltimore · MARC",
       "note": "MARC Camden Line to Baltimore. Distance follows the line and time comes from the period timetable.",
       "source": "https://www.mta.maryland.gov/schedule/timetable/marc-camden",
+      "month": "2026-09"
+    },
+    {
+      "id": "baltimore-aquarium",
+      "kind": "visit",
+      "place": "baltimore",
+      "title": "National Aquarium",
+      "visits": [
+        "baltimore"
+      ],
+      "basis": "Traveler-confirmed",
+      "venue": "National Aquarium",
+      "point": [-76.609, 39.286],
+      "venueType": "aquarium",
       "month": "2026-09"
     },
     {
@@ -8338,20 +8705,6 @@
         ],
         "out": []
       }
-    },
-    {
-      "id": "baltimore-aquarium",
-      "kind": "visit",
-      "place": "baltimore",
-      "title": "National Aquarium",
-      "visits": [
-        "baltimore"
-      ],
-      "basis": "Traveler-confirmed",
-      "venue": "National Aquarium",
-      "point": [-76.609, 39.286],
-      "venueType": "aquarium",
-      "month": "2026-09"
     },
     {
       "id": "event-19",

@@ -1,7 +1,8 @@
 import {PlaceCard, placeHistory, miniature} from "./places.js";
 import {placeImage, venueImage} from "./markers.js";
 import {Globe} from "./globe.js";
-import {prepare, modes, transport, otherGames, totals, routeGroups, passport, makeFrames, sortedEntries, showDate, entryDate, replayDay, formatNumber, formatTime} from "./journal.js";
+import {prepare, modes, transport, otherGames, totals, routeGroups, passport, sortedEntries, showDate, entryDate, replayDay, formatNumber, formatTime} from "./journal.js";
+import {buildJourney,replayFrames,slideIndex} from "./replay.js";
 
 const byId = id => document.getElementById(id);
 function element(tag, className, text) {
@@ -27,14 +28,22 @@ async function getJSON(url) {
 }
 
 async function start() {
-  const [source,world,states] = await Promise.all(["data/journal.json","vendor/world.json","vendor/states.json"].map(getJSON));
+  const [source,world,states,access] = await Promise.all(["data/journal.json","vendor/world.json","vendor/states.json","data/replay-links.json"].map(getJSON));
   const {places,entries,sources} = prepare(source);
+  let journey=buildJourney(entries,places,access);
   const entriesById=new Map(entries.map(entry=>[entry.id,entry]));
+  const localModes=new Map();
+  for (const s of journey) {
+    if (!s.owner || !s.transfer || s.quiet || s.transfer.kind==="connection") continue;
+    if (!localModes.has(s.owner)) localModes.set(s.owner,new Set());
+    localModes.get(s.owner).add(s.transfer.kind);
+  }
   let filtered=[], frames=[], frameIndex=-1, progress=0, speed=1, playing=false, tab="log", openStamp=-1, groupFilter=null, matchedPlace=null;
+  let slides={starts:[],byFrame:[]};
   let raf=0, lastFrameTime=0, lastAmbientDraw=0, ambientTime=0, mapOnscreen=true;
   let priorEntries=[], unlocks=[], appliedUnlocks=-1;
   const card=new PlaceCard(byId("place-card"),places,()=>globe.seen);
-  const globe = new Globe(places,world,states,pins=>card.open(pins,true,globe.layer),pins=>card.open(pins));
+  const globe = new Globe(places,world,states,pins=>card.open(pins,true,globe.layer),pins=>card.open(pins),entries);
   let announcements=[], announced=0;
   const regions={
     east:["new-york","pittsburgh","corolla","blacksburg"],
@@ -61,7 +70,7 @@ async function start() {
     links.append(a);
   }
   function selectEntry(entry) {
-    playing=false; go(frames.findIndex(f=>f.entry===entry),.58,true); syncPlayer();
+    playing=false; go(frames.findIndex(f=>f.entry===entry),0,true); syncPlayer();
   }
   function showFilters() {
     card.close();globe.markers.clearLabel();
@@ -70,31 +79,29 @@ async function start() {
     const terms=byId("search").value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
     matchedPlace=terms.length?Object.values(places).find(p=>p.stays && terms.every(t=>p.name.toLocaleLowerCase().includes(t))):null;
     filtered=sortedEntries(entries.filter(e=>{
-      const matchesKind=!kind || (kind==="sports" ? otherGames.includes(e.kind) : e.kind===kind);
+      const matchesKind=!kind || (kind==="sports" ? otherGames.includes(e.kind) : e.kind===kind) ||
+        (e.kind==="visit" && localModes.get(e.id)?.has(kind));
       if ((year && !e.month.startsWith(year)) || !matchesKind) return false;
       if (!terms.length) return true;
       const stops=[e.from,e.to,e.place,...e.visits].filter(Boolean).map(id=>[places[id].name,places[id].state,places[id].country].filter(Boolean).join(" "));
-      const haystack=[e.title,e.venue,modes[e.kind].name,e.note,...stops].filter(Boolean).join(" ").toLocaleLowerCase();
+      const accessModes=[...(localModes.get(e.id) || [])].map(mode=>modes[mode].name);
+      const haystack=[e.title,e.venue,modes[e.kind].name,e.note,...accessModes,...stops].filter(Boolean).join(" ").toLocaleLowerCase();
       return terms.every(term=>haystack.includes(term));
     }));
-    const playback=new Set(filtered);
-    for (const entry of filtered) {
-      if (!entry.connections) continue;
-      for (const id of [...entry.connections.in,...entry.connections.out]) {
-        const leg=entriesById.get(id);
-        if (leg && (!year || leg.month.startsWith(year))) playback.add(leg);
-      }
-    }
-    frames=makeFrames([...playback]); frameIndex=-1; playing=false; progress=0; openStamp=-1; groupFilter=null;
-    byId("timeline").max=String(Math.max(0,frames.length-1));
+    frames=replayFrames(journey,filtered); slides=slideIndex(frames); frameIndex=-1; playing=false; progress=0; openStamp=-1; groupFilter=null;
+    globe.quiet=false;globe.brief=false;globe.group=null;
+    byId("timeline").max=String(Math.max(0,slides.starts.length-1));
     byId("first-date").textContent=frames.length?showDate(frames[0].date.slice(0,7)):"";
     byId("last-date").textContent=frames.length?showDate(frames.at(-1).date.slice(0,7)):"";
     globe.setView(filtered,null,true);
     if (terms.length && filtered.length) globe.fit(filtered); else globe.focus(null,false);
     renderList(); drawTotals(); drawPassport(filtered); drawCaption(); syncPlayer(); schedule();
   }
+  function displayedFrame() {
+    return frames[slides.starts[slides.byFrame[frameIndex]]];
+  }
   function drawCaption() {
-    const frame=frames[frameIndex], entry=frame?.entry, caption=byId("map-caption"), date=byId("map-date");
+    const frame=displayedFrame(), entry=frame?.entry || frame?.transfer, caption=byId("map-caption"), date=byId("map-date");
     const day=replayDay(entry,progress);
     date.textContent=day?showDate(day):entry?entryDate(entry):frame?showDate(frame.date):(byId("year").value || "All time");
     byId("all-time").setAttribute("aria-pressed",String(!frame));
@@ -102,19 +109,24 @@ async function start() {
     byId("map-hint").hidden=!!entry;
     caption.hidden=!entry; caption.replaceChildren();
     const details=byId("entry-details");
-    details.replaceChildren();details.hidden=!entry?.note && !entry?.source && !entry?.connections;
+    const local=entry && localModes.has(entry.id);
+    details.replaceChildren();details.hidden=!entry?.note && !entry?.source && !entry?.connections && !local;
     if (!entry) return;
     if (entry.note) details.append(entry.note);
     if (entry.source) { const link=element("a",null,entry.route?"Route source":"Event listing");link.href=entry.source;details.append(" ",link); }
-    if (entry.connections) {
+    if (entry.connections || local) {
       for (const [side,label] of [["in","Getting there"],["out","Leaving"]]) {
-        const legs=entry.connections[side].map(id=>entriesById.get(id)).filter(leg=>frames.some(f=>f.entry===leg));
+        const logged=(entry.connections?.[side] || []).map(id=>entriesById.get(id));
+        const legs=frames.filter(f=>logged.includes(f.entry) ||
+          (!f.quiet && f.owner===entry.id && f.transfer?.id.startsWith(entry.id+"/"+side+"/")));
         if (!legs.length) continue;
         const row=element("div","connection-list");
         row.append(element("strong",null,label));
-        for (const leg of legs) {
-          const button=element("button",null,modes[leg.kind].single+" · "+places[leg.from].name+" → "+places[leg.to].name);
-          button.type="button";button.onclick=()=>selectEntry(leg);row.append(button);
+        for (const f of legs) {
+          const leg=f.entry || f.transfer;
+          const name=f.transfer?leg.title:places[leg.from].name+" → "+places[leg.to].name;
+          const button=element("button",null,modes[leg.kind].single+" · "+name);
+          button.type="button";button.onclick=()=>{playing=false;go(frames.indexOf(f),0,true);syncPlayer();};row.append(button);
         }
         details.append(row);
       }
@@ -125,13 +137,16 @@ async function start() {
   }
   function go(index,fraction=0,focus=true) {
     card.close();if (!playing || index<0) globe.markers.clearLabel();
+    const previous=frames[frameIndex],continuing=playing && frameIndex>=0 && index===frameIndex+1;
+    globe.tracking=continuing;
     if (focus || index>=0) byId("region").value="";
     frameIndex=Math.min(frames.length-1,Math.max(-1,index)); progress=fraction;
     const frame=frames[frameIndex];
+    globe.quiet=!!frame?.quiet;globe.brief=!!frame?.brief;globe.group=frame?.group;
     const seen=frame ? frames.slice(0,frameIndex+1).map(f=>f.entry).filter(Boolean) : filtered;
     priorEntries=frame?.entry?seen.slice(0,-1):seen;
     const known=new Set(priorEntries.flatMap(e=>e.visits));
-    const entry=frame?.entry;
+    const entry=frame?.entry || frame?.transfer;
     const arrivals=(entry?.visits || []).map(id=>{
       if (!entry.route || id===entry.from) return {id,at:0};
       if (id===entry.to) return {id,at:.94};
@@ -140,20 +155,30 @@ async function start() {
     }).sort((a,b)=>a.at-b.at);
     unlocks=arrivals.filter(a=>!known.has(a.id));
     announcements=arrivals.filter(a=>!entry.route || a.at>0);
-    if (entry?.route && !announcements.some(a=>a.id===entry.to)) {
+    if (entry?.route && !entry.playbackOnly && !announcements.some(a=>a.id===entry.to)) {
       announcements.push({id:entry.to,at:entry.to===entry.from ? .99 : .94});
       announcements.sort((a,b)=>a.at-b.at);
+    }
+    const next=frames[slides.starts[slides.byFrame[frameIndex]+1]];
+    if (entry?.route && next?.brief && next.entry.place===entry.to) {
+      announcements=announcements.filter(a=>a.id!==entry.to);
     }
     announced=0;
     appliedUnlocks=-1;
     globe.recentUnlock=null;
-    drawCaption();
+    if (!frame?.quiet || !continuing) drawCaption();
     updateStamps(entry,fraction);
-    if (focus && (!frame || frame.entry)) globe.focus(frame?.entry || null);
+    if (focus) {
+      if (!frame) globe.focus(null);
+      else if (frame.group) {
+        if (!continuing || previous?.group!==frame.group) globe.focusGroup(frame.group,continuing);
+      } else if (!frame.quiet && entry) globe.focus(entry,true,continuing,frame.brief);
+      else if (frame.quiet && !previous) globe.focusPlace(frame.start,false);
+    }
     globe.drawTraffic(fraction,ambientTime);
     const list=byId("journal-list");
     for (const btn of list.querySelectorAll("[data-entry]")) {
-      const chosen=btn.dataset.entry===frame?.entry?.id;
+      const chosen=btn.dataset.entry===displayedFrame()?.entry?.id;
       btn.setAttribute("aria-pressed",String(chosen));
       if (chosen) {
         const row=btn.getBoundingClientRect(),box=list.getBoundingClientRect();
@@ -161,9 +186,10 @@ async function start() {
       }
     }
     if (!frame) list.scrollTop=0;
-    byId("timeline").value=String(Math.max(0,frameIndex));
-    byId("timeline").setAttribute("aria-valuetext", entry ? entryDate(entry)+", "+entry.title : frame?showDate(frame.date):"Overview");
-    if (entry) byId("status").textContent=entryDate(entry)+". "+entry.title+". "+(entry.basis || "");
+    const shown=displayedFrame(),item=shown?.entry || shown?.transfer;
+    byId("timeline").value=String(slides.byFrame[frameIndex] || 0);
+    byId("timeline").setAttribute("aria-valuetext", item ? entryDate(item)+", "+item.title : frame?showDate(frame.date):"Overview");
+    if (item && !frame.quiet) byId("status").textContent=entryDate(item)+". "+item.title+". "+(item.basis || "");
   }
   function updateStamps(entry,fraction) {
     while (announced<announcements.length && announcements[announced].at<=fraction) {
@@ -175,9 +201,9 @@ async function start() {
     const advancing=appliedUnlocks>=0;
     appliedUnlocks=available.length;
     const later=new Set(unlocks.slice(available.length).map(u=>u.id));
-    const seen=entry ? [...priorEntries,{...entry,visits:entry.visits.filter(id=>!later.has(id))}] : priorEntries;
+    const seen=entry && !entry.playbackOnly ? [...priorEntries,{...entry,visits:entry.visits.filter(id=>!later.has(id))}] : priorEntries;
     globe.recentUnlock=available.at(-1);
-    globe.setView(seen,entry || null,frameIndex<0); drawPassport(seen);
+    globe.setView(seen,entry || null,frameIndex<0,fraction,frames[frameIndex]?.hold); drawPassport(seen);
     if (advancing && globe.recentUnlock) {
       const caption=byId("map-caption");
       caption.querySelector(".new-stamp")?.remove();
@@ -199,17 +225,19 @@ async function start() {
     const delta=lastFrameTime?Math.min(160,now-lastFrameTime):0;
     lastFrameTime=now;
     if (playing) {
-      const frame=frames[frameIndex];
-      const duration=frame?.entry ? (frame.entry.route?3850:2750) : 325;
-      progress=Math.min(1,progress+delta*speed/duration);
-      updateStamps(frame?.entry,progress);
-      const day=replayDay(frame?.entry,progress);
-      if (day) byId("map-date").textContent=showDate(day);
       if (progress>=1) {
         if (frameIndex<frames.length-1) go(frameIndex+1,0);
-        else { globe.drawTraffic(1,ambientTime); playing=false; syncPlayer(); }
-      } else if (!globe.reduced.matches || now-lastAmbientDraw>420) {
-        globe.drawTraffic(globe.reduced.matches ? (progress>.83?1:.52) : progress,ambientTime); lastAmbientDraw=now;
+        else { playing=false; syncPlayer(); }
+      } else {
+        const frame=frames[frameIndex],entry=frame.entry || frame.transfer;
+        const duration=frame.quiet?Math.min(420,110+entry.route.length*43000):
+          frame.brief?850:frame.group?1400:frame.transfer?Math.min(3000,950+entry.route.length*48000):
+          entry?(entry.route?3850:entry.kind==="visit"?1650:2500):325;
+        progress=Math.min(1,progress+delta*speed/duration);
+        updateStamps(entry,progress);
+        const day=replayDay(entry,progress);
+        if (day) byId("map-date").textContent=showDate(day);
+        globe.drawTraffic(progress,ambientTime);
       }
     } else if (frameIndex<0) {
       ambientTime+=delta;
@@ -334,10 +362,14 @@ async function start() {
   byId("play").onclick=()=>{
     if (!frames.length) return;
     if (!playing && (frameIndex<0 || (frameIndex===frames.length-1 && progress>=1))) go(0);
-    playing=!playing; lastFrameTime=0;syncPlayer();schedule();
+    playing=!playing;globe.tracking=playing && globe.autoFocus;lastFrameTime=0;syncPlayer();schedule();
   };
-  byId("timeline").oninput=e=>{playing=false;go(Number(e.target.value),.55,false);syncPlayer();};
-  byId("timeline").onchange=()=>{const frame=frames[frameIndex];if (!frame || frame.entry) globe.focus(frame?.entry);};
+  byId("timeline").oninput=e=>{playing=false;go(slides.starts[Number(e.target.value)],0,false);syncPlayer();};
+  byId("timeline").onchange=()=>{
+    const frame=frames[frameIndex];
+    if (frame?.group) globe.focusGroup(frame.group,false);
+    else if (!frame?.hold) globe.focus(frame?.entry || frame?.transfer);
+  };
   byId("speed").onclick=e=>{
     speed=speed===4?1:speed*2; const button=e.currentTarget;
     button.textContent=speed+"×";button.setAttribute("aria-label","Playback speed "+speed+" times");
@@ -381,6 +413,7 @@ async function start() {
         }
         e.atPlaces=valid;
       }
+      journey=buildJourney(entries,places,access);
       byId("private-status").textContent=updates.length+" private dates loaded for this tab.";showFilters();
     } catch {
       byId("private-status").textContent="This file doesn’t match the journal. Choose an Away Days dates file.";

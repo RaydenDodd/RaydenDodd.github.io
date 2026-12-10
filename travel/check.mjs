@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
+import {prepare,sortedEntries,totals} from "./journal.js";
+import {buildJourney,replayFrames,slideIndex} from "./replay.js";
 
 const {entries, places, routes} = JSON.parse(await readFile(new URL("./data/journal.json", import.meta.url), "utf8"));
 const sprite=await readFile(new URL("./landmarks.svg",import.meta.url),"utf8");
@@ -63,4 +65,74 @@ for (const [id,p] of Object.entries(places)) {
   }).sort();
   assert.deepEqual(grouped,stamped,"Each entry that stamps "+id+" belongs to exactly one visit");
 }
-console.log("Checked "+entries.length+" public entries, "+Object.keys(routes).length+" routes, and "+Object.keys(places).length+" places.");
+const links=JSON.parse(await readFile(new URL("./data/replay-links.json",import.meta.url),"utf8"));
+assert.deepEqual(Object.keys(links).sort(),["access","briefStops","links","localGroups"]);
+for (const id of [...links.briefStops,...links.localGroups.flat()]) assert.ok(ids.has(id),"Unknown stop "+id);
+const segments=[...Object.values(links.links)];
+for (const [id,sides] of Object.entries(links.access)) {
+  assert.ok(ids.has(id));
+  for (const [side,parts] of Object.entries(sides)) {
+    assert.ok(["in","out"].includes(side));segments.push(...parts);
+  }
+}
+for (const key of Object.keys(links.links)) assert.ok(key.split(">").every(id=>ids.has(id)));
+for (const leg of segments) {
+  assert.deepEqual(Object.keys(leg).sort(),["basis","from","mode","path","to"]);
+  assert.ok(transport.has(leg.mode) || leg.mode==="connection");
+  assert.ok(leg.path.length>=2 && !/\b\d{4}-\d{2}-\d{2}\b/.test(JSON.stringify(leg)));
+  leg.path.forEach(coordinate);
+}
+const journal=prepare({entries,places,routes}),journey=buildJourney(journal.entries,places,links);
+function checkReplay(selection) {
+  const frames=replayFrames(journey,selection);
+  for (const [i,frame] of frames.entries()) {
+    const item=frame.entry || frame.transfer;
+    if (i) assert.deepEqual(frame.start,frames[i-1].end,"Discontinuous arrival at "+(item?.id || frame.date));
+    if (item?.route) {
+      assert.deepEqual(item.at(0),frame.start);assert.deepEqual(item.at(1),frame.end);
+      for (const f of [.01,.5,.99]) coordinate(item.at(f));
+    } else assert.deepEqual(frame.start,frame.end);
+    if (frame.transfer) assert.ok(frame.transfer.playbackOnly && !frame.transfer.visits.length);
+  }
+  return frames;
+}
+const all=checkReplay(journal.entries),logged=all.flatMap(f=>f.entry?[f.entry]:[]);
+assert.deepEqual(logged,sortedEntries(journal.entries));
+assert.deepEqual(totals(logged),totals(journal.entries));
+assert.deepEqual(totals(all.map(f=>f.entry || f.transfer).filter(Boolean)),totals(logged));
+for (const year of new Set(logged.map(e=>e.month.slice(0,4)))) checkReplay(logged.filter(e=>e.month.startsWith(year)));
+for (const kind of new Set(logged.map(e=>e.kind))) checkReplay(logged.filter(e=>e.kind===kind));
+for (const entry of logged) checkReplay([entry]);
+const outing=id=>checkReplay(logged.filter(e=>e.id===id));
+const bowl=outing("event-03"),bowlIDs=bowl.flatMap(f=>f.entry?[f.entry.id]:[]);
+assert.deepEqual(bowlIDs,["road-07","road-08","sneads-new-year","road-09","event-03","road-10"]);
+const afterArrival=bowl.slice(bowl.findIndex(f=>f.entry?.id==="road-09")+1,-1);
+assert.ok(afterArrival.every(f=>!f.transfer || f.transfer.route.length*3959<10),"Bowl replay left Charlotte before the game");
+const mall=outing("mall-bloomington").flatMap(f=>f.entry?[f.entry.id]:[]);
+assert.ok(mall.indexOf("air-01")<mall.indexOf("mall-bloomington") && mall.at(-1)==="air-02");
+const regional=outing("baltimore-feb").flatMap(f=>f.transfer?[f.transfer.kind]:[]);
+assert.deepEqual(regional,["connection","rail","connection","connection","rail","connection"]);
+const slides=slideIndex(all),visible=slides.starts.map(i=>all[i]);
+assert.equal(places.eudora.stays.length,1);
+assert.deepEqual(places.eudora.stays[0].entries,["spring-eudora"]);
+assert.ok(visible.find(f=>f.entry?.id==="spring-eudora").brief);
+assert.ok(!visible.some(f=>f.transfer?.id.includes("spring-eudora")));
+const tampa=visible.filter(f=>f.group?.places.has("tampa"));
+assert.deepEqual(tampa.map(f=>f.entry?.id),["stop-tampa","clearwater-spring","treasure-island-spring"]);
+assert.ok(tampa.every(f=>f.group===tampa[0].group));
+for (const id of ["pembroke-may","floyd-june","floyd-weekend","galax-summer","cville-may-24"]) {
+  const trip=outing(id),drives=trip.filter(f=>!f.quiet && (f.entry || f.transfer)?.kind==="road");
+  assert.equal(drives.length,2,id+" has an approach and return by road");
+  assert.deepEqual(drives[0].start,drives[1].end);
+  assert.ok(drives[0].end[0]!==drives[0].start[0]);
+}
+// An empty month holds the traveler's last location. A new unmodeled gap
+// still gets exact endpoints, including when the second route is reversed.
+const sample=prepare({places,routes,entries:[{...entries.find(e=>e.id==="road-09"),month:"2025-01"},
+  {...entries.find(e=>e.id==="air-02"),month:"2025-03"}]});
+const sparse=replayFrames(buildJourney(sample.entries,places,{access:{},links:{}}),sample.entries);
+assert.equal(sparse.find(f=>f.hold).date,"2025-02");
+assert.deepEqual(sparse[1].hold,sparse[0].end);
+assert.equal(sparse[2].transfer.basis,"Route unrecorded");
+assert.deepEqual(sparse[2].end,sparse[3].start);
+console.log("Checked "+entries.length+" public entries, "+Object.keys(routes).length+" routes, "+Object.keys(places).length+" places, and "+all.length+" connected replay frames.");

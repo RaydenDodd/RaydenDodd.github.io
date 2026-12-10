@@ -6,6 +6,7 @@ export const modes = {
   road: {name: "Driving", single: "Drive", color: "#f6ce74"},
   sea: {name: "Cruising", single: "Cruise", color: "#bdb5ff"},
   coach: {name: "Coach", single: "Coach", color: "#93c4e4"},
+  connection: {name: "Connections", single: "Connection", color: "#e2cfac"},
   football: {name: "Football", single: "Football", color: "#bfd799"},
   baseball: {name: "Baseball", single: "Baseball", color: "#f6c799"},
   rugby: {name: "Rugby", single: "Rugby", color: "#bfd799"},
@@ -44,17 +45,15 @@ export function replayDay(entry,progress) {
   const start=Date.parse(a.day+"T12:00:00Z"),end=Date.parse(b.day+"T12:00:00Z");
   return new Date(start+Math.round((end-start)*local/86400000)*86400000).toISOString().slice(0,10);
 }
-export function prepare(data) {
-  const routes = {};
-  for (const [id, route] of Object.entries(data.routes)) {
-    const points = route.path || [data.places[route.from].point, data.places[route.to].point];
-    const spans = [], cumulative = [0];
-    for (let i = 1; i < points.length; i++) {
-      spans.push(geoInterpolate(points[i - 1], points[i]));
-      cumulative.push(cumulative[i - 1] + geoDistance(points[i - 1], points[i]));
-    }
-    const total = cumulative.at(-1);
-    routes[id] = {...route, id, points, line:{type:"LineString", coordinates:points}, fractionNear(point) {
+export function makeTrack(path) {
+  const points=path.filter((p,i)=>!i || p[0]!==path[i-1][0] || p[1]!==path[i-1][1]);
+  const spans=[],cumulative=[0];
+  for (let i=1;i<points.length;i++) {
+    spans.push(geoInterpolate(points[i-1],points[i]));
+    cumulative.push(cumulative[i-1]+geoDistance(points[i-1],points[i]));
+  }
+  const total=cumulative.at(-1);
+  return {points,length:total,line:{type:"LineString",coordinates:points},fractionNear(point) {
       let closest=Infinity, index=0;
       for (let i=0; i<points.length; i++) {
         const distance=geoDistance(point,points[i]);
@@ -62,11 +61,19 @@ export function prepare(data) {
       }
       return cumulative[index]/(total || 1);
     }, at(fraction) {
-      const distance = Math.max(0, Math.min(1, fraction)) * total;
+      if (fraction<=0 || !total) return points[0];
+      if (fraction>=1) return points.at(-1);
+      const distance=fraction*total;
       let i = 1;
       while (i < cumulative.length - 1 && cumulative[i] < distance) i++;
       return spans[i - 1]((distance - cumulative[i - 1]) / (cumulative[i] - cumulative[i - 1] || 1));
     }};
+}
+export function prepare(data) {
+  const routes = {};
+  for (const [id, route] of Object.entries(data.routes)) {
+    const points=route.path || [data.places[route.from].point,data.places[route.to].point];
+    routes[id]={...route,id,...makeTrack(points)};
   }
   const entries = data.entries.map((item, order) => {
     const route = routes[item.route];
@@ -93,31 +100,10 @@ export function sortedEntries(entries) {
     return group.map(e=>e.when.length===10 ? dated[i++] : e);
   });
 }
-export function makeFrames(entries) {
-  if (!entries.length) return [];
-  const sorted = sortedEntries(entries);
-  const byMonth = new Map();
-  for (const entry of sorted) {
-    if (!byMonth.has(entry.month)) byMonth.set(entry.month, []);
-    byMonth.get(entry.month).push(entry);
-  }
-  const frames = [];
-  let [year, month] = sorted[0].month.split("-").map(Number);
-  const last = sorted.at(-1).month;
-  while (true) {
-    const key = year + "-" + String(month).padStart(2, "0");
-    const items = byMonth.get(key);
-    if (items) items.forEach(entry => frames.push({date:entry.when, entry}));
-    else frames.push({date:key, entry:null});
-    if (key === last) break;
-    if (++month === 13) { year++; month = 1; }
-  }
-  return frames;
-}
 export function routeGroups(entries) {
   const groups = new Map();
   for (const entry of entries) {
-    if (!entry.route) continue;
+    if (!entry.route || entry.playbackOnly) continue;
     const key = [entry.kind, ...[entry.route.from, entry.route.to].sort()].join("/");
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(entry);
@@ -127,7 +113,7 @@ export function routeGroups(entries) {
 export function totals(entries) {
   const result = {count:0, miles:0, minutes:0, distanceCount:0, timeCount:0};
   for (const entry of entries) {
-    if (!entry.route && entry.kind!=="air") continue;
+    if (entry.playbackOnly || (!entry.route && entry.kind!=="air")) continue;
     result.count++;
     if (Number.isFinite(entry.miles)) { result.miles += entry.miles; result.distanceCount++; }
     if (Number.isFinite(entry.minutes)) { result.minutes += entry.minutes; result.timeCount++; }

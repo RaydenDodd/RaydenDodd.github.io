@@ -10,6 +10,10 @@ Add or reuse a route with a mode (`road`, `rail`, `air`, `sea`, or `coach`), `fr
 
 Each journey needs a stable entry ID, a public `month` in `YYYY-MM` form, its route key, a short evidence label in `basis`, and the IDs of places actually visited in `visits`. Use `back: true` to reverse a route. Entry-specific miles and minutes override the route defaults. Add a separate entry for each supported traversal. The journal groups repeated routes by transport mode and endpoint pair. Keep entries chronological within a month.
 
+The replay follows those entries in order. Each local connection gives two public endpoint names, a mode, a basis, and an ordered path. A dotted line joins known endpoints where the route is unrecorded. Journey totals and stamps come from the journal. An event’s optional `connections.in` and `connections.out` arrays identify the recorded legs that bracket its outing in a filtered replay.
+
+Use `briefStops` for quick roadside stops and `localGroups` for activities that share a city or regional view. Both refer to journal entry IDs. [Replay links](data/replay-links.json)
+
 Games and concerts use `kind`, `place`, `point` (the public venue), `venue`, `title`, and the public event `date`. Supported game types are football, rugby, baseball, basketball and hockey. Festivals, museums and other stops use `kind: "visit"` and a public month. A confirmed flight with an unknown origin can use `kind: "air"` and the arrival place. It counts as a flight with unknown mileage and time.
 
 Group each place’s stamped entry IDs into distinct outings in its `stays` array. Each stay has a `month`, an optional `throughMonth` and the associated `entries`. A city’s `landmark` is the symbol ID in the local landmark sprite. Hover or tap a drawing, or open the journal’s Places tab, to see visits and events. Airports used only for connections appear as dots.

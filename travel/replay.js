@@ -1,0 +1,149 @@
+import {makeTrack, sortedEntries} from "./journal.js";
+
+const samePoint=(a,b)=>a[0]===b[0] && a[1]===b[1];
+const keyOf=p=>p.join(",");
+
+function transfer(piece, date, id) {
+  const route={...makeTrack(piece.path),mode:piece.mode};
+  return {id,kind:piece.mode,route,at:route.at,title:piece.from+" → "+piece.to,
+    basis:piece.basis,when:date,month:date.slice(0,7),visits:[],playbackOnly:true};
+}
+
+// Work on the complete journal before applying a view. A filtered replay can
+// then follow the original legs between its stops, including reversed routes.
+export function buildJourney(entries, places, links) {
+  const steps=[];
+  const brief=new Set(links.briefStops),byId=new Map(entries.map(e=>[e.id,e]));
+  const groups=new Map(),ordered=sortedEntries(entries),localGroups=[...(links.localGroups || [])];
+  for (let i=0;i<ordered.length;) {
+    const first=ordered[i],ids=[first.id];
+    i++;
+    if (!first.place || links.access[first.id]) continue;
+    while (i<ordered.length && ordered[i].place===first.place && ordered[i].month===first.month && !links.access[ordered[i].id]) {
+      ids.push(ordered[i++].id);
+    }
+    if (ids.length>1) localGroups.push(ids);
+  }
+  for (const ids of localGroups) {
+    const stops=ids.map(id=>byId.get(id)),placesInGroup=new Set(stops.map(e=>e.place));
+    const group={places:placesInGroup,points:stops.map(e=>e.point || places[e.place].point)};
+    for (const id of ids) groups.set(id,group);
+  }
+  let previous=null;
+  for (const entry of ordered) {
+    const access=links.access[entry.id] || {};
+    const stop=entry.place && (entry.point || places[entry.place].point);
+    const name=id=>places[id].name;
+    const add=(item,record=false,from,to)=>{
+      const start=item.route?item.at(0):stop, end=item.route?item.at(1):stop;
+      if (previous && !samePoint(previous.end,start)) {
+        const id=previous.owner+">"+entry.id, model=links.links[id];
+        // Private-date import can change the neighbors. Reuse geometry only
+        // when it actually starts and ends at these two public coordinates.
+        const valid=model && samePoint(previous.end,model.path[0]) && samePoint(start,model.path.at(-1));
+        const piece=valid?model:{from:previous.to,to:from,mode:"connection",
+          basis:"Route unrecorded",path:[previous.end,start]};
+        const bridge=transfer(piece,entry.month,id);
+        const lastMonth=previous.date.slice(0,7);
+        if (lastMonth<entry.month) {bridge.month=lastMonth;bridge.throughMonth=entry.month;}
+        const previousGroup=groups.get(previous.owner),nextGroup=groups.get(entry.id);
+        const localGroup=previousGroup===nextGroup?previousGroup:
+          nextGroup?.places.has(byId.get(previous.owner).to)?nextGroup:
+          previousGroup?.places.has(entry.from)?previousGroup:null;
+        steps.push({transfer:bridge,date:bridge.when,start:previous.end,end:start,group:localGroup});
+      }
+      const step={owner:entry.id,date:item.when,start,end,to,brief:record && brief.has(entry.id),
+        group:groups.get(entry.id),...(record?{entry:item}:{transfer:item})};
+      steps.push(step);previous=step;
+    };
+    const addAccess=side=>(access[side] || []).forEach((piece,i)=>{
+      add(transfer(piece,entry.month,entry.id+"/"+side+"/"+i),false,piece.from,piece.to);
+    });
+    addAccess("in");
+    add(entry,true,entry.route?name(entry.from):entry.venue || name(entry.place),
+      entry.route?name(entry.to):entry.venue || name(entry.place));
+    addAccess("out");
+  }
+  // Nearby activity is one city scene. Keep its continuous geographic path
+  // underneath the stop cards without presenting each gate or turn as a drive.
+  for (const step of steps) {
+    const t=step.transfer;
+    step.quiet=!!t && ["connection","road"].includes(t.kind) &&
+      (!!step.group || t.route.length*3959<6);
+  }
+  return steps;
+}
+
+// Excursions between two filtered records can be omitted if they come back
+// to precisely the same coordinate. Keep all legs that actually get us from
+// the last visible stop to the next, in their original direction and order.
+function connectingSteps(steps, origin) {
+  const path=[], positions=new Map([[keyOf(origin),0]]);
+  for (const step of steps) {
+    if (samePoint(step.start,step.end)) continue;
+    const key=keyOf(step.end), previous=positions.get(key);
+    if (previous!==undefined) {
+      while (path.length>previous) positions.delete(keyOf(path.pop().end));
+      continue;
+    }
+    path.push(step);positions.set(key,path.length);
+  }
+  return path.map(step=>{
+    if (step.transfer) return step;
+    const {entry,...frame}=step;
+    return {...frame,transfer:{...entry,visits:[],playbackOnly:true}};
+  });
+}
+
+export function replayFrames(journey, selected) {
+  const wanted=new Set(selected.map(e=>e.id));
+  const records=journey.filter(s=>s.entry).map(s=>s.entry.id);
+  const indices=new Map(records.map((id,i)=>[id,i]));
+  for (const e of selected) {
+    if (!e.connections) continue;
+    const group=[e.id,...e.connections.in,...e.connections.out].map(id=>indices.get(id));
+    for (let i=Math.min(...group);i<=Math.max(...group);i++) wanted.add(records[i]);
+  }
+  // A standalone venue can be bracketed by modeled local travel even when
+  // neither adjacent record is itself part of the search.
+  const first=journey.findIndex(step=>wanted.has(step.owner));
+  if (first<0) return [];
+  const lastWanted=journey.findLastIndex(step=>wanted.has(step.owner));
+  const edge=(i,direction)=>{
+    const stop=journey[i].entry,neighbor=journey[i+direction];
+    return stop && !stop.route && neighbor?.transfer && !neighbor.owner;
+  };
+  const result=[];
+  let last=-1;
+  for (let i=0;i<journey.length;i++) {
+    const step=journey[i];
+    if (!wanted.has(step.owner) && !(i===first-1 && edge(first,-1)) && !(i===lastWanted+1 && edge(lastWanted,1))) continue;
+    if (last>=0 && i>last+1) result.push(...connectingSteps(journey.slice(last+1,i),journey[last].end));
+    result.push(step);
+    last=i;
+  }
+  const frames=[];
+  let month="";
+  for (const step of result) {
+    const current=step.date.slice(0,7);
+    if (month && current>month) {
+      const cursor=new Date(month+"-01T12:00:00Z");
+      cursor.setUTCMonth(cursor.getUTCMonth()+1);
+      while (cursor.toISOString().slice(0,7)<current) {
+        frames.push({date:cursor.toISOString().slice(0,7),hold:step.start,start:step.start,end:step.start});
+        cursor.setUTCMonth(cursor.getUTCMonth()+1);
+      }
+    }
+    frames.push(step);month=current;
+  }
+  return frames;
+}
+
+export function slideIndex(frames) {
+  const starts=[],byFrame=[];
+  for (const [i,frame] of frames.entries()) {
+    if (!frame.quiet) starts.push(i);
+    byFrame.push(Math.max(0,starts.length-1));
+  }
+  return {starts,byFrame};
+}
