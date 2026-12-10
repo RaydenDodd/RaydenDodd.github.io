@@ -4,215 +4,793 @@
       "name": "Alexandria",
       "country": "United States",
       "point": [-77.05, 38.8],
-      "state": "Virginia"
+      "state": "Virginia",
+      "landmark": "alexandria"
     },
     "fort-lauderdale": {
       "name": "Fort Lauderdale",
       "country": "United States",
       "point": [-80.14, 26.12],
-      "state": "Florida"
+      "state": "Florida",
+      "stays": [
+        {
+          "month": "2026-03",
+          "entries": [
+            "rail-01"
+          ]
+        }
+      ],
+      "landmark": "fort-lauderdale"
     },
     "miami": {
       "name": "Miami",
       "country": "United States",
       "point": [-80.19, 25.77],
       "state": "Florida",
-      "art": "island"
+      "art": "island",
+      "stays": [
+        {
+          "month": "2025-03",
+          "entries": [
+            "road-14",
+            "sea-01",
+            "road-15"
+          ]
+        },
+        {
+          "month": "2026-03",
+          "entries": [
+            "sea-02",
+            "rail-02"
+          ]
+        }
+      ],
+      "landmark": "miami"
     },
     "savannah": {
       "name": "Savannah",
       "country": "United States",
       "point": [-81.1, 32.08],
-      "state": "Georgia"
+      "state": "Georgia",
+      "stays": [
+        {
+          "month": "2024-03",
+          "entries": [
+            "spring-return-georgia"
+          ]
+        },
+        {
+          "month": "2026-03",
+          "entries": [
+            "rail-02",
+            "savannah-museum",
+            "sea-03",
+            "rail-03"
+          ]
+        }
+      ],
+      "landmark": "savannah"
     },
     "washington": {
       "name": "Washington, DC",
       "country": "United States",
       "point": [-77.04, 38.91],
       "art": "capital",
-      "priority": 12
+      "priority": 12,
+      "stays": [
+        {
+          "month": "2024-12",
+          "entries": [
+            "caps-kings"
+          ]
+        },
+        {
+          "month": "2025-01",
+          "entries": [
+            "wizards-suns"
+          ]
+        },
+        {
+          "month": "2025-10",
+          "entries": [
+            "caps-lightning"
+          ]
+        },
+        {
+          "month": "2026-04",
+          "entries": [
+            "nationals-cardinals"
+          ]
+        },
+        {
+          "month": "2026-05",
+          "entries": [
+            "event-17"
+          ]
+        },
+        {
+          "month": "2026-06",
+          "entries": [
+            "dc-bbq"
+          ]
+        },
+        {
+          "month": "2026-07",
+          "entries": [
+            "nationals-pirates",
+            "dc-fourth"
+          ]
+        },
+        {
+          "month": "2026-08",
+          "entries": [
+            "event-18"
+          ]
+        },
+        {
+          "month": "2026-09",
+          "entries": [
+            "dc-natgeo",
+            "dc-smithsonian"
+          ]
+        },
+        {
+          "month": "2026-10",
+          "entries": [
+            "event-20"
+          ]
+        },
+        {
+          "month": "2026-10",
+          "entries": [
+            "event-21"
+          ]
+        },
+        {
+          "month": "2026-10",
+          "entries": [
+            "event-22"
+          ]
+        }
+      ],
+      "landmark": "washington"
     },
     "pittsburgh": {
       "name": "Pittsburgh",
       "country": "United States",
       "point": [-80.0, 40.44],
-      "state": "Pennsylvania"
+      "state": "Pennsylvania",
+      "stays": [
+        {
+          "month": "2026-04",
+          "entries": [
+            "rail-04",
+            "event-08",
+            "pittsburgh-by-road"
+          ]
+        }
+      ],
+      "landmark": "pittsburgh"
     },
     "charlotte": {
       "name": "Charlotte",
       "country": "United States",
       "point": [-80.82, 35.24],
-      "state": "North Carolina"
+      "state": "North Carolina",
+      "stays": [
+        {
+          "month": "2025-01",
+          "entries": [
+            "road-09",
+            "event-03",
+            "road-10"
+          ]
+        },
+        {
+          "month": "2026-04",
+          "entries": [
+            "rail-05",
+            "event-09",
+            "charlotte-via-cville"
+          ]
+        }
+      ],
+      "landmark": "charlotte"
     },
     "philadelphia": {
       "name": "Philadelphia",
       "country": "United States",
       "point": [-75.16, 39.95],
-      "state": "Pennsylvania"
+      "state": "Pennsylvania",
+      "stays": [
+        {
+          "month": "2026-04",
+          "entries": [
+            "rail-06",
+            "rail-07"
+          ]
+        },
+        {
+          "month": "2026-06",
+          "entries": [
+            "rail-08",
+            "rail-09"
+          ]
+        },
+        {
+          "month": "2026-07",
+          "throughMonth": "2026-08",
+          "entries": [
+            "rail-13",
+            "event-10",
+            "rail-14"
+          ]
+        }
+      ],
+      "landmark": "philadelphia"
     },
     "newport-news": {
       "name": "Newport News",
       "country": "United States",
       "point": [-76.52, 37.12],
-      "state": "Virginia"
+      "state": "Virginia",
+      "stays": [
+        {
+          "month": "2025-04",
+          "entries": [
+            "newport-news-out",
+            "newport-news-home"
+          ]
+        },
+        {
+          "month": "2026-07",
+          "entries": [
+            "newport-news-july"
+          ]
+        }
+      ],
+      "landmark": "newport-news"
     },
     "norfolk": {
       "name": "Norfolk",
       "country": "United States",
       "point": [-76.28, 36.84],
-      "state": "Virginia"
+      "state": "Virginia",
+      "stays": [
+        {
+          "month": "2026-06",
+          "entries": [
+            "norfolk-festival",
+            "norfolk-sail250",
+            "rail-11"
+          ]
+        }
+      ],
+      "landmark": "norfolk"
     },
     "new-york": {
       "name": "New York",
       "country": "United States",
       "point": [-73.99, 40.75],
       "state": "New York",
-      "priority": 5
+      "priority": 5,
+      "stays": [
+        {
+          "month": "2025-08",
+          "throughMonth": "2025-09",
+          "entries": [
+            "labor-day-nyc-out",
+            "labor-day-nyc-back"
+          ]
+        },
+        {
+          "month": "2026-07",
+          "entries": [
+            "rail-12"
+          ]
+        },
+        {
+          "month": "2026-09",
+          "entries": [
+            "rail-17",
+            "rail-18"
+          ]
+        }
+      ],
+      "landmark": "new-york"
     },
     "charlottesville": {
       "name": "Charlottesville",
       "country": "United States",
       "point": [-78.49, 38.03],
-      "state": "Virginia"
+      "state": "Virginia",
+      "stays": [
+        {
+          "month": "2024-07",
+          "entries": [
+            "cville-summer-24"
+          ]
+        },
+        {
+          "month": "2025-07",
+          "entries": [
+            "road-23",
+            "cville-july-home"
+          ]
+        },
+        {
+          "month": "2026-04",
+          "entries": [
+            "charlotte-via-cville"
+          ]
+        },
+        {
+          "month": "2026-09",
+          "entries": [
+            "event-11",
+            "rail-15",
+            "rail-16"
+          ]
+        }
+      ],
+      "landmark": "charlottesville"
     },
     "richmond": {
       "name": "Richmond",
       "country": "United States",
       "point": [-77.44, 37.54],
-      "state": "Virginia"
+      "state": "Virginia",
+      "stays": [
+        {
+          "month": "2024-12",
+          "entries": [
+            "road-07",
+            "road-08"
+          ]
+        },
+        {
+          "month": "2025-09",
+          "entries": [
+            "richmond-autumn"
+          ]
+        },
+        {
+          "month": "2026-08",
+          "entries": [
+            "raceway-richmond",
+            "road-45",
+            "raceway-home"
+          ]
+        },
+        {
+          "month": "2026-10",
+          "entries": [
+            "event-13",
+            "road-48",
+            "rva-oct-home"
+          ]
+        },
+        {
+          "month": "2026-10",
+          "entries": [
+            "rail-19"
+          ]
+        }
+      ],
+      "landmark": "richmond"
     },
     "atlantic-city": {
       "name": "Atlantic City",
       "country": "United States",
       "point": [-74.44, 39.36],
-      "state": "New Jersey"
+      "state": "New Jersey",
+      "stays": [
+        {
+          "month": "2026-06",
+          "entries": [
+            "rail-20",
+            "rail-21"
+          ]
+        }
+      ],
+      "landmark": "atlantic-city"
     },
     "virginia-beach": {
       "name": "Virginia Beach",
       "country": "United States",
       "point": [-75.98, 36.85],
-      "state": "Virginia"
+      "state": "Virginia",
+      "stays": [
+        {
+          "month": "2026-06",
+          "entries": [
+            "coach-01"
+          ]
+        }
+      ],
+      "landmark": "virginia-beach"
     },
     "nassau": {
       "name": "Nassau",
       "country": "The Bahamas",
       "point": [-77.343, 25.081],
       "art": "island",
-      "priority": 8
+      "priority": 8,
+      "stays": [
+        {
+          "month": "2025-03",
+          "entries": [
+            "sea-01"
+          ]
+        },
+        {
+          "month": "2026-03",
+          "entries": [
+            "sea-02"
+          ]
+        }
+      ],
+      "landmark": "nassau"
     },
     "cococay": {
       "name": "CocoCay",
       "country": "The Bahamas",
       "point": [-77.944, 25.825],
       "city": false,
-      "art": "island"
+      "art": "island",
+      "stays": [
+        {
+          "month": "2026-03",
+          "entries": [
+            "sea-02"
+          ]
+        }
+      ],
+      "landmark": "cococay"
     },
     "baltimore": {
       "name": "Baltimore",
       "country": "United States",
       "point": [-76.61, 39.29],
-      "state": "Maryland"
+      "state": "Maryland",
+      "stays": [
+        {
+          "month": "2026-02",
+          "entries": [
+            "baltimore-feb"
+          ]
+        },
+        {
+          "month": "2026-09",
+          "entries": [
+            "marc-was-camden",
+            "baltimore-aquarium",
+            "venue-baltimore"
+          ]
+        },
+        {
+          "month": "2026-09",
+          "entries": [
+            "baltimore-sep"
+          ]
+        }
+      ],
+      "landmark": "baltimore"
     },
     "minneapolis-saint-paul": {
       "name": "Minneapolis–Saint Paul",
       "country": "United States",
       "point": [-93.19, 44.96],
-      "state": "Minnesota"
+      "state": "Minnesota",
+      "stays": [
+        {
+          "month": "2026-09",
+          "entries": [
+            "air-01"
+          ]
+        },
+        {
+          "month": "2026-09",
+          "entries": [
+            "air-02"
+          ]
+        }
+      ],
+      "landmark": "minneapolis-saint-paul"
     },
     "washington-dulles": {
       "name": "Washington Dulles",
       "country": "United States",
       "point": [-77.4565, 38.9531],
       "state": "Virginia",
-      "art": "air"
-    },
-    "frankfurt-airport": {
-      "name": "Frankfurt Airport",
-      "country": "Germany",
-      "point": [8.57046, 50.03331],
-      "city": false,
-      "art": "air"
+      "art": "air",
+      "landmark": "washington-dulles"
     },
     "atlanta": {
       "name": "Atlanta",
       "country": "United States",
       "point": [-84.388, 33.749],
       "state": "Georgia",
-      "art": "air"
-    },
-    "south-africa": {
-      "name": "South Africa",
-      "country": "South Africa",
-      "point": [25.1, -29.0],
-      "city": false,
-      "art": "country",
-      "area": "710",
-      "priority": 28
-    },
-    "lesotho": {
-      "name": "Lesotho",
-      "country": "Lesotho",
-      "point": [28.2, -29.6],
-      "city": false,
-      "art": "country",
-      "area": "426",
-      "priority": 9
+      "art": "air",
+      "landmark": "atlanta"
     },
     "tampa": {
       "name": "Tampa",
       "country": "United States",
       "point": [-82.46, 27.95],
-      "state": "Florida"
+      "state": "Florida",
+      "stays": [
+        {
+          "month": "2024-03",
+          "entries": [
+            "stop-tampa"
+          ]
+        }
+      ],
+      "landmark": "tampa"
     },
     "blacksburg": {
       "name": "Blacksburg",
       "country": "United States",
       "point": [-80.414, 37.23],
       "state": "Virginia",
-      "art": "football"
+      "art": "football",
+      "stays": [
+        {
+          "month": "2024-09",
+          "entries": [
+            "vt-marshall"
+          ]
+        },
+        {
+          "month": "2024-09",
+          "entries": [
+            "vt-rutgers"
+          ]
+        },
+        {
+          "month": "2024-10",
+          "entries": [
+            "bb-oct-24"
+          ]
+        },
+        {
+          "month": "2024-11",
+          "entries": [
+            "road-01",
+            "event-01",
+            "road-02"
+          ]
+        },
+        {
+          "month": "2024-11",
+          "entries": [
+            "road-03"
+          ]
+        },
+        {
+          "month": "2024-11",
+          "throughMonth": "2024-12",
+          "entries": [
+            "road-04",
+            "event-02",
+            "bburg-dec-home"
+          ]
+        },
+        {
+          "month": "2024-12",
+          "entries": [
+            "road-05",
+            "road-06"
+          ]
+        },
+        {
+          "month": "2025-02",
+          "entries": [
+            "road-11",
+            "road-12"
+          ]
+        },
+        {
+          "month": "2025-03",
+          "entries": [
+            "road-13"
+          ]
+        },
+        {
+          "month": "2025-03",
+          "entries": [
+            "bb-march-25"
+          ]
+        },
+        {
+          "month": "2025-03",
+          "entries": [
+            "road-16",
+            "road-17"
+          ]
+        },
+        {
+          "month": "2025-04",
+          "entries": [
+            "road-18",
+            "road-19"
+          ]
+        },
+        {
+          "month": "2025-04",
+          "entries": [
+            "road-20",
+            "road-21"
+          ]
+        },
+        {
+          "month": "2025-05",
+          "entries": [
+            "road-22",
+            "event-04",
+            "bburg-may-home"
+          ]
+        },
+        {
+          "month": "2025-06",
+          "entries": [
+            "bb-june-25"
+          ]
+        },
+        {
+          "month": "2025-06",
+          "entries": [
+            "bb-rail-weekend"
+          ]
+        },
+        {
+          "month": "2025-10",
+          "entries": [
+            "road-27",
+            "event-05",
+            "road-28"
+          ]
+        },
+        {
+          "month": "2025-11",
+          "entries": [
+            "event-06",
+            "road-33",
+            "road-34"
+          ]
+        },
+        {
+          "month": "2026-10",
+          "entries": [
+            "road-47",
+            "event-12",
+            "bburg-oct-home"
+          ]
+        },
+        {
+          "month": "2026-11",
+          "throughMonth": "2026-12",
+          "entries": [
+            "road-51",
+            "event-15",
+            "bburg-nov-home"
+          ]
+        }
+      ],
+      "landmark": "blacksburg"
     },
     "salem": {
       "name": "Salem",
       "country": "United States",
       "point": [-80.036, 37.286],
-      "state": "Virginia"
+      "state": "Virginia",
+      "stays": [
+        {
+          "month": "2026-02",
+          "entries": [
+            "event-07",
+            "road-39",
+            "road-40"
+          ]
+        }
+      ],
+      "landmark": "salem"
     },
     "auburn": {
       "name": "Auburn",
       "country": "United States",
       "point": [-85.48, 32.61],
       "state": "Alabama",
-      "art": "football"
+      "art": "football",
+      "stays": [
+        {
+          "month": "2026-11",
+          "entries": [
+            "road-49",
+            "event-14",
+            "road-50"
+          ]
+        }
+      ],
+      "landmark": "auburn"
     },
     "bristow": {
       "name": "Bristow",
       "country": "United States",
       "point": [-77.589, 38.785],
-      "state": "Virginia"
+      "state": "Virginia",
+      "stays": [
+        {
+          "month": "2025-09",
+          "entries": [
+            "event-16"
+          ]
+        }
+      ],
+      "landmark": "bristow"
     },
     "college-park": {
       "name": "College Park",
       "country": "United States",
       "point": [-76.947, 38.99],
-      "state": "Maryland"
+      "state": "Maryland",
+      "stays": [
+        {
+          "month": "2026-09",
+          "entries": [
+            "event-19"
+          ]
+        }
+      ],
+      "landmark": "college-park"
     },
     "falcon-heights": {
       "name": "Falcon Heights",
       "country": "United States",
       "point": [-93.174, 44.983],
-      "state": "Minnesota"
+      "state": "Minnesota",
+      "stays": [
+        {
+          "month": "2026-09",
+          "entries": [
+            "stop-falcon-heights"
+          ]
+        }
+      ],
+      "landmark": "falcon-heights"
     },
     "orlando": {
       "name": "Orlando",
       "country": "United States",
       "point": [-81.38, 28.54],
-      "state": "Florida"
+      "state": "Florida",
+      "stays": [
+        {
+          "month": "2025-03",
+          "entries": [
+            "road-13",
+            "road-14"
+          ]
+        }
+      ],
+      "landmark": "orlando"
     },
     "elizabeth-city": {
       "name": "Elizabeth City",
       "country": "United States",
       "point": [-76.218, 36.3],
-      "state": "North Carolina"
+      "state": "North Carolina",
+      "stays": [
+        {
+          "month": "2026-02",
+          "entries": [
+            "road-41",
+            "elizabeth-city-home"
+          ]
+        }
+      ],
+      "landmark": "elizabeth-city"
     },
     "jacksonville-nc": {
       "name": "Jacksonville, NC",
@@ -222,11 +800,11 @@
       "stays": [
         {
           "month": "2024-12",
+          "throughMonth": "2025-01",
           "entries": [
             "road-08",
             "road-09"
-          ],
-          "throughMonth": "2025-01"
+          ]
         },
         {
           "month": "2025-08",
@@ -252,10 +830,9 @@
         {
           "month": "2025-12",
           "entries": [
-            "road-35",
+            "coach-wilson-jax",
             "road-36",
-            "road-37",
-            "road-38"
+            "road-37"
           ]
         },
         {
@@ -265,49 +842,816 @@
             "road-44"
           ]
         }
-      ]
+      ],
+      "landmark": "jacksonville-nc"
     },
     "massanutten": {
       "name": "Massanutten",
       "country": "United States",
       "point": [-78.74, 38.406],
-      "state": "Virginia"
+      "state": "Virginia",
+      "stays": [
+        {
+          "month": "2026-02",
+          "entries": [
+            "road-42",
+            "massanutten-home"
+          ]
+        }
+      ],
+      "landmark": "massanutten"
     },
     "ocean-city": {
       "name": "Ocean City",
       "country": "United States",
       "point": [-75.084, 38.337],
-      "state": "Maryland"
+      "state": "Maryland",
+      "stays": [
+        {
+          "month": "2025-08",
+          "entries": [
+            "road-24",
+            "shore-2025-home"
+          ]
+        },
+        {
+          "month": "2026-08",
+          "entries": [
+            "road-46",
+            "shore-2026-home"
+          ]
+        }
+      ],
+      "landmark": "ocean-city"
     },
     "fredericksburg": {
       "name": "Fredericksburg",
       "country": "United States",
       "point": [-77.461, 38.303],
-      "state": "Virginia"
+      "state": "Virginia",
+      "landmark": "fredericksburg"
     },
     "wilmington-nc": {
       "name": "Wilmington, NC",
       "country": "United States",
       "point": [-77.945, 34.226],
-      "state": "North Carolina"
+      "state": "North Carolina",
+      "stays": [
+        {
+          "month": "2025-06",
+          "entries": [
+            "wilmington-june"
+          ]
+        },
+        {
+          "month": "2025-12",
+          "entries": [
+            "road-36"
+          ]
+        },
+        {
+          "month": "2025-12",
+          "entries": [
+            "road-37"
+          ]
+        }
+      ],
+      "landmark": "wilmington-nc"
     },
     "natural-bridge": {
       "name": "Natural Bridge",
       "country": "United States",
       "point": [-79.54, 37.63],
-      "state": "Virginia"
+      "state": "Virginia",
+      "stays": [
+        {
+          "month": "2025-04",
+          "entries": [
+            "road-18"
+          ]
+        }
+      ],
+      "landmark": "natural-bridge"
     },
     "luray": {
       "name": "Luray",
       "country": "United States",
       "point": [-78.46, 38.665],
-      "state": "Virginia"
+      "state": "Virginia",
+      "stays": [
+        {
+          "month": "2026-10",
+          "entries": [
+            "road-47"
+          ]
+        }
+      ],
+      "landmark": "luray"
     },
     "new-bern": {
       "name": "New Bern",
       "country": "United States",
       "point": [-77.045, 35.109],
-      "state": "North Carolina"
+      "state": "North Carolina",
+      "stays": [
+        {
+          "month": "2025-08",
+          "entries": [
+            "stop-new-bern"
+          ]
+        }
+      ],
+      "landmark": "new-bern"
+    },
+    "zurich": {
+      "name": "Zürich",
+      "country": "Switzerland",
+      "point": [8.542, 47.376],
+      "area": "756",
+      "stays": [
+        {
+          "month": "2025-11",
+          "entries": [
+            "africa-out"
+          ]
+        }
+      ],
+      "landmark": "zurich"
+    },
+    "johannesburg": {
+      "name": "Johannesburg · O.R. Tambo",
+      "country": "South Africa",
+      "point": [28.246, -26.139],
+      "area": "710",
+      "city": false,
+      "landmark": "johannesburg"
+    },
+    "durban": {
+      "name": "Durban",
+      "country": "South Africa",
+      "point": [31.025, -29.858],
+      "area": "710",
+      "stays": [
+        {
+          "month": "2025-11",
+          "entries": [
+            "africa-coast"
+          ]
+        }
+      ],
+      "landmark": "durban"
+    },
+    "krantzkloof": {
+      "name": "Krantzkloof Nature Reserve",
+      "country": "South Africa",
+      "point": [30.832, -29.775],
+      "area": "710",
+      "city": false,
+      "stays": [
+        {
+          "month": "2025-12",
+          "entries": [
+            "africa-road-1"
+          ]
+        }
+      ],
+      "landmark": "krantzkloof"
+    },
+    "tala": {
+      "name": "Tala Game Reserve",
+      "country": "South Africa",
+      "point": [30.547, -29.827],
+      "area": "710",
+      "city": false,
+      "stays": [
+        {
+          "month": "2025-12",
+          "entries": [
+            "africa-road-1"
+          ]
+        }
+      ],
+      "landmark": "tala"
+    },
+    "kokstad": {
+      "name": "Kokstad",
+      "country": "South Africa",
+      "point": [29.424, -30.548],
+      "area": "710",
+      "stays": [
+        {
+          "month": "2025-12",
+          "entries": [
+            "africa-road-3"
+          ]
+        }
+      ],
+      "landmark": "kokstad"
+    },
+    "mphaki": {
+      "name": "Mphaki",
+      "country": "Lesotho",
+      "point": [28.143, -30.195],
+      "area": "426",
+      "stays": [
+        {
+          "month": "2025-12",
+          "entries": [
+            "africa-road-3"
+          ]
+        }
+      ],
+      "landmark": "mphaki"
+    },
+    "semonkong": {
+      "name": "Semonkong",
+      "country": "Lesotho",
+      "point": [28.058, -29.842],
+      "area": "426",
+      "stays": [
+        {
+          "month": "2025-12",
+          "entries": [
+            "africa-road-4"
+          ]
+        }
+      ],
+      "landmark": "semonkong"
+    },
+    "maseru": {
+      "name": "Maseru",
+      "country": "Lesotho",
+      "point": [27.484, -29.316],
+      "area": "426",
+      "stays": [
+        {
+          "month": "2025-12",
+          "entries": [
+            "africa-road-5"
+          ]
+        }
+      ],
+      "landmark": "maseru"
+    },
+    "clarens": {
+      "name": "Clarens",
+      "country": "South Africa",
+      "point": [28.42, -28.515],
+      "area": "710",
+      "stays": [
+        {
+          "month": "2025-12",
+          "entries": [
+            "africa-road-6"
+          ]
+        }
+      ],
+      "landmark": "clarens"
+    },
+    "frankfurt": {
+      "name": "Frankfurt",
+      "country": "Germany",
+      "point": [8.682, 50.11],
+      "area": "276",
+      "stays": [
+        {
+          "month": "2025-12",
+          "entries": [
+            "africa-return-europe"
+          ]
+        }
+      ],
+      "landmark": "frankfurt"
+    },
+    "seattle": {
+      "name": "Seattle",
+      "country": "United States",
+      "point": [-122.332, 47.607],
+      "state": "Washington",
+      "stays": [
+        {
+          "month": "2024-06",
+          "throughMonth": "2024-07",
+          "entries": [
+            "alaska-flight-west",
+            "rainier-return",
+            "alaska-sailing"
+          ]
+        }
+      ],
+      "landmark": "seattle"
+    },
+    "tracy-arm": {
+      "name": "Tracy Arm",
+      "country": "United States",
+      "point": [-133.49, 57.86],
+      "state": "Alaska",
+      "city": false,
+      "stays": [
+        {
+          "month": "2024-06",
+          "entries": [
+            "alaska-sailing"
+          ]
+        }
+      ],
+      "landmark": "tracy-arm"
+    },
+    "skagway": {
+      "name": "Skagway",
+      "country": "United States",
+      "point": [-135.329, 59.458],
+      "state": "Alaska",
+      "stays": [
+        {
+          "month": "2024-06",
+          "entries": [
+            "alaska-sailing"
+          ]
+        }
+      ],
+      "landmark": "skagway"
+    },
+    "juneau": {
+      "name": "Juneau",
+      "country": "United States",
+      "point": [-134.407, 58.3],
+      "state": "Alaska",
+      "stays": [
+        {
+          "month": "2024-06",
+          "entries": [
+            "alaska-sailing"
+          ]
+        }
+      ],
+      "landmark": "juneau"
+    },
+    "ketchikan": {
+      "name": "Ketchikan",
+      "country": "United States",
+      "point": [-131.647, 55.342],
+      "state": "Alaska",
+      "stays": [
+        {
+          "month": "2024-06",
+          "entries": [
+            "alaska-sailing"
+          ]
+        }
+      ],
+      "landmark": "ketchikan"
+    },
+    "victoria": {
+      "name": "Victoria",
+      "country": "Canada",
+      "point": [-123.366, 48.428],
+      "area": "124",
+      "stays": [
+        {
+          "month": "2024-07",
+          "entries": [
+            "alaska-sailing"
+          ]
+        }
+      ],
+      "landmark": "victoria"
+    },
+    "columbia-sc": {
+      "name": "Columbia, SC",
+      "country": "United States",
+      "point": [-81.034, 34.001],
+      "state": "South Carolina",
+      "stays": [
+        {
+          "month": "2024-03",
+          "entries": [
+            "sc-state-museum",
+            "spring-return-columbia"
+          ]
+        }
+      ],
+      "landmark": "columbia-sc"
+    },
+    "clearwater": {
+      "name": "Clearwater Beach",
+      "country": "United States",
+      "point": [-82.828, 27.978],
+      "state": "Florida",
+      "stays": [
+        {
+          "month": "2024-03",
+          "entries": [
+            "clearwater-spring"
+          ]
+        }
+      ],
+      "landmark": "clearwater"
+    },
+    "treasure-island": {
+      "name": "Treasure Island",
+      "country": "United States",
+      "point": [-82.769, 27.771],
+      "state": "Florida",
+      "stays": [
+        {
+          "month": "2024-03",
+          "entries": [
+            "treasure-island-spring"
+          ]
+        }
+      ],
+      "landmark": "treasure-island"
+    },
+    "oxford-oh": {
+      "name": "Oxford, OH",
+      "country": "United States",
+      "point": [-84.746, 39.507],
+      "state": "Ohio",
+      "stays": [
+        {
+          "month": "2024-04",
+          "entries": [
+            "oxford-spring",
+            "oxford-return"
+          ]
+        }
+      ],
+      "landmark": "oxford-oh"
+    },
+    "floyd": {
+      "name": "Floyd",
+      "country": "United States",
+      "point": [-80.32, 36.911],
+      "state": "Virginia",
+      "stays": [
+        {
+          "month": "2025-02",
+          "entries": [
+            "floyd-weekend"
+          ]
+        }
+      ],
+      "landmark": "floyd"
+    },
+    "corolla": {
+      "name": "Corolla",
+      "country": "United States",
+      "point": [-75.828, 36.38],
+      "state": "North Carolina",
+      "stays": [
+        {
+          "month": "2025-05",
+          "entries": [
+            "corolla-spring"
+          ]
+        }
+      ],
+      "landmark": "corolla"
+    },
+    "york": {
+      "name": "York",
+      "country": "United States",
+      "point": [-76.728, 39.963],
+      "state": "Pennsylvania",
+      "stays": [
+        {
+          "month": "2026-05",
+          "entries": [
+            "york-spring"
+          ]
+        }
+      ],
+      "landmark": "york"
+    },
+    "jersey-city": {
+      "name": "Jersey City",
+      "country": "United States",
+      "point": [-74.043, 40.718],
+      "state": "New Jersey",
+      "stays": [
+        {
+          "month": "2026-07",
+          "entries": [
+            "jersey-city-july"
+          ]
+        }
+      ],
+      "landmark": "jersey-city"
+    },
+    "crownsville": {
+      "name": "Crownsville",
+      "country": "United States",
+      "point": [-76.603, 39.024],
+      "state": "Maryland",
+      "stays": [
+        {
+          "month": "2026-10",
+          "entries": [
+            "festival-crownsville"
+          ]
+        }
+      ],
+      "landmark": "crownsville"
+    },
+    "state-college": {
+      "name": "State College",
+      "country": "United States",
+      "point": [-77.86, 40.794],
+      "state": "Pennsylvania",
+      "stays": [
+        {
+          "month": "2026-10",
+          "entries": [
+            "psu-road-out",
+            "psu-whiteout",
+            "psu-road-back"
+          ]
+        }
+      ],
+      "landmark": "state-college"
+    },
+    "shakopee": {
+      "name": "Shakopee",
+      "country": "United States",
+      "point": [-93.527, 44.798],
+      "state": "Minnesota",
+      "stays": [
+        {
+          "month": "2026-09",
+          "entries": [
+            "festival-shakopee"
+          ]
+        }
+      ],
+      "landmark": "shakopee"
+    },
+    "bloomington": {
+      "name": "Bloomington",
+      "country": "United States",
+      "point": [-93.298, 44.841],
+      "state": "Minnesota",
+      "stays": [
+        {
+          "month": "2026-09",
+          "entries": [
+            "mall-bloomington"
+          ]
+        }
+      ],
+      "landmark": "bloomington"
+    },
+    "melbourne-fl": {
+      "name": "Melbourne, FL",
+      "country": "United States",
+      "point": [-80.609, 28.083],
+      "state": "Florida",
+      "stays": [
+        {
+          "month": "2026-01",
+          "entries": [
+            "melbourne-winter"
+          ]
+        }
+      ],
+      "landmark": "melbourne-fl"
+    },
+    "frederick": {
+      "name": "Frederick",
+      "country": "United States",
+      "point": [-77.411, 39.414],
+      "state": "Maryland",
+      "stays": [
+        {
+          "month": "2024-11",
+          "entries": [
+            "frederick-autumn"
+          ]
+        },
+        {
+          "month": "2025-12",
+          "entries": [
+            "frederick-winter"
+          ]
+        }
+      ],
+      "landmark": "frederick"
+    },
+    "wormleysburg": {
+      "name": "Wormleysburg",
+      "country": "United States",
+      "point": [-76.907, 40.262],
+      "state": "Pennsylvania",
+      "stays": [
+        {
+          "month": "2026-06",
+          "entries": [
+            "wormleysburg-pa"
+          ]
+        }
+      ],
+      "landmark": "wormleysburg"
+    },
+    "camp-hill": {
+      "name": "Camp Hill",
+      "country": "United States",
+      "point": [-76.92, 40.24],
+      "state": "Pennsylvania",
+      "stays": [
+        {
+          "month": "2026-06",
+          "entries": [
+            "camp-hill-pa"
+          ]
+        }
+      ],
+      "landmark": "camp-hill"
+    },
+    "wilson-nc": {
+      "name": "Wilson, NC",
+      "country": "United States",
+      "point": [-77.908, 35.723],
+      "state": "North Carolina",
+      "landmark": "wilson-nc"
+    },
+    "landover": {
+      "name": "Landover",
+      "country": "United States",
+      "point": [-76.889, 38.934],
+      "state": "Maryland",
+      "stays": [
+        {
+          "month": "2024-01",
+          "entries": [
+            "football-cowboys"
+          ]
+        },
+        {
+          "month": "2025-10",
+          "entries": [
+            "football-bears"
+          ]
+        }
+      ],
+      "landmark": "landover"
+    },
+    "arlington": {
+      "name": "Arlington",
+      "country": "United States",
+      "point": [-77.093, 38.88],
+      "state": "Virginia",
+      "stays": [
+        {
+          "month": "2026-05",
+          "entries": [
+            "nav-popup"
+          ]
+        }
+      ],
+      "landmark": "arlington"
+    },
+    "hampton": {
+      "name": "Hampton",
+      "country": "United States",
+      "point": [-76.346, 37.03],
+      "state": "Virginia",
+      "stays": [
+        {
+          "month": "2026-07",
+          "entries": [
+            "hampton-july"
+          ]
+        }
+      ],
+      "landmark": "hampton"
+    },
+    "roanoke": {
+      "name": "Roanoke",
+      "country": "United States",
+      "point": [-79.942, 37.271],
+      "state": "Virginia",
+      "stays": [
+        {
+          "month": "2026-11",
+          "entries": [
+            "roanoke-halloween"
+          ]
+        }
+      ],
+      "landmark": "roanoke"
+    },
+    "glenside": {
+      "name": "Glenside",
+      "country": "United States",
+      "point": [-75.152, 40.102],
+      "state": "Pennsylvania",
+      "stays": [
+        {
+          "month": "2026-04",
+          "entries": [
+            "show-magic"
+          ]
+        }
+      ],
+      "landmark": "glenside"
+    },
+    "rietvlei": {
+      "name": "Rietvlei area",
+      "country": "South Africa",
+      "point": [29.828, -30.489],
+      "area": "710"
+    },
+    "riverside-oh": {
+      "name": "Riverside, OH",
+      "country": "United States",
+      "point": [-84.124, 39.78],
+      "state": "Ohio",
+      "stays": [
+        {
+          "month": "2024-04",
+          "entries": [
+            "oxford-return",
+            "riverside-aviation"
+          ]
+        }
+      ],
+      "landmark": "riverside-oh"
+    },
+    "myrtle-beach": {
+      "name": "Myrtle Beach",
+      "country": "United States",
+      "point": [-78.887, 33.696],
+      "state": "South Carolina",
+      "stays": [
+        {
+          "month": "2024-04",
+          "entries": [
+            "myrtle-aquarium"
+          ]
+        }
+      ],
+      "landmark": "myrtle-beach"
+    },
+    "north-myrtle-beach": {
+      "name": "North Myrtle Beach",
+      "country": "United States",
+      "point": [-78.68, 33.816],
+      "state": "South Carolina",
+      "stays": [
+        {
+          "month": "2024-04",
+          "entries": [
+            "grand-strand-north"
+          ]
+        }
+      ],
+      "landmark": "north-myrtle-beach"
+    },
+    "darien-ga": {
+      "name": "Darien",
+      "country": "United States",
+      "point": [-81.434, 31.371],
+      "state": "Georgia",
+      "stays": [
+        {
+          "month": "2024-03",
+          "entries": [
+            "spring-return-georgia"
+          ]
+        }
+      ],
+      "landmark": "darien-ga"
+    },
+    "rainier": {
+      "name": "Mount Rainier",
+      "country": "United States",
+      "state": "Washington",
+      "point": [-121.735, 46.786],
+      "city": false,
+      "stays": [
+        {
+          "month": "2024-06",
+          "entries": [
+            "rainier-day"
+          ]
+        }
+      ],
+      "landmark": "rainier"
+    },
+    "hoboken": {
+      "name": "Hoboken",
+      "country": "United States",
+      "state": "New Jersey",
+      "point": [-74.031, 40.744],
+      "stays": [
+        {
+          "month": "2026-07",
+          "entries": [
+            "hoboken-july"
+          ]
+        }
+      ],
+      "landmark": "hoboken"
     }
   },
   "routes": {
@@ -1709,9 +3053,759 @@
       ],
       "miles": 57,
       "minutes": 79
+    },
+    "flight-washington-dulles-zurich": {
+      "mode": "air",
+      "from": "washington-dulles",
+      "to": "zurich",
+      "path": [
+        [-77.4565, 38.9531],
+        [8.549, 47.458]
+      ],
+      "miles": 4147.0,
+      "minutes": 428
+    },
+    "flight-zurich-johannesburg": {
+      "mode": "air",
+      "from": "zurich",
+      "to": "johannesburg",
+      "path": [
+        [8.549, 47.458],
+        [28.246, -26.139]
+      ],
+      "miles": 5231.7,
+      "minutes": 629
+    },
+    "flight-johannesburg-durban": {
+      "mode": "air",
+      "from": "johannesburg",
+      "to": "durban",
+      "path": [
+        [28.246, -26.139],
+        [31.12, -29.615]
+      ],
+      "miles": 297.5,
+      "minutes": 70
+    },
+    "road-durban-krantzkloof-tala": {
+      "mode": "road",
+      "from": "durban",
+      "to": "tala",
+      "path": [
+        [31.025, -29.858],
+        [30.884, -29.832],
+        [30.829, -29.774],
+        [30.837, -29.794],
+        [30.769, -29.802],
+        [30.649, -29.737],
+        [30.507, -29.734],
+        [30.524, -29.835],
+        [30.548, -29.827]
+      ],
+      "minutes": 87,
+      "miles": 52.6
+    },
+    "road-tala-rietvlei": {
+      "mode": "road",
+      "from": "tala",
+      "to": "rietvlei",
+      "path": [
+        [30.548, -29.827],
+        [30.524, -29.835],
+        [30.534, -29.868],
+        [30.381, -29.937],
+        [30.325, -29.94],
+        [30.298, -29.912],
+        [30.276, -29.929],
+        [30.22, -30.041],
+        [30.083, -30.119],
+        [30.019, -30.247],
+        [29.94, -30.26],
+        [29.929, -30.374],
+        [29.867, -30.474],
+        [29.828, -30.489]
+      ],
+      "minutes": 139,
+      "miles": 82.1
+    },
+    "road-rietvlei-kokstad-qachas-nek-mphaki": {
+      "mode": "road",
+      "from": "rietvlei",
+      "to": "mphaki",
+      "path": [
+        [29.828, -30.489],
+        [29.689, -30.537],
+        [29.624, -30.502],
+        [29.558, -30.51],
+        [29.447, -30.577],
+        [29.42, -30.543],
+        [29.358, -30.55],
+        [29.238, -30.451],
+        [28.807, -30.343],
+        [28.762, -30.229],
+        [28.67, -30.146],
+        [28.686, -30.116],
+        [28.613, -30.064],
+        [28.58, -30.078],
+        [28.494, -30.051],
+        [28.381, -30.074],
+        [28.307, -30.029],
+        [28.189, -30.194],
+        [28.143, -30.195]
+      ],
+      "minutes": 238,
+      "miles": 152.6
+    },
+    "road-mphaki-semonkong": {
+      "mode": "road",
+      "from": "mphaki",
+      "to": "semonkong",
+      "path": [
+        [28.143, -30.195],
+        [28.189, -30.194],
+        [28.285, -30.051],
+        [28.173, -30.023],
+        [28.144, -29.989],
+        [28.167, -29.968],
+        [28.158, -29.926],
+        [28.058, -29.842]
+      ],
+      "minutes": 78,
+      "miles": 51.8
+    },
+    "road-semonkong-maseru": {
+      "mode": "road",
+      "from": "semonkong",
+      "to": "maseru",
+      "path": [
+        [28.058, -29.842],
+        [28.02, -29.772],
+        [27.946, -29.745],
+        [27.948, -29.683],
+        [27.905, -29.657],
+        [27.766, -29.653],
+        [27.741, -29.575],
+        [27.773, -29.52],
+        [27.722, -29.452],
+        [27.561, -29.404],
+        [27.484, -29.316]
+      ],
+      "minutes": 110,
+      "miles": 70.7
+    },
+    "road-maseru-clarens": {
+      "mode": "road",
+      "from": "maseru",
+      "to": "clarens",
+      "path": [
+        [27.484, -29.316],
+        [27.438, -29.292],
+        [27.433, -29.252],
+        [27.492, -29.163],
+        [27.516, -29.013],
+        [27.61, -28.907],
+        [27.811, -28.907],
+        [27.927, -28.813],
+        [28.0, -28.824],
+        [28.2, -28.628],
+        [28.369, -28.635],
+        [28.403, -28.604],
+        [28.42, -28.515]
+      ],
+      "minutes": 151,
+      "miles": 103.2
+    },
+    "road-clarens-johannesburg": {
+      "mode": "road",
+      "from": "clarens",
+      "to": "johannesburg",
+      "path": [
+        [28.42, -28.515],
+        [28.361, -28.266],
+        [28.319, -28.23],
+        [28.409, -27.785],
+        [28.503, -27.666],
+        [28.546, -27.536],
+        [28.478, -27.296],
+        [28.526, -27.262],
+        [28.539, -27.118],
+        [28.622, -27.036],
+        [28.401, -26.703],
+        [28.389, -26.517],
+        [28.339, -26.469],
+        [28.324, -26.202],
+        [28.253, -26.128]
+      ],
+      "minutes": 265,
+      "miles": 184.8
+    },
+    "flight-johannesburg-frankfurt": {
+      "mode": "air",
+      "from": "johannesburg",
+      "to": "frankfurt",
+      "path": [
+        [28.246, -26.139],
+        [8.57, 50.033]
+      ],
+      "miles": 5400.5,
+      "minutes": 623
+    },
+    "flight-frankfurt-washington": {
+      "mode": "air",
+      "from": "frankfurt",
+      "to": "washington",
+      "path": [
+        [8.57, 50.033],
+        [-77.04, 38.91]
+      ],
+      "miles": 4055.8
+    },
+    "flight-washington-seattle": {
+      "mode": "air",
+      "from": "washington",
+      "to": "seattle",
+      "path": [
+        [-77.04, 38.91],
+        [-122.309, 47.449]
+      ],
+      "miles": 2321.0
+    },
+    "road-seattle-rainier": {
+      "mode": "road",
+      "from": "seattle",
+      "to": "rainier",
+      "path": [
+        [-122.332, 47.607],
+        [-122.265, 47.462],
+        [-122.216, 47.452],
+        [-122.262, 47.266],
+        [-122.247, 47.208],
+        [-122.299, 47.162],
+        [-122.281, 46.94],
+        [-122.303, 46.878],
+        [-122.248, 46.842],
+        [-122.275, 46.8],
+        [-122.192, 46.763],
+        [-121.833, 46.731],
+        [-121.788, 46.777],
+        [-121.735, 46.786]
+      ],
+      "minutes": 169,
+      "miles": 103.3
+    },
+    "sea-alaska": {
+      "mode": "sea",
+      "from": "seattle",
+      "to": "seattle",
+      "path": [
+        [-122.38, 47.63],
+        [-122.49, 47.82],
+        [-122.63, 47.93],
+        [-122.71, 48.16],
+        [-123.16, 48.24],
+        [-124.72, 48.45],
+        [-127.77, 50.11],
+        [-129.45, 51.79],
+        [-132.55, 53.6],
+        [-134.22, 55.7],
+        [-134.95, 56.4],
+        [-134.34, 56.94],
+        [-133.99, 57.48],
+        [-133.65, 57.75],
+        [-133.6, 57.8],
+        [-133.51, 57.84],
+        [-133.41, 57.86],
+        [-133.28, 57.87],
+        [-133.41, 57.86],
+        [-133.65, 57.75],
+        [-134.17, 58.16],
+        [-134.67, 58.2],
+        [-135.04, 58.4],
+        [-134.94, 58.85],
+        [-135.3, 59.31],
+        [-135.33, 59.447],
+        [-135.3, 59.31],
+        [-134.94, 58.85],
+        [-135.04, 58.4],
+        [-134.67, 58.2],
+        [-134.23, 58.21],
+        [-134.405, 58.295],
+        [-134.23, 58.21],
+        [-133.89, 57.54],
+        [-133.39, 56.92],
+        [-132.99, 56.45],
+        [-132.39, 56.25],
+        [-132.09, 55.72],
+        [-131.82, 55.54],
+        [-131.65, 55.34],
+        [-131.39, 55.16],
+        [-130.94, 54.55],
+        [-129.88, 53.13],
+        [-129.43, 52.1],
+        [-128.55, 51.15],
+        [-128.35, 50.88],
+        [-128.49, 50.53],
+        [-126.7, 49.37],
+        [-124.78, 48.48],
+        [-123.73, 48.26],
+        [-123.39, 48.415],
+        [-123.32, 48.3],
+        [-122.77, 48.15],
+        [-122.63, 47.93],
+        [-122.49, 47.82],
+        [-122.38, 47.63]
+      ],
+      "miles": 2218.4,
+      "minutes": 7681
+    },
+    "flight-seattle-washington": {
+      "mode": "air",
+      "from": "seattle",
+      "to": "washington",
+      "path": [
+        [-122.309, 47.449],
+        [-77.04, 38.91]
+      ],
+      "miles": 2321.0
+    },
+    "road-tampa-darien-ga-savannah": {
+      "mode": "road",
+      "from": "tampa",
+      "to": "savannah",
+      "path": [
+        [-82.46, 27.95],
+        [-82.454, 28.092],
+        [-82.33, 28.267],
+        [-82.319, 28.396],
+        [-82.087, 28.773],
+        [-82.093, 28.881],
+        [-82.185, 29.081],
+        [-82.192, 29.267],
+        [-82.152, 29.26],
+        [-82.085, 29.588],
+        [-82.167, 29.782],
+        [-82.136, 29.956],
+        [-82.075, 30.036],
+        [-81.906, 30.475],
+        [-81.815, 30.58],
+        [-81.649, 30.62],
+        [-81.676, 30.696],
+        [-81.651, 30.753],
+        [-81.686, 30.948],
+        [-81.65, 31.045],
+        [-81.448, 31.323],
+        [-81.444, 31.55],
+        [-81.323, 31.897],
+        [-81.334, 31.953],
+        [-81.244, 32.073],
+        [-81.1, 32.08]
+      ],
+      "minutes": 392,
+      "miles": 331.5
+    },
+    "road-savannah-columbia-sc": {
+      "mode": "road",
+      "from": "savannah",
+      "to": "columbia-sc",
+      "path": [
+        [-81.1, 32.08],
+        [-81.052, 32.139],
+        [-81.079, 32.275],
+        [-80.938, 32.571],
+        [-80.882, 32.63],
+        [-80.878, 32.694],
+        [-80.776, 32.793],
+        [-80.688, 32.933],
+        [-80.668, 33.049],
+        [-80.549, 33.316],
+        [-80.851, 33.587],
+        [-81.107, 33.979],
+        [-81.034, 34.001]
+      ],
+      "minutes": 177,
+      "miles": 157.8
+    },
+    "road-oxford-oh-riverside-oh-blacksburg": {
+      "mode": "road",
+      "from": "oxford-oh",
+      "to": "blacksburg",
+      "path": [
+        [-84.746, 39.507],
+        [-84.343, 39.474],
+        [-84.239, 39.593],
+        [-84.2, 39.761],
+        [-84.119, 39.782],
+        [-84.121, 39.746],
+        [-83.949, 39.662],
+        [-83.879, 39.691],
+        [-83.707, 39.665],
+        [-83.604, 39.627],
+        [-83.45, 39.517],
+        [-83.363, 39.514],
+        [-82.96, 39.348],
+        [-82.818, 39.2],
+        [-82.752, 39.182],
+        [-82.428, 38.887],
+        [-82.155, 38.839],
+        [-81.996, 38.75],
+        [-81.979, 38.696],
+        [-82.013, 38.565],
+        [-81.935, 38.524],
+        [-81.904, 38.454],
+        [-81.831, 38.44],
+        [-81.736, 38.362],
+        [-81.634, 38.36],
+        [-81.554, 38.316],
+        [-81.569, 38.244],
+        [-81.445, 38.173],
+        [-81.446, 38.135],
+        [-81.389, 38.131],
+        [-81.351, 38.003],
+        [-81.259, 37.958],
+        [-81.267, 37.88],
+        [-81.214, 37.833],
+        [-81.208, 37.738],
+        [-81.115, 37.672],
+        [-81.12, 37.51],
+        [-81.068, 37.473],
+        [-81.05, 37.363],
+        [-80.969, 37.339],
+        [-80.833, 37.389],
+        [-80.805, 37.335],
+        [-80.765, 37.35],
+        [-80.421, 37.277],
+        [-80.414, 37.23]
+      ],
+      "minutes": 469,
+      "miles": 379.6
+    },
+    "road-washington-newport-news": {
+      "mode": "road",
+      "from": "washington",
+      "to": "newport-news",
+      "path": [
+        [-77.04, 38.91],
+        [-77.035, 38.88],
+        [-77.176, 38.791],
+        [-77.504, 38.321],
+        [-77.517, 38.088],
+        [-77.459, 37.917],
+        [-77.448, 37.661],
+        [-77.372, 37.629],
+        [-77.27, 37.518],
+        [-76.931, 37.481],
+        [-76.793, 37.409],
+        [-76.57, 37.201],
+        [-76.52, 37.12]
+      ],
+      "minutes": 199,
+      "miles": 167.8
+    },
+    "road-washington-new-york": {
+      "mode": "road",
+      "from": "washington",
+      "to": "new-york",
+      "path": [
+        [-77.04, 38.91],
+        [-76.977, 39.016],
+        [-76.837, 39.154],
+        [-76.721, 39.222],
+        [-76.58, 39.242],
+        [-76.512, 39.344],
+        [-76.133, 39.574],
+        [-75.926, 39.645],
+        [-75.784, 39.639],
+        [-75.599, 39.701],
+        [-75.415, 39.691],
+        [-75.011, 39.877],
+        [-74.52, 40.247],
+        [-74.401, 40.483],
+        [-74.264, 40.559],
+        [-74.118, 40.749],
+        [-74.054, 40.78],
+        [-73.99, 40.75]
+      ],
+      "minutes": 292,
+      "miles": 228.1
+    },
+    "road-pittsburgh-washington": {
+      "mode": "road",
+      "from": "pittsburgh",
+      "to": "washington",
+      "path": [
+        [-80.0, 40.44],
+        [-79.765, 40.443],
+        [-79.676, 40.381],
+        [-79.692, 40.339],
+        [-79.668, 40.268],
+        [-79.594, 40.213],
+        [-79.378, 40.108],
+        [-79.292, 40.129],
+        [-79.206, 40.104],
+        [-79.027, 39.994],
+        [-78.818, 39.955],
+        [-78.784, 39.986],
+        [-78.604, 40.009],
+        [-78.535, 40.051],
+        [-78.43, 40.003],
+        [-78.284, 39.983],
+        [-78.232, 40.0],
+        [-78.273, 39.81],
+        [-78.213, 39.792],
+        [-78.186, 39.709],
+        [-78.009, 39.624],
+        [-77.852, 39.65],
+        [-77.775, 39.607],
+        [-77.633, 39.582],
+        [-77.593, 39.509],
+        [-77.423, 39.396],
+        [-77.34, 39.304],
+        [-77.158, 39.067],
+        [-77.158, 38.984],
+        [-77.121, 38.94],
+        [-77.09, 38.908],
+        [-77.04, 38.91]
+      ],
+      "minutes": 295,
+      "miles": 241.8
+    },
+    "road-charlotte-chatham-rustburg-charlottesville-new-baltimore-va-washington": {
+      "mode": "road",
+      "from": "charlotte",
+      "to": "washington",
+      "path": [
+        [-80.82, 35.24],
+        [-80.695, 35.405],
+        [-80.596, 35.452],
+        [-80.552, 35.583],
+        [-80.337, 35.763],
+        [-80.012, 35.871],
+        [-79.769, 36.046],
+        [-79.765, 36.099],
+        [-79.642, 36.271],
+        [-79.64, 36.338],
+        [-79.57, 36.442],
+        [-79.487, 36.49],
+        [-79.462, 36.542],
+        [-79.362, 36.577],
+        [-79.361, 36.693],
+        [-79.409, 36.873],
+        [-79.354, 36.978],
+        [-79.358, 37.048],
+        [-79.319, 37.122],
+        [-79.21, 37.17],
+        [-79.186, 37.253],
+        [-79.099, 37.278],
+        [-79.129, 37.378],
+        [-79.09, 37.384],
+        [-79.064, 37.561],
+        [-78.965, 37.646],
+        [-78.825, 37.843],
+        [-78.718, 37.872],
+        [-78.657, 37.959],
+        [-78.577, 38.005],
+        [-78.499, 38.016],
+        [-78.504, 38.048],
+        [-78.353, 38.269],
+        [-78.241, 38.392],
+        [-78.119, 38.456],
+        [-77.991, 38.446],
+        [-77.929, 38.497],
+        [-77.822, 38.527],
+        [-77.781, 38.726],
+        [-77.728, 38.769],
+        [-77.51, 38.802],
+        [-77.434, 38.846],
+        [-77.193, 38.9],
+        [-77.129, 38.879],
+        [-77.04, 38.91]
+      ],
+      "minutes": 513,
+      "miles": 388.8
+    },
+    "rail-alx-wilson": {
+      "mode": "rail",
+      "from": "alexandria",
+      "to": "wilson-nc",
+      "path": [
+        [-77.062, 38.806],
+        [-77.153, 38.793],
+        [-77.249, 38.658],
+        [-77.263, 38.561],
+        [-77.308, 38.508],
+        [-77.329, 38.447],
+        [-77.412, 38.352],
+        [-77.449, 38.34],
+        [-77.447, 38.306],
+        [-77.46, 38.278],
+        [-77.434, 38.245],
+        [-77.443, 38.228],
+        [-77.437, 38.202],
+        [-77.458, 38.165],
+        [-77.381, 38.077],
+        [-77.363, 37.964],
+        [-77.436, 37.957],
+        [-77.468, 37.919],
+        [-77.456, 37.836],
+        [-77.508, 37.645],
+        [-77.473, 37.577],
+        [-77.497, 37.53],
+        [-77.45, 37.462],
+        [-77.454, 37.373],
+        [-77.402, 37.311],
+        [-77.407, 37.272],
+        [-77.435, 37.231],
+        [-77.42, 37.201],
+        [-77.394, 37.03],
+        [-77.401, 36.937],
+        [-77.464, 36.82],
+        [-77.477, 36.77],
+        [-77.544, 36.683],
+        [-77.557, 36.645],
+        [-77.53, 36.544],
+        [-77.556, 36.461],
+        [-77.605, 36.419],
+        [-77.617, 36.366],
+        [-77.594, 36.328],
+        [-77.607, 36.291],
+        [-77.658, 36.189],
+        [-77.703, 36.148],
+        [-77.708, 36.114],
+        [-77.771, 36.008],
+        [-77.821, 35.881],
+        [-77.908, 35.723]
+      ],
+      "miles": 243,
+      "minutes": 269
+    },
+    "coach-wilson-jax": {
+      "mode": "coach",
+      "from": "wilson-nc",
+      "to": "jacksonville-nc",
+      "path": [
+        [-77.908, 35.723],
+        [-77.924, 35.715],
+        [-77.927, 35.703],
+        [-77.946, 35.69],
+        [-77.96, 35.67],
+        [-77.956, 35.66],
+        [-77.989, 35.586],
+        [-77.989, 35.525],
+        [-78, 35.505],
+        [-77.988, 35.477],
+        [-77.985, 35.438],
+        [-78.012, 35.39],
+        [-78.01, 35.39],
+        [-78.004, 35.388],
+        [-78.002, 35.387],
+        [-78.003, 35.385],
+        [-78.004, 35.388],
+        [-78.008, 35.39],
+        [-78.004, 35.395],
+        [-77.983, 35.401],
+        [-77.944, 35.388],
+        [-77.919, 35.347],
+        [-77.795, 35.29],
+        [-77.762, 35.29],
+        [-77.74, 35.27],
+        [-77.714, 35.261],
+        [-77.631, 35.266],
+        [-77.583, 35.244],
+        [-77.604, 35.235],
+        [-77.625, 35.212],
+        [-77.622, 35.186],
+        [-77.642, 35.143],
+        [-77.641, 34.989],
+        [-77.586, 34.906],
+        [-77.548, 34.888],
+        [-77.545, 34.86],
+        [-77.506, 34.805],
+        [-77.486, 34.761],
+        [-77.42, 34.749]
+      ],
+      "miles": 98,
+      "minutes": 157
+    },
+    "marc-was-camden": {
+      "mode": "rail",
+      "from": "washington",
+      "to": "baltimore",
+      "path": [
+        [-77.007, 38.899],
+        [-77.002, 38.91],
+        [-76.96, 38.931],
+        [-76.941, 38.951],
+        [-76.898, 39.05],
+        [-76.855, 39.083],
+        [-76.824, 39.118],
+        [-76.789, 39.127],
+        [-76.763, 39.166],
+        [-76.737, 39.19],
+        [-76.717, 39.195],
+        [-76.708, 39.211],
+        [-76.713, 39.223],
+        [-76.678, 39.232],
+        [-76.664, 39.253],
+        [-76.622, 39.276],
+        [-76.619, 39.284]
+      ],
+      "miles": 39,
+      "minutes": 72
+    },
+    "road-washington-state-college": {
+      "mode": "road",
+      "from": "washington",
+      "to": "state-college",
+      "path": [
+        [-77.04, 38.91],
+        [-77.11, 38.927],
+        [-77.158, 38.983],
+        [-77.158, 39.068],
+        [-77.34, 39.304],
+        [-77.422, 39.397],
+        [-77.592, 39.509],
+        [-77.632, 39.582],
+        [-77.775, 39.607],
+        [-77.851, 39.651],
+        [-78.009, 39.624],
+        [-78.181, 39.707],
+        [-78.213, 39.792],
+        [-78.273, 39.81],
+        [-78.227, 39.941],
+        [-78.234, 39.999],
+        [-78.43, 40.003],
+        [-78.518, 40.057],
+        [-78.528, 40.107],
+        [-78.429, 40.334],
+        [-78.423, 40.461],
+        [-78.305, 40.615],
+        [-78.213, 40.699],
+        [-78.107, 40.747],
+        [-78.059, 40.808],
+        [-77.973, 40.834],
+        [-77.86, 40.794]
+      ],
+      "minutes": 261,
+      "miles": 211.9
     }
   },
   "entries": [
+    {
+      "id": "football-cowboys",
+      "kind": "football",
+      "place": "landover",
+      "title": "Dallas Cowboys at Washington Commanders",
+      "visits": [
+        "landover"
+      ],
+      "basis": "Probable attendance",
+      "venue": "Northwest Stadium",
+      "point": [-76.864, 38.908],
+      "venueType": "stadium",
+      "source": "https://www.commanders.com/news/instant-analysis-commanders-season-ends-with-38-10-loss-to-cowboys",
+      "date": "2024-01-07",
+      "note": "The stadium was named FedExField during this game."
+    },
     {
       "id": "stop-tampa",
       "month": "2024-03",
@@ -1722,7 +3816,239 @@
       ],
       "title": "Tampa · Busch Gardens",
       "basis": "Corroborated",
-      "note": "The spring-break visit is documented. The intercity departure point and travel duration are unknown."
+      "note": "Busch Gardens and the Tampa Bay coast were part of the same spring road trip.",
+      "venue": "Busch Gardens Tampa Bay",
+      "venueType": "fair",
+      "point": [-82.449, 28.038]
+    },
+    {
+      "id": "clearwater-spring",
+      "kind": "visit",
+      "place": "clearwater",
+      "title": "Clearwater Beach",
+      "visits": [
+        "clearwater"
+      ],
+      "basis": "Corroborated",
+      "month": "2024-03"
+    },
+    {
+      "id": "treasure-island-spring",
+      "kind": "visit",
+      "place": "treasure-island",
+      "title": "Treasure Island",
+      "visits": [
+        "treasure-island"
+      ],
+      "basis": "Corroborated",
+      "month": "2024-03"
+    },
+    {
+      "id": "spring-return-georgia",
+      "route": "road-tampa-darien-ga-savannah",
+      "visits": [
+        "savannah",
+        "darien-ga"
+      ],
+      "basis": "Traveler-confirmed",
+      "note": "Distance and time follow the modeled road corridor.",
+      "month": "2024-03"
+    },
+    {
+      "id": "spring-return-columbia",
+      "route": "road-savannah-columbia-sc",
+      "visits": [
+        "columbia-sc"
+      ],
+      "basis": "Traveler-confirmed",
+      "note": "Distance and time follow the modeled road corridor.",
+      "month": "2024-03"
+    },
+    {
+      "id": "sc-state-museum",
+      "kind": "visit",
+      "place": "columbia-sc",
+      "title": "South Carolina State Museum",
+      "visits": [
+        "columbia-sc"
+      ],
+      "basis": "Traveler-confirmed",
+      "venue": "South Carolina State Museum",
+      "point": [-81.048, 33.998],
+      "venueType": "museum",
+      "note": "The museum visit is traveler-confirmed. Its day within the spring road trip is unresolved.",
+      "month": "2024-03"
+    },
+    {
+      "id": "oxford-spring",
+      "kind": "visit",
+      "place": "oxford-oh",
+      "title": "Oxford, Ohio",
+      "visits": [
+        "oxford-oh"
+      ],
+      "basis": "Corroborated",
+      "month": "2024-04"
+    },
+    {
+      "id": "oxford-return",
+      "route": "road-oxford-oh-riverside-oh-blacksburg",
+      "visits": [
+        "oxford-oh",
+        "riverside-oh"
+      ],
+      "basis": "Inferred drive",
+      "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
+      "month": "2024-04"
+    },
+    {
+      "id": "riverside-aviation",
+      "kind": "visit",
+      "place": "riverside-oh",
+      "title": "National Museum of the U.S. Air Force",
+      "visits": [
+        "riverside-oh"
+      ],
+      "basis": "Corroborated",
+      "venue": "National Museum of the U.S. Air Force",
+      "point": [-84.11, 39.781],
+      "venueType": "museum",
+      "source": "https://www.nationalmuseum.af.mil/Visit/Directions.aspx",
+      "month": "2024-04"
+    },
+    {
+      "id": "grand-strand-north",
+      "kind": "visit",
+      "place": "north-myrtle-beach",
+      "title": "North Myrtle Beach weekend",
+      "visits": [
+        "north-myrtle-beach"
+      ],
+      "basis": "Corroborated",
+      "month": "2024-04"
+    },
+    {
+      "id": "myrtle-aquarium",
+      "kind": "visit",
+      "place": "myrtle-beach",
+      "title": "Ripley’s Aquarium of Myrtle Beach",
+      "visits": [
+        "myrtle-beach"
+      ],
+      "basis": "Probable attendance",
+      "venue": "Ripley’s Aquarium",
+      "point": [-78.878, 33.716],
+      "venueType": "aquarium",
+      "source": "https://www.broadwayatthebeach.com/property/ripleys-aquarium/",
+      "month": "2024-04"
+    },
+    {
+      "id": "alaska-flight-west",
+      "route": "flight-washington-seattle",
+      "visits": [
+        "seattle"
+      ],
+      "basis": "Corroborated",
+      "note": "Regional endpoint estimate. The Washington-area airport and any intermediate flight segments are unverified. Elapsed time is unknown.",
+      "month": "2024-06"
+    },
+    {
+      "id": "rainier-day",
+      "route": "road-seattle-rainier",
+      "visits": [
+        "rainier"
+      ],
+      "basis": "Inferred drive",
+      "note": "A modeled road trip from Seattle to the Paradise area of Mount Rainier.",
+      "month": "2024-06"
+    },
+    {
+      "id": "rainier-return",
+      "route": "road-seattle-rainier",
+      "visits": [
+        "seattle"
+      ],
+      "basis": "Inferred drive",
+      "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
+      "back": true,
+      "month": "2024-06"
+    },
+    {
+      "id": "alaska-sailing",
+      "route": "sea-alaska",
+      "visits": [
+        "seattle",
+        "tracy-arm",
+        "skagway",
+        "juneau",
+        "ketchikan",
+        "victoria"
+      ],
+      "basis": "Itinerary & photos",
+      "title": "Carnival Spirit · Alaska Inside Passage",
+      "note": "Seattle → Tracy Arm (scenic cruising) → Skagway → Juneau → Ketchikan → Victoria → Seattle. Mileage follows a simplified marine corridor. Time uses the port schedule and excludes time docked.",
+      "month": "2024-06",
+      "throughMonth": "2024-07"
+    },
+    {
+      "id": "alaska-flight-east",
+      "route": "flight-seattle-washington",
+      "visits": [],
+      "basis": "Corroborated",
+      "note": "Regional endpoint estimate. The Washington-area airport and any intermediate flight segments are unverified. Elapsed time is unknown.",
+      "month": "2024-07"
+    },
+    {
+      "id": "cville-summer-24",
+      "kind": "visit",
+      "place": "charlottesville",
+      "title": "Summer weekend in Charlottesville",
+      "visits": [
+        "charlottesville"
+      ],
+      "basis": "Corroborated",
+      "month": "2024-07"
+    },
+    {
+      "id": "vt-marshall",
+      "kind": "football",
+      "place": "blacksburg",
+      "title": "Marshall at Virginia Tech",
+      "visits": [
+        "blacksburg"
+      ],
+      "basis": "Corroborated",
+      "venue": "Lane Stadium",
+      "point": [-80.418, 37.22],
+      "venueType": "stadium",
+      "source": "https://hokiesports.com/sports/football/schedule/season/2024",
+      "date": "2024-09-07"
+    },
+    {
+      "id": "vt-rutgers",
+      "kind": "football",
+      "place": "blacksburg",
+      "title": "Rutgers at Virginia Tech",
+      "visits": [
+        "blacksburg"
+      ],
+      "basis": "Corroborated",
+      "venue": "Lane Stadium",
+      "point": [-80.418, 37.22],
+      "venueType": "stadium",
+      "source": "https://hokiesports.com/sports/football/schedule/season/2024",
+      "date": "2024-09-21"
+    },
+    {
+      "id": "bb-oct-24",
+      "kind": "visit",
+      "place": "blacksburg",
+      "title": "Blacksburg fall weekend",
+      "visits": [
+        "blacksburg"
+      ],
+      "basis": "Corroborated",
+      "month": "2024-10"
     },
     {
       "id": "road-01",
@@ -1745,8 +4071,8 @@
       ],
       "title": "Clemson at Virginia Tech",
       "venue": "Lane Stadium",
-      "basis": "Probable attendance",
-      "note": "The public event and the visit line up. Attendance is probable.",
+      "basis": "Corroborated",
+      "note": "Venue and event-day records corroborate attendance.",
       "source": "https://hokiesports.com/sports/football/schedule/season/2024",
       "venueType": "stadium"
     },
@@ -1759,6 +4085,17 @@
         "blacksburg"
       ],
       "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route."
+    },
+    {
+      "id": "frederick-autumn",
+      "kind": "visit",
+      "place": "frederick",
+      "title": "Frederick weekend",
+      "visits": [
+        "frederick"
+      ],
+      "basis": "Corroborated",
+      "month": "2024-11"
     },
     {
       "id": "road-03",
@@ -1791,10 +4128,20 @@
       ],
       "title": "Virginia at Virginia Tech",
       "venue": "Lane Stadium",
-      "basis": "Probable attendance",
-      "note": "The public event and the visit line up. Attendance is probable.",
+      "basis": "Corroborated",
+      "note": "Venue and event-day records corroborate attendance.",
       "source": "https://hokiesports.com/sports/football/schedule/season/2024",
       "venueType": "stadium"
+    },
+    {
+      "id": "bburg-dec-home",
+      "route": "road-bburg-dc",
+      "visits": [
+        "blacksburg"
+      ],
+      "basis": "Inferred drive",
+      "note": "The road corridor supplies estimated miles and travel time.",
+      "month": "2024-12"
     },
     {
       "id": "road-05",
@@ -1815,6 +4162,21 @@
         "blacksburg"
       ],
       "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route."
+    },
+    {
+      "id": "caps-kings",
+      "kind": "hockey",
+      "place": "washington",
+      "title": "Los Angeles Kings at Washington Capitals",
+      "visits": [
+        "washington"
+      ],
+      "basis": "Corroborated",
+      "venue": "Capital One Arena",
+      "point": [-77.021, 38.898],
+      "venueType": "arena",
+      "source": "https://www.nhl.com/scores/htmlreports/20242025/GS020541.HTM",
+      "date": "2024-12-22"
     },
     {
       "id": "road-07",
@@ -1875,6 +4237,21 @@
       "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route."
     },
     {
+      "id": "wizards-suns",
+      "kind": "basketball",
+      "place": "washington",
+      "title": "Phoenix Suns at Washington Wizards",
+      "visits": [
+        "washington"
+      ],
+      "basis": "Corroborated",
+      "venue": "Capital One Arena",
+      "point": [-77.021, 38.898],
+      "venueType": "arena",
+      "source": "https://www.nba.com/game/0022400573",
+      "date": "2025-01-16"
+    },
+    {
       "id": "road-11",
       "month": "2025-02",
       "route": "road-dc-bburg",
@@ -1883,6 +4260,17 @@
         "blacksburg"
       ],
       "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route."
+    },
+    {
+      "id": "floyd-weekend",
+      "kind": "visit",
+      "place": "floyd",
+      "title": "Floyd",
+      "visits": [
+        "floyd"
+      ],
+      "basis": "Traveler-confirmed",
+      "month": "2025-02"
     },
     {
       "id": "road-12",
@@ -1923,11 +4311,10 @@
       "title": "Independence of the Seas · Bahamas",
       "visits": [
         "miami",
-        "nassau",
-        "cococay"
+        "nassau"
       ],
       "basis": "Corroborated",
-      "note": "Miami → Nassau → CocoCay → Miami. Sea mileage is the sum of direct port-to-port minimums. Time adds the scheduled intervals at sea and excludes time docked."
+      "note": "Miami → Nassau → CocoCay (scheduled call) → Miami. Nassau is documented ashore. Miles are port-to-port minimums and time uses the published sailing intervals."
     },
     {
       "id": "road-15",
@@ -1938,6 +4325,17 @@
         "miami"
       ],
       "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route."
+    },
+    {
+      "id": "bb-march-25",
+      "kind": "visit",
+      "place": "blacksburg",
+      "title": "Blacksburg in March",
+      "visits": [
+        "blacksburg"
+      ],
+      "basis": "Corroborated",
+      "month": "2025-03"
     },
     {
       "id": "road-16",
@@ -2001,6 +4399,27 @@
       "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route."
     },
     {
+      "id": "newport-news-out",
+      "route": "road-washington-newport-news",
+      "visits": [
+        "newport-news"
+      ],
+      "basis": "Inferred drive",
+      "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
+      "month": "2025-04"
+    },
+    {
+      "id": "newport-news-home",
+      "route": "road-washington-newport-news",
+      "visits": [
+        "newport-news"
+      ],
+      "basis": "Inferred drive",
+      "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
+      "back": true,
+      "month": "2025-04"
+    },
+    {
       "id": "road-22",
       "month": "2025-05",
       "route": "road-dc-bburg",
@@ -2027,6 +4446,61 @@
       "venueType": "stadium"
     },
     {
+      "id": "bburg-may-home",
+      "route": "road-bburg-dc",
+      "visits": [
+        "blacksburg"
+      ],
+      "basis": "Inferred drive",
+      "note": "The road corridor supplies estimated miles and travel time.",
+      "month": "2025-05"
+    },
+    {
+      "id": "corolla-spring",
+      "kind": "visit",
+      "place": "corolla",
+      "title": "Corolla · Outer Banks",
+      "visits": [
+        "corolla"
+      ],
+      "basis": "Corroborated",
+      "month": "2025-05"
+    },
+    {
+      "id": "bb-june-25",
+      "kind": "visit",
+      "place": "blacksburg",
+      "title": "Blacksburg in early June",
+      "visits": [
+        "blacksburg"
+      ],
+      "basis": "Corroborated",
+      "month": "2025-06"
+    },
+    {
+      "id": "bb-rail-weekend",
+      "kind": "visit",
+      "place": "blacksburg",
+      "title": "Blacksburg · June rail weekend",
+      "visits": [
+        "blacksburg"
+      ],
+      "basis": "Corroborated",
+      "note": "A Blacksburg visit and an onboard Amtrak purchase are documented. The precise rail endpoints are still open.",
+      "month": "2025-06"
+    },
+    {
+      "id": "wilmington-june",
+      "kind": "visit",
+      "place": "wilmington-nc",
+      "title": "Wilmington in June",
+      "visits": [
+        "wilmington-nc"
+      ],
+      "basis": "Traveler-confirmed",
+      "month": "2025-06"
+    },
+    {
       "id": "road-23",
       "month": "2025-07",
       "route": "road-dc-cville",
@@ -2037,6 +4511,17 @@
       "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route."
     },
     {
+      "id": "cville-july-home",
+      "route": "road-dc-cville",
+      "visits": [
+        "charlottesville"
+      ],
+      "basis": "Inferred drive",
+      "note": "The road corridor supplies estimated miles and travel time.",
+      "back": true,
+      "month": "2025-07"
+    },
+    {
       "id": "road-24",
       "month": "2025-08",
       "route": "road-dc-oceancity",
@@ -2045,6 +4530,17 @@
         "ocean-city"
       ],
       "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route."
+    },
+    {
+      "id": "shore-2025-home",
+      "route": "road-dc-oceancity",
+      "visits": [
+        "ocean-city"
+      ],
+      "basis": "Inferred drive",
+      "note": "The road corridor supplies estimated miles and travel time.",
+      "back": true,
+      "month": "2025-08"
     },
     {
       "id": "road-25",
@@ -2077,6 +4573,38 @@
         "jacksonville-nc"
       ],
       "note": "The Jacksonville road trips are traveler-confirmed. This leg is reconstructed from destination and corridor records. Mileage and time follow the modeled road route."
+    },
+    {
+      "id": "labor-day-nyc-out",
+      "route": "road-washington-new-york",
+      "visits": [
+        "new-york"
+      ],
+      "basis": "Inferred drive",
+      "note": "Driving via the New Jersey Turnpike is inferred from stops along the corridor. Mileage and time are modeled.",
+      "month": "2025-08"
+    },
+    {
+      "id": "labor-day-nyc-back",
+      "route": "road-washington-new-york",
+      "visits": [
+        "new-york"
+      ],
+      "basis": "Inferred drive",
+      "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
+      "back": true,
+      "month": "2025-09"
+    },
+    {
+      "id": "richmond-autumn",
+      "kind": "visit",
+      "place": "richmond",
+      "title": "Richmond weekend",
+      "visits": [
+        "richmond"
+      ],
+      "basis": "Corroborated",
+      "month": "2025-09"
     },
     {
       "id": "event-16",
@@ -2114,8 +4642,8 @@
       ],
       "title": "Wake Forest at Virginia Tech",
       "venue": "Lane Stadium",
-      "basis": "Probable attendance",
-      "note": "The public event and the visit line up. Attendance is probable.",
+      "basis": "Corroborated",
+      "note": "Venue and event-day records corroborate attendance.",
       "source": "https://hokiesports.com/sports/football/schedule/season/2025",
       "venueType": "stadium"
     },
@@ -2128,6 +4656,36 @@
         "blacksburg"
       ],
       "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route."
+    },
+    {
+      "id": "football-bears",
+      "kind": "football",
+      "place": "landover",
+      "title": "Chicago Bears at Washington Commanders",
+      "visits": [
+        "landover"
+      ],
+      "basis": "Probable attendance",
+      "venue": "Northwest Stadium",
+      "point": [-76.864, 38.908],
+      "venueType": "stadium",
+      "source": "https://www.commanders.com/schedule/2025/",
+      "date": "2025-10-13"
+    },
+    {
+      "id": "caps-lightning",
+      "kind": "hockey",
+      "place": "washington",
+      "title": "Tampa Bay Lightning at Washington Capitals",
+      "visits": [
+        "washington"
+      ],
+      "basis": "Corroborated",
+      "venue": "Capital One Arena",
+      "point": [-77.021, 38.898],
+      "venueType": "arena",
+      "source": "https://www.capitalonearena.com/events/detail/washington-capitals-vs-tampa-bay-lightning-101425",
+      "date": "2025-10-14"
     },
     {
       "id": "road-29",
@@ -2190,8 +4748,8 @@
       ],
       "title": "Miami at Virginia Tech",
       "venue": "Lane Stadium",
-      "basis": "Probable attendance",
-      "note": "The public event and the visit line up. Attendance is probable.",
+      "basis": "Corroborated",
+      "note": "Venue and event-day records corroborate attendance.",
       "source": "https://hokiesports.com/sports/football/schedule/season/2025",
       "venueType": "stadium"
     },
@@ -2206,38 +4764,154 @@
       "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route."
     },
     {
-      "id": "southern-africa",
-      "month": "2025-11",
-      "kind": "visit",
-      "place": "south-africa",
+      "id": "africa-out",
+      "route": "flight-washington-dulles-zurich",
       "visits": [
-        "south-africa",
-        "lesotho"
+        "zurich"
       ],
-      "title": "Southern Africa via Europe",
-      "throughMonth": "2025-12",
-      "basis": "Traveler-confirmed",
-      "note": "A journey through Europe to South Africa and Lesotho, spanning November and December. The country stamps reflect confirmed visits. Individual airports, travel time, and mileage are still open."
+      "basis": "Corroborated",
+      "note": "Mileage uses the airport pair. Time is a representative elapsed time from a 2025 archived flight on this route. The passenger’s flight number is unverified.",
+      "source": "https://planefinder.net/data/flight/UA52",
+      "month": "2025-11"
     },
     {
-      "id": "stop-01",
-      "month": "2025-12",
-      "kind": "visit",
-      "place": "frankfurt-airport",
-      "title": "Frankfurt Airport stop",
+      "id": "africa-south",
+      "route": "flight-zurich-johannesburg",
       "visits": [],
-      "basis": "Documented airport stop",
-      "note": "A terminal stop at Frankfurt Airport is documented. The connecting flight is unverified. The airport stop adds no city stamp."
+      "basis": "Corroborated",
+      "note": "Mileage uses the airport pair. Time is a representative elapsed time from a 2025 archived flight on this route. The passenger’s flight number is unverified.",
+      "source": "https://planefinder.net/data/flight/LX282",
+      "month": "2025-11"
     },
     {
-      "id": "road-35",
-      "month": "2025-12",
-      "route": "road-dc-jax-direct",
-      "basis": "Inferred drive",
+      "id": "africa-coast",
+      "route": "flight-johannesburg-durban",
+      "visits": [
+        "durban"
+      ],
+      "basis": "Corroborated",
+      "note": "Mileage is the direct airport-pair distance. Time is an estimate from a representative service on this corridor.",
+      "source": "https://www.flysaa.com/flight-schedules",
+      "month": "2025-11"
+    },
+    {
+      "id": "africa-road-1",
+      "route": "road-durban-krantzkloof-tala",
+      "visits": [
+        "krantzkloof",
+        "tala"
+      ],
+      "basis": "Itinerary & photos",
+      "note": "The itinerary and travel photos support this road trip. The line and travel time follow a modeled corridor between public landmarks.",
+      "month": "2025-12"
+    },
+    {
+      "id": "africa-road-2",
+      "route": "road-tala-rietvlei",
+      "visits": [],
+      "basis": "Itinerary & photos",
+      "note": "The itinerary and travel photos support this road trip. The line and travel time follow a modeled corridor between public landmarks.",
+      "month": "2025-12"
+    },
+    {
+      "id": "africa-road-3",
+      "route": "road-rietvlei-kokstad-qachas-nek-mphaki",
+      "visits": [
+        "kokstad",
+        "mphaki"
+      ],
+      "basis": "Itinerary & photos",
+      "note": "The itinerary and travel photos support this road trip. The line and travel time follow a modeled corridor between public landmarks.",
+      "month": "2025-12"
+    },
+    {
+      "id": "africa-road-4",
+      "route": "road-mphaki-semonkong",
+      "visits": [
+        "semonkong"
+      ],
+      "basis": "Itinerary & photos",
+      "note": "The itinerary and travel photos support this road trip. The line and travel time follow a modeled corridor between public landmarks.",
+      "month": "2025-12"
+    },
+    {
+      "id": "africa-road-5",
+      "route": "road-semonkong-maseru",
+      "visits": [
+        "maseru"
+      ],
+      "basis": "Itinerary & photos",
+      "note": "The itinerary and travel photos support this road trip. The line and travel time follow a modeled corridor between public landmarks.",
+      "month": "2025-12"
+    },
+    {
+      "id": "africa-road-6",
+      "route": "road-maseru-clarens",
+      "visits": [
+        "clarens"
+      ],
+      "basis": "Itinerary & photos",
+      "note": "The itinerary and travel photos support this road trip. The line and travel time follow a modeled corridor between public landmarks.",
+      "month": "2025-12"
+    },
+    {
+      "id": "africa-road-7",
+      "route": "road-clarens-johannesburg",
+      "visits": [],
+      "basis": "Itinerary & photos",
+      "note": "The itinerary and travel photos support this road trip. The line and travel time follow a modeled corridor between public landmarks.",
+      "month": "2025-12"
+    },
+    {
+      "id": "africa-return-europe",
+      "route": "flight-johannesburg-frankfurt",
+      "visits": [
+        "frankfurt"
+      ],
+      "basis": "Corroborated",
+      "note": "Mileage uses the airport pair. Time is a representative elapsed time from a 2025 archived flight on this route. The passenger’s flight number is unverified.",
+      "source": "https://planefinder.net/data/flight/LH573",
+      "month": "2025-12"
+    },
+    {
+      "id": "africa-home",
+      "route": "flight-frankfurt-washington",
+      "visits": [],
+      "basis": "Corroborated",
+      "note": "The return is shown to the Washington region. Mileage is a regional endpoint estimate. The arrival airport and actual elapsed time are unverified.",
+      "month": "2025-12"
+    },
+    {
+      "id": "frederick-winter",
+      "kind": "visit",
+      "place": "frederick",
+      "title": "Frederick in December",
+      "visits": [
+        "frederick"
+      ],
+      "basis": "Corroborated",
+      "month": "2025-12"
+    },
+    {
+      "id": "rail-alx-wilson",
+      "route": "rail-alx-wilson",
+      "visits": [],
+      "basis": "Corroborated",
+      "title": "Alexandria → Wilson · Palmetto",
+      "note": "Palmetto 89. Distance uses timetable mileposts and time uses the historical train run.",
+      "month": "2025-12"
+    },
+    {
+      "id": "coach-wilson-jax",
+      "route": "coach-wilson-jax",
       "visits": [
         "jacksonville-nc"
       ],
-      "note": "The Jacksonville road trips are traveler-confirmed. This leg is reconstructed from destination and corridor records. Mileage and time follow the modeled road route."
+      "basis": "Corroborated",
+      "title": "Wilson → Jacksonville · Thruway",
+      "note": "Amtrak Thruway connection via Goldsboro and Kinston to Jacksonville. Time is scheduled, and mileage follows the modeled bus corridor.",
+      "source": "https://www.ncbytrain.org/stations/wilson-wln",
+      "month": "2025-12"
     },
     {
       "id": "road-36",
@@ -2262,14 +4936,15 @@
       "note": "The Jacksonville road trips are traveler-confirmed. This leg is reconstructed from destination and corridor records. Mileage and time follow the modeled road route."
     },
     {
-      "id": "road-38",
-      "month": "2025-12",
-      "route": "road-jax-dc",
-      "basis": "Inferred drive",
+      "id": "melbourne-winter",
+      "kind": "visit",
+      "place": "melbourne-fl",
+      "title": "Melbourne, Florida",
       "visits": [
-        "jacksonville-nc"
+        "melbourne-fl"
       ],
-      "note": "The Jacksonville road trips are traveler-confirmed. This leg is reconstructed from destination and corridor records. Mileage and time follow the modeled road route."
+      "basis": "Corroborated",
+      "month": "2026-01"
     },
     {
       "id": "road-39",
@@ -2307,6 +4982,18 @@
       "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route."
     },
     {
+      "id": "baltimore-feb",
+      "kind": "visit",
+      "place": "baltimore",
+      "title": "Baltimore by Amtrak",
+      "visits": [
+        "baltimore"
+      ],
+      "basis": "Corroborated",
+      "note": "The round trip used Amtrak. Both train rides were shorter than one hour.",
+      "month": "2026-02"
+    },
+    {
       "id": "road-41",
       "month": "2026-02",
       "route": "road-dc-elizabethcity",
@@ -2317,6 +5004,17 @@
       "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route."
     },
     {
+      "id": "elizabeth-city-home",
+      "route": "road-dc-elizabethcity",
+      "visits": [
+        "elizabeth-city"
+      ],
+      "basis": "Inferred drive",
+      "note": "The road corridor supplies estimated miles and travel time.",
+      "back": true,
+      "month": "2026-02"
+    },
+    {
       "id": "road-42",
       "month": "2026-02",
       "route": "road-dc-massanutten",
@@ -2325,6 +5023,17 @@
         "massanutten"
       ],
       "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route."
+    },
+    {
+      "id": "massanutten-home",
+      "route": "road-dc-massanutten",
+      "visits": [
+        "massanutten"
+      ],
+      "basis": "Inferred drive",
+      "note": "The road corridor supplies estimated miles and travel time.",
+      "back": true,
+      "month": "2026-02"
     },
     {
       "id": "rail-01",
@@ -2374,6 +5083,20 @@
       "note": "Savannah harbor loop. The operator gives the sightseeing duration. River mileage is approximate and depends on the turnaround."
     },
     {
+      "id": "savannah-museum",
+      "kind": "visit",
+      "place": "savannah",
+      "title": "American Prohibition Museum",
+      "visits": [
+        "savannah"
+      ],
+      "basis": "Traveler-confirmed",
+      "venue": "American Prohibition Museum",
+      "point": [-81.095, 32.081],
+      "venueType": "museum",
+      "month": "2026-03"
+    },
+    {
       "id": "rail-03",
       "month": "2026-03",
       "route": "rail-sav-alx",
@@ -2381,7 +5104,7 @@
       "visits": [
         "savannah"
       ],
-      "basis": "Ticketed",
+      "basis": "Corroborated",
       "note": "Amtrak Palmetto. Elapsed time comes from the archived train run."
     },
     {
@@ -2403,6 +5126,21 @@
         "jacksonville-nc"
       ],
       "note": "The Jacksonville road trips are traveler-confirmed. This leg is reconstructed from destination and corridor records. Mileage and time follow the modeled road route."
+    },
+    {
+      "id": "nationals-cardinals",
+      "kind": "baseball",
+      "place": "washington",
+      "title": "St. Louis Cardinals at Washington Nationals",
+      "visits": [
+        "washington"
+      ],
+      "basis": "Probable attendance",
+      "venue": "Nationals Park",
+      "point": [-77.007, 38.873],
+      "venueType": "baseball",
+      "source": "https://www.mlb.com/nationals/schedule/2026-04",
+      "date": "2026-04-07"
     },
     {
       "id": "rail-04",
@@ -2429,6 +5167,16 @@
       "basis": "Corroborated",
       "note": "Attendance is supported by more than a booking.",
       "source": "https://www.peterseneventscenter.com/events/detail/bailey-zimmerman"
+    },
+    {
+      "id": "pittsburgh-by-road",
+      "route": "road-pittsburgh-washington",
+      "visits": [
+        "pittsburgh"
+      ],
+      "basis": "Traveler-confirmed",
+      "note": "Distance and time follow the modeled road corridor.",
+      "month": "2026-04"
     },
     {
       "id": "rail-05",
@@ -2458,6 +5206,17 @@
       "venueType": "stadium"
     },
     {
+      "id": "charlotte-via-cville",
+      "route": "road-charlotte-chatham-rustburg-charlottesville-new-baltimore-va-washington",
+      "visits": [
+        "charlotte",
+        "charlottesville"
+      ],
+      "basis": "Inferred drive",
+      "note": "The return is reconstructed by road through Chatham and Charlottesville. The Charlottesville return rail booking was refunded.",
+      "month": "2026-04"
+    },
+    {
       "id": "rail-06",
       "month": "2026-04",
       "route": "rail-was-phl",
@@ -2469,6 +5228,21 @@
       "note": "Amtrak Acela. Elapsed time comes from the archived train run."
     },
     {
+      "id": "show-magic",
+      "kind": "visit",
+      "place": "glenside",
+      "title": "Mark Phillips · Smoke & Mirrors",
+      "visits": [
+        "glenside"
+      ],
+      "basis": "Corroborated",
+      "venue": "Smoke & Mirrors Theater",
+      "point": [-75.154, 40.1],
+      "venueType": "theater",
+      "source": "https://www.broadwayworld.com/philadelphia/regional/Mark-Phillips-DC-s-Top-Magician-4360062",
+      "month": "2026-04"
+    },
+    {
       "id": "rail-07",
       "month": "2026-04",
       "route": "rail-phl-was",
@@ -2478,6 +5252,35 @@
       ],
       "basis": "Corroborated",
       "note": "Amtrak Northeast Regional. Travel time comes from the dated ticket schedule."
+    },
+    {
+      "id": "nav-popup",
+      "kind": "visit",
+      "place": "arlington",
+      "title": "NAV · Arlington pop-up",
+      "visits": [
+        "arlington"
+      ],
+      "basis": "Corroborated",
+      "venue": "Don Tito",
+      "point": [-77.095, 38.888],
+      "venueType": "music",
+      "source": "https://posh.vip/e/titos-saturday",
+      "month": "2026-05"
+    },
+    {
+      "id": "york-spring",
+      "kind": "visit",
+      "place": "york",
+      "title": "York Central Market",
+      "visits": [
+        "york"
+      ],
+      "basis": "Corroborated",
+      "venue": "York Central Market",
+      "point": [-76.729, 39.963],
+      "venueType": "market",
+      "month": "2026-05"
     },
     {
       "id": "event-17",
@@ -2499,7 +5302,9 @@
       "month": "2026-06",
       "route": "rail-was-phl",
       "minutes": 135,
-      "visits": [],
+      "visits": [
+        "philadelphia"
+      ],
       "basis": "Travel record",
       "note": "Amtrak Northeast Regional. Elapsed time comes from the archived train run."
     },
@@ -2530,7 +5335,9 @@
       "month": "2026-06",
       "route": "rail-phl-was",
       "minutes": 120,
-      "visits": [],
+      "visits": [
+        "philadelphia"
+      ],
       "basis": "Corroborated",
       "note": "Amtrak Northeast Regional. Travel time comes from the dated ticket schedule."
     },
@@ -2554,6 +5361,36 @@
       "note": "Amtrak Thruway motorcoach via Norfolk. The ticket supplies the scheduled time. Mileage follows the road corridor."
     },
     {
+      "id": "norfolk-festival",
+      "kind": "visit",
+      "place": "norfolk",
+      "title": "Juneteenth in the Park",
+      "visits": [
+        "norfolk"
+      ],
+      "basis": "Probable attendance",
+      "venue": "Town Point Park",
+      "point": [-76.293, 36.846],
+      "venueType": "festival",
+      "source": "https://festevents.org/",
+      "month": "2026-06"
+    },
+    {
+      "id": "norfolk-sail250",
+      "kind": "visit",
+      "place": "norfolk",
+      "title": "Sail250 Virginia",
+      "visits": [
+        "norfolk"
+      ],
+      "basis": "Corroborated",
+      "venue": "Norfolk Waterfront",
+      "point": [-76.295, 36.847],
+      "venueType": "festival",
+      "source": "https://sail250virginia.com/",
+      "month": "2026-06"
+    },
+    {
       "id": "rail-11",
       "month": "2026-06",
       "route": "rail-nfk-was",
@@ -2565,6 +5402,90 @@
       "note": "Amtrak Northeast Regional. Elapsed time comes from the archived train run."
     },
     {
+      "id": "wormleysburg-pa",
+      "kind": "visit",
+      "place": "wormleysburg",
+      "title": "Wormleysburg on the Susquehanna",
+      "visits": [
+        "wormleysburg"
+      ],
+      "basis": "Corroborated",
+      "month": "2026-06"
+    },
+    {
+      "id": "camp-hill-pa",
+      "kind": "visit",
+      "place": "camp-hill",
+      "title": "Camp Hill",
+      "visits": [
+        "camp-hill"
+      ],
+      "basis": "Corroborated",
+      "month": "2026-06"
+    },
+    {
+      "id": "dc-bbq",
+      "kind": "visit",
+      "place": "washington",
+      "title": "National Capital Barbecue Battle",
+      "visits": [
+        "washington"
+      ],
+      "basis": "Corroborated",
+      "venue": "Pennsylvania Avenue",
+      "point": [-77.023, 38.894],
+      "venueType": "festival",
+      "month": "2026-06"
+    },
+    {
+      "id": "nationals-pirates",
+      "kind": "baseball",
+      "place": "washington",
+      "title": "Pittsburgh Pirates at Washington Nationals",
+      "visits": [
+        "washington"
+      ],
+      "basis": "Corroborated",
+      "venue": "Nationals Park",
+      "point": [-77.007, 38.873],
+      "venueType": "baseball",
+      "source": "https://www.mlb.com/nationals/schedule/2026-07",
+      "date": "2026-07-03"
+    },
+    {
+      "id": "dc-fourth",
+      "kind": "visit",
+      "place": "washington",
+      "title": "Independence Day in Washington",
+      "visits": [
+        "washington"
+      ],
+      "basis": "Corroborated",
+      "month": "2026-07"
+    },
+    {
+      "id": "hampton-july",
+      "kind": "visit",
+      "place": "hampton",
+      "title": "Hampton Roads in July",
+      "visits": [
+        "hampton"
+      ],
+      "basis": "Corroborated",
+      "month": "2026-07"
+    },
+    {
+      "id": "newport-news-july",
+      "kind": "visit",
+      "place": "newport-news",
+      "title": "Newport News in July",
+      "visits": [
+        "newport-news"
+      ],
+      "basis": "Corroborated",
+      "month": "2026-07"
+    },
+    {
       "id": "rail-12",
       "month": "2026-07",
       "route": "rail-was-nyp",
@@ -2574,6 +5495,28 @@
       ],
       "basis": "Travel record",
       "note": "Amtrak Northeast Regional. Travel time comes from the dated ticket schedule."
+    },
+    {
+      "id": "jersey-city-july",
+      "kind": "visit",
+      "place": "jersey-city",
+      "title": "Jersey City waterfront",
+      "visits": [
+        "jersey-city"
+      ],
+      "basis": "Traveler-confirmed",
+      "month": "2026-07"
+    },
+    {
+      "id": "hoboken-july",
+      "kind": "visit",
+      "place": "hoboken",
+      "title": "Hoboken",
+      "visits": [
+        "hoboken"
+      ],
+      "basis": "Corroborated",
+      "month": "2026-07"
     },
     {
       "id": "rail-13",
@@ -2624,6 +5567,32 @@
       "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route."
     },
     {
+      "id": "raceway-richmond",
+      "kind": "visit",
+      "place": "richmond",
+      "title": "Cook Out 400 · NASCAR",
+      "visits": [
+        "richmond"
+      ],
+      "basis": "Corroborated",
+      "venue": "Richmond Raceway",
+      "point": [-77.42, 37.592],
+      "venueType": "motorsport",
+      "source": "https://www.richmondraceway.com/",
+      "month": "2026-08"
+    },
+    {
+      "id": "raceway-home",
+      "route": "road-dc-richmond",
+      "visits": [
+        "richmond"
+      ],
+      "basis": "Inferred drive",
+      "note": "The road corridor supplies estimated miles and travel time.",
+      "back": true,
+      "month": "2026-08"
+    },
+    {
       "id": "event-18",
       "date": "2026-08-20",
       "kind": "concert",
@@ -2650,6 +5619,17 @@
       "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route."
     },
     {
+      "id": "shore-2026-home",
+      "route": "road-dc-oceancity",
+      "visits": [
+        "ocean-city"
+      ],
+      "basis": "Inferred drive",
+      "note": "The road corridor supplies estimated miles and travel time.",
+      "back": true,
+      "month": "2026-08"
+    },
+    {
       "id": "air-01",
       "month": "2026-09",
       "route": "air-bwi-msp",
@@ -2670,7 +5650,25 @@
       ],
       "title": "Falcon Heights · Minnesota State Fair",
       "basis": "Corroborated",
-      "note": "A documented stop in Falcon Heights during the Twin Cities trip."
+      "note": "A documented stop in Falcon Heights during the Twin Cities trip.",
+      "venue": "Minnesota State Fairgrounds",
+      "venueType": "fair",
+      "point": [-93.169, 44.981]
+    },
+    {
+      "id": "festival-shakopee",
+      "kind": "visit",
+      "place": "shakopee",
+      "title": "Minnesota Renaissance Festival",
+      "visits": [
+        "shakopee"
+      ],
+      "basis": "Corroborated",
+      "venue": "Minnesota Renaissance Festival grounds",
+      "point": [-93.596, 44.747],
+      "venueType": "festival",
+      "source": "https://renaissancefest.com/",
+      "month": "2026-09"
     },
     {
       "id": "air-02",
@@ -2684,9 +5682,34 @@
       "note": "SkyWest for Delta · MSP to IAD. Travel time uses scheduled gate-to-gate time. Mileage is the nonstop airport-pair estimate."
     },
     {
-      "id": "venue-baltimore",
-      "month": "2026-09",
+      "id": "mall-bloomington",
       "kind": "visit",
+      "place": "bloomington",
+      "title": "Mall of America",
+      "visits": [
+        "bloomington"
+      ],
+      "basis": "Corroborated",
+      "venue": "Mall of America",
+      "point": [-93.242, 44.855],
+      "venueType": "market",
+      "month": "2026-09"
+    },
+    {
+      "id": "marc-was-camden",
+      "route": "marc-was-camden",
+      "visits": [
+        "baltimore"
+      ],
+      "basis": "Corroborated",
+      "title": "Washington → Baltimore · MARC",
+      "note": "MARC Camden Line to Baltimore. Distance follows the line and time comes from the period timetable.",
+      "source": "https://www.mta.maryland.gov/schedule/timetable/marc-camden",
+      "month": "2026-09"
+    },
+    {
+      "id": "venue-baltimore",
+      "kind": "rugby",
       "place": "baltimore",
       "point": [-76.623, 39.278],
       "visits": [
@@ -2696,7 +5719,23 @@
       "venue": "M&T Bank Stadium",
       "venueType": "stadium",
       "basis": "Corroborated",
-      "note": "This stadium visit adds a Baltimore stamp. The short regional train ride contributes no travel miles."
+      "note": "Rugby at M&T Bank Stadium. An eligible MARC ride is logged separately. The Acela return to Washington was under one hour.",
+      "date": "2026-09-12",
+      "source": "https://www.mandtbankstadium.com/news/detail/mt-bank-stadium-rugby-springboks-all-blacks-tour-press-release"
+    },
+    {
+      "id": "baltimore-aquarium",
+      "kind": "visit",
+      "place": "baltimore",
+      "title": "National Aquarium",
+      "visits": [
+        "baltimore"
+      ],
+      "basis": "Traveler-confirmed",
+      "venue": "National Aquarium",
+      "point": [-76.609, 39.286],
+      "venueType": "aquarium",
+      "month": "2026-09"
     },
     {
       "id": "event-19",
@@ -2713,6 +5752,45 @@
       "note": "Attendance is supported by more than a booking. This local event adds no travel miles or time.",
       "source": "https://umterps.com/game-center/19900",
       "venueType": "stadium"
+    },
+    {
+      "id": "baltimore-sep",
+      "kind": "visit",
+      "place": "baltimore",
+      "title": "Federal Hill and Lexington Market",
+      "visits": [
+        "baltimore"
+      ],
+      "basis": "Corroborated",
+      "month": "2026-09"
+    },
+    {
+      "id": "dc-natgeo",
+      "kind": "visit",
+      "place": "washington",
+      "title": "National Geographic Museum of Exploration",
+      "visits": [
+        "washington"
+      ],
+      "basis": "Corroborated",
+      "venue": "National Geographic Museum of Exploration",
+      "point": [-77.037, 38.905],
+      "venueType": "museum",
+      "month": "2026-09"
+    },
+    {
+      "id": "dc-smithsonian",
+      "kind": "visit",
+      "place": "washington",
+      "title": "Smithsonian · National Air and Space Museum",
+      "visits": [
+        "washington"
+      ],
+      "basis": "Traveler-confirmed",
+      "venue": "National Air and Space Museum",
+      "point": [-77.019, 38.888],
+      "venueType": "museum",
+      "month": "2026-09"
     },
     {
       "id": "rail-15",
@@ -2779,12 +5857,50 @@
       "kind": "concert",
       "place": "washington",
       "point": [-77.021, 38.898],
-      "visits": [],
+      "visits": [
+        "washington"
+      ],
       "title": "Olivia Rodrigo",
       "venue": "Capital One Arena",
-      "basis": "Ticketed",
-      "note": "The ticket establishes the booking. Attendance is unconfirmed. This local event adds no travel miles or time.",
+      "basis": "Corroborated",
+      "note": "Venue and event-day records corroborate attendance.",
       "source": "https://www.capitalonearena.com/events/detail/olivia-rodrigo-1026"
+    },
+    {
+      "id": "psu-road-out",
+      "route": "road-washington-state-college",
+      "visits": [
+        "state-college"
+      ],
+      "basis": "Inferred drive",
+      "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
+      "month": "2026-10"
+    },
+    {
+      "id": "psu-whiteout",
+      "kind": "football",
+      "place": "state-college",
+      "title": "USC at Penn State · White Out",
+      "visits": [
+        "state-college"
+      ],
+      "basis": "Corroborated",
+      "venue": "Beaver Stadium",
+      "point": [-77.856, 40.812],
+      "venueType": "stadium",
+      "source": "https://gopsusports.com/news/2026/10/11/penn-state-falls-to-no-1917-usc-in-penn-state-white-out",
+      "date": "2026-10-10"
+    },
+    {
+      "id": "psu-road-back",
+      "route": "road-washington-state-college",
+      "visits": [
+        "state-college"
+      ],
+      "basis": "Inferred drive",
+      "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
+      "back": true,
+      "month": "2026-10"
     },
     {
       "id": "road-47",
@@ -2814,6 +5930,16 @@
       "venueType": "stadium"
     },
     {
+      "id": "bburg-oct-home",
+      "route": "road-bburg-dc",
+      "visits": [
+        "blacksburg"
+      ],
+      "basis": "Inferred drive",
+      "note": "The road corridor supplies estimated miles and travel time.",
+      "month": "2026-10"
+    },
+    {
       "id": "event-21",
       "date": "2026-10-20",
       "kind": "concert",
@@ -2827,6 +5953,21 @@
       "basis": "Corroborated",
       "note": "Attendance is supported by more than a booking. This local event adds no travel miles or time.",
       "source": "https://www.axs.com/events/1457558/waylon-wyatt-tickets"
+    },
+    {
+      "id": "festival-crownsville",
+      "kind": "visit",
+      "place": "crownsville",
+      "title": "Maryland Renaissance Festival",
+      "visits": [
+        "crownsville"
+      ],
+      "basis": "Corroborated",
+      "venue": "Revel Grove",
+      "point": [-76.586, 39.003],
+      "venueType": "festival",
+      "source": "https://rennfest.com/",
+      "month": "2026-10"
     },
     {
       "id": "road-48",
@@ -2854,6 +5995,17 @@
       "source": "https://www.axs.com/events/1536702/avery-anna-tickets"
     },
     {
+      "id": "rva-oct-home",
+      "route": "road-dc-richmond",
+      "visits": [
+        "richmond"
+      ],
+      "basis": "Inferred drive",
+      "note": "The road corridor supplies estimated miles and travel time.",
+      "back": true,
+      "month": "2026-10"
+    },
+    {
       "id": "event-22",
       "date": "2026-10-30",
       "kind": "concert",
@@ -2878,6 +6030,18 @@
       ],
       "basis": "Travel record",
       "note": "Amtrak Floridian. Elapsed time comes from the archived train run."
+    },
+    {
+      "id": "roanoke-halloween",
+      "kind": "visit",
+      "place": "roanoke",
+      "title": "Halloween weekend in Roanoke",
+      "visits": [
+        "roanoke"
+      ],
+      "basis": "Corroborated",
+      "note": "Roanoke is documented on the Halloween weekend. The connection from Richmond and the specific event are unresolved.",
+      "month": "2026-11"
     },
     {
       "id": "air-03",
@@ -2910,8 +6074,8 @@
       ],
       "title": "Arkansas at Auburn",
       "venue": "Jordan-Hare Stadium",
-      "basis": "Probable attendance",
-      "note": "The public event and the visit line up. Attendance is probable.",
+      "basis": "Corroborated",
+      "note": "Venue and event-day records corroborate attendance.",
       "source": "https://auburntigers.com/sports/football/schedule/season/2026",
       "venueType": "stadium"
     },
@@ -2960,6 +6124,16 @@
       "note": "Attendance is supported by more than a booking.",
       "source": "https://hokiesports.com/sports/football/schedule/season/2026",
       "venueType": "stadium"
+    },
+    {
+      "id": "bburg-nov-home",
+      "route": "road-bburg-dc",
+      "visits": [
+        "blacksburg"
+      ],
+      "basis": "Inferred drive",
+      "note": "The road corridor supplies estimated miles and travel time.",
+      "month": "2026-11"
     }
   ],
   "sources": [

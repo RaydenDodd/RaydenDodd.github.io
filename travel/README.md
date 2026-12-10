@@ -10,13 +10,15 @@ Add or reuse a route with a mode (`road`, `rail`, `air`, `sea`, or `coach`), `fr
 
 Each journey needs a stable entry ID, a public `month` in `YYYY-MM` form, its route key, a short evidence label in `basis`, and the IDs of places actually visited in `visits`. Use `back: true` to reverse a route. Entry-specific miles and minutes override the route defaults. Add a separate entry for each supported traversal. The journal groups repeated routes by transport mode and endpoint pair. Keep entries chronological within a month.
 
-Games and concerts use `kind`, `place`, `point` (the public venue), `venue`, `title`, and the public event `date`. A documented stop with uncertain onward travel can use `kind: "visit"`, a place, a month, and an empty visits array. A confirmed flight with an unknown origin can use `kind: "air"` and the arrival place. It counts as a flight with unknown mileage and time.
+Games and concerts use `kind`, `place`, `point` (the public venue), `venue`, `title`, and the public event `date`. Supported game types are football, rugby, baseball, basketball and hockey. Festivals, museums and other stops use `kind: "visit"` and a public month. A confirmed flight with an unknown origin can use `kind: "air"` and the arrival place. It counts as a flight with unknown mileage and time.
+
+Group each place’s stamped entry IDs into distinct outings in its `stays` array. Each stay has a `month`, an optional `throughMonth` and the associated `entries`. A city’s `landmark` is the symbol ID in the local landmark sprite. Hover or tap a drawing, or open the journal’s Places tab, to see visits and events. Airports used only for connections appear as dots.
 
 Run `node travel/check.mjs` from the repository root after changing the data.
 
 ## Personal dates
 
-The **Open private dates** control under **About the travel records** accepts a local JSON file with `format` set to `away-days-private-dates-v1`. Its `dates` object maps stable entry IDs to travel days in their public month. Optional `ends` records multi-day journeys, `approximate` lists inferred days, and `windows` maps an ID to its earliest and latest plausible day. The browser reads the file into memory for the current tab. Keep it outside this public repository.
+The **Open private dates** control under **About the travel records** accepts a local JSON file with `format` set to `away-days-private-dates-v1`. Its `dates` object maps stable entry IDs to travel days in their public month. Optional `ends` records multi-day journeys, `approximate` lists inferred days, and `windows` maps an ID to its earliest and latest plausible day. For multi-port trips, `portDays` can map an entry to ordered `{fraction, day}` pairs that synchronize the on-map date with the route. Optional `atPlaces` gives each visited place its own date range within an entry. The browser reads the file into memory for the current tab. Keep it outside this public repository.
 
 ## Map assets
 

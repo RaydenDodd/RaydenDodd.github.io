@@ -1,5 +1,7 @@
+import {PlaceCard, placeHistory, miniature} from "./places.js";
+import {placeImage, venueImage} from "./markers.js";
 import {Globe} from "./globe.js";
-import {prepare, modes, transport, totals, routeGroups, passport, makeFrames, sortedEntries, showDate, entryDate, formatNumber, formatTime} from "./journal.js";
+import {prepare, modes, transport, otherGames, totals, routeGroups, passport, makeFrames, sortedEntries, showDate, entryDate, replayDay, formatNumber, formatTime} from "./journal.js";
 
 const byId = id => document.getElementById(id);
 function element(tag, className, text) {
@@ -30,7 +32,23 @@ async function start() {
   let filtered=[], frames=[], frameIndex=-1, progress=0, speed=1, playing=false, tab="log", openStamp=-1, groupFilter=null, matchedPlace=null;
   let raf=0, lastFrameTime=0, lastAmbientDraw=0, ambientTime=0, mapOnscreen=true;
   let priorEntries=[], unlocks=[], appliedUnlocks=-1;
-  const globe = new Globe(places,world,states,selectPlace);
+  const card=new PlaceCard(byId("place-card"),places,()=>globe.seen);
+  const globe = new Globe(places,world,states,pins=>card.open(pins,true,globe.layer),pins=>card.open(pins));
+  let announcements=[], announced=0;
+  const regions={
+    east:["new-york","pittsburgh","corolla","blacksburg"],
+    south:["durban","mphaki","maseru","johannesburg"],
+    alaska:["seattle","skagway","ketchikan","victoria"],
+    caribbean:["orlando","miami","cococay","nassau"],
+    europe:["zurich","frankfurt"]
+  };
+  byId("region").onchange=event=>{
+    const ids=regions[event.target.value];
+    playing=false;go(-1,0,false);syncPlayer();
+    if (ids) globe.fitPoints(ids.filter(id=>places[id]).map(id=>places[id].point));
+    else globe.focus(null);
+    schedule();
+  };
   let ambientMotion=!globe.reduced.matches;
   const years=[...new Set(entries.map(e=>e.month.slice(0,4)))].sort().reverse();
   for (const year of years) byId("year").add(new Option(year,year));
@@ -40,23 +58,18 @@ async function start() {
     if (links.childNodes.length) links.append(" · ");
     links.append(a);
   }
-  function selectPlace(id) {
-    if (places[id].stays) {
-      byId("search").value=places[id].name;tab="log";showFilters();return;
-    }
-    const matches=filtered.filter(e=>e.place===id || e.visits.includes(id) || e.from===id || e.to===id);
-    const entry=[...matches].reverse().find(e=>e.place===id) || matches.at(-1);
-    if (entry) selectEntry(entry);
-  }
   function selectEntry(entry) {
     playing=false; go(frames.findIndex(f=>f.entry===entry),.58,true); syncPlayer();
   }
   function showFilters() {
+    card.close();globe.markers.clearLabel();
+    byId("region").value="";
     const year=byId("year").value, kind=byId("kind").value;
     const terms=byId("search").value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
     matchedPlace=terms.length?Object.values(places).find(p=>p.stays && terms.every(t=>p.name.toLocaleLowerCase().includes(t))):null;
     filtered=sortedEntries(entries.filter(e=>{
-      if ((year && !e.month.startsWith(year)) || (kind && e.kind!==kind)) return false;
+      const matchesKind=!kind || (kind==="sports" ? otherGames.includes(e.kind) : e.kind===kind);
+      if ((year && !e.month.startsWith(year)) || !matchesKind) return false;
       if (!terms.length) return true;
       const stops=[e.from,e.to,e.place,...e.visits].filter(Boolean).map(id=>[places[id].name,places[id].state,places[id].country].filter(Boolean).join(" "));
       const haystack=[e.title,e.venue,modes[e.kind].name,e.note,...stops].filter(Boolean).join(" ").toLocaleLowerCase();
@@ -72,7 +85,8 @@ async function start() {
   }
   function drawCaption() {
     const frame=frames[frameIndex], entry=frame?.entry, caption=byId("map-caption"), date=byId("map-date");
-    date.textContent=entry?entryDate(entry):frame?showDate(frame.date):(byId("year").value || "All time");
+    const day=replayDay(entry,progress);
+    date.textContent=day?showDate(day):entry?entryDate(entry):frame?showDate(frame.date):(byId("year").value || "All time");
     byId("all-time").setAttribute("aria-pressed",String(!frame));
     byId("motion").hidden=!!frame;
     byId("map-hint").hidden=!!entry;
@@ -87,20 +101,27 @@ async function start() {
     caption.append(element("small",null,metric.join(" · ")));
   }
   function go(index,fraction=0,focus=true) {
+    card.close();if (!playing || index<0) globe.markers.clearLabel();
+    if (focus || index>=0) byId("region").value="";
     frameIndex=Math.min(frames.length-1,Math.max(-1,index)); progress=fraction;
     const frame=frames[frameIndex];
     const seen=frame ? frames.slice(0,frameIndex+1).map(f=>f.entry).filter(Boolean) : filtered;
     priorEntries=frame?.entry?seen.slice(0,-1):seen;
     const known=new Set(priorEntries.flatMap(e=>e.visits));
     const entry=frame?.entry;
-    unlocks=(entry?.visits || []).filter(id=>!known.has(id)).map(id=>{
-      let at=0;
-      if (entry.route && id!==entry.from) {
-        const near=entry.route.fractionNear(places[id].point);
-        at=id===entry.to ? .85 : Math.max(.04,Math.min(.85,entry.back ? 1-near : near));
-      }
-      return {id,at};
+    const arrivals=(entry?.visits || []).map(id=>{
+      if (!entry.route || id===entry.from) return {id,at:0};
+      if (id===entry.to) return {id,at:.94};
+      const near=entry.route.fractionNear(places[id].point);
+      return {id,at:Math.min(.99,Math.max(.01,entry.back?1-near:near))};
     }).sort((a,b)=>a.at-b.at);
+    unlocks=arrivals.filter(a=>!known.has(a.id));
+    announcements=arrivals.filter(a=>!entry.route || a.at>0);
+    if (entry?.route && !announcements.some(a=>a.id===entry.to)) {
+      announcements.push({id:entry.to,at:entry.to===entry.from ? .99 : .94});
+      announcements.sort((a,b)=>a.at-b.at);
+    }
+    announced=0;
     appliedUnlocks=-1;
     globe.recentUnlock=null;
     drawCaption();
@@ -122,6 +143,10 @@ async function start() {
     if (entry) byId("status").textContent=entryDate(entry)+". "+entry.title+". "+(entry.basis || "");
   }
   function updateStamps(entry,fraction) {
+    while (announced<announcements.length && announcements[announced].at<=fraction) {
+      const arrival=announcements[announced++];
+      globe.markers.announce(arrival.id);
+    }
     const available=unlocks.filter(u=>u.at<=fraction);
     if (available.length===appliedUnlocks) return;
     const advancing=appliedUnlocks>=0;
@@ -155,11 +180,8 @@ async function start() {
       const duration=frame?.entry ? (frame.entry.route?3850:2750) : 325;
       progress=Math.min(1,progress+delta*speed/duration);
       updateStamps(frame?.entry,progress);
-      if (frame?.entry?.endDay && frame.entry.when.length===10) {
-        const from=Date.parse(frame.entry.when+"T12:00:00Z"), to=Date.parse(frame.entry.endDay+"T12:00:00Z");
-        const day=new Date(from+Math.round((to-from)*progress/86400000)*86400000).toISOString().slice(0,10);
-        byId("map-date").textContent=showDate(day);
-      }
+      const day=replayDay(frame?.entry,progress);
+      if (day) byId("map-date").textContent=showDate(day);
       if (progress>=1) {
         if (frameIndex<frames.length-1) go(frameIndex+1,0);
         else { globe.drawTraffic(1,ambientTime); playing=false; syncPlayer(); }
@@ -175,7 +197,8 @@ async function start() {
   function listRow(entry,title,meta,onClick,count) {
     const row=element("button","journal-row mode-"+entry.kind);
     row.type="button";
-    const art=element("span","row-art"); art.append(icon("art-"+(entry.kind==="visit"?"city":entry.kind)));
+    const art=element("span","row-art");
+    art.append(entry.venue?miniature(venueImage(entry)):entry.kind==="visit"&&entry.place?miniature(placeImage(places[entry.place])):icon("art-"+entry.kind));
     const content=element("span","row-text");content.append(element("strong",null,title),element("small",null,meta));
     row.append(art,content); if (count) row.append(element("span","route-count",count));
     row.onclick=onClick;return row;
@@ -184,7 +207,27 @@ async function start() {
     const list=byId("journal-list");list.replaceChildren();
     byId("log-tab").setAttribute("aria-pressed",String(tab==="log"));
     byId("routes-tab").setAttribute("aria-pressed",String(tab==="routes"));
-    if (tab==="log" || groupFilter) {
+    byId("places-tab").setAttribute("aria-pressed",String(tab==="places"));
+    if (tab==="places") {
+      const ids=[...new Set(filtered.flatMap(e=>[...e.visits,e.from,e.to,e.place].filter(Boolean)))]
+        .sort((a,b)=>places[a].name.localeCompare(places[b].name));
+      for (const id of ids) {
+        const place=places[id], history=placeHistory(id,place,filtered);
+        const row=element("button","journal-row mode-visit");row.type="button";
+        const art=element("span","row-art");art.append(miniature(placeImage(place)));
+        const label=element("span","row-text"), count=history.periods.length;
+        label.append(element("strong",null,place.name),element("small",null,[place.state || place.country,count?count+(count===1?" visit":" visits"):"Route connection"].join(" · ")));
+        row.append(art,label);row.onclick=()=>{
+          if (frameIndex>=0) {playing=false;go(-1,0,false);syncPlayer();}
+          globe.cameraTo({lon:place.point[0],lat:place.point[1],zoom:15});
+          card.open([{id}],true,row);
+          byId("place-card").querySelector("button").focus({preventScroll:true});
+        };
+        list.append(row);
+      }
+      if (!ids.length) list.append(element("p","empty","No places match these filters."));
+      byId("list-count").textContent=ids.length+" places in this view";
+    } else if (tab==="log" || groupFilter) {
       if (groupFilter) {
         const back=element("button","group-back","‹  All repeated routes"); back.type="button";
         back.onclick=()=>{groupFilter=null;renderList();};list.append(back);
@@ -255,6 +298,7 @@ async function start() {
   }
   byId("kind").onchange=showFilters; byId("year").onchange=showFilters;byId("search").oninput=showFilters;
   byId("log-tab").onclick=()=>{tab="log";groupFilter=null;renderList();};
+  byId("places-tab").onclick=()=>{tab="places";groupFilter=null;renderList();};
   byId("routes-tab").onclick=()=>{tab="routes";groupFilter=null;renderList();};
   byId("all-time").onclick=()=>{playing=false;go(-1);syncPlayer();schedule();};
   byId("fit").onclick=()=>{playing=false;go(-1,0,false);globe.fit(filtered);syncPlayer();schedule();};
@@ -289,7 +333,7 @@ async function start() {
         updates.push([e,day]);
       }
       if (!updates.length) throw new Error();
-      for (const e of entries) {e.when=e.date || e.month;delete e.endDay;delete e.approximateDay;delete e.dateWindow;}
+      for (const e of entries) {e.when=e.date || e.month;delete e.endDay;delete e.approximateDay;delete e.dateWindow;delete e.portDays;delete e.atPlaces;}
       for (const [entry,day] of updates) {
         entry.when=day;
         entry.approximateDay=Array.isArray(parsed.approximate) && parsed.approximate.includes(entry.id);
@@ -297,6 +341,22 @@ async function start() {
         if (Array.isArray(window) && window.length===2 && window[0]===day && typeof window[1]==="string" && /^\d{4}-\d{2}-\d{2}$/.test(window[1]) && validDay(window[1]) && window[1]>=day) entry.dateWindow=window;
         const end=parsed.ends?.[entry.id];
         if (typeof end==="string" && /^\d{4}-\d{2}-\d{2}$/.test(end) && validDay(end) && end>=day && Date.parse(end)-Date.parse(day)<=31*86400000) entry.endDay=end;
+        const stages=parsed.portDays?.[entry.id];
+        if (entry.endDay && Array.isArray(stages) && stages.length>1 && stages.length<=50 &&
+          stages[0]?.fraction===0 && stages.at(-1)?.fraction===1 && stages[0].day===day && stages.at(-1).day===end &&
+          stages.every((s,i)=>s && typeof s.day==="string" && /^\d{4}-\d{2}-\d{2}$/.test(s.day) && validDay(s.day) &&
+            Number.isFinite(s.fraction) && (!i || s.day>=stages[i-1].day && s.fraction>stages[i-1].fraction))) entry.portDays=stages;
+      }
+      for (const e of entries) {
+        const stops=parsed.atPlaces?.[e.id];
+        if (!stops || typeof stops!=="object") continue;
+        const valid={};
+        for (const id of e.visits) {
+          const span=stops[id];
+          if (Array.isArray(span) && span.length===2 && span.every(s=>typeof s==="string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && validDay(s)) &&
+              span[0]<=span[1] && span[0].slice(0,7)>=e.month && span[1].slice(0,7)<=(e.throughMonth || e.month)) valid[id]=span;
+        }
+        e.atPlaces=valid;
       }
       byId("private-status").textContent=updates.length+" private dates loaded for this tab.";showFilters();
     } catch {

@@ -1,5 +1,6 @@
 import {feature, mesh, geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath} from "./vendor/geo.js";
-import {modes} from "./journal.js";
+import {modes,otherGames} from "./journal.js";
+import {AtlasMarkers, placeImage, venueImage} from "./markers.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
@@ -22,7 +23,7 @@ function illustration(kind, x, y, size) {
 }
 
 export class Globe {
-  constructor(places, world, states, onPick) {
+  constructor(places, world, states, onPick, onHover) {
     this.places = places;
     this.countries = feature(world, world.objects.countries).features;
     this.borders = mesh(world, world.objects.countries, (a,b) => a !== b);
@@ -42,9 +43,10 @@ export class Globe {
     this.active = null;
     this.overview = true;
     this.progress = 0;
-    this.hitList = [];
+    this.markers = new AtlasMarkers(this.pinLayer,places,point=>this.screen(point));
     this.pointers = new Map();
     this.onPick = onPick;
+    this.onHover = onHover;
     this.reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     this.controls();
     this.resizeObserver = new ResizeObserver(() => this.resize());
@@ -66,6 +68,7 @@ export class Globe {
     this.routeList = [...new Set(seen.map(e => e.route).filter(Boolean))];
     this.areas = new Set(seen.flatMap(e=>e.visits).map(id=>this.places[id].area).filter(Boolean));
     this.visitedStates = new Set(seen.flatMap(e=>e.visits).map(id=>this.places[id].state).filter(Boolean));
+    this.markers.setRecords(seen);
     this.draw();
   }
   cameraTo(target, animate = true) {
@@ -84,7 +87,7 @@ export class Globe {
   }
   focus(entry, animate = true) {
     if (!entry) { this.cameraTo(home, animate); return; }
-    if (!entry.route) { const place=this.places[entry.place], [lon,lat] = entry.point || place.point; this.cameraTo({lon,lat,zoom:place.area?4:10},animate); return; }
+    if (!entry.route) { const place=this.places[entry.place], [lon,lat] = entry.point || place.point; this.cameraTo({lon,lat,zoom:10},animate); return; }
     const route = entry.route, middle = route.at(.5);
     const radius = Math.max(.014,...route.points.map(pt => geoDistance(pt,middle)));
     const zoom = clamp(.68 / Math.max(.01,Math.sin(Math.min(radius,Math.PI/2))), 1.05, 95);
@@ -94,6 +97,9 @@ export class Globe {
     const routes=[...new Set(entries.map(e=>e.route).filter(Boolean))];
     const pts=routes.length ? routes.flatMap(r=>[r.at(0),r.at(.25),r.at(.5),r.at(.75),r.at(1)]) :
       entries.filter(e=>e.place).map(e=>e.point || this.places[e.place].point);
+    this.fitPoints(pts);
+  }
+  fitPoints(pts) {
     if (!pts.length) {this.cameraTo(home);return;}
     let x=0,y=0,z=0;
     const rad=Math.PI/180;
@@ -116,6 +122,11 @@ export class Globe {
   controls() {
     const el = this.layer;
     const point = event => [event.clientX,event.clientY];
+    const hits = event => {
+      const box=el.getBoundingClientRect();
+      return this.markers.near(event.clientX-box.left,event.clientY-box.top);
+    };
+    el.addEventListener("pointerleave", () => this.onHover([]));
     const gap = () => { const [a,b] = [...this.pointers.values()]; return Math.hypot(a[0]-b[0],a[1]-b[1]); };
     el.addEventListener("pointerdown", e => {
       if (e.button !== 0) return;
@@ -127,7 +138,10 @@ export class Globe {
     });
     el.addEventListener("pointermove", e => {
       const previous = this.pointers.get(e.pointerId);
-      if (!previous) return;
+      if (!previous) {
+        if (e.pointerType==="mouse") this.onHover(hits(e));
+        return;
+      }
       this.pointers.set(e.pointerId,point(e));
       if (this.pointers.size === 2) {
         const next = gap(); if (this.pinch && next) this.zoomBy(next/this.pinch); this.pinch = next; return;
@@ -139,9 +153,7 @@ export class Globe {
       if (!this.pointers.has(e.pointerId)) return;
       this.pointers.delete(e.pointerId);
       if (this.dragged || this.pointers.size) return;
-      const rect = el.getBoundingClientRect(), x = e.clientX-rect.left, y=e.clientY-rect.top;
-      const hit = [...this.hitList].reverse().find(p => x >= p.x && x <= p.x+p.w && y >= p.y && y <= p.y+p.h);
-      if (hit) this.onPick(hit.id);
+      this.onPick(hits(e));
     });
     el.addEventListener("pointercancel", e => this.pointers.delete(e.pointerId));
     el.addEventListener("wheel", e => {
@@ -205,7 +217,7 @@ export class Globe {
       this.paint(route.line,null,modes[route.mode].color,selected ? 2.65 : 1.9);
       c.setLineDash([]); c.globalAlpha=1;
     }
-    this.drawPins(); this.drawTraffic(this.progress, this.clock || 0);
+    this.markers.draw(zoom); this.drawTraffic(this.progress, this.clock || 0);
   }
   paint(shape,fill,stroke,width) {
     const c=this.ctx; c.beginPath(); this.path(shape);
@@ -216,69 +228,6 @@ export class Globe {
     if (geoDistance([this.camera.lon,this.camera.lat],pt)>1.565) return null;
     const p=this.project(pt);
     return p[0]>-15 && p[0]<this.w+15 && p[1]>-15 && p[1]<this.h+15 ? p : null;
-  }
-  drawPins() {
-    const g=this.pinLayer; g.replaceChildren(); this.hitList=[];
-    const stops=new Map();
-    const add=(id,entry) => {
-      if (!id) return;
-      const s=stops.get(id) || {id,count:0,visited:false,recorded:false,events:[]};
-      s.count++; if (entry.visits.includes(id)) s.visited=true;
-      if (entry.place===id) s.recorded=true;
-      if (entry.place===id && (entry.kind==="football" || entry.kind==="concert")) s.events.push(entry.kind);
-      stops.set(id,s);
-    };
-    for (const e of this.seen) { for (const id of new Set([e.from,e.to,e.place,...e.visits])) add(id,e); }
-    const pins=[];
-    for (const stop of stops.values()) {
-      const place=this.places[stop.id];
-      let pt=place.point;
-      if (this.active?.from===stop.id) pt=this.active.at(0);
-      else if (this.active?.to===stop.id) pt=this.active.at(1);
-      else if (this.active?.place===stop.id && this.active.point) pt=this.active.point;
-      const p=this.screen(pt); if (!p) continue;
-      const [x,y]=p, active=[this.active?.from,this.active?.to,this.active?.place].includes(stop.id);
-      const selectedPlace=this.active?.place===stop.id;
-      const kind=(selectedPlace && this.active.kind!=="visit" ? this.active.kind : null) || (place.art || stop.events[0] || "city");
-      const color=stop.visited ? "#ffe2a4" : "#b6d4cf";
-      g.append(svg("circle",{cx:x,cy:y,r:active?5:3.3,fill:stop.visited?"#f2c68c":"#325558",stroke:"#234345","stroke-width":1.7}));
-      if (active && this.camera.zoom>2.3 && this.active?.route) g.append(illustration(kind,x,y-15,37));
-      this.hitList.push({id:stop.id,x:x-7,y:y-7,w:14,h:14});
-      pins.push({...stop,x,y,kind,color,active,priority:active?10000:stop.count+(place.priority || 0)});
-    }
-    const used=[], displayed=[];
-    const global=this.camera.zoom<2.3;
-    const limit=global ? (this.w<440?4:6) : (this.w<440?5:8);
-    for (const p of pins.sort((a,b)=>b.priority-a.priority || a.id.localeCompare(b.id))) {
-      if (displayed.length>=limit || (!p.visited && !p.recorded && !p.active)) continue;
-      if (!p.active && displayed.some(q => Math.hypot(q.x-p.x,q.y-p.y)<(global?17:23))) continue;
-      const name=this.places[p.id].name;
-      this.ctx.font="600 12px 'DM Sans', sans-serif";
-      const width=Math.ceil(this.ctx.measureText(name).width)+36, height=27;
-      const pos = this.labelPosition(p,width,height,used,global);
-      if (!pos) continue;
-      const {x,y}=pos, right=x>p.x;
-      const edge=right?x:x+width;
-      g.append(svg("path",{d:"M"+p.x+","+p.y+" L"+(right?edge-6:edge+6)+","+(y+height/2)+" H"+edge,
-        fill:"none",stroke:"#dcc8a3","stroke-width":1.1,opacity:.85}));
-      g.append(svg("rect",{x,y,width,height,rx:5,fill:"#173039","fill-opacity":.95,stroke:"#718d83","stroke-width":.8}));
-      g.append(illustration(p.kind,x+15,y+13,25));
-      g.append(svg("text",{x:x+30,y:y+17.3,fill:"#f5ecda","font-family":"DM Sans, sans-serif","font-weight":600,"font-size":12},name));
-      used.push({x:x-4,y:y-4,w:width+8,h:height+8}); displayed.push(p);
-      this.hitList.push({id:p.id,x,y,w:width,h:height});
-    }
-  }
-  labelPosition(p,w,h,used,global) {
-    const outward=p.x < this.w/2 ? -1 : 1;
-    const offsets=global?[58,35,12]:[20,40,65];
-    for (const side of [outward,-outward]) for (const dx of offsets) for (const dy of [-29,12,-58,40,-85,67]) {
-      const x=side===1?p.x+dx:p.x-dx-w, y=p.y+dy;
-      if (x<5 || x+w>this.w-6 || y<9 || y+h>this.h-23) continue;
-      if ((x<110 && y<46) || (x+w>this.w-60 && y<125) || (this.active && x<this.w*.62 && y+h>this.h-72)) continue;
-      if (used.some(a=>x<a.x+a.w && x+w>a.x && y<a.y+a.h && y+h>a.y)) continue;
-      return {x,y};
-    }
-    return null;
   }
   drawTraffic(progress, time) {
     this.progress=progress; this.clock=time;
@@ -301,12 +250,13 @@ export class Globe {
       const place=this.places[selected.place],pos=this.screen(selected.point || place.point);
       if (pos) {
         const [x,y]=pos, size=29+6*Math.sin(Math.PI*progress);
-        group.append(illustration(place.art || "city",x,y-13,size));
+        const art=illustration("city",x,y-13,size);
+        art.setAttribute("href",selected.venue?venueImage(selected):placeImage(place));group.append(art);
         if (progress<.75) group.append(svg("circle",{cx:x,cy:y,r:5+26*progress,fill:"none",stroke:"#efd19b","stroke-width":1.4,opacity:.8-progress}));
       }
       return;
     }
-    const event=selected.kind==="football" || selected.kind==="concert";
+    const event=selected.kind==="football" || selected.kind==="concert" || otherGames.includes(selected.kind);
     const arrival=this.recentUnlock, arrived=selected.route && arrival && progress>=arrival.at && progress<arrival.at+.2;
     if (!event && !arrived) return;
     const id=event?selected.place:arrival.id, pos=this.screen(event && selected.point || this.places[id].point);
@@ -315,7 +265,7 @@ export class Globe {
     const wave=svg("g",{opacity:clamp(1-t*.65,0,1)});
     wave.append(svg("circle",{cx:x,cy:y,r:9+21*t,stroke:color,fill:"none","stroke-width":1.8,opacity:1-t*.8}));
     if (event) {
-      wave.append(illustration(selected.kind,x,y-14,42));
+      const art=illustration("city",x,y-14,42);art.setAttribute("href",venueImage(selected));wave.append(art);
       for (let i=0;i<6;i++) {
         const angle=(195+i*30)*Math.PI/180, radius=18+24*t;
         const sx=x+Math.cos(angle)*radius, sy=y-12+Math.sin(angle)*radius;

@@ -7,10 +7,15 @@ export const modes = {
   sea: {name: "Cruising", single: "Cruise", color: "#bdb5ff"},
   coach: {name: "Coach", single: "Coach", color: "#93c4e4"},
   football: {name: "Football", single: "Football", color: "#bfd799"},
+  baseball: {name: "Baseball", single: "Baseball", color: "#f6c799"},
+  rugby: {name: "Rugby", single: "Rugby", color: "#bfd799"},
+  hockey: {name: "Hockey", single: "Hockey", color: "#a4d7e5"},
+  basketball: {name: "Basketball", single: "Basketball", color: "#f4b088"},
   concert: {name: "Concerts", single: "Concert", color: "#ebb0ce"},
   visit: {name: "Places", single: "Visit", color: "#e5d2a6"}
 };
 export const transport = ["road", "rail", "air", "sea", "coach"];
+export const otherGames = ["baseball","rugby","hockey","basketball"];
 export const formatNumber = value => Math.round(value).toLocaleString("en-US");
 export const formatTime = value => {
   const minutes = Math.round(value);
@@ -24,9 +29,20 @@ export function showDate(value) {
   return (day ? dayFormat : monthFormat).format(new Date((day ? value : value + "-01") + "T12:00:00Z"));
 }
 export function entryDate(entry) {
-  if (entry.throughMonth) return showDate(entry.month)+" – "+showDate(entry.throughMonth);
   if (entry.dateWindow) return showDate(entry.dateWindow[0])+" – "+showDate(entry.dateWindow[1]);
+  if (entry.endDay && entry.when.length===10) return showDate(entry.when)+" – "+showDate(entry.endDay);
+  if (entry.throughMonth) return showDate(entry.month)+" – "+showDate(entry.throughMonth);
   return (entry.approximateDay ? "Around " : "")+showDate(entry.when);
+}
+export function replayDay(entry,progress) {
+  if (!entry?.endDay || entry.when.length!==10) return null;
+  const stages=entry.portDays || [{fraction:0,day:entry.when},{fraction:1,day:entry.endDay}];
+  const right=stages.findIndex(s=>s.fraction>=progress);
+  if (right<1) return right===0?stages[0].day:stages.at(-1).day;
+  const a=stages[right-1],b=stages[right];
+  const local=(progress-a.fraction)/(b.fraction-a.fraction);
+  const start=Date.parse(a.day+"T12:00:00Z"),end=Date.parse(b.day+"T12:00:00Z");
+  return new Date(start+Math.round((end-start)*local/86400000)*86400000).toISOString().slice(0,10);
 }
 export function prepare(data) {
   const routes = {};
@@ -128,7 +144,7 @@ export function passport(entries, places) {
     {name:"Cities & towns", icon:"city", items:unique(visited.filter(p => p.city !== false).map(p => p.name))},
     {name:"U.S. states", icon:"states", items:unique(visited.map(p => p.state))},
     {name:"Countries", icon:"globe", items:unique(visited.map(p => p.country))},
-    {name:"Stadiums", icon:"city", items:unique(attended.filter(e=>e.venueType==="stadium" || e.kind==="football").map(e=>e.venue))},
+    {name:"Stadiums & arenas", icon:"city", items:unique(attended.filter(e=>e.venueType==="stadium" || e.kind==="football" || otherGames.includes(e.kind)).map(e=>e.venue))},
     {name:"Football games", icon:"football", items:appearances("football")},
     {name:"Concerts", icon:"concert", items:appearances("concert")}
   ];

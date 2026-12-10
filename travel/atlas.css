@@ -52,6 +52,9 @@ option{color:var(--ink);background:#1b3038}
 .map-head{justify-content:space-between;padding:10px clamp(14px,1.5vw,23px);border-bottom:1px solid var(--line);height:50px}
 .map-head h2{gap:.52rem;font:600 .98rem/1 "DM Sans",sans-serif;letter-spacing:-.01em}
 .map-head h2 svg{color:var(--teal);width:1.13rem;height:1.13rem}
+.map-head h2{min-width:0}
+#region{width:clamp(100px,15vw,190px);max-width:100%;padding:3px 0;color:var(--ink);background:transparent;border:0;font:inherit}
+@media(max-width:460px){#region{width:108px;font-size:.87rem}.map-head{gap:7px}.map-views{flex-shrink:0}}
 .all-time{gap:.4rem;padding:.28rem .66rem;border:1px solid #5a6e70;border-radius:5px;color:#deeadf;font-size:.8rem}
 .all-time[aria-pressed=true]::before,.live-dot{content:"";width:6px;height:6px;border-radius:50%;background:#a8d4c4}
 .all-time:hover,.speed:hover,.map-buttons button:hover,.select-wrap:hover{background:#273d44}
@@ -173,3 +176,18 @@ tfoot th,tfoot td{border:0;font-weight:700;color:#f5dfc3}
 @media(max-width:900px){.atlas{grid-template-columns:minmax(0,1.9fr) minmax(240px,1fr)}.wrap{padding-inline:22px}.map-stage{height:360px}.stamps{gap:6px}.stamp{padding:9px}.lower{gap:25px}}
 @media(max-width:700px){.nav-inner{height:55px}.wrap{padding-inline:16px}.site-header nav{gap:.85rem;font-size:.82rem}.brand{font-size:.9rem}.brand img{width:25px;height:25px}.intro{padding:23px 0 19px}.year-control{min-width:104px}.year-control .eyebrow{font-size:.6rem}.year-control select{font-size:.8rem}.eyebrow{font-size:.64rem}.ink-rule{width:16px}h1{font-size:clamp(3.7rem,12vw,5rem)}.deck{font-size:.89rem}.atlas{grid-template-columns:1fr}.map-stage{height:clamp(330px,72vw,440px)}.map-head{height:44px}.map-buttons button{width:32px;height:33px}.player{min-height:58px}.journal{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto}.journal-title{padding:14px 14px 8px}.journal-title .eyebrow{display:none}.journal h2{font-size:1.8rem;margin:0}.journal-tabs{grid-column:1/-1;grid-row:2;margin:0 14px}.filter-wrap{grid-column:2;grid-row:1;margin:10px 14px;gap:0}.filter-wrap label{display:none}.journal-list{grid-column:1/-1;height:204px;padding-inline:12px}.list-count{grid-column:1/-1}.journal-row{min-height:51px}.lower{grid-template-columns:1fr;gap:24px;margin:25px 0}.method-body{grid-template-columns:1fr;gap:15px}.stamp{min-height:66px}.stamps{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:390px){.wrap{padding-inline:11px}.site-header nav{gap:.6rem}.intro{align-items:center}.year-control{min-width:93px}.year-control select{padding-left:.55rem}.year-control .select-wrap>svg:first-child{display:none}.deck{max-width:205px}.play{padding-inline:.65rem}.speed{min-width:32px}.player{gap:.5rem}.map-stage{height:310px;min-height:310px}}
+
+.place-card{position:absolute;z-index:3;left:12px;bottom:12px;width:min(294px,calc(100% - 70px));max-height:70%;display:flex;flex-direction:column;overflow:hidden;border:1px solid #83988a;border-radius:10px;background:#172e34f7;box-shadow:0 5px 20px #08191e77}
+.place-head{display:flex;align-items:center;gap:9px;padding:9px 10px;border-bottom:1px solid var(--line)}
+.place-head>svg{width:39px;height:39px;flex:none}
+.place-head>div{flex:1;min-width:0}.place-head small{display:block;color:#bacbc5;font-size:.69rem}
+.place-head h3{font:400 1.64rem/1.1 var(--display);color:var(--ink);margin:1px 0 0}
+.place-close{align-self:flex-start;color:var(--mute);font-size:1.35rem;line-height:1;padding:4px}
+.place-history{overflow:auto;overscroll-behavior:contain;padding:8px 12px 11px;font-size:.79rem;scrollbar-color:#698279 transparent}
+.place-history>strong{color:var(--orange)}.place-history p,.place-history li small{color:#bfcec9}
+.place-history ul{list-style:none;padding:0;margin:6px 0 0}.place-history li{padding:6px 0;border-top:1px solid var(--line)}
+.place-history li small,.place-history li strong{display:block}.place-history .selected-venue strong{color:#ffd0a1}
+.place-history label{display:grid;gap:3px;margin-top:.5rem;font-size:.73rem;color:var(--mute)}
+.place-history select{width:100%;font-size:.78rem;border:1px solid var(--line);border-radius:4px;color:var(--ink);background:var(--panel)}
+.map-stage:has(.place-card:not([hidden])) :is(.map-caption,.map-hint){visibility:hidden}
+.mode-visit{--art-line:#817b5e;--art-fill:#363e37;--swatch:#e5d2a6}
