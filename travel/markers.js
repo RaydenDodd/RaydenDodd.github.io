@@ -98,17 +98,21 @@ function unfold(city,offset,point,t) {
 function catalog(entries,places) {
   const siteKeys=new Map(),sitesByPoint=new Map(),types=new Map(),visits=new Map();
   for (const e of entries) {
-    for (const id of e.visits) visits.set(id,(visits.get(id) || 0)+1);
+    for (const id of e.visits) {
+      const city=places[id].mapCity || id;
+      visits.set(city,(visits.get(city) || 0)+1);
+    }
     const key=venueKey(e);
     if (!key) continue;
     const place=places[e.place],point=e.point || place.point;
     // Some places are the attraction itself. Keep their one illustrated pin.
-    if ((placeImage(place)===venueImage(e) || place.name===e.venue) && distance(place.point,point)<.0005) continue;
+    if (!place.mapCity && (placeImage(place)===venueImage(e) || place.name===e.venue) && distance(place.point,point)<.0005) continue;
     const location=e.place+"/"+point.join(",");
     if (!sitesByPoint.has(location)) sitesByPoint.set(location,key);
     siteKeys.set(e.id,sitesByPoint.get(location));
-    if (!types.has(e.place)) types.set(e.place,new Set());
-    types.get(e.place).add(eventCategory(e));
+    const city=place.mapCity || e.place;
+    if (!types.has(city)) types.set(city,new Set());
+    types.get(city).add(eventCategory(e));
   }
   const rank=new Map();
   for (const [id,place] of Object.entries(places)) {
@@ -144,16 +148,17 @@ export class AtlasMarkers {
     };
     for (const e of records) {
       for (const id of [e.from,e.to,e.place,...e.visits].filter(Boolean)) {
-        const place=this.places[id];
-        ensure("city/"+id,{id,type:"city",point:place.point,href:unlocked.has(id)?placeImage(place):null});
+        const cityId=this.places[id].mapCity || id,city=this.places[cityId];
+        const pin=ensure("city/"+cityId,{id:cityId,type:"city",point:city.point,href:null});
+        if (unlocked.has(id)) pin.href=placeImage(city);
       }
       const key=this.catalog.siteKeys.get(e.id);
       if (!key) continue;
-      const id=e.place,category=eventCategory(e);
-      const group=ensure("category/"+id+"/"+category,{id,type:"category",category,sites:new Set(),href:categories[category][2]});
+      const id=e.place,cityId=this.places[id].mapCity || id,category=eventCategory(e);
+      const group=ensure("category/"+cityId+"/"+category,{id:cityId,type:"category",category,sites:new Set(),href:categories[category][2]});
       const point=e.point || this.places[id].point;
       const artwork=stadiumImage(e) || venueImage(e);
-      const site=ensure(key,{id,type:"venue",venue:e.venue,point,atCity:distance(point,this.places[id].point)<.00001,types:new Set(),href:artwork});
+      const site=ensure(key,{id,cityId,type:"venue",venue:e.venue,point,atCity:distance(point,this.places[cityId].point)<.00001,types:new Set(),href:artwork,venueBadge:false});
       group.events.push(e);group.sites.add(key);
       site.events.push(e);site.types.add(category);
       if (e.kind!=="concert") site.href=artwork;
@@ -161,7 +166,8 @@ export class AtlasMarkers {
     }
     for (const [key,pin] of this.pins) if (!specs.has(key)) {pin.el.remove();this.pins.delete(key);}
     const groups=new Map();
-    this.activeCity=active?.place;
+    this.activeEntry=active;
+    this.activeCity=this.places[active?.place]?.mapCity || active?.place;
     this.gameCategory=active?.venue && eventCategory(active);
     this.selected=this.catalog.siteKeys.get(active?.id) || (this.activeCity && "city/"+this.activeCity);
     for (const [key,spec] of specs) {
@@ -182,8 +188,9 @@ export class AtlasMarkers {
       }
       Object.assign(pin,spec);
       pin.el.classList.toggle("active-pin",key===this.selected);
-      if (!groups.has(pin.id)) groups.set(pin.id,{id:pin.id,categories:[],sites:[]});
-      const group=groups.get(pin.id);
+      const cityId=pin.cityId || pin.id;
+      if (!groups.has(cityId)) groups.set(cityId,{id:cityId,categories:[],sites:[]});
+      const group=groups.get(cityId);
       if (pin.type==="city") group.city=pin;
       else if (pin.type==="venue") {
         group.sites.push(pin);
@@ -194,12 +201,18 @@ export class AtlasMarkers {
     this.groups=[...groups.values()];
     for (const group of this.groups) {
       group.categories.sort((a,b)=>categoryOrder.indexOf(a.category)-categoryOrder.indexOf(b.category));
-      for (const category of group.categories) category.members=[...category.sites].map(key=>this.pins.get(key));
+      for (const category of group.categories) {
+        category.members=[...category.sites].map(key=>this.pins.get(key));
+        const site=category.members[0];
+        // A single outlying venue occupies its city's category slot and travels to its own coordinates.
+        category.venueBadge=category.members.length===1 && site.types.size===1 && site.id!==group.id;
+        if (category.venueBadge) site.venueBadge=true;
+      }
     }
     this.orderCities();
   }
   focusOn(key) {
-    const id=key?.split("/")[1];
+    const place=key?.split("/")[1],id=this.places[place]?.mapCity || place;
     if (this.focusCity===id) return;
     this.focusCity=id;this.orderCities();
   }
@@ -253,9 +266,13 @@ export class AtlasMarkers {
         }
         site.position=center && point?unfold(center,offset,point,site.split):point;
         site.reveal=smooth(.22,.9,site.split);
-        this.paint(site,site.position,small+(12-small)*site.split,site.reveal,site.reveal>=.5);
+        const gameBadge=site.venueBadge && site.key===this.selected && sports.has(this.gameCategory);
+        const startRadius=gameBadge?small+4*smooth(25,100,scale):small;
+        const siteRadius=startRadius+(12-startRadius)*site.split;
+        this.paint(site,site.position,siteRadius,site.venueBadge?1:site.reveal,site.venueBadge || site.reveal>=.5);
       }
       for (const category of group.categories) {
+        if (category.venueBadge) {this.paint(category,null,0,0);continue;}
         const sites=category.members;
         let reveal=1;
         for (const site of sites) reveal=Math.min(reveal,site.reveal);
@@ -296,8 +313,9 @@ export class AtlasMarkers {
   }
   positionFor(entry) {
     const site=this.pins.get(this.catalog.siteKeys.get(entry.id));
-    if (site?.layout && site.reveal>=.5) return site.layout;
-    return this.pins.get("category/"+entry.place+"/"+eventCategory(entry))?.layout || this.pins.get("city/"+entry.place)?.layout;
+    if (site?.layout && (site.venueBadge || site.reveal>=.5)) return site.layout;
+    const cityId=this.places[entry.place]?.mapCity || entry.place;
+    return this.pins.get("category/"+cityId+"/"+eventCategory(entry))?.layout || this.pins.get("city/"+cityId)?.layout;
   }
   announce(id,point) {
     if (!id || !this.places[id]) return;
@@ -313,13 +331,14 @@ export class AtlasMarkers {
     this.fade.onfinish=()=>this.clearLabel();
   }
   positionLabel() {
-    const badge=this.anchor && this.pins.get("city/"+this.anchorId)?.layout;
+    const here=this.activeEntry?.place===this.anchorId;
+    const badge=this.anchor && (here && this.places[this.anchorId].mapCity?
+      this.positionFor(this.activeEntry):this.pins.get("city/"+this.anchorId)?.layout);
     const p=badge?[badge.x,badge.y]:this.anchor && this.screen(this.anchor);
     const visible=p && p[0]>=0 && p[0]<=this.width && p[1]>=0 && p[1]<=this.height;
     this.label.setAttribute("visibility",visible?"visible":"hidden");
     if (!visible) return;
     const gap=(badge?.r || 3)+4, half=this.labelWidth/2+2;
-    const here=this.activeCity===this.anchorId;
     const below=p[1]+gap+23+(here?18:0);
     const preferBelow=(here && below<=this.height) || p[1]-gap<24;
     const y=preferBelow?Math.min(below,this.height-1):p[1]-gap;

@@ -94,7 +94,10 @@ async function start() {
         (e.kind==="visit" && visitAccess.get(e.id)?.modes.has(kind));
       if ((year && !e.month.startsWith(year)) || !matchesKind) return false;
       if (!terms.length) return true;
-      const stops=[e.from,e.to,e.place,...e.visits].filter(Boolean).map(id=>[places[id].name,places[id].state,places[id].country].filter(Boolean).join(" "));
+      const stops=[e.from,e.to,e.place,...e.visits].filter(Boolean).map(id=>{
+        const p=places[id];
+        return [p.name,p.state,p.country,places[p.mapCity]?.name].filter(Boolean).join(" ");
+      });
       const accessModes=[...(visitAccess.get(e.id)?.modes || [])].map(mode=>modes[mode].name);
       const haystack=searchText([e.title,e.venue,modes[e.kind].name,e.note,...accessModes,...stops].filter(Boolean).join(" "));
       return terms.every(term=>haystack.includes(term));
