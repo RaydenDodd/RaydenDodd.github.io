@@ -1,5 +1,5 @@
 import {feature, mesh, geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath} from "./vendor/geo.js";
-import {modes} from "./journal.js";
+import {formatNumber, modes, totals} from "./journal.js";
 import {AtlasMarkers} from "./markers.js";
 import {drawScene,eventEffect} from "./event-effects.js";
 
@@ -96,6 +96,17 @@ export class Globe {
     this.pinLayer = svg("g");
     this.trafficLayer = svg("g");
     this.vehicles = new Map();
+    this.trafficTargets = [];
+    this.vehicleTip = document.createElement("div");
+    this.vehicleTip.id = "vehicle-tip";
+    this.vehicleTip.setAttribute("role","tooltip");
+    this.vehicleTip.hidden = true;
+    this.layer.after(this.vehicleTip);
+    this.vehicleLabels = new Map(overviewVehicles.map(({mode})=>{
+      const count=totals(entries.filter(entry=>entry.kind===mode)).count;
+      const noun=mode==="rail"?"train ride":modes[mode].single.toLowerCase();
+      return [mode,formatNumber(count)+" "+noun+(count===1?"":"s")+" all time"];
+    }));
     this.effectsLayer = svg("g",{"data-layer":"celebrations"});
     this.overlay.append(this.pinLayer,this.effectsLayer,this.trafficLayer);
     this.project = geoOrthographic().precision(.4);
@@ -306,7 +317,23 @@ export class Globe {
   }
   hoverAt(point) {
     this.hoverPoint=point;
-    const pins=point?this.markers.near(...point):[];
+    let target, nearest=14;
+    if (this.overview && point && !this.pointers.size) {
+      for (const spot of this.trafficTargets) {
+        const gap=Math.hypot(point[0]-spot.x,point[1]-spot.y);
+        if (gap<nearest) {nearest=gap;target=spot;}
+      }
+    }
+    this.vehicleTip.hidden=!target;
+    if (target) {
+      const tip=this.vehicleTip;
+      const label=this.vehicleLabels.get(target.mode);
+      if (tip.textContent!==label) tip.textContent=label;
+      const inset=tip.offsetWidth/2+6;
+      tip.style.left=clamp(target.x,inset,this.w-inset)+"px";
+      tip.style.top=(target.y>50?target.y-17:target.y+tip.offsetHeight+16)+"px";
+    }
+    const pins=point && !target?this.markers.near(...point):[];
     const changed=this.markers.highlight(pins[0]);
     if (changed) this.layer.classList.toggle("over-landmark",pins.length>0);
     if (changed || pins.length) this.onHover(pins);
@@ -459,7 +486,6 @@ export class Globe {
       c.setLineDash([]); c.globalAlpha=1;
     }
     this.markers.draw(zoom,this.w,this.h,this.r);
-    if (this.hoverPoint) this.hoverAt(this.hoverPoint);
     this.drawTraffic(this.progress,this.clock || 0,true);
   }
   paint(shape,fill,stroke,width) {
@@ -477,10 +503,10 @@ export class Globe {
     const angle=geoDistance([this.camera.lon,this.camera.lat],point),limit=.0045;
     return angle+limit>=Math.PI/2?0:this.r*(Math.sin(angle+limit)-Math.sin(angle));
   }
-  screenTravelTime(route,duration,pixelsPerSecond,section=1) {
+  screenTravelTime(route,duration,pixelsPerSecond) {
     // Orthographic projection can shorten an arc, but cannot make it longer
     // than its angular length times the current globe radius in CSS pixels.
-    const maxScreenLength=route.length*(this.r || 0)*section;
+    const maxScreenLength=route.length*(this.r || 0);
     return Math.max(duration,1000*maxScreenLength/pixelsPerSecond);
   }
   visibleRouteSection(route) {
@@ -495,14 +521,15 @@ export class Globe {
     return bestEnd>bestStart?[bestStart/samples,bestEnd/samples]:null;
   }
   nextOverviewRide(traffic,time,viewport) {
-    const {routes,index,duration,initialProgress}=traffic;
+    const {routes,index,initialProgress}=traffic;
     for (let step=1;step<=routes.length;step++) {
       const next=(index+step)%routes.length,route=routes[next];
       const section=this.visibleRouteSection(route);
       if (!section) continue;
-      const [from,to]=section, travelTime=Math.max(6500,duration*(to-from));
-      const reverse=next===index && !traffic.reverse;
-      traffic.ride={route,from,to,duration:travelTime,updatedAt:time,phase:index<0?initialProgress:0};
+      const reverse=next===index?!traffic.reverse:!this.screen(route.at(0)) && !!this.screen(route.at(1));
+      const firstPosition=section[0]+(section[1]-section[0])*initialProgress;
+      const phase=index<0?(reverse?1-firstPosition:firstPosition):0;
+      traffic.ride={route,updatedAt:time,phase};
       traffic.index=next;traffic.reverse=reverse;traffic.retryAt=time+800;
       traffic.emptyViewport=null;
       return;
@@ -510,7 +537,7 @@ export class Globe {
     traffic.ride=null;traffic.retryAt=time+800;
     traffic.emptyViewport=viewport;
   }
-  drawOverviewTraffic(time,visible,fromCamera) {
+  drawOverviewTraffic(time,visible) {
     if (this.overviewRoutes!==this.routeList) {
       this.overviewRoutes=this.routeList;
       this.overviewTraffic=overviewVehicles.map(spec=>({...spec,index:-1,retryAt:0,
@@ -521,9 +548,8 @@ export class Globe {
     for (const traffic of this.overviewTraffic) {
       if (traffic.ride) {
         const ride=traffic.ride;
-        const travelTime=this.screenTravelTime(ride.route,ride.duration,traffic.pixelsPerSecond,ride.to-ride.from);
-        // Advance from the current position so zooming changes pace without
-        // recalculating how far the vehicle has already traveled.
+        const travelTime=this.screenTravelTime(ride.route,traffic.duration,traffic.pixelsPerSecond);
+        // An offscreen vehicle keeps its route and continues to the same endpoint.
         ride.phase=Math.min(1,ride.phase+Math.max(0,time-ride.updatedAt)/travelTime);
         ride.updatedAt=time;
         if (ride.phase===1) this.nextOverviewRide(traffic,time,viewport);
@@ -533,14 +559,11 @@ export class Globe {
       const ride=traffic.ride;
       if (!ride) continue;
       const phase=ride.phase;
-      const f=ride.from+(ride.to-ride.from)*(traffic.reverse?1-phase:phase);
-      const actor=this.vehicle(ride.route,f,26,visible,traffic.reverse);
-      if (actor) {
-        // Finish the current route before fading into the next departure.
-        actor.setAttribute("opacity",clamp(Math.min(phase,1-phase)*14,0,1).toFixed(3));
-      } else if (!fromCamera && time>=traffic.retryAt) {
-        traffic.ride=null;
-      }
+      const sprite=this.vehicle(ride.route,traffic.reverse?1-phase:phase,26,visible,traffic.reverse);
+      if (!sprite) continue;
+      const opacity=clamp(Math.min(phase,1-phase)*14,0,1);
+      sprite.actor.setAttribute("opacity",opacity.toFixed(3));
+      if (opacity>.35) this.trafficTargets.push({mode:traffic.mode,x:sprite.x,y:sprite.y});
     }
   }
   drawTraffic(progress,time,fromCamera=false) {
@@ -562,8 +585,10 @@ export class Globe {
       this.stopDot.setAttribute("cx",stop[0]);this.stopDot.setAttribute("cy",stop[1]);
       if (!this.stopDot.parentNode) this.trafficLayer.append(this.stopDot);
     } else this.stopDot?.remove();
-    if (this.overview) this.drawOverviewTraffic(time,visible,fromCamera);
+    this.trafficTargets.length=0;
+    if (this.overview) this.drawOverviewTraffic(time,visible);
     for (const [key,actor] of this.vehicles) if (!visible.has(key)) {actor.remove();this.vehicles.delete(key);}
+    if (this.hoverPoint && (fromCamera || this.overview)) this.hoverAt(this.hoverPoint);
     this.drawCelebration(selected,progress);
   }
   drawCelebration(entry,progress) {
@@ -624,6 +649,6 @@ export class Globe {
       const ahead=this.project(entry.at(clamp(f+.012,0,1))), behind=this.project(entry.at(clamp(f-.012,0,1)));
       actor.firstElementChild.setAttribute("transform","rotate("+(Math.atan2(ahead[1]-behind[1],ahead[0]-behind[0])*180/Math.PI+18+(reverse?180:0))+")");
     }
-    return actor;
+    return {actor,x,y};
   }
 }
