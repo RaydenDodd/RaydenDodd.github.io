@@ -242,9 +242,10 @@ export class AtlasMarkers {
     const scale=radius*Math.PI/180,cityR=clamp(10.5+1.3*Math.log2(zoom+1),11,17),small=clamp(5.8+.45*Math.log2(zoom+1),6.2,9);
     const categoryCenters=[];
     const hubs=this.groups.filter(g=>g.city.art && this.places[g.id].priority).map(g=>({id:g.id,point:this.screen(g.city.point)})).filter(h=>h.point);
-    const clearOfSkyline=point=>{
+    const clearOfSkyline=(point,ownCity)=>{
       let alpha=1;
       if (point) for (const hub of hubs) {
+        if (hub.id===ownCity) continue;
         alpha=Math.min(alpha,smooth(cityR*.7,cityR+small,distance(hub.point,point)));
       }
       return alpha;
@@ -272,6 +273,21 @@ export class AtlasMarkers {
       for (const site of group.sites) site.projected=this.screen(site.point);
       for (const site of group.sites) {
         const point=site.projected;
+        if (site.venueBadge && site.venue==="Northwest Stadium" && center && point) {
+          // Give the stadium its own space on the east side of DC at regional
+          // zoom, then settle onto its recorded position as the city opens up.
+          const gap=distance(point,center);
+          const room=this.localRoom(city.point)*1.5;
+          const footprint=iconRadius+small*.52;
+          const separation=gap>=footprint?gap:Math.min(room,footprint);
+          const bearing=gap?[(point[0]-center[0])/gap,(point[1]-center[1])/gap]:[1,0];
+          site.position=[center[0]+bearing[0]*separation,center[1]+bearing[1]*separation];
+          site.split=smooth(8,footprint,gap);
+          site.reveal=smooth(8,19,room);
+          const opacity=site.reveal*clearOfSkyline(site.position,city.id);
+          this.paint(site,site.position,small+(12-small)*site.split,opacity,opacity>=.32);
+          continue;
+        }
         // Unfold when there is room in screen pixels for the real venue to stand on its own.
         let gap=point && center?distance(point,center):Infinity;
         if (point) for (const neighbor of group.sites) {
