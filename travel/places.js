@@ -28,6 +28,9 @@ export function placeHistory(id,place,records,places={}) {
     }
     return showDate(stay.month)+(stay.throughMonth?" – "+showDate(stay.throughMonth):"");
   });
+  if (related.some(e=>e.undated && e.place===id)) {
+    for (let i=0;i<place.undatedVisits;i++) periods.push("Date unknown");
+  }
   const events=records.filter(e=>e.venue && e.basis!=="Ticketed" && (e.place===id || places[e.place]?.mapCity===id));
   return {related,periods,events};
 }

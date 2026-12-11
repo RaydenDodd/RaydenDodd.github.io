@@ -9,8 +9,14 @@
   <title>Away Days · Rayden Dodd’s travel atlas</title>
   <link rel="icon" href="compass.svg" type="image/svg+xml">
   <link rel="preload" href="vendor/instrument-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="data/journal.json" as="fetch" crossorigin>
+  <link rel="preload" href="data/replay-links.json" as="fetch" crossorigin>
+  <link rel="preload" href="vendor/world.json" as="fetch" crossorigin>
+  <link rel="preload" href="vendor/states.json" as="fetch" crossorigin>
+  <link rel="modulepreload" href="atlas.js">
+  <link rel="modulepreload" href="vendor/geo.js">
   <link rel="stylesheet" href="atlas.css">
-  <script type="module" src="atlas.js"></script>
+  <script type="module" src="boot.js"></script>
 </head>
 <body>
   <a class="skip" href="#atlas">Skip to the map</a>
@@ -38,7 +44,7 @@
         </div>
         <div id="map" class="map-stage">
           <div class="map-hud">
-            <div id="date-card" class="date-card"><span class="live-dot"></span><span id="map-date">All time</span></div>
+            <div id="date-card" class="date-card"><span class="live-dot"></span><span id="map-date">Loading atlas…</span></div>
             <div class="map-buttons" role="group" aria-label="Map controls">
               <button type="button" id="zoom-in" aria-label="Zoom in"><svg aria-hidden="true"><use href="icons.svg#plus"/></svg></button>
               <button type="button" id="zoom-out" aria-label="Zoom out"><svg aria-hidden="true"><use href="icons.svg#minus"/></svg></button>
@@ -49,6 +55,7 @@
             </div>
           </div>
           <div class="map-viewport">
+            <img id="globe-preview" src="vendor/globe-preview.svg" alt="" width="240" height="240" fetchpriority="high">
             <canvas id="earth" aria-hidden="true"></canvas>
             <svg id="overlay" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
             <div id="map-interaction" tabindex="0" role="group" aria-label="Travel globe. Drag or use arrow keys to rotate. Use plus and minus to zoom. The journal provides a text list."></div>
@@ -58,9 +65,9 @@
           <section id="place-card" class="place-card" aria-label="Place details" hidden></section>
         </div>
         <div class="player">
-          <button id="play" class="play" type="button"><svg aria-hidden="true"><use href="icons.svg#play"/></svg><span>Play timeline</span></button>
-          <div class="scrub"><input id="timeline" type="range" min="0" max="0" value="0" aria-label="Travel timeline"><div class="endpoints"><span id="first-date"></span><span id="last-date"></span></div></div>
-          <button id="speed" class="speed" type="button" aria-label="Playback speed 1 times">1×</button>
+          <button id="play" class="play" type="button" disabled><svg aria-hidden="true"><use href="icons.svg#play"/></svg><span>Play timeline</span></button>
+          <div class="scrub"><input id="timeline" type="range" min="0" max="0" value="0" aria-label="Travel timeline" disabled><div class="endpoints"><span id="first-date"></span><span id="last-date"></span></div></div>
+          <button id="speed" class="speed" type="button" aria-label="Playback speed 1 times" disabled>1×</button>
         </div>
       </div>
       <aside class="journal" id="journal" aria-label="Travel journal">
@@ -86,7 +93,10 @@
           <div class="journal-tabs" role="group" aria-label="Journal list"><button id="log-tab" type="button" aria-pressed="true">Entries</button><button id="routes-tab" type="button" aria-pressed="false">Routes</button><button id="places-tab" type="button" aria-pressed="false">Places</button></div>
           <div class="filter-wrap"><label for="kind">Show</label><span class="select-wrap"><select id="kind"><option value="">All entries</option><option value="air">Flights</option><option value="rail">Train rides</option><option value="road">Drives</option><option value="sea">Cruises</option><option value="coach">Coach rides</option><option value="football">Football games</option><option value="sports">Other games</option><option value="concert">Concerts</option><option value="visit">Places &amp; festivals</option></select><svg class="chevron" aria-hidden="true"><use href="icons.svg#down"/></svg></span></div>
           <label class="journal-search"><svg aria-hidden="true"><use href="icons.svg#search"/></svg><input id="search" type="search" placeholder="Find a place or event" aria-label="Find a place, route or event" autocomplete="off"></label>
-          <div id="journal-list" class="journal-list" tabindex="0" aria-label="Scrollable journal"></div>
+          <div id="journal-list" class="journal-list" tabindex="0" aria-label="Scrollable journal" aria-busy="true">
+            <p class="empty" id="atlas-loading">Loading travel entries…</p>
+            <p class="empty" id="atlas-load-error" hidden>The atlas couldn’t load. <a href="./">Reload the map</a></p>
+          </div>
           <p id="list-count" class="list-count"></p>
         </div>
       </aside>

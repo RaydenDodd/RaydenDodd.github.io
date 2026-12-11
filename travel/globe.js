@@ -26,12 +26,25 @@ function illustration(kind, x, y, size) {
 
 function stadiumFireworks(layer,r,t) {
   for (const [i,[side,height,delay]] of [[-1,21,-.04],[1.13,28,.19],[-.12,40,.44]].entries()) {
+    let burstGroup=layer.children[i];
+    if (!burstGroup) {
+      burstGroup=svg("g",{fill:"none","stroke-linecap":"round"});
+      burstGroup.append(svg("path",{stroke:"#435053","stroke-width":3}),
+        svg("path",{stroke:["#ffd18a","#94e2dc","#ffb69d"][i],"stroke-width":1.8}),
+        svg("path",{stroke:"#fff1c6","stroke-width":1.6}),svg("circle",{fill:"#fff4c8"}));
+      layer.append(burstGroup);
+    }
     const age=(t-delay)/.56;
-    if (age<0 || age>=1) continue;
+    const visible=age>=0 && age<1;
+    burstGroup.setAttribute("visibility",visible?"visible":"hidden");
+    if (!visible) continue;
+    const [outline,bright,light,core]=burstGroup.children;
     const x=side*(r+6),y=-r-height;
     if (age<.24) {
       const rise=age/.24,tip=-r*.5+(y+r*.5)*rise;
-      layer.append(svg("path",{d:`M${x*rise} ${tip+4}l0 -4`,stroke:"#fff0ac","stroke-width":2,"stroke-linecap":"round"}));
+      light.setAttribute("d",`M${x*rise} ${tip+4}l0 -4`);
+      outline.removeAttribute("d");bright.removeAttribute("d");core.setAttribute("r",0);
+      burstGroup.setAttribute("opacity",1);
       continue;
     }
     const burst=(age-.24)/.76,reach=2+17*Math.sin(burst*Math.PI/2),fall=5*burst*burst;
@@ -41,25 +54,25 @@ function stadiumFireworks(layer,r,t) {
       const tail=reach-(2.2+3*(1-burst));
       rays[j%2]+=`M${x+dx*tail} ${y+dy*tail+fall}l${dx*(reach-tail)} ${dy*(reach-tail)}`;
     }
-    const sparks=svg("g",{opacity:(1-burst*burst).toFixed(3),fill:"none","stroke-linecap":"round"});
-    sparks.append(svg("path",{d:rays.join(""),fill:"none",stroke:"#435053","stroke-width":3}),
-      svg("path",{d:rays[0],stroke:["#ffd18a","#94e2dc","#ffb69d"][i],"stroke-width":1.8}),
-      svg("path",{d:rays[1],stroke:"#fff1c6","stroke-width":1.6}));
-    if (burst<.55) sparks.append(svg("circle",{cx:x,cy:y,r:2.2*(1-burst),fill:"#fff4c8"}));
-    layer.append(sparks);
+    burstGroup.setAttribute("opacity",(1-burst*burst).toFixed(3));
+    outline.setAttribute("d",rays.join(""));bright.setAttribute("d",rays[0]);light.setAttribute("d",rays[1]);
+    core.setAttribute("cx",x);core.setAttribute("cy",y);core.setAttribute("r",burst<.55?2.2*(1-burst):0);
   }
 }
 function concertNotes(layer,r,t) {
   for (const [i,delay] of [-.07,.12,.31,.46].entries()) {
+    let note=layer.children[i];
+    if (!note) {
+      note=svg("use",{href:i%2?"icons.svg#badge-music":"icons.svg#rising-note",
+        x:-8,y:-9,width:16,height:18,color:i===2?"#ffe2ae":"#f5b5d1"});
+      layer.append(note);
+    }
     const age=(t-delay)/.54;
+    note.setAttribute("opacity",clamp(Math.min(age*9,(1-age)*4),0,1).toFixed(3));
     if (age<0 || age>=1) continue;
     const side=i%2?1:-1,sway=Math.sin(age*Math.PI)*5;
     const x=side*(r*.43+(15+i)*age+sway),y=-r-2-(44+3*i)*age;
-    const note=svg("use",{href:i%2?"icons.svg#badge-music":"icons.svg#rising-note",
-      x:-8,y:-9,width:16,height:18,color:i===2?"#ffe2ae":"#f5b5d1",
-      transform:`translate(${x} ${y}) rotate(${side*(5+14*age)})`,
-      opacity:Math.min(1,age*9,(1-age)*4).toFixed(3)});
-    layer.append(note);
+    note.setAttribute("transform",`translate(${x} ${y}) rotate(${side*(5+14*age)})`);
   }
 }
 
@@ -76,6 +89,7 @@ export class Globe {
     this.ctx = this.earth.getContext("2d");
     this.pinLayer = svg("g");
     this.trafficLayer = svg("g");
+    this.vehicles = new Map();
     this.effectsLayer = svg("g",{"data-layer":"celebrations"});
     this.overlay.append(this.pinLayer,this.effectsLayer,this.trafficLayer);
     this.project = geoOrthographic().precision(.4);
@@ -87,7 +101,7 @@ export class Globe {
     this.active = null;
     this.overview = true;
     this.progress = 0;
-    this.markers = new AtlasMarkers(this.pinLayer,places,point=>this.screen(point,Infinity),entries);
+    this.markers = new AtlasMarkers(this.pinLayer,places,point=>this.screen(point,Infinity),entries,point=>this.localRoom(point));
     this.pointers = new Map();
     this.onPick = onPick;
     this.onHover = onHover;
@@ -462,6 +476,11 @@ export class Globe {
     const p=this.project(pt);
     return p[0]>-margin && p[0]<this.w+margin && p[1]>-margin && p[1]<this.h+margin ? p : null;
   }
+  localRoom(point) {
+    // Shortest projected radius of an 18-mile circle, including foreshortening at the limb.
+    const angle=geoDistance([this.camera.lon,this.camera.lat],point),limit=.0045;
+    return angle+limit>=Math.PI/2?0:this.r*(Math.sin(angle+limit)-Math.sin(angle));
+  }
   drawTraffic(progress,time,fromCamera=false) {
     if (!this.w) return;
     this.progress=progress; this.clock=time;
@@ -469,20 +488,26 @@ export class Globe {
       const camera=this.keepTravelerVisible(this.camera);
       if (camera!==this.camera) {this.camera=camera;this.draw();return;}
     }
-    const group=this.trafficLayer; group.replaceChildren();
+    const visible=new Set();
     const selected=this.active;
-    if (selected?.route && !this.quiet) this.vehicle(group,selected,progress,35);
+    let stop=null;
+    if (selected?.route && !this.quiet) this.vehicle(selected,progress,35,visible);
     else if (!this.quiet && (this.hold || selected?.place || selected?.route)) {
-      const point=this.hold || (selected.route?selected.at(progress):selected.point || this.places[selected.place].point),pos=this.screen(point);
-      if (pos) group.append(svg("circle",{cx:pos[0],cy:pos[1],r:3.2,fill:"#ffdea0",stroke:"#3e5044","stroke-width":1.4,"data-traveler":"stopped"}));
+      stop=this.screen(this.hold || (selected.route?selected.at(progress):selected.point || this.places[selected.place].point));
     }
+    if (stop) {
+      if (!this.stopDot) this.stopDot=svg("circle",{r:3.2,fill:"#ffdea0",stroke:"#3e5044","stroke-width":1.4,"data-traveler":"stopped"});
+      this.stopDot.setAttribute("cx",stop[0]);this.stopDot.setAttribute("cy",stop[1]);
+      if (!this.stopDot.parentNode) this.trafficLayer.append(this.stopDot);
+    } else this.stopDot?.remove();
     if (this.overview) {
       for (const [i,route] of (this.ambientRoutes || []).entries()) {
         if (!route) continue;
         const phase=(time/(route.mode==="sea"?36000:19500)+i*.217+.39)%2,reverse=phase>1;
-        this.vehicle(group,route,reverse?2-phase:phase,26,reverse);
+        this.vehicle(route,reverse?2-phase:phase,26,visible,reverse);
       }
     }
+    for (const [key,actor] of this.vehicles) if (!visible.has(key)) {actor.remove();this.vehicles.delete(key);}
     this.drawCelebration(selected,progress);
   }
   drawCelebration(entry,progress) {
@@ -491,19 +516,20 @@ export class Globe {
       const name=eventEffect(entry);
       if (name) {
         const badge=this.markers.positionFor(entry);
-        const pos=badge?[badge.x,badge.y]:this.screen(entry.point || this.places[entry.place].point);
+        const point=entry.point || this.places[entry.place].point;
+        const pos=name==="music-notes"?this.screen(point):badge?[badge.x,badge.y]:this.screen(point);
         if (pos) {
           let art=layer.firstElementChild;
           if (art?.dataset.effect!==name) {
             art=svg("g",{"data-effect":name,"pointer-events":"none"});
             layer.replaceChildren(art);
           }
-          art.setAttribute("transform",`translate(${pos[0]} ${pos[1]})`);
+          const scale=Math.min(1,this.localRoom(point)/80);
+          art.setAttribute("transform",`translate(${pos[0]} ${pos[1]}) scale(${scale})`);
           const r=badge?.r || 10;
-          if (name==="fireworks" || name==="music-notes") {
-            art.replaceChildren();
-            if (name==="fireworks") stadiumFireworks(art,r,progress);else concertNotes(art,r,progress);
-          } else drawScene(art,name,r,progress);
+          if (name==="fireworks") stadiumFireworks(art,r,progress);
+          else if (name==="music-notes") concertNotes(art,r,progress);
+          else drawScene(art,name,r,progress);
           return;
         }
       }
@@ -527,16 +553,20 @@ export class Globe {
     }
     if (layer.firstChild) layer.replaceChildren();
   }
-  vehicle(group,entry,f,size,reverse=false) {
+  vehicle(entry,f,size,visible,reverse=false) {
     const pos=this.screen(entry.at(f));
     if (!pos) return;
     const [x,y]=pos,kind=entry.kind || entry.mode;
-    const g=svg("g",{transform:`translate(${x} ${y})`,"data-vehicle":kind});
-    const icon=illustration(kind,0,0,size);
+    const key=kind+"/"+size;
+    let actor=this.vehicles.get(key);
+    if (!actor) {
+      actor=svg("g",{"data-vehicle":kind});actor.append(illustration(kind,0,0,size));
+      this.vehicles.set(key,actor);this.trafficLayer.append(actor);
+    }
+    visible.add(key);actor.setAttribute("transform",`translate(${x} ${y})`);
     if (kind==="air") {
       const ahead=this.project(entry.at(clamp(f+.012,0,1))), behind=this.project(entry.at(clamp(f-.012,0,1)));
-      icon.setAttribute("transform","rotate("+(Math.atan2(ahead[1]-behind[1],ahead[0]-behind[0])*180/Math.PI+18+(reverse?180:0))+")");
+      actor.firstElementChild.setAttribute("transform","rotate("+(Math.atan2(ahead[1]-behind[1],ahead[0]-behind[0])*180/Math.PI+18+(reverse?180:0))+")");
     }
-    g.append(icon);group.append(g);
   }
 }

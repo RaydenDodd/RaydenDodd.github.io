@@ -1,5 +1,67 @@
 {
   "places": {
+    "skyline-caverns": {
+      "name": "Skyline Caverns",
+      "country": "United States",
+      "point": [-78.2161, 38.8996],
+      "state": "Virginia",
+      "landmark": "luray",
+      "city": false,
+      "undatedVisits": 1
+    },
+    "jamestown": {
+      "name": "Jamestown, Virginia",
+      "country": "United States",
+      "point": [-76.779, 37.21],
+      "state": "Virginia",
+      "landmark": "museum",
+      "undatedVisits": 1
+    },
+    "new-market": {
+      "name": "New Market, Virginia",
+      "country": "United States",
+      "point": [-78.6714, 38.6478],
+      "state": "Virginia",
+      "undatedVisits": 1
+    },
+    "virginia-safari-park": {
+      "name": "Virginia Safari Park",
+      "country": "United States",
+      "point": [-79.515, 37.674],
+      "state": "Virginia",
+      "landmark": "eudora-safari",
+      "stays": [
+        {
+          "month": "2024-07",
+          "entries": [
+            "natural-bridge-july"
+          ]
+        },
+        {
+          "month": "2025-04",
+          "entries": [
+            "road-18"
+          ]
+        }
+      ],
+      "city": false
+    },
+    "shenandoah-caverns": {
+      "name": "Shenandoah Caverns",
+      "country": "United States",
+      "point": [-78.6693, 38.7156],
+      "state": "Virginia",
+      "landmark": "luray",
+      "stays": [
+        {
+          "month": "2025-04",
+          "entries": [
+            "road-18"
+          ]
+        }
+      ],
+      "city": false
+    },
     "alexandria": {
       "name": "Alexandria",
       "country": "United States",
@@ -1049,6 +1111,12 @@
       "state": "Virginia",
       "stays": [
         {
+          "month": "2024-03",
+          "entries": [
+            "massanutten-birthday-2024"
+          ]
+        },
+        {
           "month": "2026-02",
           "entries": [
             "road-42",
@@ -1194,9 +1262,9 @@
       "landmark": "natural-bridge"
     },
     "luray": {
-      "name": "Luray",
+      "name": "Luray Caverns",
       "country": "United States",
-      "point": [-78.46, 38.665],
+      "point": [-78.4834, 38.6645],
       "state": "Virginia",
       "stays": [
         {
@@ -1206,7 +1274,9 @@
           ]
         }
       ],
-      "landmark": "luray"
+      "landmark": "luray",
+      "city": false,
+      "undatedVisits": 1
     },
     "new-bern": {
       "name": "New Bern",
@@ -1985,9 +2055,75 @@
       "landmark": "harrisonburg",
       "stays": [
         {
+          "month": "2024-08",
+          "entries": [
+            "harrisonburg-august-24"
+          ]
+        },
+        {
+          "month": "2024-10",
+          "entries": [
+            "harrisonburg-october-24"
+          ]
+        },
+        {
           "month": "2024-11",
           "entries": [
             "harrisonburg-fall"
+          ]
+        },
+        {
+          "month": "2024-11",
+          "entries": [
+            "road-03"
+          ]
+        },
+        {
+          "month": "2024-12",
+          "entries": [
+            "bburg-dec-home"
+          ]
+        },
+        {
+          "month": "2025-04",
+          "entries": [
+            "road-20"
+          ]
+        },
+        {
+          "month": "2025-04",
+          "entries": [
+            "road-21"
+          ]
+        },
+        {
+          "month": "2025-04",
+          "entries": [
+            "harrisonburg-april-25"
+          ]
+        },
+        {
+          "month": "2025-05",
+          "entries": [
+            "harrisonburg-may-25"
+          ]
+        },
+        {
+          "month": "2025-06",
+          "entries": [
+            "bb-car-home"
+          ]
+        },
+        {
+          "month": "2025-10",
+          "entries": [
+            "road-27"
+          ]
+        },
+        {
+          "month": "2026-02",
+          "entries": [
+            "massanutten-home"
           ]
         },
         {
@@ -2316,6 +2452,115 @@
     }
   },
   "routes": {
+    "road-blacksburg-massanutten": {
+      "mode": "road",
+      "from": "blacksburg",
+      "to": "massanutten",
+      "path": [
+        [-80.414, 37.23],
+        [-80.412, 37.154],
+        [-80.355, 37.136],
+        [-80.233, 37.237],
+        [-79.921, 37.368],
+        [-79.437, 37.723],
+        [-79.362, 37.85],
+        [-79.02, 38.143],
+        [-78.938, 38.268],
+        [-78.918, 38.402],
+        [-78.869, 38.449],
+        [-78.84, 38.428],
+        [-78.801, 38.4],
+        [-78.753, 38.387],
+        [-78.74, 38.406]
+      ],
+      "miles": 141,
+      "minutes": 150
+    },
+    "road-dc-bburg-harrisonburg": {
+      "mode": "road",
+      "from": "washington",
+      "to": "blacksburg",
+      "path": [
+        [-77.04, 38.9],
+        [-77.192, 38.901],
+        [-77.582, 38.798],
+        [-78.122, 38.919],
+        [-78.251, 38.994],
+        [-78.415, 38.987],
+        [-78.65, 38.748],
+        [-78.682, 38.64],
+        [-78.825, 38.462],
+        [-78.869, 38.449],
+        [-78.918, 38.402],
+        [-78.938, 38.268],
+        [-79.021, 38.142],
+        [-79.363, 37.85],
+        [-79.438, 37.723],
+        [-79.861, 37.446],
+        [-79.917, 37.371],
+        [-80.233, 37.238],
+        [-80.358, 37.137],
+        [-80.412, 37.154],
+        [-80.414, 37.23]
+      ],
+      "miles": 270,
+      "minutes": 317
+    },
+    "road-bburg-dc-harrisonburg": {
+      "mode": "road",
+      "from": "blacksburg",
+      "to": "washington",
+      "path": [
+        [-80.414, 37.23],
+        [-80.412, 37.154],
+        [-80.355, 37.136],
+        [-80.233, 37.237],
+        [-79.921, 37.368],
+        [-79.437, 37.723],
+        [-79.362, 37.85],
+        [-79.02, 38.143],
+        [-78.938, 38.268],
+        [-78.918, 38.402],
+        [-78.869, 38.449],
+        [-78.783, 38.51],
+        [-78.65, 38.747],
+        [-78.414, 38.987],
+        [-78.252, 38.994],
+        [-78.122, 38.919],
+        [-77.583, 38.797],
+        [-77.193, 38.9],
+        [-77.04, 38.9]
+      ],
+      "miles": 271,
+      "minutes": 319
+    },
+    "road-massanutten-harrisonburg-dc": {
+      "mode": "road",
+      "from": "massanutten",
+      "to": "washington",
+      "path": [
+        [-78.74, 38.406],
+        [-78.753, 38.387],
+        [-78.801, 38.4],
+        [-78.84, 38.428],
+        [-78.869, 38.449],
+        [-78.824, 38.462],
+        [-78.681, 38.64],
+        [-78.65, 38.748],
+        [-78.599, 38.809],
+        [-78.357, 39.014],
+        [-78.252, 38.994],
+        [-78.122, 38.919],
+        [-77.927, 38.901],
+        [-77.874, 38.861],
+        [-77.583, 38.797],
+        [-77.193, 38.9],
+        [-77.129, 38.879],
+        [-77.04, 38.91]
+      ],
+      "minutes": 180,
+      "miles": 146
+    },
     "rail-alx-ftl": {
       "mode": "rail",
       "from": "alexandria",
@@ -3110,6 +3355,7 @@
         [-78.195, 38.91],
         [-78.341, 38.816],
         [-78.459, 38.665],
+        [-78.4834, 38.6645],
         [-78.677, 38.648],
         [-78.938, 38.365],
         [-78.938, 38.269],
@@ -3138,10 +3384,16 @@
         [-78.296, 39.01],
         [-78.412, 38.99],
         [-78.601, 38.808],
+        [-78.664, 38.724],
+        [-78.6693, 38.7156],
+        [-78.664, 38.724],
         [-78.682, 38.64],
         [-78.908, 38.401],
         [-79.022, 38.141],
         [-79.362, 37.85],
+        [-79.516, 37.681],
+        [-79.515, 37.674],
+        [-79.522, 37.663],
         [-79.541, 37.63],
         [-79.861, 37.446],
         [-79.921, 37.369],
@@ -5736,6 +5988,44 @@
       "month": "2024-03"
     },
     {
+      "id": "massanutten-birthday-drive-out",
+      "month": "2024-03",
+      "route": "road-blacksburg-massanutten",
+      "visits": [],
+      "basis": "Inferred drive",
+      "note": "Estimated travel via I-81 between Blacksburg and Massanutten."
+    },
+    {
+      "id": "massanutten-birthday-2024",
+      "kind": "visit",
+      "place": "massanutten",
+      "title": "Birthday at Massanutten Resort",
+      "venue": "Massanutten Resort",
+      "month": "2024-03",
+      "visits": [
+        "massanutten"
+      ],
+      "basis": "Traveler-confirmed",
+      "story": "A birthday visit to Massanutten Resort.",
+      "connections": {
+        "in": [
+          "massanutten-birthday-drive-out"
+        ],
+        "out": [
+          "massanutten-birthday-drive-home"
+        ]
+      }
+    },
+    {
+      "id": "massanutten-birthday-drive-home",
+      "month": "2024-03",
+      "route": "road-blacksburg-massanutten",
+      "back": true,
+      "visits": [],
+      "basis": "Inferred drive",
+      "note": "Estimated travel via I-81 between Blacksburg and Massanutten."
+    },
+    {
       "id": "oxford-out",
       "route": "road-blacksburg-oxford-oh",
       "visits": [
@@ -6081,13 +6371,19 @@
     {
       "id": "natural-bridge-july",
       "kind": "visit",
-      "place": "natural-bridge",
-      "title": "Natural Bridge area",
+      "place": "virginia-safari-park",
+      "title": "Virginia Safari Park",
       "visits": [
+        "virginia-safari-park",
         "natural-bridge"
       ],
       "basis": "Traveler-confirmed",
-      "month": "2024-07"
+      "month": "2024-07",
+      "venue": "Virginia Safari Park",
+      "venueType": "safari",
+      "source": "https://virginiasafaripark.com/",
+      "note": "A drive-through safari in Natural Bridge on the way to the New River Valley.",
+      "story": "A drive-through safari in Natural Bridge on the way to the New River Valley."
     },
     {
       "id": "natural-bridge-pembroke",
@@ -6161,6 +6457,17 @@
       ],
       "basis": "Traveler-confirmed",
       "month": "2024-08"
+    },
+    {
+      "id": "harrisonburg-august-24",
+      "month": "2024-08",
+      "kind": "visit",
+      "place": "harrisonburg",
+      "title": "Harrisonburg stop",
+      "visits": [
+        "harrisonburg"
+      ],
+      "basis": "Corroborated"
     },
     {
       "id": "marshall-game-out",
@@ -6269,6 +6576,17 @@
       "basis": "Inferred drive",
       "note": "The road corridor supplies estimated miles and travel time.",
       "month": "2024-09"
+    },
+    {
+      "id": "harrisonburg-october-24",
+      "month": "2024-10",
+      "kind": "visit",
+      "place": "harrisonburg",
+      "title": "Harrisonburg stop",
+      "visits": [
+        "harrisonburg"
+      ],
+      "basis": "Corroborated"
     },
     {
       "id": "gt-2024-drive",
@@ -6437,12 +6755,14 @@
     {
       "id": "road-03",
       "month": "2024-11",
-      "route": "road-bburg-dc",
+      "route": "road-bburg-dc-harrisonburg",
       "basis": "Inferred drive",
       "visits": [
-        "blacksburg"
+        "blacksburg",
+        "harrisonburg"
       ],
-      "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route."
+      "note": "A stop in Harrisonburg on the I-81 drive.",
+      "story": "A stop in Harrisonburg on the I-81 drive."
     },
     {
       "id": "road-04",
@@ -6480,13 +6800,15 @@
     },
     {
       "id": "bburg-dec-home",
-      "route": "road-bburg-dc",
+      "route": "road-bburg-dc-harrisonburg",
       "visits": [
-        "blacksburg"
+        "blacksburg",
+        "harrisonburg"
       ],
       "basis": "Inferred drive",
-      "note": "The road corridor supplies estimated miles and travel time.",
-      "month": "2024-12"
+      "note": "A stop in Harrisonburg on the I-81 drive.",
+      "month": "2024-12",
+      "story": "A stop in Harrisonburg on the I-81 drive."
     },
     {
       "id": "road-05",
@@ -6803,16 +7125,29 @@
       "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route."
     },
     {
+      "id": "harrisonburg-april-25",
+      "month": "2025-04",
+      "kind": "visit",
+      "place": "harrisonburg",
+      "title": "Harrisonburg stop",
+      "visits": [
+        "harrisonburg"
+      ],
+      "basis": "Corroborated"
+    },
+    {
       "id": "road-18",
       "month": "2025-04",
       "route": "road-dc-bburg-natural",
       "basis": "Inferred drive",
       "visits": [
+        "shenandoah-caverns",
+        "virginia-safari-park",
         "natural-bridge",
         "blacksburg"
       ],
-      "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route. The route includes a documented stop in Natural Bridge.",
-      "story": "The route includes a stop in Natural Bridge."
+      "note": "I-81 through the Shenandoah Valley, with stops at Shenandoah Caverns and Virginia Safari Park near Natural Bridge.",
+      "story": "I-81 through the Shenandoah Valley, with stops at Shenandoah Caverns and Virginia Safari Park near Natural Bridge."
     },
     {
       "id": "vt-spring-2025",
@@ -6850,22 +7185,26 @@
     {
       "id": "road-20",
       "month": "2025-04",
-      "route": "road-dc-bburg",
+      "route": "road-dc-bburg-harrisonburg",
       "basis": "Inferred drive",
       "visits": [
+        "harrisonburg",
         "blacksburg"
       ],
-      "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route."
+      "note": "A stop in Harrisonburg on the I-81 drive.",
+      "story": "A stop in Harrisonburg on the I-81 drive."
     },
     {
       "id": "road-21",
       "month": "2025-04",
-      "route": "road-bburg-dc",
+      "route": "road-bburg-dc-harrisonburg",
       "basis": "Inferred drive",
       "visits": [
-        "blacksburg"
+        "blacksburg",
+        "harrisonburg"
       ],
-      "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route."
+      "note": "A stop in Harrisonburg on the I-81 drive.",
+      "story": "A stop in Harrisonburg on the I-81 drive."
     },
     {
       "id": "newport-news-out",
@@ -6888,6 +7227,17 @@
       "note": "A Fredericksburg stop fits the return corridor. The stop day and road are approximate.",
       "month": "2025-04",
       "title": "Newport News → Washington via Fredericksburg"
+    },
+    {
+      "id": "harrisonburg-may-25",
+      "month": "2025-05",
+      "kind": "visit",
+      "place": "harrisonburg",
+      "title": "Harrisonburg stop",
+      "visits": [
+        "harrisonburg"
+      ],
+      "basis": "Corroborated"
     },
     {
       "id": "road-22",
@@ -7079,13 +7429,15 @@
     },
     {
       "id": "bb-car-home",
-      "route": "road-bburg-dc",
+      "route": "road-bburg-dc-harrisonburg",
       "visits": [
-        "blacksburg"
+        "blacksburg",
+        "harrisonburg"
       ],
       "basis": "Inferred drive",
-      "note": "The road corridor supplies estimated miles and travel time.",
-      "month": "2025-06"
+      "note": "A stop in Harrisonburg on the I-81 drive.",
+      "month": "2025-06",
+      "story": "A stop in Harrisonburg on the I-81 drive."
     },
     {
       "id": "wilmington-weekend-out",
@@ -7366,12 +7718,14 @@
     {
       "id": "road-27",
       "month": "2025-10",
-      "route": "road-dc-bburg",
+      "route": "road-dc-bburg-harrisonburg",
       "basis": "Inferred drive",
       "visits": [
+        "harrisonburg",
         "blacksburg"
       ],
-      "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route."
+      "note": "A stop in Harrisonburg on the I-81 drive.",
+      "story": "A stop in Harrisonburg on the I-81 drive."
     },
     {
       "id": "event-05",
@@ -8033,14 +8387,15 @@
     },
     {
       "id": "massanutten-home",
-      "route": "road-dc-massanutten",
+      "route": "road-massanutten-harrisonburg-dc",
       "visits": [
-        "massanutten"
+        "massanutten",
+        "harrisonburg"
       ],
       "basis": "Inferred drive",
-      "note": "The road corridor supplies estimated miles and travel time.",
-      "back": true,
-      "month": "2026-02"
+      "note": "The drive back after skiing stopped in Harrisonburg.",
+      "month": "2026-02",
+      "story": "The drive back after skiing stopped in Harrisonburg."
     },
     {
       "id": "rail-01",
@@ -9504,8 +9859,8 @@
         "luray",
         "blacksburg"
       ],
-      "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route. The route includes a documented stop in Luray.",
-      "story": "The route includes a stop in Luray."
+      "note": "The road to Blacksburg stopped at Luray Caverns before the football weekend.",
+      "story": "The road to Blacksburg stopped at Luray Caverns before the football weekend."
     },
     {
       "id": "event-12",

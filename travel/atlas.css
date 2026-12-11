@@ -64,6 +64,8 @@ option{color:var(--ink);background:#1b3038}
 .fit-view:hover{color:var(--ink)}
 .map-stage{position:relative;isolation:isolate;overflow:hidden;flex:1;min-height:320px;height:clamp(355px,32vw,485px);background:radial-gradient(ellipse at 49% 42%,#1d353f,#101f29 68%,#101d25)}
 .map-viewport{position:absolute;inset:0;overflow:hidden}
+#globe-preview{position:absolute;left:50%;top:51%;width:77%;height:88.6%;object-fit:contain;transform:translate(-50%,-50%);pointer-events:none}
+#atlas-load-error a{text-decoration:underline}
 .map-hud{position:absolute;z-index:2;inset:0;pointer-events:none}
 .map-stage canvas,#overlay,#map-interaction{position:absolute;inset:0;width:100%;height:100%;display:block}
 #overlay{pointer-events:none;overflow:hidden}

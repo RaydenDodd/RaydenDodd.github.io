@@ -133,8 +133,8 @@ function catalog(entries,places) {
 }
 
 export class AtlasMarkers {
-  constructor(parent,places,screen,entries) {
-    this.places=places;this.screen=screen;this.pins=new Map();this.hits=[];this.groups=[];
+  constructor(parent,places,screen,entries,localRoom) {
+    this.places=places;this.screen=screen;this.localRoom=localRoom;this.pins=new Map();this.hits=[];this.groups=[];
     this.catalog=catalog(entries,places);
     this.hoverSlot=document.createComment("Landmark paint order");
     this.cities=node("g",{"data-layer":"cities"});this.hubs=node("g",{"data-layer":"major-cities"});
@@ -142,7 +142,7 @@ export class AtlasMarkers {
     this.label=node("g",{"data-layer":"arrival","pointer-events":"none",visibility:"hidden"});
     this.labelBox=node("rect",{height:23,y:-23,rx:5,fill:"#142b32",stroke:"#d8b993","stroke-width":1});
     this.labelText=node("text",{y:-7,"text-anchor":"middle",fill:"#fff1d6","font-size":12,"font-family":"DM Sans, sans-serif","font-weight":650});
-    this.label.append(this.labelBox,this.labelText);parent.append(this.cities,this.hubs,this.categories,this.venues,this.label);
+    this.label.append(this.labelBox,this.labelText);parent.append(this.cities,this.categories,this.venues,this.hubs,this.label);
   }
   setRecords(records,active) {
     const specs=new Map(),unlocked=new Set(records.flatMap(e=>e.visits));
@@ -242,10 +242,10 @@ export class AtlasMarkers {
     const scale=radius*Math.PI/180,cityR=clamp(10.5+1.3*Math.log2(zoom+1),11,17),small=clamp(5.8+.45*Math.log2(zoom+1),6.2,9);
     const categoryCenters=[];
     const hubs=this.groups.filter(g=>g.city.art && this.places[g.id].priority).map(g=>({id:g.id,point:this.screen(g.city.point)})).filter(h=>h.point);
-    const clearOfSkyline=(point,id)=>{
+    const clearOfSkyline=point=>{
       let alpha=1;
       if (point) for (const hub of hubs) {
-        if (hub.id!==id) alpha=Math.min(alpha,smooth(cityR*.7,cityR+small,distance(hub.point,point)));
+        alpha=Math.min(alpha,smooth(cityR*.7,cityR+small,distance(hub.point,point)));
       }
       return alpha;
     };
@@ -263,6 +263,12 @@ export class AtlasMarkers {
         if (badgeOpacity>.4) categoryCenters.push(center);
       }
       const offsets=new Map(group.categories.map((c,i)=>[c.category,baseOffset(i,group.categories.length,iconRadius,small)]));
+      // At globe scale the city itself opens its events. Show separate badges only
+      // when their illustrated footprint fits inside the local geographic area.
+      const footprint=Math.max(...Array.from(offsets.values(),v=>Math.hypot(...v)+small+4));
+      const fit=center?Math.min(1,this.localRoom(city.point)/footprint):0;
+      const localOpacity=smooth(.35,.9,fit);
+      for (const offset of offsets.values()) {offset[0]*=fit;offset[1]*=fit;}
       for (const site of group.sites) site.projected=this.screen(site.point);
       for (const site of group.sites) {
         const point=site.projected;
@@ -279,9 +285,10 @@ export class AtlasMarkers {
         site.position=center && point?unfold(center,offset,point,site.split):point;
         site.reveal=smooth(.22,.9,site.split);
         const gameBadge=site.venueBadge && site.key===this.selected && sports.has(this.gameCategory);
-        const startRadius=gameBadge?small+4*smooth(25,100,scale):small;
+        const startRadius=fit*(gameBadge?small+4*smooth(25,100,scale):small);
         const siteRadius=startRadius+(12-startRadius)*site.split;
-        const alpha=site.venueBadge?Math.max(site.reveal,clearOfSkyline(site.position,city.id)):site.reveal;
+        const clear=clearOfSkyline(site.position);
+        const alpha=clear*(site.venueBadge?Math.max(site.reveal,localOpacity):site.reveal);
         this.paint(site,site.position,siteRadius,alpha,alpha>=.32 && (site.venueBadge || site.reveal>=.5));
       }
       for (const category of group.categories) {
@@ -293,10 +300,10 @@ export class AtlasMarkers {
         const one=sites.length===1 && sites[0].types.size===1;
         const offset=offsets.get(category.category);
         const position=one?sites[0].position:center && [center[0]+offset[0],center[1]+offset[1]];
-        const alpha=badgeOpacity*clearOfSkyline(position,city.id)*(1-reveal);
+        const alpha=localOpacity*badgeOpacity*clearOfSkyline(position)*(1-reveal);
         const playingHere=city.id===this.activeCity && category.category===this.gameCategory && sports.has(category.category);
         const badgeRadius=playingHere?small+4*smooth(25,100,scale):small;
-        this.paint(category,position,badgeRadius,alpha,alpha>=.32 && reveal<.5);
+        this.paint(category,position,fit*badgeRadius,alpha,alpha>=.32 && reveal<.5);
       }
     }
     this.positionLabel();
@@ -305,10 +312,8 @@ export class AtlasMarkers {
     const order={venue:0,category:1,city:2};
     const hits=this.hits.map(h=>({...h,d:Math.hypot(x-h.x,y-h.y)}))
       .filter(h=>h.d<=Math.max(touch?15:6,h.r+(touch?4:2))).sort((a,b)=>a.d-b.d || order[a.pin.type]-order[b.pin.type]);
-    if (hits[0]?.pin.type==="city") {
-      const front=hits.findIndex(h=>h.pin.type==="city" && h.pin.art && this.places[h.pin.id].priority && h.d<h.r*.65);
-      if (front>0) hits.unshift(...hits.splice(front,1));
-    }
+    const front=hits.findIndex(h=>h.pin.type==="city" && h.pin.art && this.places[h.pin.id].priority && h.d<h.r*.65);
+    if (front>0) hits.unshift(...hits.splice(front,1));
     return hits.map(h=>h.pin);
   }
   highlight(pin) {
@@ -322,7 +327,7 @@ export class AtlasMarkers {
     if (pin) {
       // Paint the target above neighboring pins, keeping its original slot for mouseout.
       pin.el.replaceWith(this.hoverSlot);
-      this.label.before(pin.el);
+      (pin.type==="city"?this.label:this.hubs).before(pin.el);
       pin.el.classList.add("is-hovered");
     }
     this.hovered=pin;
