@@ -8,10 +8,10 @@ const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 const home = {lon:-34, lat:17, zoom:1};
 const routeZoom=100, cityZoom=68, maxZoom=4600;
 const overviewVehicles = [
-  {mode:"air", duration:19500, initialProgress:.4},
-  {mode:"sea", duration:36000, initialProgress:.58},
-  {mode:"rail", duration:19500, initialProgress:.47},
-  {mode:"road", duration:19500, initialProgress:.3}
+  {mode:"air", duration:19500, initialProgress:.4, pixelsPerSecond:55},
+  {mode:"sea", duration:36000, initialProgress:.58, pixelsPerSecond:28},
+  {mode:"rail", duration:19500, initialProgress:.47, pixelsPerSecond:44},
+  {mode:"road", duration:19500, initialProgress:.3, pixelsPerSecond:38}
 ];
 const graticule = geoGraticule10();
 const sphere = {type:"Sphere"};
@@ -477,6 +477,12 @@ export class Globe {
     const angle=geoDistance([this.camera.lon,this.camera.lat],point),limit=.0045;
     return angle+limit>=Math.PI/2?0:this.r*(Math.sin(angle+limit)-Math.sin(angle));
   }
+  screenTravelTime(route,duration,pixelsPerSecond,section=1) {
+    // Orthographic projection can shorten an arc, but cannot make it longer
+    // than its angular length times the current globe radius in CSS pixels.
+    const maxScreenLength=route.length*(this.r || 0)*section;
+    return Math.max(duration,1000*maxScreenLength/pixelsPerSecond);
+  }
   visibleRouteSection(route) {
     const samples=clamp(Math.ceil(3*route.length*this.r/Math.min(this.w,this.h)),24,128);
     let start=-1, bestStart=0, bestEnd=0;
@@ -496,8 +502,7 @@ export class Globe {
       if (!section) continue;
       const [from,to]=section, travelTime=Math.max(6500,duration*(to-from));
       const reverse=next===index && !traffic.reverse;
-      const start=time-(index<0?initialProgress*travelTime:0);
-      traffic.ride={route,from,to,start,duration:travelTime};
+      traffic.ride={route,from,to,duration:travelTime,updatedAt:time,phase:index<0?initialProgress:0};
       traffic.index=next;traffic.reverse=reverse;traffic.retryAt=time+800;
       traffic.emptyViewport=null;
       return;
@@ -514,12 +519,20 @@ export class Globe {
     }
     const viewport=[this.camera.lon,this.camera.lat,this.camera.zoom,this.w,this.h].join(",");
     for (const traffic of this.overviewTraffic) {
-      if (!traffic.ride && traffic.emptyViewport===viewport) continue;
-      const nextDeparture=traffic.ride?traffic.ride.start+traffic.ride.duration:traffic.retryAt;
-      if (time>=nextDeparture) this.nextOverviewRide(traffic,time,viewport);
+      if (traffic.ride) {
+        const ride=traffic.ride;
+        const travelTime=this.screenTravelTime(ride.route,ride.duration,traffic.pixelsPerSecond,ride.to-ride.from);
+        // Advance from the current position so zooming changes pace without
+        // recalculating how far the vehicle has already traveled.
+        ride.phase=Math.min(1,ride.phase+Math.max(0,time-ride.updatedAt)/travelTime);
+        ride.updatedAt=time;
+        if (ride.phase===1) this.nextOverviewRide(traffic,time,viewport);
+      } else if (traffic.emptyViewport!==viewport && time>=traffic.retryAt) {
+        this.nextOverviewRide(traffic,time,viewport);
+      }
       const ride=traffic.ride;
       if (!ride) continue;
-      const phase=clamp((time-ride.start)/ride.duration,0,1);
+      const phase=ride.phase;
       const f=ride.from+(ride.to-ride.from)*(traffic.reverse?1-phase:phase);
       const actor=this.vehicle(ride.route,f,26,visible,traffic.reverse);
       if (actor) {

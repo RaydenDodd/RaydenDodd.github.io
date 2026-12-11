@@ -192,7 +192,7 @@ export function playbackTiming(frame,places) {
       .map(f=>entry.back?1-f:f).filter(f=>f>0 && f<1))].sort((a,b)=>a-b);
     const sailing=Math.min(26000,6500+240*Math.sqrt(entry.route.length*3959)+1000*calls.length);
     const dwell=1000,duration=sailing+calls.length*dwell;
-    return {duration,progressAt(elapsed) {
+    return {duration,travelTime:sailing,progressAt(elapsed) {
       for (const stop of calls) {
         const arrive=stop*sailing;
         if (elapsed<arrive) break;
