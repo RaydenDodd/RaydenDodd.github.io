@@ -64,6 +64,7 @@
           "entries": [
             "rail-02",
             "savannah-museum",
+            "savannah-pirates-museum",
             "sea-03",
             "rail-03"
           ]
@@ -489,6 +490,10 @@
       "city": false,
       "art": "island",
       "stays": [
+        {
+          "month": "2025-03",
+          "entries": ["sea-01"]
+        },
         {
           "month": "2026-03",
           "entries": [
@@ -6507,10 +6512,11 @@
       "title": "Independence of the Seas · Bahamas",
       "visits": [
         "miami",
-        "nassau"
+        "nassau",
+        "cococay"
       ],
-      "basis": "Corroborated",
-      "note": "Miami → Nassau → CocoCay (scheduled call) → Miami. Nassau is documented ashore. Miles are port-to-port minimums and time uses the published sailing intervals."
+      "basis": "Traveler-confirmed",
+      "note": "Miami → Nassau → CocoCay → Miami. I went ashore at both island stops. Miles are port-to-port minimums and time uses the published sailing intervals."
     },
     {
       "id": "road-15",
@@ -7869,7 +7875,21 @@
       ],
       "basis": "Traveler-confirmed",
       "venue": "American Prohibition Museum",
-      "point": [-81.095, 32.081],
+      "point": [-81.0948, 32.08057],
+      "source": "https://www.americanprohibitionmuseum.com/contact",
+      "venueType": "museum",
+      "month": "2026-03"
+    },
+    {
+      "id": "savannah-pirates-museum",
+      "kind": "visit",
+      "place": "savannah",
+      "title": "Savannah Pirates and Treasure Museum",
+      "visits": ["savannah"],
+      "basis": "Traveler-confirmed",
+      "venue": "Savannah Pirates and Treasure Museum",
+      "point": [-81.0948, 32.08057],
+      "source": "https://www.savannahpiratesmuseum.com/pirate-prohibition-museum-package",
       "venueType": "museum",
       "month": "2026-03"
     },

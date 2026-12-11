@@ -71,7 +71,10 @@ export class PlaceCard {
     el.classList.toggle("place-card-right",!!active.layout && active.layout.x<el.parentElement.clientWidth/2);
     const category=active.type==="category"?categoryInfo(active.category,active.events):null;
     const count=active.events?.length;
-    const heading=category?count+" "+category.label.toLowerCase():active.venue || place.name;
+    const venues=new Set(active.events?.map(e=>e.venue));
+    const shared=active.type==="venue" && venues.size>1;
+    const heading=category?count+" "+category.label.toLowerCase():shared?
+      (active.events.every(e=>e.venueType==="museum")?place.name+" museums":venues.size+" venues here"):active.venue || place.name;
     const head=node("div",null,"place-head"), art=miniature(category?.href || active.href || placeImage(place));
     const title=node("div");
     const location=[specific?place.name:null,place.state,place.country].filter(Boolean).join(" · ");
