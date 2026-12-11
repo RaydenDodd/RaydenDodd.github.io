@@ -2298,6 +2298,21 @@
           ]
         }
       ]
+    },
+    "halethorpe": {
+      "name": "Halethorpe",
+      "country": "United States",
+      "state": "Maryland",
+      "point": [-76.681, 39.241],
+      "mapCity": "baltimore",
+      "stays": [
+        {
+          "month": "2026-09",
+          "entries": [
+            "guinness-oktoberfest"
+          ]
+        }
+      ]
     }
   },
   "routes": {
@@ -9167,6 +9182,22 @@
       }
     },
     {
+      "id": "guinness-oktoberfest",
+      "month": "2026-09",
+      "kind": "visit",
+      "place": "halethorpe",
+      "title": "Oktoberfest at Guinness Open Gate Brewery",
+      "visits": [
+        "halethorpe"
+      ],
+      "basis": "Traveler-confirmed",
+      "venue": "Guinness Open Gate Brewery",
+      "venueType": "festival",
+      "point": [-76.6979, 39.2227],
+      "source": "https://baltimore.org/event/oktoberfest-at-guinness-baltimore/",
+      "note": "After Oktoberfest, the traveler took the MARC Penn Line from Halethorpe to Washington Union Station on the way to the Maryland game."
+    },
+    {
       "id": "event-19",
       "date": "2026-09-19",
       "kind": "football",
@@ -9178,7 +9209,7 @@
       "title": "Virginia Tech at Maryland",
       "venue": "SECU Stadium",
       "basis": "Corroborated",
-      "note": "Attendance is supported by more than a booking. This local event adds no travel miles or time. The round trip from the Washington area is local on the regional road model.",
+      "note": "Guinness Oktoberfest came before the game. The MARC Penn Line ride ended at Washington Union Station. The final connection to SECU Stadium is unrecorded.",
       "source": "https://umterps.com/game-center/19900",
       "venueType": "stadium"
     },
@@ -9192,7 +9223,7 @@
       ],
       "basis": "Corroborated",
       "month": "2026-09",
-      "note": "MARC fares covered Washington to West Baltimore and Halethorpe to Washington that weekend. The individual rides are unverified."
+      "note": "Federal Hill and Lexington Market were part of the Baltimore and College Park weekend."
     },
     {
       "id": "dc-natgeo",
