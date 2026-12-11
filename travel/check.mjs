@@ -1,10 +1,37 @@
 import assert from "node:assert/strict";
-import {readFile} from "node:fs/promises";
+import {readFile,readdir} from "node:fs/promises";
 import {prepare,sortedEntries,totals} from "./journal.js";
 import {buildJourney,replayFrames,slideIndex,indexVisitAccess,overviewRoutes,routeHistory,playbackTiming} from "./replay.js";
 import {categoryInfo,eventCategory,venueImage,venueKey} from "./markers.js";
 
 const {entries, places, routes} = JSON.parse(await readFile(new URL("./data/journal.json", import.meta.url), "utf8"));
+const photos=JSON.parse(await readFile(new URL("./data/photos.json",import.meta.url),"utf8"));
+const photoFiles=new Set(), linkedPhotos=photos.albums.map(()=>new Set());
+for (const album of photos.albums) {
+  assert.deepEqual(Object.keys(album).sort(),["photos","title"]);
+  assert.ok(album.title && album.photos.length>0 && album.photos.length<=6);
+  for (const photo of album.photos) {
+    assert.deepEqual(Object.keys(photo).sort(),["alt","file"]);
+    assert.match(photo.file,/^[0-9a-f]{20}\.webp$/);
+    assert.ok(photo.alt && !photoFiles.has(photo.file));
+    photoFiles.add(photo.file);
+  }
+}
+assert.deepEqual(new Set(await readdir(new URL("./photos/",import.meta.url))),photoFiles);
+for (const [id,link] of Object.entries(photos.entries)) {
+  const entry=entries.find(e=>e.id===id), album=photos.albums[link.album];
+  assert.ok(entry && album);
+  const route=routes[entry.route], stops=[entry.place,...(entry.visits || []),route?.from,route?.to];
+  for (const [stop,indices] of Object.entries(link.stops)) {
+    assert.ok(places[stop] && stops.includes(stop) && indices.length);
+    assert.equal(new Set(indices).size,indices.length);
+    for (const index of indices) {
+      assert.ok(Number.isInteger(index) && album.photos[index]);
+      linkedPhotos[link.album].add(index);
+    }
+  }
+}
+photos.albums.forEach((album,i)=>assert.equal(linkedPhotos[i].size,album.photos.length,"Unreachable photo in "+album.title));
 const sprite=await readFile(new URL("./landmarks.svg",import.meta.url),"utf8");
 const symbols=new Set([...sprite.matchAll(/<symbol id="([^"]+)"/g)].map(m=>m[1]));
 const icons=await readFile(new URL("./icons.svg",import.meta.url),"utf8");

@@ -2,6 +2,7 @@ import {PlaceCard, placeHistory, miniature} from "./places.js";
 import {placeImage, venueImage} from "./markers.js";
 import {Globe} from "./globe.js";
 import {setupFullscreen} from "./map-view.js";
+import {TripPhotos} from "./photos.js";
 import {prepare, modes, transport, otherGames, totals, routeGroups, passport, sortedEntries, showDate, entryDate, replayDay, formatNumber, formatTime} from "./journal.js";
 import {buildJourney,replayFrames,slideIndex,indexVisitAccess,overviewRoutes,routeHistory,playbackTiming} from "./replay.js";
 
@@ -30,7 +31,10 @@ async function getJSON(url) {
 }
 
 async function start() {
-  const [source,world,states,access] = await Promise.all(["data/journal.json","vendor/world.json","vendor/states.json","data/replay-links.json"].map(getJSON));
+  const [source,world,states,access,photoCatalog] = await Promise.all([
+    ...["data/journal.json","vendor/world.json","vendor/states.json","data/replay-links.json"].map(getJSON),
+    getJSON("data/photos.json").catch(()=>({albums:[],entries:{}}))
+  ]);
   const {places,entries,sources} = prepare(source);
   let journey=buildJourney(entries,places,access);
   let visitAccess=indexVisitAccess(journey);
@@ -41,6 +45,8 @@ async function start() {
   let raf=0, lastFrameTime=0, lastAmbientDraw=0, ambientTime=0, mapOnscreen=true;
   let priorEntries=[], unlocks=[], appliedUnlocks=-1;
   const card=new PlaceCard(byId("place-card"),places,()=>globe.seen);
+  let photoDwellUntil=0;
+  const photos=new TripPhotos(photoCatalog,()=>{playing=false;globe.tracking=false;syncPlayer();});
   const globe = new Globe(places,world,states,pins=>card.open(pins,true,globe.layer),pins=>card.open(pins),entries);
   setupFullscreen(byId("map"),()=>card.close());
   const compact=window.matchMedia("(max-width:700px), (pointer:coarse) and (max-width:1000px) and (max-height:540px)"),caption=byId("map-caption");
@@ -76,6 +82,7 @@ async function start() {
     playing=false; go(frames.findIndex(f=>f.entry===entry),0,true,true); syncPlayer();
   }
   function showFilters() {
+    photos.reset();photoDwellUntil=0;
     card.close();globe.markers.clearLabel();
     byId("region").value="";
     const year=byId("year").value, kind=byId("kind").value;
@@ -179,9 +186,11 @@ async function start() {
     }
     announced=0;
     appliedUnlocks=-1;
+    photoDwellUntil=0;
+    photos.setEntry(entry,places,inspect);
     globe.recentUnlock=null;
     if (!globe.quiet || !continuing) drawCaption();
-    updateStamps(entry,fraction);
+    updateStamps(entry,fraction,inspect);
     if (focus) {
       if (!frame) globe.focus(null);
       else if (globe.group) {
@@ -205,7 +214,10 @@ async function start() {
     byId("timeline").setAttribute("aria-valuetext", item ? entryDate(item)+", "+item.title : frame?showDate(frame.date):"Overview");
     if (item && !globe.quiet) byId("status").textContent=entryDate(item)+". "+item.title+". "+(item.basis || "");
   }
-  function updateStamps(entry,fraction) {
+  function updateStamps(entry,fraction,inspect=false) {
+    if (!inspect && photos.update(fraction) && playing && (entry?.route || frames[frameIndex]?.brief)) {
+      photoDwellUntil=performance.now()+1700/speed;
+    }
     while (announced<announcements.length && announcements[announced].at<=fraction) {
       const arrival=announcements[announced++];
       globe.markers.announce(arrival.id);
@@ -242,6 +254,7 @@ async function start() {
     const delta=lastFrameTime?Math.min(160,now-lastFrameTime):0;
     lastFrameTime=now;
     if (playing) {
+      if (now<photoDwellUntil) {schedule();return;}
       if (progress>=1) {
         if (frameIndex<frames.length-1) go(frameIndex+1,0);
         else { playing=false; syncPlayer(); }
