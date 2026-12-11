@@ -348,7 +348,7 @@ export async function start() {
         if (day) byId("map-date").textContent=byId("story-date").textContent=showDate(day);
         globe.drawTraffic(progress,ambientTime);
       }
-    } else if (frameIndex<0) {
+    } else if (frameIndex<0 && ambientMotion) {
       ambientTime+=delta;
       if (now-lastAmbientDraw>90) { globe.drawTraffic(0,ambientTime); lastAmbientDraw=now; }
     }
@@ -469,7 +469,7 @@ export async function start() {
     button.replaceChildren(icon(ambientMotion?"pause":"play"));
     button.setAttribute("aria-label",label);button.title=label;
   }
-  byId("motion").onclick=()=>{ambientMotion=!ambientMotion;syncMotion();schedule();};
+  byId("motion").onclick=()=>{ambientMotion=!ambientMotion;lastFrameTime=0;syncMotion();schedule();};
   byId("play").onclick=()=>{
     if (!frames.length) return;
     if (selection) {selection=null;card.close();drawCaption();}

@@ -7,6 +7,12 @@ const NS = "http://www.w3.org/2000/svg";
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 const home = {lon:-34, lat:17, zoom:1};
 const routeZoom=100, cityZoom=68, maxZoom=4600;
+const overviewVehicles = [
+  {mode:"air", duration:19500, initialProgress:.4},
+  {mode:"sea", duration:36000, initialProgress:.58},
+  {mode:"rail", duration:19500, initialProgress:.47},
+  {mode:"road", duration:19500, initialProgress:.3}
+];
 const graticule = geoGraticule10();
 const sphere = {type:"Sphere"};
 const coasts = ["#739f91","#83a99a","#789e92","#8bab99","#719a8e","#85aa99"];
@@ -134,7 +140,6 @@ export class Globe {
     // The traveler leads the replay. In the overview, city miniatures cover passing traffic.
     if (overview && this.trafficLayer.nextSibling!==this.pinLayer) this.pinLayer.before(this.trafficLayer);
     if (!overview && this.effectsLayer.nextSibling!==this.trafficLayer) this.effectsLayer.after(this.trafficLayer);
-    this.chooseTraffic=overview;
     this.areas = new Set(seen.flatMap(e=>e.visits).map(id=>this.places[id].area).filter(Boolean));
     this.visitedStates = new Set(seen.flatMap(e=>e.visits).map(id=>this.places[id].state).filter(Boolean));
     this.markers.setRecords(seen,active);
@@ -144,7 +149,7 @@ export class Globe {
     this.stopZoom();
     cancelAnimationFrame(this.cameraFrame);
     this.target=target;
-    if (!animate || this.reduced.matches) { this.camera = {...target};this.chooseTraffic=this.overview;this.draw();return; }
+    if (!animate || this.reduced.matches) { this.camera = {...target};this.draw();return; }
     const start = {...this.camera}, time = performance.now();
     const center = geoInterpolate([start.lon,start.lat],[target.lon,target.lat]);
     const step = now => {
@@ -152,7 +157,6 @@ export class Globe {
       const [lon,lat] = center(ease);
       const view=t===1?{...target}:{lon,lat,zoom:Math.exp(Math.log(start.zoom)*(1-ease)+Math.log(target.zoom)*ease)};
       this.camera=this.keepTravelerVisible(view);
-      if (t===1) this.chooseTraffic=this.overview;
       this.draw();
       if (t < 1) this.cameraFrame = requestAnimationFrame(step);
     };
@@ -411,14 +415,6 @@ export class Globe {
     const cx = this.w*.5, cy = this.h*.51;
     this.r = this.baseRadius * zoom;
     this.project.translate([cx,cy]).scale(this.r).rotate([-lon,-lat,0]).clipExtent([[-4,-4],[this.w+4,this.h+4]]);
-    if (this.chooseTraffic) {
-      this.chooseTraffic=false;
-      this.ambientRoutes=["air","sea","rail","road"].map(mode=>{
-        const routes=this.routeList.filter(r=>r.mode===mode).sort((a,b)=>b.length-a.length);
-        return routes.find(r=>this.screen(r.at(0)) && this.screen(r.at(.5)) && this.screen(r.at(1))) ||
-          routes.find(r=>this.screen(r.at(.5)));
-      });
-    }
     c.clearRect(0,0,this.w,this.h);
     for (const [x,y,size] of starPoints) {
       const sx=x*this.w, sy=y*this.h;
@@ -481,6 +477,59 @@ export class Globe {
     const angle=geoDistance([this.camera.lon,this.camera.lat],point),limit=.0045;
     return angle+limit>=Math.PI/2?0:this.r*(Math.sin(angle+limit)-Math.sin(angle));
   }
+  visibleRouteSection(route) {
+    const samples=clamp(Math.ceil(3*route.length*this.r/Math.min(this.w,this.h)),24,128);
+    let start=-1, bestStart=0, bestEnd=0;
+    for (let i=0;i<=samples;i++) {
+      if (this.screen(route.at(i/samples),-4)) {
+        if (start<0) start=i;
+        if (i-start>bestEnd-bestStart) {bestStart=start;bestEnd=i;}
+      } else start=-1;
+    }
+    return bestEnd>bestStart?[bestStart/samples,bestEnd/samples]:null;
+  }
+  nextOverviewRide(traffic,time,viewport) {
+    const {routes,index,duration,initialProgress}=traffic;
+    for (let step=1;step<=routes.length;step++) {
+      const next=(index+step)%routes.length,route=routes[next];
+      const section=this.visibleRouteSection(route);
+      if (!section) continue;
+      const [from,to]=section, travelTime=Math.max(6500,duration*(to-from));
+      const reverse=next===index && !traffic.reverse;
+      const start=time-(index<0?initialProgress*travelTime:0);
+      traffic.ride={route,from,to,start,duration:travelTime};
+      traffic.index=next;traffic.reverse=reverse;traffic.retryAt=time+800;
+      traffic.emptyViewport=null;
+      return;
+    }
+    traffic.ride=null;traffic.retryAt=time+800;
+    traffic.emptyViewport=viewport;
+  }
+  drawOverviewTraffic(time,visible,fromCamera) {
+    if (this.overviewRoutes!==this.routeList) {
+      this.overviewRoutes=this.routeList;
+      this.overviewTraffic=overviewVehicles.map(spec=>({...spec,index:-1,retryAt:0,
+        routes:this.routeList.filter(route=>route.mode===spec.mode && route.length>0).sort((a,b)=>b.length-a.length)
+      })).filter(spec=>spec.routes.length);
+    }
+    const viewport=[this.camera.lon,this.camera.lat,this.camera.zoom,this.w,this.h].join(",");
+    for (const traffic of this.overviewTraffic) {
+      if (!traffic.ride && traffic.emptyViewport===viewport) continue;
+      const nextDeparture=traffic.ride?traffic.ride.start+traffic.ride.duration:traffic.retryAt;
+      if (time>=nextDeparture) this.nextOverviewRide(traffic,time,viewport);
+      const ride=traffic.ride;
+      if (!ride) continue;
+      const phase=clamp((time-ride.start)/ride.duration,0,1);
+      const f=ride.from+(ride.to-ride.from)*(traffic.reverse?1-phase:phase);
+      const actor=this.vehicle(ride.route,f,26,visible,traffic.reverse);
+      if (actor) {
+        // Finish the current route before fading into the next departure.
+        actor.setAttribute("opacity",clamp(Math.min(phase,1-phase)*14,0,1).toFixed(3));
+      } else if (!fromCamera && time>=traffic.retryAt) {
+        traffic.ride=null;
+      }
+    }
+  }
   drawTraffic(progress,time,fromCamera=false) {
     if (!this.w) return;
     this.progress=progress; this.clock=time;
@@ -500,13 +549,7 @@ export class Globe {
       this.stopDot.setAttribute("cx",stop[0]);this.stopDot.setAttribute("cy",stop[1]);
       if (!this.stopDot.parentNode) this.trafficLayer.append(this.stopDot);
     } else this.stopDot?.remove();
-    if (this.overview) {
-      for (const [i,route] of (this.ambientRoutes || []).entries()) {
-        if (!route) continue;
-        const phase=(time/(route.mode==="sea"?36000:19500)+i*.217+.39)%2,reverse=phase>1;
-        this.vehicle(route,reverse?2-phase:phase,26,visible,reverse);
-      }
-    }
+    if (this.overview) this.drawOverviewTraffic(time,visible,fromCamera);
     for (const [key,actor] of this.vehicles) if (!visible.has(key)) {actor.remove();this.vehicles.delete(key);}
     this.drawCelebration(selected,progress);
   }
@@ -568,5 +611,6 @@ export class Globe {
       const ahead=this.project(entry.at(clamp(f+.012,0,1))), behind=this.project(entry.at(clamp(f-.012,0,1)));
       actor.firstElementChild.setAttribute("transform","rotate("+(Math.atan2(ahead[1]-behind[1],ahead[0]-behind[0])*180/Math.PI+18+(reverse?180:0))+")");
     }
+    return actor;
   }
 }
