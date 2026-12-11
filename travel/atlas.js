@@ -3,7 +3,7 @@ import {placeImage, venueImage} from "./markers.js";
 import {Globe} from "./globe.js";
 import {setupFullscreen} from "./map-view.js";
 import {prepare, modes, transport, otherGames, totals, routeGroups, passport, sortedEntries, showDate, entryDate, replayDay, formatNumber, formatTime} from "./journal.js";
-import {buildJourney,replayFrames,slideIndex,localRailRoutes,playbackTiming} from "./replay.js";
+import {buildJourney,replayFrames,slideIndex,indexVisitAccess,overviewRoutes,routeHistory,playbackTiming} from "./replay.js";
 
 const byId = id => document.getElementById(id);
 const searchText=value=>value.normalize("NFD").replace(/\p{M}/gu,"").toLocaleLowerCase();
@@ -33,17 +33,11 @@ async function start() {
   const [source,world,states,access] = await Promise.all(["data/journal.json","vendor/world.json","vendor/states.json","data/replay-links.json"].map(getJSON));
   const {places,entries,sources} = prepare(source);
   let journey=buildJourney(entries,places,access);
-  const entriesById=new Map(entries.map(entry=>[entry.id,entry]));
-  const localModes=new Map();
-  for (const s of journey) {
-    if (!s.owner || !s.transfer || s.quiet || s.transfer.kind==="connection") continue;
-    if (!localModes.has(s.owner)) localModes.set(s.owner,new Set());
-    localModes.get(s.owner).add(s.transfer.kind);
-  }
+  let visitAccess=indexVisitAccess(journey);
   let filtered=[], frames=[], frameIndex=-1, progress=0, speed=1, playing=false, tab="log", openStamp=-1, groupFilter=null, matchedPlace=null;
   let slides={starts:[],byFrame:[]};
   let timing=null,elapsed=0,inspectLocalRoad=false;
-  let overviewRail=[];
+  let filteredRoutes=[];
   let raf=0, lastFrameTime=0, lastAmbientDraw=0, ambientTime=0, mapOnscreen=true;
   let priorEntries=[], unlocks=[], appliedUnlocks=-1;
   const card=new PlaceCard(byId("place-card"),places,()=>globe.seen);
@@ -85,26 +79,28 @@ async function start() {
     card.close();globe.markers.clearLabel();
     byId("region").value="";
     const year=byId("year").value, kind=byId("kind").value;
+    const routeMode=transport.includes(kind)?kind:null;
     const terms=searchText(byId("search").value.trim()).split(/\s+/).filter(Boolean);
     matchedPlace=terms.length?Object.values(places).find(p=>p.stays && terms.every(t=>searchText(p.name).includes(t))):null;
     filtered=sortedEntries(entries.filter(e=>{
       const matchesKind=!kind || (kind==="sports" ? otherGames.includes(e.kind) : e.kind===kind) ||
-        (e.kind==="visit" && localModes.get(e.id)?.has(kind));
+        (e.kind==="visit" && visitAccess.get(e.id)?.modes.has(kind));
       if ((year && !e.month.startsWith(year)) || !matchesKind) return false;
       if (!terms.length) return true;
       const stops=[e.from,e.to,e.place,...e.visits].filter(Boolean).map(id=>[places[id].name,places[id].state,places[id].country].filter(Boolean).join(" "));
-      const accessModes=[...(localModes.get(e.id) || [])].map(mode=>modes[mode].name);
+      const accessModes=[...(visitAccess.get(e.id)?.modes || [])].map(mode=>modes[mode].name);
       const haystack=searchText([e.title,e.venue,modes[e.kind].name,e.note,...accessModes,...stops].filter(Boolean).join(" "));
       return terms.every(term=>haystack.includes(term));
     }));
     frames=replayFrames(journey,filtered); slides=slideIndex(frames); frameIndex=-1; playing=false; progress=0; inspectLocalRoad=false; openStamp=-1; groupFilter=null;
-    overviewRail=localRailRoutes(journey,filtered);globe.localRail=overviewRail;
+    filteredRoutes=overviewRoutes(journey,filtered,visitAccess,routeMode);
+    globe.routeList=filteredRoutes;
     globe.quiet=false;globe.brief=false;globe.group=null;
     byId("timeline").max=String(Math.max(0,slides.starts.length-1));
     byId("first-date").textContent=frames.length?showDate(frames[0].date.slice(0,7)):"";
     byId("last-date").textContent=frames.length?showDate(frames.at(-1).date.slice(0,7)):"";
     globe.setView(filtered,null,true);
-    if (terms.length && filtered.length) globe.fit(filtered); else globe.focus(null,false);
+    if (terms.length && filtered.length) globe.fit(); else globe.focus(null,false);
     renderList(); drawTotals(); drawPassport(filtered); drawCaption(); syncPlayer(); schedule();
   }
   function displayedFrame() {
@@ -119,16 +115,14 @@ async function start() {
     byId("map-hint").hidden=!!entry;
     caption.hidden=!entry;caption.querySelector(".new-stamp")?.remove();
     const details=byId("entry-details");
-    const local=entry && localModes.has(entry.id);
-    details.replaceChildren();details.hidden=!entry?.note && !entry?.source && !entry?.connections && !local;
+    const local=entry && visitAccess.get(entry.id);
+    details.replaceChildren();details.hidden=!entry?.note && !entry?.source && !local;
     if (!entry) return;
     if (entry.note) details.append(entry.note);
     if (entry.source) { const link=element("a",null,entry.route?"Route source":entry.kind==="visit"?"Visit source":"Event listing");link.href=entry.source;details.append(" ",link); }
-    if (entry.connections || local) {
+    if (local) {
       for (const [side,label] of [["in","Getting there"],["out","Leaving"]]) {
-        const logged=(entry.connections?.[side] || []).map(id=>entriesById.get(id));
-        const legs=frames.filter(f=>logged.includes(f.entry) ||
-          (!f.quiet && f.owner===entry.id && f.transfer?.id.startsWith(entry.id+"/"+side+"/")));
+        const legs=frames.filter(f=>local[side].includes(f.entry || f.transfer));
         if (!legs.length) continue;
         const row=element("div","connection-list");
         row.append(element("strong",null,label));
@@ -160,8 +154,9 @@ async function start() {
     inspectLocalRoad=!!(inspect && frame?.quiet && frame.entry?.route);
     timing=frame && playbackTiming(inspectLocalRoad?{entry:frame.entry}:frame,places);
     elapsed=timing?fraction*timing.duration:0;
-    globe.localRail=frame ? localRailRoutes(frames.slice(0,frameIndex)) : overviewRail;
     globe.quiet=!!frame?.quiet && !inspectLocalRoad;globe.brief=!!frame?.brief;globe.group=inspectLocalRoad?null:frame?.group;
+    const activeRoute=frame?.entry?.route || (!globe.quiet && frame?.transfer?.route);
+    globe.routeList=frame?routeHistory(frames.slice(0,frameIndex),activeRoute):filteredRoutes;
     const seen=frame ? frames.slice(0,frameIndex+1).map(f=>f.entry).filter(Boolean) : filtered;
     priorEntries=frame?.entry?seen.slice(0,-1):seen;
     const known=new Set(priorEntries.flatMap(e=>e.visits));
@@ -372,7 +367,7 @@ async function start() {
   byId("places-tab").onclick=()=>{tab="places";groupFilter=null;renderList();};
   byId("routes-tab").onclick=()=>{tab="routes";groupFilter=null;renderList();};
   byId("all-time").onclick=()=>{playing=false;go(-1);syncPlayer();schedule();};
-  byId("fit").onclick=()=>{playing=false;go(-1,0,false);globe.fit(filtered);syncPlayer();schedule();};
+  byId("fit").onclick=()=>{playing=false;go(-1,0,false);globe.fit();syncPlayer();schedule();};
   function syncMotion() {
     const button=byId("motion"), label=ambientMotion?"Pause map motion":"Animate map";
     button.replaceChildren(icon(ambientMotion?"pause":"play"));
@@ -434,6 +429,7 @@ async function start() {
         e.atPlaces=valid;
       }
       journey=buildJourney(entries,places,access);
+      visitAccess=indexVisitAccess(journey);
       byId("private-status").textContent=updates.length+" private dates loaded for this tab.";showFilters();
     } catch {
       byId("private-status").textContent="This file doesn’t match the journal. Choose an Away Days dates file.";

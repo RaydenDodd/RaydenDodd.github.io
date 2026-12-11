@@ -55,7 +55,7 @@ export function buildJourney(entries, places, links) {
     const access=links.access[entry.id] || {};
     const stop=entry.place && (entry.point || places[entry.place].point);
     const name=id=>places[id].name;
-    const add=(item,record=false,from,to)=>{
+    const add=(item,record=false,from,to,side)=>{
       const start=item.route?item.at(0):stop, end=item.route?item.at(1):stop;
       if (previous && !samePoint(previous.end,start)) {
         const id=previous.owner+">"+entry.id, model=links.links[id];
@@ -71,10 +71,10 @@ export function buildJourney(entries, places, links) {
         const localGroup=previousGroup===nextGroup?previousGroup:
           nextGroup?.places.has(byId.get(previous.owner).to)?nextGroup:
           previousGroup?.places.has(entry.from)?previousGroup:null;
-        steps.push({transfer:bridge,date:bridge.when,start:previous.end,end:start,group:localGroup});
+        steps.push({transfer:bridge,between:[byId.get(previous.owner),entry],date:bridge.when,start:previous.end,end:start,group:localGroup});
       }
       const step={owner:entry.id,date:item.when,start,end,to,brief:record && brief.has(entry.id),
-        group:groups.get(entry.id),...(record?{entry:item}:{transfer:item})};
+        group:groups.get(entry.id),...(record?{entry:item}:{transfer:item,side})};
       steps.push(step);previous=step;
     };
     // A verified one-day visit can date its access rides after private import.
@@ -82,7 +82,7 @@ export function buildJourney(entries, places, links) {
     const datedVisit=span && span[0]===entry.when && span[1]===entry.when && !entry.date &&
       !entry.approximateDay && !entry.dateWindow && !entry.endDay;
     const addAccess=side=>(access[side] || []).forEach((piece,i)=>{
-      add(transfer(piece,datedVisit?entry.when:entry.month,entry.id+"/"+side+"/"+i),false,piece.from,piece.to);
+      add(transfer(piece,datedVisit?entry.when:entry.month,entry.id+"/"+side+"/"+i),false,piece.from,piece.to,side);
     });
     addAccess("in");
     add(entry,true,entry.route?name(entry.from):entry.venue || name(entry.place),
@@ -200,15 +200,74 @@ export function slideIndex(frames) {
   return {starts,byFrame};
 }
 
-// Draw shared track once on the overview. The replay keeps each traversal.
-export function localRailRoutes(journey,entries) {
-  const owners=entries && new Set(entries.map(e=>e.id)),drawn=new Set(),routes=[];
-  for (const {owner,transfer} of journey) {
-    if (!owner || transfer?.kind!=="rail" || (owners && !owners.has(owner))) continue;
-    const route=transfer.route,path=route.points.join(";");
-    if (drawn.has(path)) continue;
-    drawn.add(path);drawn.add([...route.points].reverse().join(";"));
-    routes.push(route);
+function visibleTransfer(step) {
+  return !step.quiet && step.transfer?.kind!=="connection" ? step.transfer : null;
+}
+
+// A visit can have logged travel, its own access rides, or a modeled road
+// shared with the preceding or following journal entry.
+export function indexVisitAccess(journey) {
+  const records=new Map(journey.filter(s=>s.entry).map(s=>[s.owner,s.entry]));
+  const access=new Map();
+  function add(id,side,leg) {
+    if (!access.has(id)) access.set(id,{in:[],out:[],modes:new Set()});
+    const visit=access.get(id);
+    visit[side].push(leg);
+    visit.modes.add(leg.kind);
   }
-  return routes;
+  for (const step of journey) {
+    if (step.entry?.connections) {
+      for (const side of ["in","out"]) {
+        for (const id of step.entry.connections[side]) add(step.owner,side,records.get(id));
+      }
+    }
+    const leg=visibleTransfer(step);
+    if (!leg) continue;
+    if (step.owner) add(step.owner,step.side,leg);
+    else {
+      const [from,to]=step.between;
+      if (from.place) add(from.id,"out",leg);
+      if (to.place) add(to.id,"in",leg);
+    }
+  }
+  return access;
+}
+
+const trackKeys=new WeakMap();
+function trackKey(route) {
+  if (!trackKeys.has(route)) {
+    const forward=route.points.join(";"),reverse=[...route.points].reverse().join(";");
+    trackKeys.set(route,route.mode+":"+(forward<reverse?forward:reverse));
+  }
+  return trackKeys.get(route);
+}
+
+// Keep the geometry actually traveled up to this point. A return on the
+// same road shares one line, with the current traversal painted on top.
+export function routeHistory(steps,activeRoute) {
+  const routes=new Map();
+  for (const step of steps) {
+    const route=(step.entry || visibleTransfer(step))?.route;
+    if (route) routes.set(trackKey(route),route);
+  }
+  if (activeRoute) {
+    const key=trackKey(activeRoute);
+    routes.delete(key);
+    routes.set(key,activeRoute);
+  }
+  return [...routes.values()];
+}
+
+export function overviewRoutes(journey,entries,access,mode) {
+  const selected=new Set(entries.map(e=>e.id));
+  for (const entry of entries) {
+    const legs=access.get(entry.id);
+    if (legs) for (const leg of [...legs.in,...legs.out]) selected.add(leg.id);
+  }
+  const steps=journey.filter(step=>{
+    const item=step.entry || step.transfer;
+    if (mode && item.kind!==mode) return false;
+    return selected.has(item.id) || step.between?.every(e=>selected.has(e.id));
+  });
+  return routeHistory(steps);
 }

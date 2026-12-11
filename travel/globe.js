@@ -82,6 +82,7 @@ export class Globe {
     this.path = geoPath(this.project, this.ctx);
     this.camera = {...home};
     this.seen = [];
+    this.routeList = [];
     this.active = null;
     this.overview = true;
     this.progress = 0;
@@ -118,7 +119,6 @@ export class Globe {
     // The traveler leads the replay. In the overview, city miniatures cover passing traffic.
     if (overview && this.trafficLayer.nextSibling!==this.pinLayer) this.pinLayer.before(this.trafficLayer);
     if (!overview && this.effectsLayer.nextSibling!==this.trafficLayer) this.effectsLayer.after(this.trafficLayer);
-    this.routeList = [...new Set([...seen.map(e=>e.route),...(this.localRail || []),this.quiet?null:active?.route].filter(Boolean))];
     this.chooseTraffic=overview;
     this.areas = new Set(seen.flatMap(e=>e.visits).map(id=>this.places[id].area).filter(Boolean));
     this.visitedStates = new Set(seen.flatMap(e=>e.visits).map(id=>this.places[id].state).filter(Boolean));
@@ -200,10 +200,9 @@ export class Globe {
     this.markers.focusOn(key);
     this.cameraTo({lon:point[0],lat:point[1],zoom},animate);
   }
-  fit(entries) {
-    const routes=[...new Set([...entries.map(e=>e.route),...(this.localRail || [])].filter(Boolean))];
-    const pts=routes.flatMap(r=>[...r.points,r.at(.25),r.at(.5),r.at(.75)]);
-    for (const e of entries) if (e.place) pts.push(e.point || this.places[e.place].point);
+  fit() {
+    const pts=this.routeList.flatMap(r=>[...r.points,r.at(.25),r.at(.5),r.at(.75)]);
+    for (const e of this.seen) if (e.place) pts.push(e.point || this.places[e.place].point);
     this.fitPoints(pts);
   }
   fitPoints(pts,animate=true,center,limit=routeZoom,continuing=false) {

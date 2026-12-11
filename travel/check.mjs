@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {prepare,sortedEntries,totals} from "./journal.js";
-import {buildJourney,replayFrames,slideIndex,localRailRoutes,playbackTiming} from "./replay.js";
+import {buildJourney,replayFrames,slideIndex,indexVisitAccess,overviewRoutes,routeHistory,playbackTiming} from "./replay.js";
 import {categoryInfo,eventCategory,venueImage,venueKey} from "./markers.js";
 
 const {entries, places, routes} = JSON.parse(await readFile(new URL("./data/journal.json", import.meta.url), "utf8"));
@@ -104,6 +104,7 @@ for (const leg of segments) {
   leg.path.forEach(coordinate);
 }
 const journal=prepare({entries,places,routes}),journey=buildJourney(journal.entries,places,links);
+const access=indexVisitAccess(journey);
 function checkReplay(selection) {
   const frames=replayFrames(journey,selection);
   for (const [i,frame] of frames.entries()) {
@@ -125,6 +126,21 @@ for (const year of new Set(logged.map(e=>e.month.slice(0,4)))) checkReplay(logge
 for (const kind of new Set(logged.map(e=>e.kind))) checkReplay(logged.filter(e=>e.kind===kind));
 for (const entry of logged) checkReplay([entry]);
 const outing=id=>checkReplay(logged.filter(e=>e.id===id));
+const [toBeach,beach,fromBeach]=outing("outer-banks-august");
+const outbound=toBeach.transfer.route,homeward=fromBeach.transfer.route;
+assert.deepEqual([outbound.mode,homeward.mode],["road","road"]);
+assert.deepEqual(access.get(beach.owner).in,[toBeach.transfer]);
+assert.deepEqual(access.get(beach.owner).out,[fromBeach.transfer]);
+assert.deepEqual(routeHistory([toBeach,beach]),[outbound]);
+assert.deepEqual(routeHistory([toBeach,beach],homeward),[outbound,homeward]);
+const afterBeach=all.findIndex(f=>f.entry?.id==="marshall-game-out");
+assert.ok([outbound,homeward].every(r=>routeHistory(all.slice(0,afterBeach+1)).includes(r)));
+assert.deepEqual(overviewRoutes(journey,[beach.entry],access,"road"),[outbound,homeward]);
+assert.deepEqual(overviewRoutes(journey,[beach.entry],access,"air"),[]);
+const corolla=logged.find(e=>e.id==="corolla-spring");
+const corollaRoad=logged.find(e=>e.id==="outer-banks-corolla-out").route;
+assert.deepEqual(overviewRoutes(journey,[beach.entry,corolla],access),[outbound,homeward,corollaRoad]);
+assert.deepEqual(new Set(overviewRoutes(journey,logged,access)),new Set(routeHistory(all)));
 const bowl=outing("event-03"),bowlIDs=bowl.flatMap(f=>f.entry?[f.entry.id]:[]);
 assert.deepEqual(bowlIDs,["road-07","road-08","sneads-new-year","road-09","event-03","road-10"]);
 const afterArrival=bowl.slice(bowl.findIndex(f=>f.entry?.id==="road-09")+1,-1);
@@ -151,7 +167,8 @@ assert.deepEqual(german.map(f=>f.entry?.id || f.transfer.title),[
 for (const [trip,tracks] of [[swiss,2],[german,1]]) {
   const visits=trip.filter(f=>f.entry).map(f=>f.entry),rides=trip.filter(f=>f.transfer);
   assert.ok(rides.every(f=>f.transfer.kind==="rail" && f.transfer.route.points.length>=5));
-  assert.equal(localRailRoutes(journey,visits).length,tracks);
+  assert.equal(overviewRoutes(journey,visits,access,"rail").length,tracks);
+  assert.deepEqual(routeHistory([rides[0]],rides.at(-1).transfer.route),[rides.at(-1).transfer.route]);
   for (let i=0;i<tracks;i++) assert.deepEqual(rides[i].transfer.route.points,[...rides.at(-1-i).transfer.route.points].reverse());
   assert.equal(totals(trip.map(f=>f.entry || f.transfer)).count,0);
 }
@@ -213,4 +230,5 @@ assert.equal(sparse.find(f=>f.hold).date,"2025-02");
 assert.deepEqual(sparse[1].hold,sparse[0].end);
 assert.equal(sparse[2].transfer.basis,"Route unrecorded");
 assert.deepEqual(sparse[2].end,sparse[3].start);
+assert.deepEqual(routeHistory(sparse),[sparse[0].entry.route,sparse[3].entry.route]);
 console.log("Checked "+entries.length+" public entries, "+Object.keys(routes).length+" routes, "+Object.keys(places).length+" places, and "+all.length+" connected replay frames.");
