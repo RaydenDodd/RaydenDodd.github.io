@@ -4,6 +4,7 @@ export class TripPhotos {
     this.catalog = catalog;
     this.pause = pause;
     this.card = document.getElementById("trip-postcard");
+    this.card.hidden = true;
     [this.thumb, this.second] = this.card.querySelectorAll("img");
     this.label = document.getElementById("postcard-label");
     this.count = document.getElementById("postcard-count");
@@ -75,10 +76,7 @@ export class TripPhotos {
   }
 
   show(cue) {
-    if (this.active?.key === cue?.key) {
-      if (!cue) this.card.hidden = true;
-      return false;
-    }
+    if (this.active?.key === cue?.key) return false;
     if (this.viewer.open) this.viewer.close();
     this.active = cue;
     this.position = 0;
