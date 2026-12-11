@@ -1,5 +1,14 @@
 {
   "places": {
+    "busch-gardens-williamsburg": {
+      "name": "Busch Gardens Williamsburg",
+      "country": "United States",
+      "state": "Virginia",
+      "point": [-76.6444, 37.2347],
+      "landmark": "wheel",
+      "city": false,
+      "undatedVisits": 1
+    },
     "chester-md": {
       "name": "Chester, Maryland",
       "country": "United States",
@@ -6021,8 +6030,8 @@
       "venueType": "stadium",
       "source": "https://www.commanders.com/news/instant-analysis-commanders-season-ends-with-38-10-loss-to-cowboys",
       "date": "2024-01-07",
-      "note": "Metro to Morgan Boulevard and a walk to Northwest Stadium.",
-      "story": "We took Metro to Morgan Boulevard and walked to the stadium, then called FedExField."
+      "note": "We took Metro to the game. The stadium was called FedExField at the time.",
+      "story": "We took Metro to the game. The stadium was called FedExField at the time."
     },
     {
       "id": "winter-bburg-approach",
@@ -8200,8 +8209,8 @@
       "venueType": "stadium",
       "source": "https://www.commanders.com/schedule/2025/",
       "date": "2025-10-13",
-      "note": "Metro to Morgan Boulevard and a walk to Northwest Stadium.",
-      "story": "We rode Metro to Morgan Boulevard and walked to Northwest Stadium."
+      "note": "We took Metro to the game.",
+      "story": "We took Metro to the game."
     },
     {
       "id": "caps-lightning",
@@ -10601,8 +10610,8 @@
       "venueType": "stadium",
       "source": "https://www.bengals.com/game-day/2026/regular-season/week-11-commanders/",
       "date": "2026-11-23",
-      "note": "Metro to Morgan Boulevard and a walk to Northwest Stadium. The transfer to Fredericksburg after Metro uses an estimated road route.",
-      "story": "Amtrak took us from Fredericksburg to Union Station. We used Metro and walked from Morgan Boulevard to Northwest Stadium."
+      "note": "We took Amtrak to Washington Union Station and used Metro for the game.",
+      "story": "We took Amtrak to Washington Union Station and used Metro for the game."
     },
     {
       "id": "road-51",
