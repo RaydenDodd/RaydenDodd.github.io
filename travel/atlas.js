@@ -25,7 +25,7 @@ function printedMetrics(entry) {
   return parts;
 }
 async function getJSON(url) {
-  const response = await fetch(url);
+  const response = await fetch(url, url==="data/photos.json"?{cache:"no-cache"}:undefined);
   if (!response.ok) throw new Error("Could not load "+url);
   return response.json();
 }
@@ -44,11 +44,14 @@ async function start() {
   let filteredRoutes=[];
   let raf=0, lastFrameTime=0, lastAmbientDraw=0, ambientTime=0, atlasOnscreen=true;
   let priorEntries=[], arrivals=[], appliedArrivals=-1;
-  const card=new PlaceCard(byId("place-card"),places,()=>globe.seen);
-  let browsing=false;
+  const card=new PlaceCard(byId("place-card"),places,()=>globe.seen,showMapPhotos);
+  let browsing=false, selection=null;
   const journal=byId("journal"), browser=byId("journal-browser"), story=byId("journal-story"), journalToggle=byId("journal-toggle");
   const photos=new TripPhotos(photoCatalog,places,()=>{playing=false;globe.tracking=false;syncPlayer();});
-  const globe = new Globe(places,world,states,pins=>card.open(pins,true,globe.layer),pins=>card.open(pins),entries);
+  const globe = new Globe(places,world,states,pins=>{
+    card.open(pins,true,globe.layer);
+    if (!pins.length && selection) {selection=null;drawCaption();}
+  },pins=>card.open(pins),entries);
   setupFullscreen(byId("map"),()=>card.close());
   byId("map-play").onclick=()=>byId("play").click();
   let announcements=[], announced=0;
@@ -80,7 +83,7 @@ async function start() {
     playing=false; browsing=false; go(frames.findIndex(f=>f.entry===entry),0,true,true); syncPlayer();
   }
   function showFilters() {
-    browsing=false;
+    browsing=false;selection=null;
     card.close();globe.markers.clearLabel();
     byId("region").value="";
     const year=byId("year").value, kind=byId("kind").value;
@@ -88,7 +91,7 @@ async function start() {
     const terms=searchText(byId("search").value.trim()).split(/\s+/).filter(Boolean);
     matchedPlace=terms.length?Object.values(places).find(p=>p.stays && terms.every(t=>searchText(p.name).includes(t))):null;
     filtered=sortedEntries(entries.filter(e=>{
-      const stopWithAccess=e.kind==="visit" || (kind==="rail" && !!e.place);
+      const stopWithAccess=e.kind==="visit" || kind==="rail";
       const matchesKind=!kind || (kind==="sports" ? otherGames.includes(e.kind) : e.kind===kind) ||
         (stopWithAccess && visitAccess.get(e.id)?.modes.has(kind));
       if ((year && !e.month.startsWith(year)) || !matchesKind) return false;
@@ -97,8 +100,9 @@ async function start() {
         const p=places[id];
         return [p.name,p.state,p.country,places[p.mapCity]?.name].filter(Boolean).join(" ");
       });
-      const accessModes=[...(visitAccess.get(e.id)?.modes || [])].map(mode=>modes[mode].name);
-      const haystack=searchText([e.title,e.venue,modes[e.kind].name,e.note,...accessModes,...stops].filter(Boolean).join(" "));
+      const access=visitAccess.get(e.id);
+      const connectingRides=access?[...access.in,...access.out].flatMap(leg=>[modes[leg.kind].name,leg.title,leg.service]):[];
+      const haystack=searchText([e.title,e.venue,modes[e.kind].name,e.story,...connectingRides,...stops].filter(Boolean).join(" "));
       return terms.every(term=>haystack.includes(term));
     }));
     frames=replayFrames(journey,filtered); slides=slideIndex(frames); frameIndex=-1; playing=false; progress=0; inspectLocalRoad=false; openStamp=-1; groupFilter=null;
@@ -116,7 +120,7 @@ async function start() {
     return inspectLocalRoad?frames[frameIndex]:frames[slides.starts[slides.byFrame[frameIndex]]];
   }
   function syncJournal() {
-    const frame=displayedFrame(), item=frame?.entry || frame?.transfer;
+    const frame=displayedFrame(), item=selection || frame?.entry || frame?.transfer;
     if (!item) browsing=false;
     const reading=!!item && !browsing, showPhotos=reading && !!photos.active;
     const browserHadFocus=browser.contains(document.activeElement);
@@ -124,11 +128,16 @@ async function start() {
     browser.hidden=showPhotos;
     journal.classList.toggle("reading",reading);
     journal.classList.toggle("with-photos",showPhotos);
-    journalToggle.hidden=!item || (!photos.active && !browsing);
+    journalToggle.hidden=!item || (!selection && !photos.active && !browsing);
     journalToggle.textContent=browsing?"Back to trip":"Browse journal";
     if (showPhotos && browserHadFocus) journalToggle.focus({preventScroll:true});
   }
   journalToggle.onclick=()=>{
+    if (selection) {
+      selection=null;card.close();browsing=!!displayedFrame();drawCaption();
+      (browser.querySelector('[aria-pressed="true"]') || byId("log-tab")).focus({preventScroll:true});
+      return;
+    }
     browsing=!browsing;
     syncJournal();
     if (browsing) {
@@ -140,6 +149,18 @@ async function start() {
     const list=byId("journal-list"), row=button.getBoundingClientRect(), box=list.getBoundingClientRect();
     if (row.top<box.top || row.bottom>box.bottom) list.scrollTop+=row.top-box.top-(box.height-row.height)/2;
   }
+  function showMapPhotos(pin,title,href) {
+    const place=places[pin.id], city=!pin.type || pin.type==="city";
+    const event=pin.type==="event" && pin.events[0];
+    const albums=photos.albumsFor(city?globe.seen:pin.events,city?pin.id:null);
+    selection={title,href,albums,event,location:city?[place.state,place.country].filter(Boolean).join(" · "):place.name};
+    browsing=false;playing=false;globe.tracking=false;syncPlayer();
+    const picker=byId("photo-album");
+    picker.replaceChildren(...albums.map(({trip,month},i)=>new Option(showDate(month)+" · "+trip.title,String(i))));
+    drawCaption();
+    byId("status").textContent=[title,photos.active?.title,byId("photo-empty").hidden?"":byId("photo-empty").textContent].filter(Boolean).join(". ");
+  }
+  byId("photo-album").onchange=()=>{if (selection) drawCaption();};
   function drawCaption() {
     const frame=displayedFrame(), entry=frame?.entry || frame?.transfer, date=byId("map-date");
     const day=replayDay(entry,progress);
@@ -147,14 +168,27 @@ async function start() {
     byId("all-time").setAttribute("aria-pressed",String(!frame));
     byId("motion").hidden=!!frame;
     byId("map-hint").hidden=!!entry;
-    photos.setFrame(frame);
-    syncJournal();
     byId("story-stamp").hidden=true;
     const details=byId("entry-details");
+    byId("photo-album-label").hidden=!(selection?.albums.length>1);
+    byId("photo-empty").hidden=!selection || !!selection.albums.length;
+    if (selection) {
+      const choice=selection.albums[byId("photo-album").selectedIndex];
+      photos.show(choice?.trip);
+      byId("story-date").textContent=selection.event?entryDate(selection.event):choice?showDate(choice.month):selection.location;
+      byId("caption-title").textContent=selection.title;
+      byId("caption-metric").textContent=selection.event?.venue || (choice?selection.location:"");
+      story.querySelector(".caption-art use").setAttribute("href",selection.href);
+      details.replaceChildren();details.hidden=true;
+      syncJournal();
+      return;
+    }
+    photos.setFrame(frame);
+    syncJournal();
     const local=entry && visitAccess.get(entry.id);
-    details.replaceChildren();details.hidden=!entry?.note && !entry?.source && !local;
+    details.replaceChildren();details.hidden=!entry?.story && !entry?.source && !local;
     if (!entry) return;
-    if (entry.note) details.append(entry.note);
+    if (entry.story) details.append(entry.story);
     if (entry.source) { const link=element("a",null,entry.route?"Route source":entry.kind==="visit"?"Visit source":"Event listing");link.href=entry.source;details.append(" ",link); }
     if (local) {
       for (const [side,label] of [["in","Getting there"],["out","Leaving"]]) {
@@ -175,11 +209,11 @@ async function start() {
     byId("caption-title").textContent=entry.title;
     story.querySelector(".caption-art use").setAttribute("href",entry.route?"icons.svg#art-"+entry.kind:
       entry.venue?venueImage(entry):placeImage(places[entry.place]));
-    const metric=[entry.venue || modes[entry.kind].single,...printedMetrics(entry),entry.basis].filter(Boolean);
+    const metric=[entry.venue || entry.service || modes[entry.kind].single,...printedMetrics(entry)].filter(Boolean);
     byId("caption-metric").textContent=metric.join(" · ");
   }
   function go(index,fraction=0,focus=true,inspect=false) {
-    card.close();if (!playing || index<0) globe.markers.clearLabel();
+    selection=null;card.close();if (!playing || index<0) globe.markers.clearLabel();
     const previous=frames[frameIndex],previousGroup=globe.group,continuing=playing && frameIndex>=0 && index===frameIndex+1;
     globe.tracking=continuing;
     if (focus || index>=0) byId("region").value="";
@@ -238,7 +272,7 @@ async function start() {
     const shown=displayedFrame(),item=shown?.entry || shown?.transfer;
     byId("timeline").value=String(slides.byFrame[frameIndex] || 0);
     byId("timeline").setAttribute("aria-valuetext", item ? entryDate(item)+", "+item.title : frame?showDate(frame.date):"Overview");
-    if (item && !globe.quiet) byId("status").textContent=entryDate(item)+". "+item.title+". "+(item.basis || "");
+    if (item && !globe.quiet) byId("status").textContent=entryDate(item)+". "+item.title;
   }
   function updateStamps(entry,fraction) {
     while (announced<announcements.length && announcements[announced].at<=fraction) {
@@ -346,11 +380,10 @@ async function start() {
         }
       }
       for (const e of [...shown].reverse()) {
-        const meta=[entryDate(e), e.venue || modes[e.kind].single, e.basis].filter(Boolean);
+        const meta=[entryDate(e), e.venue || modes[e.kind].single].filter(Boolean);
         const row=listRow(e,e.title,meta.join(" · "),()=>selectEntry(e));
         row.dataset.entry=e.id;
         row.setAttribute("aria-pressed",String(e===frames[frameIndex]?.entry));
-        if (e.note) row.title=e.note;
         list.append(row);
       }
       byId("list-count").textContent=shown.length+" "+(shown.length===1?"entry":"entries")+(visitCount?" across "+visitCount+(visitCount===1?" visit":" visits"):groupFilter?" on this route":" in this view");
@@ -380,9 +413,11 @@ async function start() {
   }
   function drawTotals() {
     const body=byId("mode-totals"); body.replaceChildren();
-    for (const kind of transport) body.append(totalRow(modes[kind].name,filtered.filter(e=>e.kind===kind),kind));
-    byId("grand-total").replaceChildren(totalRow("Total",filtered,null));
-    const all=totals(filtered);
+    const mode=byId("kind").value;
+    const trips=transport.includes(mode)?filtered.filter(e=>e.kind===mode):filtered;
+    for (const kind of transport) body.append(totalRow(modes[kind].name,trips.filter(e=>e.kind===kind),kind));
+    byId("grand-total").replaceChildren(totalRow("Total",trips,null));
+    const all=totals(trips);
     byId("total-note").textContent="Miles and travel time are approximate."+(all.distanceCount<all.count || all.timeCount<all.count?" * Partial total, using journeys with a known value.":"");
   }
   function drawPassport(records) {
@@ -410,6 +445,7 @@ async function start() {
   byId("motion").onclick=()=>{ambientMotion=!ambientMotion;syncMotion();schedule();};
   byId("play").onclick=()=>{
     if (!frames.length) return;
+    if (selection) {selection=null;card.close();drawCaption();}
     if (!playing && browsing) {browsing=false;syncJournal();}
     if (!playing && (frameIndex<0 || (frameIndex===frames.length-1 && progress>=1))) go(0);
     playing=!playing;globe.tracking=playing && globe.autoFocus;lastFrameTime=0;syncPlayer();schedule();

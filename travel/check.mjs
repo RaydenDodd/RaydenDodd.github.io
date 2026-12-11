@@ -58,7 +58,7 @@ const iconIds=new Set([...icons.matchAll(/<symbol id="([^"]+)"/g)].map(m=>m[1]))
 const transport = new Set(["road","rail","air","sea","coach"]);
 const events = new Set(["football","concert","baseball","rugby","hockey","basketball"]);
 const months = /^\d{4}-(0[1-9]|1[0-2])$/;
-const publicFields = new Set(["id","date","month","throughMonth","route","back","kind","place","point","title","venue","venueType","source","basis","note","visits","miles","minutes","connections"]);
+const publicFields = new Set(["id","date","month","throughMonth","route","back","kind","place","point","title","venue","venueType","source","basis","note","story","visits","miles","minutes","connections"]);
 function coordinate(point) {
   assert.ok(Array.isArray(point) && point.length === 2 && point.every(Number.isFinite));
   assert.ok(Math.abs(point[0])<=180 && Math.abs(point[1])<=90);
@@ -172,7 +172,10 @@ for (const [id,sides] of Object.entries(links.access)) {
 }
 for (const key of Object.keys(links.links)) assert.ok(key.split(">").every(id=>ids.has(id)));
 for (const leg of segments) {
-  assert.deepEqual(Object.keys(leg).sort(),["basis","from","mode","path","to"]);
+  assert.deepEqual(Object.keys(leg).filter(key=>!["service","minutes","showInReplay"].includes(key)).sort(),["basis","from","mode","path","to"]);
+  if ("service" in leg) assert.ok(typeof leg.service==="string" && leg.service.length);
+  if ("minutes" in leg) assert.ok(Number.isFinite(leg.minutes) && leg.minutes>0);
+  if ("showInReplay" in leg) assert.equal(leg.showInReplay,true);
   assert.ok(transport.has(leg.mode) || leg.mode==="connection");
   assert.ok(leg.path.length>=2 && !/\b\d{4}-\d{2}-\d{2}\b/.test(JSON.stringify(leg)));
   leg.path.forEach(coordinate);
@@ -221,6 +224,21 @@ const afterArrival=bowl.slice(bowl.findIndex(f=>f.entry?.id==="road-09")+1,-1);
 assert.ok(afterArrival.every(f=>!f.transfer || f.transfer.route.length*3959<10),"Bowl replay left Charlotte before the game");
 const mall=outing("mall-bloomington").flatMap(f=>f.entry?[f.entry.id]:[]);
 assert.ok(mall.indexOf("air-01")<mall.indexOf("mall-bloomington") && mall.at(-1)==="air-02");
+// These consecutive weekends share stations. Keep each leg with its own outing.
+const weekendRange=all.slice(all.findIndex(f=>f.owner==="air-01"),all.findIndex(f=>f.entry?.id==="rail-16")+1);
+assert.deepEqual(weekendRange.flatMap(f=>f.entry?[f.entry.id]:f.transfer?.kind==="rail" || f.transfer?.showInReplay?[f.transfer.title]:[]),[
+  "Washington Union Station → BWI Rail Station","air-01","stop-falcon-heights","festival-shakopee","mall-bloomington","air-02",
+  "marc-was-camden","baltimore-aquarium","venue-baltimore","Baltimore Penn Station → Washington Union Station",
+  "Washington Union Station → West Baltimore MARC station","baltimore-sep","Baltimore → Guinness Open Gate Brewery","guinness-oktoberfest",
+  "Halethorpe MARC station → Washington Union Station","event-19","dc-natgeo","dc-smithsonian","rail-15","event-11","rail-16"
+]);
+const breweryDrive=weekendRange.find(s=>s.transfer?.showInReplay);
+assert.equal(breweryDrive.quiet,false);
+assert.equal(breweryDrive.transfer.kind,"road");
+assert.ok(access.get("air-01").modes.has("rail") && access.get("baltimore-sep").modes.has("rail"));
+assert.equal(journal.entries.find(e=>e.id==="air-02").to,"washington-dulles");
+assert.ok(outing("mall-bloomington").some(s=>s.transfer?.title==="Washington Union Station → BWI Rail Station"));
+assert.equal(totals(weekendRange.flatMap(f=>f.transfer?[f.transfer]:[])).count,0);
 const regional=outing("baltimore-feb").flatMap(f=>f.transfer?[f.transfer.kind]:[]);
 assert.deepEqual(regional,["connection","rail","connection","connection","rail","connection"]);
 const festival="guinness-oktoberfest",marylandGame="event-19";

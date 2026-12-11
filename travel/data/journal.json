@@ -5489,6 +5489,7 @@
       "venueType": "stadium",
       "basis": "Probable attendance",
       "note": "My Charlottesville visit that weekend lines up with Tech’s 55–17 win at Scott Stadium.",
+      "story": "Virginia Tech won the Commonwealth Cup 55–17 at Scott Stadium.",
       "source": "https://virginiasports.com/news/2023/11/25/virginia-falls-in-season-finale-to-virginia-tech",
       "connections": {
         "in": [
@@ -5525,7 +5526,8 @@
       "venueType": "stadium",
       "source": "https://www.commanders.com/news/instant-analysis-commanders-season-ends-with-38-10-loss-to-cowboys",
       "date": "2024-01-07",
-      "note": "The stadium was named FedExField during this game. The round trip from the Washington area is local on the regional road model."
+      "note": "The stadium was named FedExField during this game. The round trip from the Washington area is local on the regional road model.",
+      "story": "The stadium was called FedExField when Dallas played here."
     },
     {
       "id": "winter-bburg-approach",
@@ -5576,6 +5578,7 @@
       "venueType": "safari",
       "source": "https://www.eudorasafaripark.com/",
       "note": "A drive-through safari near Salley, South Carolina, on the way to Florida.",
+      "story": "A drive-through safari near Salley, South Carolina, on the way to Florida.",
       "month": "2024-03",
       "connections": {
         "in": [
@@ -5610,6 +5613,7 @@
       "venueType": "travel-stop",
       "source": "https://visitstaugustine.com/thing-to-do/buc-ees-st-augustine",
       "note": "The World Golf Village stop on I-95. The spring drive used this corridor in both directions.",
+      "story": "We passed the World Golf Village stop on I-95 on the way to Florida and again on the way home.",
       "month": "2024-03",
       "connections": {
         "in": [
@@ -5641,6 +5645,7 @@
       "title": "Tampa · Busch Gardens",
       "basis": "Traveler-confirmed",
       "note": "A round trip by car from Blacksburg to Tampa and the Gulf Coast. The journey included Eudora Wildlife Safari Park and the St. Augustine Buc-ee’s. The drive home passed through Savannah and Columbia.",
+      "story": "A round trip by car from Blacksburg to Tampa and the Gulf Coast. The journey included Eudora Wildlife Safari Park and the St. Augustine Buc-ee’s. The drive home passed through Savannah and Columbia.",
       "venue": "Busch Gardens Tampa Bay",
       "venueType": "fair",
       "point": [-82.449, 28.038],
@@ -5688,6 +5693,7 @@
       ],
       "basis": "Traveler-confirmed",
       "note": "The homeward drive followed the I-95 corridor past the St. Augustine Buc-ee’s and Darien. Savannah was a documented stop.",
+      "story": "The drive home followed I-95 past the St. Augustine Buc-ee’s and Darien, with a stop in Savannah.",
       "month": "2024-03",
       "title": "Tampa → Savannah via the Jacksonville, FL corridor"
     },
@@ -5714,6 +5720,7 @@
       "point": [-81.048, 33.998],
       "venueType": "museum",
       "note": "The South Carolina State Museum was part of the spring road trip. Its visiting day and direction of travel are unknown.",
+      "story": "The South Carolina State Museum was part of the spring road trip.",
       "month": "2024-03",
       "source": "https://scmuseum.org/"
     },
@@ -5725,6 +5732,7 @@
       ],
       "basis": "Traveler-confirmed",
       "note": "The final leg of the drive from Tampa through Savannah and Columbia to Blacksburg. Distance and time use the road corridor.",
+      "story": "The last leg home from Tampa, after stops in Savannah and Columbia.",
       "month": "2024-03"
     },
     {
@@ -5752,6 +5760,7 @@
       "point": [-84.735, 39.509],
       "source": "https://miamioh.edu/",
       "note": "The trip paired Miami University in Oxford with the National Museum of the U.S. Air Force in Riverside.",
+      "story": "The trip paired Miami University in Oxford with the National Museum of the U.S. Air Force in Riverside.",
       "connections": {
         "in": [
           "oxford-out"
@@ -5771,6 +5780,7 @@
       "basis": "Traveler-confirmed",
       "title": "Oxford → National Museum of the U.S. Air Force",
       "note": "The road corridor links Miami University and the Air Force museum near Dayton.",
+      "story": "Miami University and the Air Force museum near Dayton were stops on the same trip.",
       "month": "2024-04"
     },
     {
@@ -5805,6 +5815,7 @@
       ],
       "basis": "Traveler-confirmed",
       "note": "The drive home passed through southern West Virginia. The line and duration follow a modeled road corridor.",
+      "story": "The drive home passed through southern West Virginia.",
       "month": "2024-04",
       "title": "Air Force museum → Blacksburg"
     },
@@ -5829,6 +5840,7 @@
       "basis": "Traveler-confirmed",
       "month": "2024-04",
       "note": "A round trip from Blacksburg to North Myrtle Beach and Myrtle Beach, with a stop at Ripley’s Aquarium.",
+      "story": "A round trip from Blacksburg to North Myrtle Beach and Myrtle Beach, with a stop at Ripley’s Aquarium.",
       "connections": {
         "in": [
           "grand-strand-out"
@@ -6002,6 +6014,7 @@
       ],
       "basis": "Traveler-confirmed",
       "note": "The traveler drove to the Washington area before flying from Dulles to Seattle. The departure day is approximate.",
+      "story": "Back to the Washington area before the flight from Dulles to Seattle.",
       "month": "2024-06",
       "title": "Blacksburg → Washington, DC before Seattle"
     },
@@ -6024,6 +6037,7 @@
       ],
       "basis": "Inferred drive",
       "note": "A modeled road trip from Seattle to the Paradise area of Mount Rainier.",
+      "story": "The drive from Seattle led to the Paradise area of Mount Rainier.",
       "month": "2024-06"
     },
     {
@@ -6051,6 +6065,7 @@
       "basis": "Itinerary & photos",
       "title": "Carnival Spirit · Alaska Inside Passage",
       "note": "Seattle → Tracy Arm (scenic cruising) → Skagway → Juneau → Ketchikan → Victoria → Seattle. Mileage follows a simplified marine corridor. Time uses the port schedule and excludes time docked.",
+      "story": "From Seattle we cruised through Tracy Arm, then called at Skagway, Juneau, Ketchikan and Victoria before returning to Seattle.",
       "month": "2024-06",
       "throughMonth": "2024-07"
     },
@@ -6601,7 +6616,8 @@
       "venueType": "arena",
       "source": "https://www.nba.com/game/0022400573",
       "date": "2025-01-16",
-      "note": "Local Metro travel is documented for this arena visit."
+      "note": "Local Metro travel is documented for this arena visit.",
+      "story": "We took Metro for this arena visit."
     },
     {
       "id": "road-11",
@@ -6677,7 +6693,8 @@
         "cococay"
       ],
       "basis": "Traveler-confirmed",
-      "note": "Miami → Nassau → CocoCay → Miami. I went ashore at both island stops. Miles are port-to-port minimums and time uses the published sailing intervals."
+      "note": "Miami → Nassau → CocoCay → Miami. I went ashore at both island stops. Miles are port-to-port minimums and time uses the published sailing intervals.",
+      "story": "The cruise sailed from Miami to Nassau and CocoCay. I went ashore on both islands."
     },
     {
       "id": "road-15",
@@ -6689,6 +6706,7 @@
         "charlottesville"
       ],
       "note": "The drive north after the Bahamas cruise included a stop in Charlottesville. The road line and time are estimates.",
+      "story": "We stopped in Charlottesville on the drive north after the Bahamas cruise.",
       "title": "Miami → Charlottesville"
     },
     {
@@ -6701,6 +6719,7 @@
       ],
       "basis": "Traveler-confirmed",
       "note": "A break in Charlottesville before continuing to the Washington area.",
+      "story": "A break in Charlottesville before continuing to the Washington area.",
       "month": "2025-03",
       "connections": {
         "in": [
@@ -6719,6 +6738,7 @@
       ],
       "basis": "Traveler-confirmed",
       "note": "The last leg home from Miami. Estimated travel time covers driving only.",
+      "story": "The last leg home from Miami.",
       "back": true,
       "month": "2025-03"
     },
@@ -6791,7 +6811,8 @@
         "natural-bridge",
         "blacksburg"
       ],
-      "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route. The route includes a documented stop in Natural Bridge."
+      "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route. The route includes a documented stop in Natural Bridge.",
+      "story": "The route includes a stop in Natural Bridge."
     },
     {
       "id": "vt-spring-2025",
@@ -7026,6 +7047,7 @@
       "basis": "Traveler-confirmed",
       "title": "Alexandria → Roanoke · Northeast Regional",
       "note": "The mapped segment starts at Alexandria, the last Amtrak stop before the documented corridor. Time uses the archived departure and estimated terminal arrival. The original boarding station is unknown.",
+      "story": "The mapped Amtrak segment begins at Alexandria.",
       "source": "https://asm.transitdocs.com/",
       "month": "2025-06"
     },
@@ -7038,6 +7060,7 @@
       "basis": "Traveler-confirmed",
       "title": "Roanoke → Blacksburg · Smart Way",
       "note": "The traveler confirmed the connecting bus. Mileage follows the road corridor and time is a representative scheduled connection.",
+      "story": "A connecting bus continued the trip.",
       "source": "https://nrvpassengerrail.org/ride-the-rail/",
       "month": "2025-06"
     },
@@ -7051,6 +7074,7 @@
       ],
       "basis": "Traveler-confirmed",
       "note": "Amtrak to Roanoke and a Smart Way bus to Blacksburg were followed by a return by road.",
+      "story": "Amtrak to Roanoke, then a Smart Way bus to Blacksburg. The return was by road.",
       "month": "2025-06"
     },
     {
@@ -7166,6 +7190,7 @@
         "jacksonville-nc"
       ],
       "note": "New Bern was the named destination. Separate local purchases establish a Jacksonville stop on the same coastal outing. The road line and time are modeled.",
+      "story": "The coastal outing included both New Bern and Jacksonville.",
       "title": "New Bern weekend · outbound coastal drive"
     },
     {
@@ -7179,6 +7204,7 @@
       "title": "New Bern",
       "basis": "Traveler-confirmed",
       "note": "New Bern and Jacksonville were stops on the same coastal outing.",
+      "story": "New Bern and Jacksonville were stops on the same coastal outing.",
       "connections": {
         "in": [
           "road-25"
@@ -7238,6 +7264,7 @@
       ],
       "basis": "Traveler-confirmed",
       "note": "The first New York City trip was a round trip by car. Mileage and time follow the modeled road corridor.",
+      "story": "My first New York City trip was a round trip by car.",
       "month": "2025-08"
     },
     {
@@ -7248,6 +7275,7 @@
       ],
       "basis": "Traveler-confirmed",
       "note": "The first New York City trip was a round trip by car. Mileage and time follow the modeled road corridor.",
+      "story": "My first New York City trip was a round trip by car.",
       "back": true,
       "month": "2025-09"
     },
@@ -7260,6 +7288,7 @@
       "basis": "Traveler-confirmed",
       "title": "Alexandria → Richmond · rail corridor",
       "note": "The mapped portion covers the common Alexandria–Richmond corridor. The traveler’s boarding station and train number are unknown. Time uses a same-day comparison service.",
+      "story": "This part of the journey follows the Alexandria–Richmond rail corridor.",
       "source": "https://asm.transitdocs.com/",
       "month": "2025-09",
       "minutes": 101
@@ -7279,6 +7308,7 @@
       "point": [-77.433, 37.533],
       "source": "https://venturerichmond.com/riverfront-canal-cruises/",
       "note": "A narrated boat tour on the James River and Kanawha Canal. The tour takes about 40 minutes.",
+      "story": "A narrated boat tour on the James River and Kanawha Canal. The tour takes about 40 minutes.",
       "connections": {
         "in": [
           "richmond-canal-train"
@@ -7407,7 +7437,8 @@
       "venueType": "arena",
       "source": "https://www.capitalonearena.com/events/detail/washington-capitals-vs-tampa-bay-lightning-101425",
       "date": "2025-10-14",
-      "note": "Local Metro travel is documented for this arena visit."
+      "note": "Local Metro travel is documented for this arena visit.",
+      "story": "We took Metro for this arena visit."
     },
     {
       "id": "road-29",
@@ -7450,6 +7481,7 @@
         "greenville-nc"
       ],
       "note": "The Carolina drive reached Greenville for the ball before continuing to Jacksonville.",
+      "story": "The Carolina drive reached Greenville for the ball before continuing to Jacksonville.",
       "title": "Washington → Greenville · Marine Corps Ball"
     },
     {
@@ -7466,6 +7498,7 @@
       "venueType": "theater",
       "source": "https://greenvilleconventioncenter.com/events/month/2025-11/",
       "note": "The ball took place in Greenville, near East Carolina University. Its exact evening is unverified.",
+      "story": "The ball took place in Greenville, near East Carolina University.",
       "month": "2025-11",
       "connections": {
         "in": [
@@ -7486,6 +7519,7 @@
       ],
       "basis": "Inferred drive",
       "note": "The onward drive from Greenville to Jacksonville. The road corridor and departure time are estimates.",
+      "story": "After Greenville we continued to Jacksonville.",
       "month": "2025-11"
     },
     {
@@ -7518,6 +7552,7 @@
       ],
       "basis": "Corroborated",
       "note": "A weekend visit in Fredericksburg, Virginia.",
+      "story": "A weekend visit in Fredericksburg, Virginia.",
       "month": "2025-11",
       "connections": {
         "in": [
@@ -7643,6 +7678,7 @@
       "basis": "Traveler-confirmed",
       "source": "https://www.flughafen-zuerich.ch/en/passengers/practical/parking-and-transport/train-tram-and-bus",
       "note": "The airport train brought the traveler into Zürich. The map uses Zürich Hauptbahnhof as the city station. The service and boarding time are unknown.",
+      "story": "We took the train from Zürich Airport into the city.",
       "month": "2025-11"
     },
     {
@@ -7656,6 +7692,7 @@
       "basis": "Traveler & photos",
       "source": "https://www.zuerich.com/en/visit/nature/uetliberg-zurichs-very-own-mountain",
       "note": "A train ride from Zürich led to the Uetliberg mountain overlook. The drawing follows the S10 Uetlibergbahn corridor to its upper station and the short summit path. The train rides back to the city and airport are inferred.",
+      "story": "From Zürich we took a train up to Uetliberg and followed the short path to the summit overlook.",
       "month": "2025-11"
     },
     {
@@ -7766,6 +7803,7 @@
       "basis": "Traveler-confirmed",
       "source": "https://www.rmv.de/c/fileadmin/documents/PDFs/_RMV_DE/Fahrplan/Buch_-_R_-_RegionaleSchienenverb_-_2025_web_DS_final.pdf#page=165",
       "note": "The traveler took the train from Frankfurt Airport into the city and back. The map uses Hauptbahnhof for the rail stop and Römerberg for the old-town visit. The exact stations and service are unknown.",
+      "story": "We took the train from Frankfurt Airport into the city and back. The map follows the route into the old town at Römerberg.",
       "month": "2025-12"
     },
     {
@@ -7816,6 +7854,7 @@
       "basis": "Corroborated",
       "title": "Alexandria → Wilson · Palmetto",
       "note": "Palmetto 89. Distance uses timetable mileposts and time uses the historical train run.",
+      "story": "Amtrak Palmetto 89.",
       "month": "2025-12"
     },
     {
@@ -7827,6 +7866,7 @@
       "basis": "Corroborated",
       "title": "Wilson → Jacksonville · Thruway",
       "note": "Amtrak Thruway connection via Goldsboro and Kinston to Jacksonville. Time is scheduled, and mileage follows the modeled bus corridor.",
+      "story": "An Amtrak Thruway coach connected Goldsboro, Kinston and Jacksonville.",
       "source": "https://www.ncbytrain.org/stations/wilson-wln",
       "month": "2025-12"
     },
@@ -7860,6 +7900,7 @@
       ],
       "basis": "Traveler-confirmed",
       "note": "The outbound journey used the Palmetto and a connecting coach. The return was by car. Distance and time follow the road corridor.",
+      "story": "The outbound journey used the Palmetto and a connecting coach. The return was by car.",
       "month": "2025-12"
     },
     {
@@ -7935,6 +7976,7 @@
       ],
       "basis": "Corroborated",
       "note": "The round trip used Amtrak. Both train rides were shorter than one hour.",
+      "story": "The round trip used Amtrak. Both train rides were shorter than one hour.",
       "month": "2026-02"
     },
     {
@@ -8010,6 +8052,7 @@
       ],
       "basis": "Travel record",
       "note": "Amtrak Silver Meteor 97. Elapsed time comes from the archived train run.",
+      "story": "Amtrak Silver Meteor 97.",
       "miles": 1134
     },
     {
@@ -8023,7 +8066,8 @@
         "nassau"
       ],
       "basis": "Traveler-confirmed",
-      "note": "Miami → CocoCay → Nassau → Miami. Sea mileage is the sum of direct port-to-port minimums. Time adds the scheduled intervals at sea and excludes time docked. A charter bus connected Fort Lauderdale with the Miami cruise port before departure."
+      "note": "Miami → CocoCay → Nassau → Miami. Sea mileage is the sum of direct port-to-port minimums. Time adds the scheduled intervals at sea and excludes time docked. A charter bus connected Fort Lauderdale with the Miami cruise port before departure.",
+      "story": "A charter bus took us from Fort Lauderdale to the Miami cruise port. From Miami we sailed to CocoCay, then Nassau, before returning to Miami."
     },
     {
       "id": "rail-02",
@@ -8036,6 +8080,7 @@
       ],
       "basis": "Corroborated",
       "note": "Amtrak Floridian 40. Elapsed time comes from the archived train run.",
+      "story": "Amtrak Floridian 40.",
       "miles": 651
     },
     {
@@ -8047,7 +8092,8 @@
         "savannah"
       ],
       "basis": "Corroborated",
-      "note": "Savannah harbor loop. The operator gives the sightseeing duration. River mileage is approximate and depends on the turnaround."
+      "note": "Savannah harbor loop. The operator gives the sightseeing duration. River mileage is approximate and depends on the turnaround.",
+      "story": "A sightseeing loop around Savannah’s harbor."
     },
     {
       "id": "savannah-museum",
@@ -8089,6 +8135,7 @@
       ],
       "basis": "Corroborated",
       "note": "Amtrak Palmetto 90. Elapsed time comes from the archived train run.",
+      "story": "Amtrak Palmetto 90.",
       "miles": 596
     },
     {
@@ -8101,6 +8148,7 @@
       ],
       "basis": "Traveler-confirmed",
       "note": "A spring visit to see the cherry blossoms along the Washington waterfront.",
+      "story": "A spring visit to see the cherry blossoms along the Washington waterfront.",
       "month": "2026-03"
     },
     {
@@ -8112,6 +8160,7 @@
         "jacksonville-nc"
       ],
       "note": "The coastal outing included Cape Carteret and the Wilmington area. Dated lodging and purchases also establish a Jacksonville stop. The line follows the modeled road corridor.",
+      "story": "Cape Carteret, the Wilmington area and Jacksonville were stops on the same coastal outing.",
       "title": "Coastal North Carolina · outbound drive"
     },
     {
@@ -8171,6 +8220,7 @@
       ],
       "basis": "Travel record",
       "note": "Amtrak Floridian 40. Elapsed time comes from the archived train run.",
+      "story": "Amtrak Floridian 40.",
       "miles": 299
     },
     {
@@ -8216,6 +8266,7 @@
       ],
       "basis": "Corroborated",
       "note": "Amtrak Carolinian 79. Travel time uses the dated ticket schedule.",
+      "story": "Amtrak Carolinian 79.",
       "miles": 471
     },
     {
@@ -8251,6 +8302,7 @@
       ],
       "basis": "Traveler-confirmed",
       "note": "The traveler confirmed the drive home through Charlottesville. Distance and time follow the modeled road corridor.",
+      "story": "The drive home went through Charlottesville.",
       "month": "2026-04"
     },
     {
@@ -8263,6 +8315,7 @@
       ],
       "basis": "Travel record",
       "note": "Amtrak Acela 2126. Elapsed time comes from the archived train run.",
+      "story": "Amtrak Acela 2126.",
       "miles": 135
     },
     {
@@ -8298,6 +8351,7 @@
       ],
       "basis": "Corroborated",
       "note": "Amtrak Northeast Regional 143. Travel time uses the dated ticket schedule.",
+      "story": "Amtrak Northeast Regional 143.",
       "miles": 135
     },
     {
@@ -8505,7 +8559,8 @@
         "jacksonville-nc"
       ],
       "basis": "Inferred drive",
-      "note": "The traveler confirmed the return to Washington for Project GLOW. Driving is inferred, with road mileage and time modeled."
+      "note": "The traveler confirmed the return to Washington for Project GLOW. Driving is inferred, with road mileage and time modeled.",
+      "story": "Back to Washington for Project GLOW."
     },
     {
       "id": "event-17",
@@ -8532,6 +8587,7 @@
       ],
       "basis": "Travel record",
       "note": "Amtrak Northeast Regional 176. Elapsed time comes from the archived train run.",
+      "story": "Amtrak Northeast Regional 176.",
       "miles": 135
     },
     {
@@ -8543,7 +8599,8 @@
         "atlantic-city"
       ],
       "basis": "Corroborated",
-      "note": "NJ TRANSIT Atlantic City Line. Travel time uses the period’s weekend timetable."
+      "note": "NJ TRANSIT Atlantic City Line. Travel time uses the period’s weekend timetable.",
+      "story": "NJ TRANSIT Atlantic City Line."
     },
     {
       "id": "rail-21",
@@ -8554,7 +8611,8 @@
         "atlantic-city"
       ],
       "basis": "Corroborated",
-      "note": "NJ TRANSIT Atlantic City Line. Travel time uses the period’s weekend timetable."
+      "note": "NJ TRANSIT Atlantic City Line. Travel time uses the period’s weekend timetable.",
+      "story": "NJ TRANSIT Atlantic City Line."
     },
     {
       "id": "rail-09",
@@ -8566,6 +8624,7 @@
       ],
       "basis": "Corroborated",
       "note": "Amtrak Northeast Regional 105. Travel time uses the dated ticket schedule.",
+      "story": "Amtrak Northeast Regional 105.",
       "miles": 135
     },
     {
@@ -8576,6 +8635,7 @@
       "visits": [],
       "basis": "Corroborated",
       "note": "Amtrak Northeast Regional 125. Travel time uses the dated ticket schedule.",
+      "story": "Amtrak Northeast Regional 125.",
       "miles": 179
     },
     {
@@ -8586,7 +8646,8 @@
         "virginia-beach"
       ],
       "basis": "Corroborated",
-      "note": "Amtrak Thruway motorcoach via Norfolk. The ticket supplies the scheduled time. Mileage follows the road corridor."
+      "note": "Amtrak Thruway motorcoach via Norfolk. The ticket supplies the scheduled time. Mileage follows the road corridor.",
+      "story": "An Amtrak Thruway coach took the route via Norfolk."
     },
     {
       "id": "norfolk-festival",
@@ -8627,6 +8688,7 @@
       "source": "https://sail250virginia.com/",
       "month": "2026-06",
       "note": "A train to Newport News and a connecting coach reached Virginia Beach. A local bus continued to Norfolk for the tall ships. The trip home was by train.",
+      "story": "A train to Newport News and a connecting coach reached Virginia Beach. A local bus continued to Norfolk for the tall ships. The trip home was by train.",
       "connections": {
         "in": [
           "rail-10",
@@ -8647,6 +8709,7 @@
       ],
       "basis": "Corroborated",
       "note": "Amtrak Northeast Regional 128. Elapsed time comes from the archived train run.",
+      "story": "Amtrak Northeast Regional 128.",
       "miles": 222
     },
     {
@@ -8678,6 +8741,7 @@
       ],
       "basis": "Inferred drive",
       "note": "The road corridor connects the Muncy stop with the Susquehanna riverfront in Harrisburg. Driving is inferred.",
+      "story": "The trip linked Muncy and the Susquehanna riverfront in Harrisburg.",
       "month": "2026-06"
     },
     {
@@ -8830,6 +8894,7 @@
       ],
       "basis": "Travel record",
       "note": "Amtrak Northeast Regional 198. Travel time uses the dated ticket schedule.",
+      "story": "Amtrak Northeast Regional 198.",
       "miles": 226
     },
     {
@@ -8843,6 +8908,7 @@
       ],
       "basis": "Traveler-confirmed",
       "note": "The weekend included Manhattan, Jersey City and Hoboken. The PATH stations are unrecorded.",
+      "story": "The weekend included Manhattan, Jersey City and Hoboken.",
       "connections": {
         "in": [
           "rail-12"
@@ -8897,6 +8963,7 @@
       ],
       "basis": "Travel record",
       "note": "Amtrak Northeast Regional 138. Travel time uses the dated ticket schedule.",
+      "story": "Amtrak Northeast Regional 138.",
       "miles": 135
     },
     {
@@ -8933,6 +9000,7 @@
       ],
       "basis": "Corroborated",
       "note": "Amtrak Northeast Regional 99. Elapsed time comes from the archived train run.",
+      "story": "Amtrak Northeast Regional 99.",
       "miles": 135
     },
     {
@@ -8945,6 +9013,7 @@
       ],
       "basis": "Traveler-confirmed",
       "note": "Amtrak travel to Baltimore is confirmed. The boarding station, service and return mode are unrecorded.",
+      "story": "We took Amtrak into Baltimore.",
       "month": "2026-08"
     },
     {
@@ -9052,7 +9121,9 @@
         "minneapolis-saint-paul"
       ],
       "basis": "Corroborated",
-      "note": "Delta Air Lines · BWI to MSP. Travel time uses scheduled gate-to-gate time. Historical trackers differ on the arrival time. Mileage is the nonstop airport-pair estimate."
+      "note": "Delta Air Lines · BWI to MSP. Travel time uses scheduled gate-to-gate time. Historical trackers differ on the arrival time. Mileage is the nonstop airport-pair estimate.",
+      "story": "We took the train from Washington to BWI before flying to Minnesota on Delta.",
+      "title": "BWI → Minneapolis–Saint Paul (MSP)"
     },
     {
       "id": "stop-falcon-heights",
@@ -9065,6 +9136,7 @@
       "title": "Falcon Heights · Minnesota State Fair",
       "basis": "Corroborated",
       "note": "A documented stop in Falcon Heights during the Twin Cities trip.",
+      "story": "A stop in Falcon Heights during the Twin Cities trip.",
       "venue": "Minnesota State Fairgrounds",
       "venueType": "fair",
       "point": [-93.169, 44.981],
@@ -9131,7 +9203,9 @@
         "minneapolis-saint-paul"
       ],
       "basis": "Corroborated",
-      "note": "SkyWest for Delta · MSP to IAD. Travel time uses scheduled gate-to-gate time. Mileage is the nonstop airport-pair estimate."
+      "note": "SkyWest for Delta · MSP to IAD. Travel time uses scheduled gate-to-gate time. Mileage is the nonstop airport-pair estimate.",
+      "story": "SkyWest flew the return to Dulles for Delta.",
+      "title": "Minneapolis–Saint Paul (MSP) → Washington Dulles (IAD)"
     },
     {
       "id": "marc-was-camden",
@@ -9142,6 +9216,7 @@
       "basis": "Corroborated",
       "title": "Washington → Baltimore · MARC",
       "note": "MARC Camden Line to Baltimore. Distance follows the line and time comes from the period timetable.",
+      "story": "MARC’s Camden Line into Baltimore.",
       "source": "https://www.mta.maryland.gov/schedule/timetable/marc-camden",
       "month": "2026-09"
     },
@@ -9157,7 +9232,13 @@
       "venue": "National Aquarium",
       "point": [-76.609, 39.286],
       "venueType": "aquarium",
-      "month": "2026-09"
+      "month": "2026-09",
+      "connections": {
+        "in": [
+          "marc-was-camden"
+        ],
+        "out": []
+      }
     },
     {
       "id": "venue-baltimore",
@@ -9172,6 +9253,7 @@
       "venueType": "stadium",
       "basis": "Corroborated",
       "note": "Rugby at M&T Bank Stadium. An eligible MARC ride is logged separately. The Acela return to Washington was under one hour.",
+      "story": "On a separate weekend we took the Camden Line to Baltimore, visited the National Aquarium and went to the rugby match. We took Acela back to Washington.",
       "date": "2026-09-12",
       "source": "https://www.mandtbankstadium.com/news/detail/mt-bank-stadium-rugby-springboks-all-blacks-tour-press-release",
       "connections": {
@@ -9180,6 +9262,19 @@
         ],
         "out": []
       }
+    },
+    {
+      "id": "baltimore-sep",
+      "kind": "visit",
+      "place": "baltimore",
+      "title": "Federal Hill and Lexington Market",
+      "visits": [
+        "baltimore"
+      ],
+      "basis": "Corroborated",
+      "month": "2026-09",
+      "note": "Federal Hill and Lexington Market were part of the Baltimore and College Park weekend.",
+      "story": "We took the train to Baltimore for the Maryland football weekend. Federal Hill and Lexington Market came before the drive to Guinness."
     },
     {
       "id": "guinness-oktoberfest",
@@ -9195,7 +9290,8 @@
       "venueType": "festival",
       "point": [-76.6979, 39.2227],
       "source": "https://baltimore.org/event/oktoberfest-at-guinness-baltimore/",
-      "note": "After Oktoberfest, the traveler took the MARC Penn Line from Halethorpe to Washington Union Station on the way to the Maryland game."
+      "note": "After Oktoberfest, the traveler took the MARC Penn Line from Halethorpe to Washington Union Station on the way to the Maryland game.",
+      "story": "We drove from Baltimore to Guinness Oktoberfest, then rode the MARC Penn Line from Halethorpe to Washington Union Station on the way to the Maryland game."
     },
     {
       "id": "event-19",
@@ -9210,20 +9306,9 @@
       "venue": "SECU Stadium",
       "basis": "Corroborated",
       "note": "Guinness Oktoberfest came before the game. The MARC Penn Line ride ended at Washington Union Station. The final connection to SECU Stadium is unrecorded.",
+      "story": "Guinness Oktoberfest came first, then the MARC ride to Washington Union Station on the way to SECU Stadium.",
       "source": "https://umterps.com/game-center/19900",
       "venueType": "stadium"
-    },
-    {
-      "id": "baltimore-sep",
-      "kind": "visit",
-      "place": "baltimore",
-      "title": "Federal Hill and Lexington Market",
-      "visits": [
-        "baltimore"
-      ],
-      "basis": "Corroborated",
-      "month": "2026-09",
-      "note": "Federal Hill and Lexington Market were part of the Baltimore and College Park weekend."
     },
     {
       "id": "dc-natgeo",
@@ -9263,6 +9348,7 @@
       ],
       "basis": "Corroborated",
       "note": "Amtrak Northeast Regional 151. Elapsed time comes from the archived train run.",
+      "story": "Amtrak Northeast Regional 151.",
       "miles": 104
     },
     {
@@ -9286,7 +9372,8 @@
         "out": [
           "rail-16"
         ]
-      }
+      },
+      "story": "The following week we took Amtrak from Alexandria to Charlottesville for Sam Barber at Ting Pavilion and rode the train back to Alexandria."
     },
     {
       "id": "rail-16",
@@ -9298,6 +9385,7 @@
       ],
       "basis": "Corroborated",
       "note": "Amtrak Northeast Regional 178. Elapsed time comes from the archived train run.",
+      "story": "Amtrak Northeast Regional 178.",
       "miles": 104
     },
     {
@@ -9310,6 +9398,7 @@
       ],
       "basis": "Corroborated",
       "note": "Amtrak Acela 2124. Travel time uses the dated ticket schedule.",
+      "story": "Amtrak Acela 2124.",
       "miles": 226
     },
     {
@@ -9322,6 +9411,7 @@
       ],
       "basis": "Corroborated",
       "note": "Amtrak Northeast Regional 87. Elapsed time comes from the archived train run.",
+      "story": "Amtrak Northeast Regional 87.",
       "miles": 226
     },
     {
@@ -9414,7 +9504,8 @@
         "luray",
         "blacksburg"
       ],
-      "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route. The route includes a documented stop in Luray."
+      "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route. The route includes a documented stop in Luray.",
+      "story": "The route includes a stop in Luray."
     },
     {
       "id": "event-12",
@@ -9510,6 +9601,7 @@
       "venueType": "castle",
       "source": "https://www.medievaltimes.com/baltimore",
       "note": "Dinner and a tournament at Arundel Mills. The performance day is unverified. The round trip from the Washington area is local on the regional road model.",
+      "story": "Dinner and a tournament at Arundel Mills.",
       "month": "2026-10"
     },
     {
@@ -9581,6 +9673,7 @@
       ],
       "basis": "Travel record",
       "note": "Amtrak Floridian 41. Elapsed time comes from the archived train run.",
+      "story": "Amtrak Floridian 41.",
       "miles": 101
     },
     {
@@ -9603,6 +9696,7 @@
       ],
       "basis": "Traveler-confirmed",
       "note": "A Halloween visit in Roanoke. The journey continued by car after the train to Richmond.",
+      "story": "A Halloween visit in Roanoke. The journey continued by car after the train to Richmond.",
       "month": "2026-10",
       "throughMonth": "2026-11"
     },
@@ -9624,6 +9718,7 @@
       "visits": [],
       "basis": "Traveler-confirmed",
       "note": "Frontier Airlines · IAD to ATL. Time is a representative scheduled gate-to-gate duration for this month. Mileage is the nonstop airport-pair estimate.",
+      "story": "Frontier Airlines from Dulles to Atlanta.",
       "source": "https://flyteam.jp/en/airline_route/iad_atl/flight_schedule/2026/11"
     },
     {
@@ -9634,7 +9729,8 @@
       "visits": [
         "auburn"
       ],
-      "note": "The drive from Atlanta airport to Auburn follows I-85 South. Road mileage and time are modeled."
+      "note": "The drive from Atlanta airport to Auburn follows I-85 South. Road mileage and time are modeled.",
+      "story": "From Atlanta airport the drive to Auburn follows I-85 South."
     },
     {
       "id": "event-14",
@@ -9680,6 +9776,7 @@
       "visits": [],
       "basis": "Traveler-confirmed",
       "note": "Frontier Airlines · ATL to IAD. Time is a representative scheduled gate-to-gate duration for this month. Mileage is the nonstop airport-pair estimate.",
+      "story": "Frontier Airlines from Atlanta back to Dulles.",
       "source": "https://flyteam.jp/en/airline_route/atl_iad/flight_schedule/2026/11"
     },
     {
@@ -9718,7 +9815,8 @@
       "venueType": "stadium",
       "source": "https://www.bengals.com/game-day/2026/regular-season/week-11-commanders/",
       "date": "2026-11-23",
-      "note": "Amtrak’s Carolinian brought the traveler from Fredericksburg to Washington for the game. The return to Fredericksburg is documented. Its travel mode is open."
+      "note": "Amtrak’s Carolinian brought the traveler from Fredericksburg to Washington for the game. The return to Fredericksburg is documented. Its travel mode is open.",
+      "story": "Amtrak’s Carolinian took us from Fredericksburg to Washington for the game, with a return to Fredericksburg afterward."
     },
     {
       "id": "road-51",
@@ -9729,7 +9827,8 @@
         "fredericksburg",
         "blacksburg"
       ],
-      "note": "The traveler drove from Fredericksburg to Blacksburg for the rivalry game and returned via Charlottesville. Road mileage and time are modeled."
+      "note": "The traveler drove from Fredericksburg to Blacksburg for the rivalry game and returned via Charlottesville. Road mileage and time are modeled.",
+      "story": "We drove from Fredericksburg to Blacksburg for the rivalry game and stopped in Charlottesville on the way back."
     },
     {
       "id": "event-15",
@@ -9765,6 +9864,7 @@
       ],
       "basis": "Traveler-confirmed",
       "note": "The first leg after the Virginia–Virginia Tech game at Lane Stadium.",
+      "story": "The first leg after the Virginia–Virginia Tech game at Lane Stadium.",
       "month": "2026-11",
       "title": "Blacksburg → Charlottesville",
       "throughMonth": "2026-12"
@@ -9778,6 +9878,7 @@
       ],
       "basis": "Traveler-confirmed",
       "note": "From Charlottesville to Fredericksburg after the rivalry game. Driving time and mileage are modeled.",
+      "story": "From Charlottesville to Fredericksburg after the rivalry game.",
       "month": "2026-11",
       "throughMonth": "2026-12"
     },
@@ -9805,6 +9906,10 @@
     {
       "label": "Amtrak",
       "url": "https://www.amtrak.com/routes.html"
+    },
+    {
+      "label": "MARC Penn Line stations",
+      "url": "https://www.mta.maryland.gov/schedule/stops/marc-penn"
     },
     {
       "label": "NJ TRANSIT",
