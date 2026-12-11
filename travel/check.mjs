@@ -224,16 +224,22 @@ for (const [entry,stops] of [["road-18",["luray","virginia-safari-park"]],
   assert.ok(stops.every(id=>ride.visits.includes(id) &&
     ride.route.points.some(p=>p.every((v,i)=>v===places[id].point[i]))));
 }
-const opener=all.findIndex(f=>f.entry?.id==="football-cowboys");
-const openingRoads=[all[opener-2],all[opener-1],all[opener+1]];
-assert.deepEqual(openingRoads.map(f=>f.transfer?.title),[
-  "Blacksburg → Washington, DC","Washington, DC → Northwest Stadium","Northwest Stadium → Washington, DC"
-]);
-assert.ok(openingRoads.every(f=>f.transfer.kind==="road" && !f.quiet && f.transfer.route.points.length>=8));
-assert.deepEqual(openingRoads[0].start,places.blacksburg.point);
-assert.deepEqual(openingRoads.at(-1).end,places.washington.point);
-assert.deepEqual(outing("football-cowboys").flatMap(f=>f.transfer?[f.transfer.id]:[]),
-  openingRoads.map(f=>f.transfer.id));
+const firstGame=outing("football-cowboys");
+const approach=firstGame[0];
+assert.equal(approach.transfer.kind,"road");
+assert.equal(approach.transfer.title,"Blacksburg → Washington, DC");
+assert.deepEqual(approach.start,places.blacksburg.point);
+assert.deepEqual(firstGame.at(-1).end,places.washington.point);
+for (const id of ["football-cowboys","football-bears","commanders-bengals"]) {
+  const frames=outing(id), game=frames.findIndex(f=>f.entry?.id===id);
+  const local=[...frames.slice(game-2,game),...frames.slice(game+1,game+3)];
+  assert.deepEqual(local.map(f=>[f.transfer.kind,f.transfer.title]),[
+    ["rail","Metro Center → Morgan Boulevard"],["connection","Morgan Boulevard → Northwest Stadium"],
+    ["connection","Northwest Stadium → Morgan Boulevard"],["rail","Morgan Boulevard → Metro Center"]
+  ]);
+  assert.ok(local.every(f=>!f.quiet && f.transfer.showInReplay));
+  assert.ok(local.filter(f=>f.transfer.kind==="rail").every(f=>f.transfer.service==="Metro Blue / Silver Line"));
+}
 const theater=all.findIndex(f=>f.entry?.id==="almost-friday-arlington");
 assert.equal(all[theater-2].entry?.id,"road-17");
 assert.equal(all[theater-1].transfer?.title,"Alexandria → Arlington Drafthouse");
@@ -324,8 +330,9 @@ assert.equal(returnDate(rideHome.from,rideHome.to,popUp.month+"-32"),popUp.month
 assert.equal(returnDate(rideHome.from,rideHome.to,"2001-01-02"),popUp.month);
 const bengals=outing("commanders-bengals").filter(f=>f.transfer && f.owner==="commanders-bengals");
 assert.ok(bengals.some(f=>f.side==="in" && f.transfer.kind==="rail" && f.transfer.basis.includes("Carolinian 80")));
+assert.ok(bengals.some(f=>f.side==="in" && f.transfer.service==="Metro Red Line"));
 assert.ok(bengals.some(f=>f.side==="out" && f.transfer.kind==="road" && !f.quiet &&
-  f.transfer.title==="Northwest Stadium → Fredericksburg"));
+  f.transfer.title==="Washington, DC → Fredericksburg"));
 const graduation=outing("jax-may-graduation").flatMap(f=>f.entry?[f.entry.id]:[]);
 assert.deepEqual(graduation,["jax-may-out","jax-may-graduation","jax-may-home"]);
 function layover(arrival,departure) {

@@ -6021,8 +6021,8 @@
       "venueType": "stadium",
       "source": "https://www.commanders.com/news/instant-analysis-commanders-season-ends-with-38-10-loss-to-cowboys",
       "date": "2024-01-07",
-      "note": "The stadium was named FedExField during this game. The replay shows the drive through Washington and the stadium round trip.",
-      "story": "The stadium was called FedExField when Dallas played here."
+      "note": "Metro to Morgan Boulevard and a walk to Northwest Stadium.",
+      "story": "We took Metro to Morgan Boulevard and walked to the stadium, then called FedExField."
     },
     {
       "id": "winter-bburg-approach",
@@ -8200,7 +8200,8 @@
       "venueType": "stadium",
       "source": "https://www.commanders.com/schedule/2025/",
       "date": "2025-10-13",
-      "note": "The round trip from the Washington area is local on the regional road model."
+      "note": "Metro to Morgan Boulevard and a walk to Northwest Stadium.",
+      "story": "We rode Metro to Morgan Boulevard and walked to Northwest Stadium."
     },
     {
       "id": "caps-lightning",
@@ -10600,8 +10601,8 @@
       "venueType": "stadium",
       "source": "https://www.bengals.com/game-day/2026/regular-season/week-11-commanders/",
       "date": "2026-11-23",
-      "note": "Amtrak’s Carolinian brought the traveler from Fredericksburg to Washington for the game. The return to Fredericksburg is documented. Its travel mode is open.",
-      "story": "Amtrak’s Carolinian took us from Fredericksburg to Washington for the game, with a return to Fredericksburg afterward."
+      "note": "Metro to Morgan Boulevard and a walk to Northwest Stadium. The transfer to Fredericksburg after Metro uses an estimated road route.",
+      "story": "Amtrak took us from Fredericksburg to Union Station. We used Metro and walked from Morgan Boulevard to Northwest Stadium."
     },
     {
       "id": "road-51",
