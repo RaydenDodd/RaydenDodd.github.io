@@ -79,6 +79,7 @@ option{color:var(--ink);background:#1b3038}
   @keyframes landmark-hop{from{transform:translateY(0)}50%{transform:translateY(-4px)}to{transform:translateY(-2px)}}
 }
 #map-interaction{touch-action:none;cursor:default}
+#vehicle-tip{position:absolute;z-index:1;transform:translate(-50%,-100%);pointer-events:none;white-space:nowrap;padding:.35rem .58rem;border-radius:6px;border:1px solid #879b92;background:#142a32;color:var(--ink);font-size:.78rem;font-weight:650;box-shadow:0 2px 8px #12242c55}
 #map-interaction.over-landmark{cursor:pointer}
 .map-stage{-webkit-user-select:none;user-select:none}
 .place-history{-webkit-user-select:text;user-select:text}
