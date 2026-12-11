@@ -11,11 +11,22 @@ const translate=(x,y)=>`translate(${x.toFixed(2)} ${y.toFixed(2)})`;
 export function placeImage(place) {
   return place.landmark ? "landmarks.svg#"+place.landmark : "icons.svg#art-"+(place.art || "city");
 }
+const stadiums=new Map([
+  ["Northwest Stadium","northwest-stadium"],["Lane Stadium","lane-stadium"],
+  ["Bank of America Stadium","bank-of-america-stadium"],["SECU Stadium","secu-stadium"],
+  ["Beaver Stadium","beaver-stadium"],["Jordan-Hare Stadium","jordan-hare"],
+  ["Lincoln Financial Field","lincoln-financial-field"],["Nationals Park","nationals-park"],
+  ["M&T Bank Stadium","mt-bank-stadium"]
+]);
+function stadiumImage(venue) {
+  const id=stadiums.get(venue);
+  return id && "landmarks.svg#"+id;
+}
 export function venueImage(entry) {
   if (entry.kind==="concert") return "icons.svg#art-concert";
-  if (entry.kind==="football") {
-    return entry.venue==="Jordan-Hare Stadium" ? "landmarks.svg#jordan-hare" : "icons.svg#art-football";
-  }
+  const stadium=stadiumImage(entry.venue);
+  if (stadium) return stadium;
+  if (entry.kind==="football") return "landmarks.svg#stadium";
   if (entry.venueType==="stadium" && /rugby/i.test(entry.title)) return "landmarks.svg#rugby";
   const symbol={stadium:"stadium",arena:"arena",baseball:"baseball",music:"arts",festival:"festival",
     motorsport:"race",aquarium:"aquarium",theater:"theater",museum:"museum",fair:"wheel",market:"market",
@@ -26,7 +37,7 @@ export function venueImage(entry) {
 
 // This order is also the reading order of the little icons along a city's base.
 const categories={
-  football:["Football game","Football games","icons.svg#badge-football"],
+  football:["Football game","Football games","landmarks.svg#stadium"],
   baseball:["Baseball game","Baseball games","icons.svg#badge-baseball"],
   hockey:["Hockey game","Hockey games","icons.svg#badge-hockey"],
   basketball:["Basketball game","Basketball games","icons.svg#badge-basketball"],
@@ -60,7 +71,8 @@ export function eventCategory(e) {
 export function categoryInfo(key,events) {
   const [singular,plural,href]=categories[key];
   const concerts=key==="concert" && events.every(e=>e.kind==="concert");
-  return {label:concerts?(events.length===1?"Concert":"Concerts"):(events.length===1?singular:plural),href};
+  const stadium=key==="football" && events.length && events.every(e=>e.venue===events[0].venue) && stadiumImage(events[0].venue);
+  return {label:concerts?(events.length===1?"Concert":"Concerts"):(events.length===1?singular:plural),href:stadium || href};
 }
 export function venueKey(e) {
   if (!e?.venue || !e.place || e.basis==="Ticketed") return null;
@@ -81,6 +93,35 @@ function unfold(city,offset,point,t) {
   // Take a small arc around the skyline when a venue lies north of its base.
   const bend=clamp(-dy/18,0,1)*(offset[0]<0?-1:1)*17*4*t*(1-t);
   return [city[0]+offset[0]*(1-t)+dx*t+bend,city[1]+offset[1]*(1-t)+dy*t];
+}
+// Salem and Roanoke have separate city histories and share one small patch of the valley.
+// Reserve two places in geographic order before the ordinary city collision pass.
+function valleyLandmarks(pins,screen,cityRadius,occupied) {
+  const cities=["salem","roanoke"].map(id=>pins.get("city/"+id));
+  if (!cities.every(city=>city?.art)) return null;
+  const points=cities.map(city=>screen(city.point));
+  if (points.some(p=>!p)) return null;
+  const [west,east]=points,gap=distance(west,east);
+  const r=cityRadius*(.70+.30*smooth(3,38,gap));
+  const dx=gap?(east[0]-west[0])/gap:1,dy=gap?(east[1]-west[1])/gap:0;
+  const pad=Math.max(0,(r*2+4-gap)/2);
+  const positions=[[west[0]-dx*pad,west[1]-dy*pad],[east[0]+dx*pad,east[1]+dy*pad]];
+  let drop=0;
+  for (const other of occupied) for (const p of positions) {
+    const room=other.radius+r+3,spacing=distance(p,other.point)/room;
+    if (spacing>=1) continue;
+    const across=p[0]-other.point[0];
+    const clearY=other.point[1]+Math.sqrt(Math.max(0,room*room-across*across))-p[1];
+    drop=Math.max(drop,Math.min(30,clearY)*other.strength*(1-smooth(.72,1,spacing)));
+  }
+  drop*=1-smooth(20,44,gap);
+  const pair=new Map();
+  cities.forEach((city,i)=>{
+    const point=[positions[i][0],positions[i][1]+drop];
+    pair.set(city.id,{point,r});
+    occupied.push({point,radius:r+4,strength:1,city});
+  });
+  return pair;
 }
 function catalog(entries,places) {
   const siteKeys=new Map(),sitesByPoint=new Map(),types=new Map(),visits=new Map();
@@ -132,16 +173,19 @@ export class AtlasMarkers {
       const id=e.place,category=eventCategory(e);
       const group=ensure("category/"+id+"/"+category,{id,type:"category",category,sites:new Set(),href:categories[category][2]});
       const point=e.point || this.places[id].point;
-      const site=ensure(key,{id,type:"venue",venue:e.venue,point,atCity:distance(point,this.places[id].point)<.00001,types:new Set(),href:venueImage(e)});
+      const artwork=stadiumImage(e.venue) || venueImage(e);
+      const site=ensure(key,{id,type:"venue",venue:e.venue,point,atCity:distance(point,this.places[id].point)<.00001,types:new Set(),href:artwork});
       group.events.push(e);group.sites.add(key);
       site.events.push(e);site.types.add(category);
-      if (e.kind!=="concert") site.href=venueImage(e);
+      if (e.kind!=="concert") site.href=artwork;
     }
     for (const [key,pin] of this.pins) if (!specs.has(key)) {pin.el.remove();this.pins.delete(key);}
     const groups=new Map();
     this.activeCity=active?.place;
+    this.gameCity=active?.kind==="football"?active.place:null;
     this.selected=this.catalog.siteKeys.get(active?.id) || (this.activeCity && "city/"+this.activeCity);
     for (const [key,spec] of specs) {
+      if (spec.category==="football") spec.href=categoryInfo("football",spec.events).href;
       let pin=this.pins.get(key);
       if (!pin) {
         const el=node("g",{"data-pin":key,class:"map-pin"}),artwork=node("g",{class:"pin-artwork"});
@@ -199,15 +243,20 @@ export class AtlasMarkers {
     this.width=width;this.height=height;this.hits=[];
     const scale=radius*Math.PI/180,cityR=clamp(10.5+1.3*Math.log2(zoom+1),11,17),small=clamp(5.8+.45*Math.log2(zoom+1),6.2,9);
     const occupied=[],dots=[];
+    let valley;
+    for (const group of this.groups) group.city.neighbors=[];
     for (const group of this.groups) {
-      const city=group.city,center=this.screen(city.point);
-      const footprint=cityR+(group.categories.length?9:1);
+      const city=group.city;
+      if (valley===undefined && (city.id==="salem" || city.id==="roanoke")) {
+        valley=valleyLandmarks(this.pins,this.screen,cityR,occupied);
+      }
+      const paired=valley?.get(city.id),center=paired?.point || this.screen(city.point);
+      const iconRadius=paired?.r || cityR,footprint=iconRadius+(group.categories.length?9:1);
       let prominence=center && city.art?1:0;
       let dotOpacity=1;
       let host=null,nearest=Infinity;
-      city.neighbors=[];
       // Give the strongest city room first. Hidden neighbors can still be opened from its card.
-      if (center) {
+      if (center && !paired) {
         for (const other of occupied) {
           const d=distance(center,other.point),spacing=d/(footprint+other.radius);
           prominence=Math.min(prominence,1-other.strength*(1-smooth(.42,1.06,spacing)));
@@ -223,10 +272,10 @@ export class AtlasMarkers {
       city.dot.setAttribute("opacity",((1-prominence)*dotOpacity).toFixed(3));
       const centerSplit=group.centerSite?smooth(110,530,scale):0;
       const cityOpacity=Math.max(prominence,dotOpacity)*(1-smooth(.22,.9,centerSplit));
-      this.paint(city,center,2.4+(cityR-2.4)*prominence,cityOpacity,cityOpacity>.4);
+      this.paint(city,center,2.4+(iconRadius-2.4)*prominence,cityOpacity,cityOpacity>.4);
       if (!group.sites.length) continue;
-      const offsets=new Map(group.categories.map((c,i)=>[c.category,baseOffset(i,group.categories.length,cityR,small)]));
-      for (const site of group.sites) site.projected=this.screen(site.point);
+      const offsets=new Map(group.categories.map((c,i)=>[c.category,baseOffset(i,group.categories.length,iconRadius,small)]));
+      for (const site of group.sites) site.projected=paired && site.atCity?center:this.screen(site.point);
       for (const site of group.sites) {
         const point=site.projected;
         // Unfold when there is room in screen pixels for the real venue to stand on its own.
@@ -252,7 +301,9 @@ export class AtlasMarkers {
         const offset=offsets.get(category.category);
         const position=one?sites[0].position:center && [center[0]+offset[0],center[1]+offset[1]];
         const alpha=prominence*(1-reveal);
-        this.paint(category,position,small,alpha,alpha>=.32 && reveal<.5);
+        const playingHere=category.category==="football" && city.id===this.gameCity;
+        const badgeRadius=playingHere?small+4*smooth(25,100,scale):small;
+        this.paint(category,position,badgeRadius,alpha,alpha>=.32 && reveal<.5);
       }
     }
     this.positionLabel();

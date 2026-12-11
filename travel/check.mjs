@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {prepare,sortedEntries,totals} from "./journal.js";
 import {buildJourney,replayFrames,slideIndex,localRailRoutes,playbackTiming} from "./replay.js";
-import {categoryInfo,eventCategory,venueKey} from "./markers.js";
+import {categoryInfo,eventCategory,venueImage,venueKey} from "./markers.js";
 
 const {entries, places, routes} = JSON.parse(await readFile(new URL("./data/journal.json", import.meta.url), "utf8"));
 const sprite=await readFile(new URL("./landmarks.svg",import.meta.url),"utf8");
@@ -67,6 +67,15 @@ const arena=entries.filter(e=>e.place==="washington" && e.venue==="Capital One A
 assert.equal(new Set(arena.map(venueKey)).size,1);
 assert.ok(new Set(arena.map(eventCategory)).size>1);
 assert.equal(eventCategory(entries.find(e=>e.venue==="Busch Gardens Tampa Bay")),"park");
+const footballVenues=new Map();
+for (const e of entries.filter(e=>e.kind==="football" && venueKey(e))) {
+  const href=venueImage(e);
+  assert.ok(href.startsWith("landmarks.svg#") && symbols.has(href.split("#")[1]) && href!=="landmarks.svg#stadium",
+    "Missing stadium portrait for "+e.venue);
+  assert.equal(categoryInfo("football",[e]).href,href);
+  footballVenues.set(e.venue,href);
+}
+assert.equal(new Set(footballVenues.values()).size,footballVenues.size,"Each football stadium needs a distinct illustration");
 for (const [id,p] of Object.entries(places)) {
   const stamped=entries.filter(e=>e.visits.includes(id)).map(e=>e.id).sort();
   const grouped=(p.stays || []).flatMap(stay=>{

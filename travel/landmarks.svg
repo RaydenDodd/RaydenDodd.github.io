@@ -986,16 +986,148 @@
     </g>
   </symbol>
 
+  <!-- Stadium portraits use the structures visible from the stands and the street. -->
+  <!-- https://hokiesports.com/lane-stadium-worsham-field -->
+  <symbol id="lane-stadium" viewBox="0 0 40 40">
+    <title>Lane Stadium, with its long west press box and Hokie Stone end wall</title>
+    <g stroke="#344247" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="20" cy="33" rx="18" ry="2.4" fill="#8ca785" stroke="none"/>
+      <path d="m2 22 7-9 23-6 6 10-6 10-20 6-10-5z" fill="#85505c"/>
+      <path d="m3 21 7-7 22-5-2 5-18 6-5 5z" fill="#d18c68"/>
+      <path d="M5 16v-5l23-6 3 2v5l-23 6z" fill="#a89c8c"/>
+      <path d="m6 12 22-5 1 2-22 6z" fill="#8db8c1" stroke-width=".8"/>
+      <path d="m11 11.3.5 2.4m5.3-3.8.6 2.4m5.6-3.9.6 2.3" fill="none" stroke="#ebe2d2" stroke-width=".8"/>
+      <path d="m4.6 20.3 4-3.1m5.3-1.3 15-4.1" fill="none" stroke="#edac80" stroke-width=".8"/>
+      <path d="m7 23 6-5 16-4 5 3-6 6-15 4z" fill="#79a77c"/>
+      <path d="m16 18 6 5m-2-7 6 5" stroke="#e8e4c8" stroke-width=".8"/>
+      <path d="m2 23 10 5 18-5 8-6-3 10-22 7-10-5z" fill="#aa9b87"/>
+      <path d="m5 24 8 4 17-5 5-4" fill="none" stroke="#ec985e" stroke-width="2.3"/>
+      <path d="m8 28 3 1m5 1 4-1m2-1 4-1" stroke="#e5d7bd"/>
+      <path d="M32 13V9m-2 1V6l7-2v5z" fill="#444956"/>
+    </g>
+  </symbol>
+  <!-- https://www.commanders.com/news/commanders-cast-new-light-on-in-game-entertainment-fan-experience-at-northwest-stadium -->
+  <symbol id="northwest-stadium" viewBox="0 0 40 40">
+    <title>Northwest Stadium, a burgundy bowl with gold seating and the player tunnel</title>
+    <g stroke="#493b41" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="20" cy="33" rx="18" ry="2.4" fill="#8ca785" stroke="none"/>
+      <path d="M2 18q1-10 18-11 16 0 18 9v8q-3 8-18 9Q4 32 2 25z" fill="#964b56"/>
+      <path d="M2 18q1-10 18-11 16 0 18 9-1 9-18 12Q5 27 2 18z" fill="#bd6261"/>
+      <path d="M5 17q2-6 10-7l1 5zm19-7q8 0 11 5l-10 2z" fill="#e8b353"/>
+      <path d="M4 18q.5-4 6-7m18 .5q4 1 7 4.5" fill="none" stroke="#e6a080" stroke-width=".8"/>
+      <path d="m8 18 17-5 8 5-16 6z" fill="#82a47a"/>
+      <path d="m15 17 7 4m-2-5 6 4" stroke="#efe6c9" stroke-width=".85"/>
+      <path d="M3 23q18 10 34-3" fill="none" stroke="#f0bf68" stroke-width="2"/>
+      <path d="M15 32v-5l8 1v4" fill="#4c3440"/>
+      <path d="m16 28 1.6 2.3 1.5-1.5 1.6 1.5 1.4-2.5" fill="none" stroke="#f6ca62" stroke-width="1.4"/>
+      <path d="M6 12V8m-2 0h5m21 3V6m-3 0h6" stroke="#e2d3b8"/>
+    </g>
+  </symbol>
+  <!-- https://www.panthers.com/stadium_old/facts -->
+  <symbol id="bank-of-america-stadium" viewBox="0 0 40 40">
+    <title>Bank of America Stadium, with silver-topped towers and the Panthers' arched entry</title>
+    <g stroke="#30434b" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="20" cy="33" rx="18" ry="2.4" fill="#88a78d" stroke="none"/>
+      <path d="M3 22v-7q4-9 17-9 14 0 17 9v9l-7 5H10z" fill="#508baa"/>
+      <path d="M4 16q6-9 16-8 12 0 16 7l-5 5H9z" fill="#a2cad7"/>
+      <path d="m9 15 10-4 12 4-10 5z" fill="#83a57c"/>
+      <path d="m15 13 6 3m-2-4 6 3" fill="none" stroke="#f4edcf" stroke-width=".8"/>
+      <path d="M3 20q17 8 34-1v9q-17 8-34 0z" fill="#6895aa"/>
+      <path d="M8 29V16l4-3 4 3v15zm16 2V16l4-3 4 3v13z" fill="#aebdc4"/>
+      <path d="m7 16 5-5 5 5zm16 0 5-5 5 5z" fill="#dce3dc"/>
+      <path d="M14 31v-7q6-9 12 0v7h-3v-7q-3-5-6 0v7z" fill="#d9e0d8"/>
+      <path d="M3 30q2 1 3-2l3-1 3 2-2 1-3-.2-2 1.5m23-2 3-2 3 1q2 3 3 1" fill="none" stroke="#293e46" stroke-width="1.8"/>
+    </g>
+  </symbol>
+  <!-- https://umterps.com/facilities/secu-stadium/1 -->
+  <symbol id="secu-stadium" viewBox="0 0 40 40">
+    <title>SECU Stadium, with the high north deck, Tyser Tower and Maryland flag end zones</title>
+    <g stroke="#483e40" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="20" cy="33" rx="18" ry="2.4" fill="#8ca785" stroke="none"/>
+      <path d="M2 23V9l23-5 5 3-6 12-16 8z" fill="#b55057"/>
+      <path d="m4 12 19-5m-18 8 16-4m-15 7 13-4" fill="none" stroke="#efd1af" stroke-width="1.25"/>
+      <path d="m4 23 18-7 8-5 7 7-8 8-17 5z" fill="#e3ad82"/>
+      <path d="m8 23 16-7 7 3-16 7z" fill="#83a474"/>
+      <path d="m15 20 6 3m-2-5 6 3" fill="none" stroke="#f4edcf" stroke-width=".8"/>
+      <path d="m8 23 3-1 6 3-2 1zm16-7 7 3-2 .8-7-3z" fill="#e8b74e" stroke="none"/>
+      <path d="m10 22.7 2 .8m.4 1 2 .8m9.8-8.7 2 .8m.3.8 2 .8" stroke="#3d3b3b" stroke-width="1.4"/>
+      <path d="m10 28 22-9 6 2v5l-23 9-6-3z" fill="#ae765e"/>
+      <path d="m11 27 22-9 4 1v5l-22 8-4-2z" fill="#a1bdc2"/>
+      <path d="m14 29 21-8m-18 5v4m6-6v4m6-6v4" stroke="#efdfc6" stroke-width=".85"/>
+    </g>
+  </symbol>
+  <!-- https://gopsusports.com/beaverstadiumrenovation -->
+  <symbol id="beaver-stadium" viewBox="0 0 40 40">
+    <title>Beaver Stadium's tall white stands and exposed steel framing</title>
+    <g stroke="#344652" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="20" cy="34" rx="18" ry="2.4" fill="#88a78d" stroke="none"/>
+      <path d="M2 21v-9l12-6 4 1 1 5 10-3 8 3v11l-7 7-18 3z" fill="#6c8495"/>
+      <path d="m2 13 12-6 1 4-12 8zm18-1 9-4 8 3-2 5-7-2-8 3z" fill="#e5e6dc"/>
+      <path d="m5 21 11-7 11-2 7 5-7 7-13 3z" fill="#a6b6bb"/>
+      <path d="m9 20 15-5 7 3-15 6z" fill="#80a576"/>
+      <path d="m16 18 6 3" stroke="#e8e6d3"/>
+      <path d="m3 22 10 5 17-5 7-6v7l-6 6-18 5-10-5z" fill="#d7ded9"/>
+      <path d="m4 25 8 5 18-5 6-5" fill="none" stroke="#698091"/>
+      <path d="M5 27v5l5-3v5l5-4 4 4 4-6 4 3 4-7v5l4-7v5" fill="none" stroke="#455b6a" stroke-width="1.3"/>
+      <path d="M17 14V8l7-2v5z" fill="#374d64"/>
+    </g>
+  </symbol>
+  <!-- https://auburntigers.com/news/2025/09/3/auburn-athletics-introduces-football-gameday-enhancements-for-2025-season -->
   <symbol id="jordan-hare" viewBox="0 0 40 40">
-    <title>Jordan-Hare Stadium in Auburn colors</title>
+    <title>Jordan-Hare Stadium, with two end-zone video boards and orange-and-navy decks</title>
     <g fill="none" stroke="#31484a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
       <ellipse cx="20" cy="32" rx="17.8" ry="3.1" fill="#92ad8d" stroke="#5e8379" stroke-width="1.1"/>
       <path fill="#3d575f" d="M2 21l9-7 18-1 9 7-4 10-10 2-15-3z"/>
       <path fill="#ee9d63" d="m4 21 8-6 16-1 8 6-9 6-13-1z"/>
       <path fill="#67997b" d="m10 21 6-3 10-1 5 3-6 3-10 0z"/>
       <path d="m13 20 4 2m3-4 4 3m1-4 4 3" stroke="#f4dfb3" stroke-width="1"/>
-      <path d="M6 18V9m-3 1h7m20 4V7m-4 1h8" stroke="#f4dfb3" stroke-width="1.55"/>
+      <path d="M5 18v-5m5 2v-4m19 3V9m6 3V7" stroke="#51626b"/>
+      <path fill="#3b5367" d="M1.5 10 12 7v6L1.5 16zm24-3L38 4v6l-12.5 3z"/>
+      <path d="m4 12 5-1.5m20-2L35 7" stroke="#f4a26d" stroke-width="1.5"/>
       <path d="m9 28 14 3 10-3" stroke="#ee9d63" stroke-width="1.5"/>
+    </g>
+  </symbol>
+  <!-- https://www.lincolnfinancialfield.com/wp-content/uploads/2014/08/GuestPlaybook-Final-2014.pdf -->
+  <symbol id="lincoln-financial-field" viewBox="0 0 40 40">
+    <title>Lincoln Financial Field's two wing-like canopies over the green stands</title>
+    <g stroke="#33494a" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="20" cy="33" rx="18" ry="2.5" fill="#8ca785" stroke="none"/>
+      <path d="m2 19 8-8 18-2 10 9-4 9-18 5-13-5z" fill="#537f7a"/>
+      <path d="m2 22 13 5 19-7 4-3-3 10-19 6-13-5z" fill="#aa7765"/>
+      <path d="m8 19 17-6 8 6-16 6z" fill="#83a579"/>
+      <path d="m15 17 7 5" stroke="#e9e7ca"/>
+      <path d="M2 18 3 8l6 3 15-6-5 7-12 5zm15 6 13-7 8-11v11l-8 7-10 4z" fill="#d6dfd8"/>
+      <path d="m3 9 4 5 13-6m1 17 10-7 6-8" fill="none" stroke="#83abae"/>
+      <path d="M5 24v4m7-1v4m8-2v3m9-5v3" stroke="#ded1b8"/>
+    </g>
+  </symbol>
+  <!-- https://www.baltimoreravens.com/stadium/information -->
+  <symbol id="mt-bank-stadium" viewBox="0 0 40 40">
+    <title>M&amp;T Bank Stadium, with notched upper corners, purple tiers and brick walls</title>
+    <g stroke="#413f50" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="20" cy="33" rx="18" ry="2.3" fill="#8da682" stroke="none"/>
+      <path d="m2 19 8-7 4 1 13-4 2-2 8 5 1 10-6 7-18 4-11-6z" fill="#a97769"/>
+      <path d="m3 19 6-7 3 1-4 7zm9-5 2-5 13-4-1 6zm18-3 2-3 5 4-2 5z" fill="#9685b2"/>
+      <path d="m4 20 10-6 14-3 7 7-8 7-14 3z" fill="#b29bc2"/>
+      <path d="m9 20 16-5 6 3-15 6z" fill="#86a776"/>
+      <path d="m4 23 9 4 16-5 7-5-3 9-19 6-10-5z" fill="#79678f"/>
+      <path d="m6 28 8 3 16-5" fill="none" stroke="#dcc7ac"/>
+      <path d="m10 11 3-1m15-2 3 1" stroke="#e0cfb8" stroke-width="2"/>
+    </g>
+  </symbol>
+  <!-- https://www.mlb.com/nationals/ballpark/information/guide -->
+  <symbol id="nationals-park" viewBox="0 0 40 40">
+    <title>Nationals Park, with a baseball diamond, right-field board and cherry trees</title>
+    <g stroke="#424851" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="20" cy="33" rx="18" ry="2.4" fill="#8aa887" stroke="none"/>
+      <path d="m2 20 6-9 10-4 11 1 9 9-2 8-15 9-14-4z" fill="#a1b2b7"/>
+      <path d="m5 19 5-7 8-3 10 1 7 6-3 7-12 7-11-4z" fill="#7893a6"/>
+      <path d="m9 18 9-6 9 1 5 5-3 3-9 7-6-2z" fill="#91af79"/>
+      <path d="m13 22 6-5 6 3-6 6z" fill="#ca9372"/><path d="m16 22 3-3 3 1.5-3 3z" fill="#88a574"/>
+      <path d="m3 22 6 6 11 3 16-9-2 5-13 7-13-4z" fill="#c8cec5"/>
+      <path d="M24 13V7l11 1v6z" fill="#536d82"/><path d="m26 9 7 .6" stroke="#dc867b"/>
+      <path d="M5 16v-5m6 1V8" stroke="#806b5c"/>
+      <path d="M1.5 10q0-3 3-3 2-3 4 0 3 3-1 5-3 1-6-2zm6-4q2-4 5-2 4-1 3.5 3-2 3-5 2z" fill="#e6b1b2"/>
     </g>
   </symbol>
 

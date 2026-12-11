@@ -1,6 +1,6 @@
 import {feature, mesh, geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath} from "./vendor/geo.js";
 import {modes,otherGames} from "./journal.js";
-import {AtlasMarkers,venueKey} from "./markers.js";
+import {AtlasMarkers,eventCategory,venueKey} from "./markers.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
@@ -23,6 +23,45 @@ function illustration(kind, x, y, size) {
   return svg("use", {href:"icons.svg#art-" + kind, x:x-size/2, y:y-size/2, width:size, height:size});
 }
 
+function stadiumFireworks(layer,r,t) {
+  for (const [i,[side,height,delay]] of [[-1,21,-.04],[1.13,28,.19],[-.12,40,.44]].entries()) {
+    const age=(t-delay)/.56;
+    if (age<0 || age>=1) continue;
+    const x=side*(r+6),y=-r-height;
+    if (age<.24) {
+      const rise=age/.24,tip=-r*.5+(y+r*.5)*rise;
+      layer.append(svg("path",{d:`M${x*rise} ${tip+4}l0 -4`,stroke:"#fff0ac","stroke-width":2,"stroke-linecap":"round"}));
+      continue;
+    }
+    const burst=(age-.24)/.76,reach=2+17*Math.sin(burst*Math.PI/2),fall=5*burst*burst;
+    const rays=["",""];
+    for (let j=0;j<8;j++) {
+      const angle=(j/4+i*.12)*Math.PI,dx=Math.cos(angle),dy=Math.sin(angle);
+      const tail=reach-(2.2+3*(1-burst));
+      rays[j%2]+=`M${x+dx*tail} ${y+dy*tail+fall}l${dx*(reach-tail)} ${dy*(reach-tail)}`;
+    }
+    const sparks=svg("g",{opacity:(1-burst*burst).toFixed(3),fill:"none","stroke-linecap":"round"});
+    sparks.append(svg("path",{d:rays.join(""),fill:"none",stroke:"#435053","stroke-width":3}),
+      svg("path",{d:rays[0],stroke:["#ffd18a","#94e2dc","#ffb69d"][i],"stroke-width":1.8}),
+      svg("path",{d:rays[1],stroke:"#fff1c6","stroke-width":1.6}));
+    if (burst<.55) sparks.append(svg("circle",{cx:x,cy:y,r:2.2*(1-burst),fill:"#fff4c8"}));
+    layer.append(sparks);
+  }
+}
+function concertNotes(layer,r,t) {
+  for (const [i,delay] of [-.07,.12,.31,.46].entries()) {
+    const age=(t-delay)/.54;
+    if (age<0 || age>=1) continue;
+    const side=i%2?1:-1,sway=Math.sin(age*Math.PI)*5;
+    const x=side*(r*.43+(15+i)*age+sway),y=-r-2-(44+3*i)*age;
+    const note=svg("use",{href:i%2?"icons.svg#badge-music":"icons.svg#rising-note",
+      x:-8,y:-9,width:16,height:18,color:i===2?"#ffe2ae":"#f5b5d1",
+      transform:`translate(${x} ${y}) rotate(${side*(5+14*age)})`,
+      opacity:Math.min(1,age*9,(1-age)*4).toFixed(3)});
+    layer.append(note);
+  }
+}
+
 export class Globe {
   constructor(places, world, states, onPick, onHover, entries) {
     this.places = places;
@@ -37,7 +76,7 @@ export class Globe {
     this.pinLayer = svg("g");
     this.trafficLayer = svg("g");
     this.effectsLayer = svg("g",{"data-layer":"celebrations"});
-    this.overlay.append(this.effectsLayer,this.pinLayer,this.trafficLayer);
+    this.overlay.append(this.pinLayer,this.effectsLayer,this.trafficLayer);
     this.project = geoOrthographic().precision(.4);
     this.probe=geoOrthographic().translate([0,0]);
     this.path = geoPath(this.project, this.ctx);
@@ -78,7 +117,7 @@ export class Globe {
     this.seen = seen; this.active = active; this.overview = overview; this.progress=progress;this.hold=hold;
     // The traveler leads the replay. In the overview, city miniatures cover passing traffic.
     if (overview && this.trafficLayer.nextSibling!==this.pinLayer) this.pinLayer.before(this.trafficLayer);
-    if (!overview && this.pinLayer.nextSibling!==this.trafficLayer) this.pinLayer.after(this.trafficLayer);
+    if (!overview && this.effectsLayer.nextSibling!==this.trafficLayer) this.effectsLayer.after(this.trafficLayer);
     this.routeList = [...new Set([...seen.map(e=>e.route),...(this.localRail || []),this.quiet?null:active?.route].filter(Boolean))];
     this.chooseTraffic=overview;
     this.areas = new Set(seen.flatMap(e=>e.visits).map(id=>this.places[id].area).filter(Boolean));
@@ -445,13 +484,25 @@ export class Globe {
         this.vehicle(group,route,reverse?2-phase:phase,26,reverse);
       }
     }
-    if (!selected || this.overview || this.quiet || this.brief || this.reduced.matches) return;
+    if (!selected || this.overview || this.quiet || this.reduced.matches) return;
+    const football=selected.kind==="football",music=selected.venue && eventCategory(selected)==="concert";
+    if (football || music) {
+      const badge=this.markers.positionFor(selected);
+      const pos=badge?[badge.x,badge.y]:this.screen(selected.point || this.places[selected.place].point);
+      if (pos) {
+        const art=svg("g",{transform:`translate(${pos[0]} ${pos[1]})`,"data-effect":football?"fireworks":"music-notes","pointer-events":"none"});
+        if (football) stadiumFireworks(art,badge?.r || 10,progress);else concertNotes(art,badge?.r || 10,progress);
+        effects.append(art);
+      }
+      return;
+    }
+    if (this.brief) return;
     if (selected.kind==="visit") {
       const badge=this.markers.positionFor(selected);
       if (badge && progress<.75) effects.append(svg("circle",{cx:badge.x,cy:badge.y,r:badge.r+3+21*progress,fill:"none",stroke:"#efd19b","stroke-width":1.5,opacity:.9-progress}));
       return;
     }
-    const event=selected.kind==="football" || selected.kind==="concert" || otherGames.includes(selected.kind);
+    const event=otherGames.includes(selected.kind);
     const arrival=this.recentUnlock, arrived=selected.route && arrival && progress>=arrival.at && progress<arrival.at+.2;
     if (!event && !arrived) return;
     const id=event?selected.place:arrival.id;
@@ -466,8 +517,7 @@ export class Globe {
       for (let i=0;i<6;i++) {
         const angle=(195+i*30)*Math.PI/180, radius=rim+6+16*t;
         const sx=x+Math.cos(angle)*radius, sy=y+Math.sin(angle)*radius;
-        if (selected.kind==="concert" && i%2===0) wave.append(svg("text",{x:sx,y:sy,fill:color,"font-size":13},"♪"));
-        else wave.append(svg("path",{d:"M"+sx+","+sy+"l"+Math.cos(angle)*5+","+Math.sin(angle)*5,stroke:i%2?color:"#ffd296","stroke-width":2.3}));
+        wave.append(svg("path",{d:"M"+sx+","+sy+"l"+Math.cos(angle)*5+","+Math.sin(angle)*5,stroke:i%2?color:"#ffd296","stroke-width":2.3}));
       }
     }
     effects.append(wave);

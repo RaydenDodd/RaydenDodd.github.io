@@ -445,7 +445,9 @@ async function start() {
   }
   document.addEventListener("visibilitychange",()=>{lastFrameTime=0;schedule();});
   new IntersectionObserver(([state])=>{mapOnscreen=state.isIntersecting;lastFrameTime=0;schedule();}).observe(byId("map"));
-  globe.reduced.addEventListener("change",()=>{ambientMotion=!globe.reduced.matches;syncMotion();schedule();});
+  globe.reduced.addEventListener("change",()=>{
+    ambientMotion=!globe.reduced.matches;syncMotion();globe.drawTraffic(progress,ambientTime);schedule();
+  });
   syncMotion();showFilters();
 }
 start().catch(error=>{
