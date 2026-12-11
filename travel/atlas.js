@@ -7,6 +7,7 @@ import {prepare, modes, transport, otherGames, totals, routeGroups, passport, so
 import {buildJourney,replayFrames,slideIndex,indexVisitAccess,overviewRoutes,routeHistory,playbackTiming} from "./replay.js";
 
 const byId = id => document.getElementById(id);
+const replayPixelsPerSecond={road:140,rail:150,air:190,sea:88,coach:140,connection:110};
 const searchText=value=>value.normalize("NFD").replace(/\p{M}/gu,"").toLocaleLowerCase();
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -341,7 +342,10 @@ export async function start() {
         else { playing=false; syncPlayer(); }
       } else {
         const frame=frames[frameIndex],entry=frame.entry || frame.transfer;
-        elapsed=Math.min(timing.duration,elapsed+delta*speed);
+        const travelTime=timing.travelTime ?? timing.duration;
+        const moving=entry?.route && !globe.quiet && timing.progressAt(elapsed+delta*speed)>progress;
+        const pace=moving?travelTime/globe.screenTravelTime(entry.route,travelTime,replayPixelsPerSecond[entry.kind]):1;
+        elapsed=Math.min(timing.duration,elapsed+delta*speed*pace);
         progress=elapsed>=timing.duration?1:timing.progressAt(elapsed);
         updateStamps(entry,progress);
         const day=replayDay(entry,progress);
