@@ -13,6 +13,7 @@ export function scrapbookLayout(photos) {
 export class TripPhotos {
   constructor(catalog, places, pause) {
     this.entries = catalog.entries;
+    this.places = places;
     this.albums = catalog.albums.map(album => ({
       title: album.title,
       photos: album.photos.map(photo => ({...photo, place: ""}))
@@ -60,12 +61,44 @@ export class TripPhotos {
     return link && this.trips[link.album];
   }
 
+  albumsFor(records, cityId) {
+    const choices = new Map();
+    const inCity = id => id === cityId || this.places[id]?.mapCity === cityId;
+    for (const entry of [...records].reverse()) {
+      const link = this.entries[entry.id];
+      if (!link) continue;
+      if (!cityId) {
+        const trip = this.trips[link.album];
+        if (!choices.has(trip)) choices.set(trip, {trip, month:entry.month});
+        continue;
+      }
+      const album = this.albums[link.album];
+      const indices = Object.entries(link.stops).filter(([id]) => inCity(id)).flatMap(([, list]) => list);
+      // A print without a stop can belong to an event album, but an outbound route
+      // alone doesn't make its destination photos pictures of the departure city.
+      if (inCity(entry.place) && album.photos.every(photo => !photo.place)) {
+        indices.push(...album.photos.keys());
+      }
+      if (!indices.length) continue;
+      if (!choices.has(album)) choices.set(album, {month:entry.month, indices:new Set()});
+      for (const index of indices) choices.get(album).indices.add(index);
+    }
+    for (const [album, choice] of choices) {
+      if (choice.indices) choice.trip = {title:album.title, photos:album.photos.filter((_, i) => choice.indices.has(i))};
+    }
+    return [...choices.values()];
+  }
+
   setFrame(frame) {
     let trip = this.tripFor(frame?.owner || frame?.entry?.id);
     if (frame?.between) {
       const [from, to] = frame.between.map(entry => this.tripFor(entry.id));
       trip = from === to ? from : undefined;
     }
+    this.show(trip);
+  }
+
+  show(trip) {
     if (trip === this.active) return;
     if (this.viewer.open) this.viewer.close();
     this.active = trip;

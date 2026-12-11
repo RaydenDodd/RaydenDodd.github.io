@@ -1,5 +1,5 @@
 import {entryDate, showDate} from "./journal.js";
-import {placeImage,eventCategory,categoryInfo,categoryOrder} from "./markers.js";
+import {placeImage,venueImage,eventCategory,categoryInfo,categoryOrder} from "./markers.js";
 
 function node(tag, text, className) {
   const el=document.createElement(tag);
@@ -32,20 +32,25 @@ export function placeHistory(id,place,records,places={}) {
   return {related,periods,events};
 }
 
-function eventList(events,places,cityId,atVenue=false) {
+function eventList(events,places,cityId,selectEvent,atVenue=false) {
   const list=node("ul");
   for (const event of [...events].reverse()) {
     const li=node("li",null,atVenue?"selected-venue":null);
     const town=event.place!==cityId && places[event.place]?.name;
-    li.append(node("strong",event.title),node("small",[event.venue,town,entryDate(event)].filter(Boolean).join(" · ")));
+    const button=node("button",null,"place-event");button.type="button";
+    button.append(node("strong",event.title),node("small",[event.venue,town,entryDate(event)].filter(Boolean).join(" · ")));
+    button.onclick=()=>selectEvent(event);
+    li.append(button);
     list.append(li);
   }
   return list;
 }
 
 export class PlaceCard {
-  constructor(el,places,records) {
+  constructor(el,places,records,onSelect) {
     this.el=el;this.places=places;this.records=records;
+    this.onSelect=onSelect;
+    this.selectEvent=event=>onSelect({id:event.place,type:"event",events:[event]},event.title,venueImage(event));
     this.leave=()=>{if (!this.pinned) this.timer=setTimeout(()=>this.close(),200);};
     el.addEventListener("pointerenter",()=>clearTimeout(this.timer));
     el.addEventListener("pointerleave",()=>this.leave());
@@ -64,7 +69,7 @@ export class PlaceCard {
     if (!pins.length) {if (pinned) this.close();else this.leave();return;}
     const ids=[...new Set(pins.map(p=>p.id))], active=pins[0];
     const signature=[...ids,active.key || "",active.events?.length,pinned].join("/");
-    if (this.signature===signature) return;
+    if (this.signature===signature && !pinned) return;
     this.signature=signature;this.pinned=pinned;this.trigger=trigger;
     const place=this.places[active.id],specific=active.type==="category" || active.type==="venue";
     const el=this.el;el.replaceChildren();el.hidden=false;
@@ -76,10 +81,16 @@ export class PlaceCard {
     const shared=active.type==="venue" && venues.size>1;
     const heading=category?count+" "+category.label.toLowerCase():shared?
       (active.events.every(e=>e.venueType==="museum")?place.name+" museums":venues.size+" venues here"):active.venue || place.name;
-    const head=node("div",null,"place-head"), art=miniature(category?.href || active.href || placeImage(place));
+    const href=category?.href || active.href || placeImage(place);
+    if (pinned) this.onSelect(active,heading,href);
+    const head=node("div",null,"place-head"), art=miniature(href);
     const title=node("div");
     const location=[specific?place.name:null,place.state,place.country].filter(Boolean).join(" · ");
     title.append(node("small",location),node("h3",heading));
+    if (pinned) {
+      const link=node("a","View photos","place-photos");link.href="#trip-scrapbook";
+      title.append(link);
+    }
     const close=node("button","×","place-close");close.type="button";close.setAttribute("aria-label","Close place details");
     close.hidden=!pinned;
     close.onclick=()=>this.close(true);
@@ -87,7 +98,7 @@ export class PlaceCard {
     const body=node("div",null,"place-history");
     if (specific) {
       if (!category) body.append(node("strong",count+(count===1?" event here":" events here")));
-      body.append(eventList(active.events,this.places,active.id,active.type==="venue"));
+      body.append(eventList(active.events,this.places,active.id,this.selectEvent,active.type==="venue"));
       if (pinned) {
         const metro=active.type==="venue" && place.mapCity;
         const back=node("button",metro?this.places[metro].name+" area events":"All visits to "+place.name,"city-back");back.type="button";
@@ -137,6 +148,6 @@ export class PlaceCard {
       }
       body.append(choices);
     }
-    body.append(eventList(history.events,this.places,active.id));
+    body.append(eventList(history.events,this.places,active.id,this.selectEvent));
   }
 }

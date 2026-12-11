@@ -73,9 +73,11 @@
             <div class="story-date"><svg class="caption-art" aria-hidden="true"><use/></svg><span id="story-date"></span></div>
             <h3 id="caption-title"></h3>
             <p id="caption-metric"></p>
+            <label id="photo-album-label" hidden>Photo album <select id="photo-album"></select></label>
+            <p id="photo-empty" hidden>No photos for this selection.</p>
             <small class="new-stamp" id="story-stamp" hidden></small>
           </header>
-          <figure id="trip-scrapbook" aria-label="Trip photographs" hidden>
+          <figure id="trip-scrapbook" aria-label="Trip photographs" tabindex="-1" hidden>
             <div class="scrapbook-prints" id="scrapbook-prints"></div>
             <figcaption><span id="scrapbook-title"></span><small id="scrapbook-count"></small></figcaption>
           </figure>
@@ -102,8 +104,8 @@
     <details class="methods">
       <summary>About the travel records <svg aria-hidden="true"><use href="icons.svg#down"/></svg></summary>
       <div class="method-body">
-        <div><h3>What counts</h3><p>Each travel entry represents a journey of at least one hour that extends beyond the Washington, DC metro area. Return journeys count separately when there is evidence for them. Ticketed and inferred journeys are labeled in the journal.</p>
-        <p>Passport stamps mark visits. A venue stamp needs corroborated or probable attendance. Connections and towns passed en route stay off the stamp list. Local events and documented visits can add stamps. Each stay counts once, even when it has several entries.</p></div>
+        <div><h3>What counts</h3><p>Each travel entry represents a journey of at least one hour that extends beyond the Washington, DC metro area. Outbound and return journeys count separately.</p>
+        <p>Passport stamps mark places visited, including local events. Each stay counts once, even when it has several journal entries.</p></div>
         <div><h3>Reading the map</h3><p>Roads, railways, and sea lanes follow simplified corridors. A backpack marks a connection with an unknown mode. “Route unrecorded” joins known endpoints with a dotted line. Local transfers and these gaps are excluded from journey totals.</p><p>Flight miles use airport-to-airport distances. Train times use archived runs or period schedules. Driving time is a route estimate. Cruise times use the documented sailing schedule when available. Distances are port-to-port minimums or route estimates, as labeled.</p>
         <p id="source-links"></p></div>
         <div><h3>Private replay</h3><p>The public journal shows travel months and public event dates. Open a personal dates file for day-by-day playback on this device.</p>

@@ -18,7 +18,8 @@ function privateLegDay(accessDays,entry,side,piece) {
 function transfer(piece, date, id) {
   const route={...makeTrack(piece.path),mode:piece.mode};
   return {id,kind:piece.mode,route,at:route.at,title:piece.from+" → "+piece.to,
-    basis:piece.basis,when:date,month:date.slice(0,7),visits:[],playbackOnly:true};
+    basis:piece.basis,service:piece.service,minutes:piece.minutes,showInReplay:piece.showInReplay,
+    when:date,month:date.slice(0,7),visits:[],playbackOnly:true};
 }
 
 // Work on the complete journal before applying a view. A filtered replay can
@@ -107,7 +108,7 @@ export function buildJourney(entries, places, links, accessDays={}) {
     const item=step.transfer || step.entry;
     const miles=item.route?.length*3959;
     if (miles>85) step.group=null;
-    step.quiet=!!item.route && roadOrGround(item.kind) &&
+    step.quiet=!!item.route && !item.showInReplay && roadOrGround(item.kind) &&
       (!!step.group || (!!step.transfer && miles<localHopMiles));
   }
   return steps;
