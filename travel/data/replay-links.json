@@ -199,7 +199,6 @@
 "road-47>event-12":{"from":"Blacksburg","to":"Lane Stadium","mode":"connection","basis":"Ground connection · modeled corridor","path":[[-80.414,37.23],[-80.418,37.221],[-80.418,37.22]]},
 "event-12>bburg-oct-home":{"from":"Lane Stadium","to":"Blacksburg","mode":"connection","basis":"Ground connection · modeled corridor","path":[[-80.418,37.22],[-80.418,37.221],[-80.414,37.23]]},
 "bburg-oct-home>event-21":{"from":"Washington, DC","to":"Washington, DC","mode":"connection","basis":"Ground connection · modeled corridor","path":[[-77.04,38.9],[-77.04,38.91]]},
-"event-22>rail-19":{"from":"The Anthem","to":"Alexandria station","mode":"road","basis":"Modeled road corridor","path":[[-77.04,38.91],[-77.021,38.877],[-77.038,38.86],[-77.05,38.836],[-77.06,38.815],[-77.06,38.81]]},
 "halloween-roanoke-home>air-03":{"from":"Washington, DC","to":"Washington Dulles","mode":"road","basis":"Modeled road corridor","path":[[-77.04,38.91],[-77.067,38.892],[-77.103,38.886],[-77.15,38.891],[-77.21,38.918],[-77.277,38.929],[-77.351,38.947],[-77.428,38.956],[-77.454,38.954],[-77.457,38.953]]},
 "air-03>road-49":{"from":"Atlanta","to":"Atlanta","mode":"connection","basis":"Ground connection · modeled corridor","path":[[-84.428,33.641],[-84.421,33.642],[-84.401,33.647],[-84.446,33.64]]},
 "road-49>event-14":{"from":"Auburn","to":"Jordan-Hare Stadium","mode":"connection","basis":"Ground connection · modeled corridor","path":[[-85.48,32.608],[-85.489,32.601],[-85.489,32.602]]},
