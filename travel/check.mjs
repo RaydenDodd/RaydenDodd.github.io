@@ -206,6 +206,22 @@ const mall=outing("mall-bloomington").flatMap(f=>f.entry?[f.entry.id]:[]);
 assert.ok(mall.indexOf("air-01")<mall.indexOf("mall-bloomington") && mall.at(-1)==="air-02");
 const regional=outing("baltimore-feb").flatMap(f=>f.transfer?[f.transfer.kind]:[]);
 assert.deepEqual(regional,["connection","rail","connection","connection","rail","connection"]);
+const popUp=logged.find(e=>e.id==="nav-popup"),rideHome=links.access[popUp.id].out.find(s=>s.mode==="rail");
+const returnFrame=frames=>frames.find(f=>f.owner===popUp.id && f.side==="out" && f.transfer?.kind==="rail");
+const returnDate=(from,to,day)=>returnFrame(buildJourney(journal.entries,places,links,{
+  [popUp.id]:{out:[{from,to,day}]}
+})).date;
+const sampleDay=popUp.month+"-17";
+assert.equal(returnFrame(journey).date,popUp.month);
+assert.equal(returnDate(rideHome.from,rideHome.to,sampleDay),sampleDay);
+assert.equal(returnDate(rideHome.to,rideHome.from,sampleDay),popUp.month);
+assert.equal(returnDate(rideHome.from,rideHome.to,popUp.month+"-32"),popUp.month);
+assert.equal(returnDate(rideHome.from,rideHome.to,"2001-01-02"),popUp.month);
+const bengals=outing("commanders-bengals").filter(f=>f.transfer && f.owner==="commanders-bengals");
+assert.ok(bengals.some(f=>f.side==="in" && f.transfer.kind==="rail" && f.transfer.basis.includes("Carolinian 80")));
+assert.ok(bengals.some(f=>f.side==="out" && f.transfer.kind==="connection" && f.transfer.basis.includes("unrecorded")));
+const graduation=outing("jax-may-graduation").flatMap(f=>f.entry?[f.entry.id]:[]);
+assert.deepEqual(graduation,["jax-may-out","jax-may-graduation","jax-may-home"]);
 function layover(arrival,departure) {
   const start=all.findIndex(f=>f.entry?.id===arrival),end=all.findIndex(f=>f.entry?.id===departure);
   assert.ok(start>=0 && end>start);

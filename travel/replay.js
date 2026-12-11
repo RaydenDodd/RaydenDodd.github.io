@@ -14,7 +14,7 @@ function transfer(piece, date, id) {
 
 // Work on the complete journal before applying a view. A filtered replay can
 // then follow the original legs between its stops, including reversed routes.
-export function buildJourney(entries, places, links) {
+export function buildJourney(entries, places, links, accessDays={}) {
   const steps=[];
   const brief=new Set(links.briefStops),byId=new Map(entries.map(e=>[e.id,e]));
   const groups=new Map(),ordered=sortedEntries(entries),localGroups=[...(links.localGroups || [])];
@@ -82,7 +82,15 @@ export function buildJourney(entries, places, links) {
     const datedVisit=span && span[0]===entry.when && span[1]===entry.when && !entry.date &&
       !entry.approximateDay && !entry.dateWindow && !entry.endDay;
     const addAccess=side=>(access[side] || []).forEach((piece,i)=>{
-      add(transfer(piece,datedVisit?entry.when:entry.month,entry.id+"/"+side+"/"+i),false,piece.from,piece.to,side);
+      const sides=accessDays?.[entry.id]?.[side];
+      const day=Array.isArray(sides) && sides.find(s=>s?.from===piece.from && s.to===piece.to)?.day;
+      const month=typeof day==="string" ? day.slice(0,7) : "";
+      const time=month && Date.parse(day+"T12:00:00Z");
+      const valid=typeof day==="string" && /^\d{4}-\d{2}-\d{2}$/.test(day) &&
+        month>=entry.month && month<=(entry.throughMonth || entry.month) &&
+        Number.isFinite(time) && new Date(time).toISOString().slice(0,10)===day;
+      const when=valid?day:datedVisit?entry.when:entry.month;
+      add(transfer(piece,when,entry.id+"/"+side+"/"+i),false,piece.from,piece.to,side);
     });
     addAccess("in");
     add(entry,true,entry.route?name(entry.from):entry.venue || name(entry.place),
