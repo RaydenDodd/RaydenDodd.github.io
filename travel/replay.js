@@ -251,7 +251,7 @@ export function indexVisitAccess(journey) {
 }
 
 const trackKeys=new WeakMap();
-function trackKey(route) {
+export function trackKey(route) {
   if (!trackKeys.has(route)) {
     const forward=route.points.join(";"),reverse=[...route.points].reverse().join(";");
     trackKeys.set(route,route.mode+":"+(forward<reverse?forward:reverse));
@@ -287,4 +287,21 @@ export function overviewRoutes(journey,entries,access,mode) {
     return selected.has(item.id) || step.between?.every(e=>selected.has(e.id));
   });
   return routeHistory(steps);
+}
+
+export function overviewCoachConnections(journey,routes) {
+  const shown=new Map(routes.map(route=>[trackKey(route),route]));
+  const connections=new Map();
+  for (let i=1;i<journey.length;i++) {
+    const train=journey[i-1], bus=journey[i];
+    const rail=train.entry || train.transfer, coach=bus.entry || bus.transfer;
+    if (rail.kind!=="rail" || coach.kind!=="coach" || !samePoint(train.end,bus.start)) continue;
+    const route=shown.get(trackKey(rail.route));
+    if (!route || !shown.has(trackKey(coach.route))) continue;
+    const railPoints=rail.back?[...rail.route.points].reverse():rail.route.points;
+    const busPoints=coach.back?[...coach.route.points].reverse():coach.route.points;
+    const joined=makeTrack([...railPoints,...busPoints.slice(1)]);
+    connections.set(route,{...joined,mode:"rail",coachStart:rail.route.length/joined.length});
+  }
+  return connections;
 }
