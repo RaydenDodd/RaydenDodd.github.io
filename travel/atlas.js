@@ -24,30 +24,41 @@ function printedMetrics(entry) {
   if (Number.isFinite(entry.minutes)) parts.push(formatTime(entry.minutes));
   return parts;
 }
-async function getJSON(url) {
-  const response = await fetch(url, url==="data/photos.json"?{cache:"no-cache"}:undefined);
+async function getJSON(url, cache="default") {
+  try {
+    return await loadJSON(url,cache);
+  } catch {
+    return loadJSON(url,"reload");
+  }
+}
+
+async function loadJSON(url,cache) {
+  const response = await fetch(url,{cache,signal:AbortSignal.timeout(10000)});
   if (!response.ok) throw new Error("Could not load "+url);
   return response.json();
 }
 
-async function start() {
-  const [source,world,states,access,photoCatalog] = await Promise.all([
-    ...["data/journal.json","vendor/world.json","vendor/states.json","data/replay-links.json"].map(getJSON),
-    getJSON("data/photos.json").catch(()=>({albums:[],entries:{}}))
-  ]);
+export async function start() {
+  const [source,world,states,access] = await Promise.all(
+    ["data/journal.json","vendor/world.json","vendor/states.json","data/replay-links.json"].map(url=>getJSON(url))
+  );
   const {places,entries,sources} = prepare(source);
+  const undatedVisits=Object.entries(places).filter(([,place])=>place.undatedVisits).map(([id,place])=>({
+    id:"undated/"+id,place:id,kind:"visit",title:place.name,visits:[id],undated:true
+  }));
   let journey=buildJourney(entries,places,access);
   let visitAccess=indexVisitAccess(journey);
   let filtered=[], frames=[], frameIndex=-1, progress=0, speed=1, playing=false, tab="log", openStamp=-1, groupFilter=null, matchedPlace=null;
   let slides={starts:[],byFrame:[]};
   let timing=null,elapsed=0,inspectLocalRoad=false;
-  let filteredRoutes=[];
+  let filteredRoutes=[],overviewEntries=[];
   let raf=0, lastFrameTime=0, lastAmbientDraw=0, ambientTime=0, atlasOnscreen=true;
   let priorEntries=[], arrivals=[], appliedArrivals=-1;
   const card=new PlaceCard(byId("place-card"),places,()=>globe.seen,showMapPhotos);
   let browsing=false, selection=null;
   const journal=byId("journal"), browser=byId("journal-browser"), story=byId("journal-story"), journalToggle=byId("journal-toggle");
-  const photos=new TripPhotos(photoCatalog,places,()=>{playing=false;globe.tracking=false;syncPlayer();});
+  let photoStatus="Loading photos…";
+  const photos=new TripPhotos({albums:[],entries:{}},places,()=>{playing=false;globe.tracking=false;syncPlayer();});
   const globe = new Globe(places,world,states,pins=>{
     card.open(pins,true,globe.layer);
     if (!pins.length && selection) {selection=null;drawCaption();}
@@ -89,12 +100,15 @@ async function start() {
     const year=byId("year").value, kind=byId("kind").value;
     const routeMode=transport.includes(kind)?kind:null;
     const terms=searchText(byId("search").value.trim()).split(/\s+/).filter(Boolean);
-    matchedPlace=terms.length?Object.values(places).find(p=>p.stays && terms.every(t=>searchText(p.name).includes(t))):null;
-    filtered=sortedEntries(entries.filter(e=>{
+    matchedPlace=terms.length?Object.keys(places).find(id=>{
+      const place=places[id];
+      return (place.stays || place.undatedVisits) && terms.every(t=>searchText(place.name).includes(t));
+    }):null;
+    const matches=e=>{
       const stopWithAccess=e.kind==="visit" || kind==="rail";
       const matchesKind=!kind || (kind==="sports" ? otherGames.includes(e.kind) : e.kind===kind) ||
         (stopWithAccess && visitAccess.get(e.id)?.modes.has(kind));
-      if ((year && !e.month.startsWith(year)) || !matchesKind) return false;
+      if ((year && !e.month?.startsWith(year)) || !matchesKind) return false;
       if (!terms.length) return true;
       const stops=[e.from,e.to,e.place,...e.visits].filter(Boolean).map(id=>{
         const p=places[id];
@@ -104,7 +118,9 @@ async function start() {
       const connectingRides=access?[...access.in,...access.out].flatMap(leg=>[modes[leg.kind].name,leg.title,leg.service]):[];
       const haystack=searchText([e.title,e.venue,modes[e.kind].name,e.story,...connectingRides,...stops].filter(Boolean).join(" "));
       return terms.every(term=>haystack.includes(term));
-    }));
+    };
+    filtered=sortedEntries(entries.filter(matches));
+    overviewEntries=[...undatedVisits.filter(matches),...filtered];
     frames=replayFrames(journey,filtered); slides=slideIndex(frames); frameIndex=-1; playing=false; progress=0; inspectLocalRoad=false; openStamp=-1; groupFilter=null;
     filteredRoutes=overviewRoutes(journey,filtered,visitAccess,routeMode);
     globe.routeList=filteredRoutes;
@@ -112,9 +128,9 @@ async function start() {
     byId("timeline").max=String(Math.max(0,slides.starts.length-1));
     byId("first-date").textContent=frames.length?showDate(frames[0].date.slice(0,7)):"";
     byId("last-date").textContent=frames.length?showDate(frames.at(-1).date.slice(0,7)):"";
-    globe.setView(filtered,null,true);
-    if (terms.length && filtered.length) globe.fit(); else globe.focus(null,false);
-    renderList(); drawTotals(); drawPassport(filtered); drawCaption(); syncPlayer(); schedule();
+    globe.setView(overviewEntries,null,true);
+    if (terms.length && overviewEntries.length) globe.fit(); else globe.focus(null,false);
+    renderList(); drawTotals(); drawPassport(overviewEntries); drawCaption(); syncPlayer(); schedule();
   }
   function displayedFrame() {
     return inspectLocalRoad?frames[frameIndex]:frames[slides.starts[slides.byFrame[frameIndex]]];
@@ -152,13 +168,18 @@ async function start() {
   function showMapPhotos(pin,title,href) {
     const place=places[pin.id], city=!pin.type || pin.type==="city";
     const event=pin.type==="event" && pin.events[0];
-    const albums=photos.albumsFor(city?globe.seen:pin.events,city?pin.id:null);
-    selection={title,href,albums,event,location:city?[place.state,place.country].filter(Boolean).join(" · "):place.name};
+    selection={pin,title,href,event,location:city?[place.state,place.country].filter(Boolean).join(" · "):place.name};
     browsing=false;playing=false;globe.tracking=false;syncPlayer();
-    const picker=byId("photo-album");
-    picker.replaceChildren(...albums.map(({trip,month},i)=>new Option(showDate(month)+" · "+trip.title,String(i))));
+    loadSelectionAlbums();
     drawCaption();
     byId("status").textContent=[title,photos.active?.title,byId("photo-empty").hidden?"":byId("photo-empty").textContent].filter(Boolean).join(". ");
+  }
+  function loadSelectionAlbums() {
+    const {pin}=selection,city=!pin.type || pin.type==="city";
+    const albums=photos.albumsFor(city?globe.seen:pin.events,city?pin.id:null);
+    selection.albums=albums;
+    const picker=byId("photo-album");
+    picker.replaceChildren(...albums.map(({trip,month},i)=>new Option(showDate(month)+" · "+trip.title,String(i))));
   }
   byId("photo-album").onchange=()=>{if (selection) drawCaption();};
   function drawCaption() {
@@ -172,6 +193,7 @@ async function start() {
     const details=byId("entry-details");
     byId("photo-album-label").hidden=!(selection?.albums.length>1);
     byId("photo-empty").hidden=!selection || !!selection.albums.length;
+    byId("photo-empty").textContent=photoStatus;
     if (selection) {
       const choice=selection.albums[byId("photo-album").selectedIndex];
       photos.show(choice?.trip);
@@ -283,7 +305,8 @@ async function start() {
     if (available.length===appliedArrivals) return;
     const advancing=appliedArrivals>=0;
     appliedArrivals=available.length;
-    const seen=entry && !entry.playbackOnly ? [...priorEntries,{...entry,visits:available.map(a=>a.id)}] : priorEntries;
+    const seen=frameIndex<0?overviewEntries:entry && !entry.playbackOnly ?
+      [...priorEntries,{...entry,visits:available.map(a=>a.id)}]:priorEntries;
     globe.recentArrival=available.at(-1);
     globe.setView(seen,entry || null,frameIndex<0,fraction,frames[frameIndex]?.hold); drawPassport(seen);
     if (advancing && globe.recentArrival) {
@@ -337,26 +360,27 @@ async function start() {
     row.append(art,content); if (count) row.append(element("span","route-count",count));
     row.onclick=onClick;return row;
   }
+  function selectPlace(id,trigger) {
+    if (frameIndex>=0) {playing=false;go(-1,0,false);syncPlayer();}
+    globe.focusPlace(places[id].point,true,"city/"+id);
+    card.open([{id}],true,trigger);
+    byId("place-card").querySelector("button").focus({preventScroll:true});
+  }
   function renderList() {
     const list=byId("journal-list");list.replaceChildren();
     byId("log-tab").setAttribute("aria-pressed",String(tab==="log"));
     byId("routes-tab").setAttribute("aria-pressed",String(tab==="routes"));
     byId("places-tab").setAttribute("aria-pressed",String(tab==="places"));
     if (tab==="places") {
-      const ids=[...new Set(filtered.flatMap(e=>[...e.visits,e.from,e.to,e.place].filter(Boolean)))]
+      const ids=[...new Set(overviewEntries.flatMap(e=>[...e.visits,e.from,e.to,e.place].filter(Boolean)))]
         .sort((a,b)=>places[a].name.localeCompare(places[b].name));
       for (const id of ids) {
-        const place=places[id], history=placeHistory(id,place,filtered);
+        const place=places[id], history=placeHistory(id,place,overviewEntries);
         const row=element("button","journal-row mode-visit");row.type="button";
         const art=element("span","row-art");art.append(miniature(placeImage(place)));
         const label=element("span","row-text"), count=history.periods.length;
         label.append(element("strong",null,place.name),element("small",null,[place.state || place.country,count?count+(count===1?" visit":" visits"):"Route connection"].join(" · ")));
-        row.append(art,label);row.onclick=()=>{
-          if (frameIndex>=0) {playing=false;go(-1,0,false);syncPlayer();}
-          globe.focusPlace(place.point,true,"city/"+id);
-          card.open([{id}],true,row);
-          byId("place-card").querySelector("button").focus({preventScroll:true});
-        };
+        row.append(art,label);row.onclick=()=>selectPlace(id,row);
         list.append(row);
       }
       if (!ids.length) list.append(element("p","empty","No places match these filters."));
@@ -366,22 +390,22 @@ async function start() {
         const back=element("button","group-back","‹  All repeated routes"); back.type="button";
         back.onclick=()=>{groupFilter=null;renderList();};list.append(back);
       }
-      const shown=groupFilter || filtered;
+      const shown=groupFilter || overviewEntries;
       let visitCount=null;
       if (matchedPlace && !groupFilter) {
-        const inView=new Set(shown.map(e=>e.id));
-        const stays=matchedPlace.stays.filter(s=>s.entries.some(id=>inView.has(id)));
-        if (stays.length) {
-          visitCount=stays.length;
+        const place=places[matchedPlace];
+        const {periods}=placeHistory(matchedPlace,place,shown);
+        if (periods.length) {
+          visitCount=periods.length;
           const card=element("div","stay-summary");
-          card.append(element("strong",null,matchedPlace.name+" · "+stays.length+(stays.length===1?" visit":" visits")),
-            element("small",null,stays.map(s=>showDate(s.month)+(s.throughMonth?" – "+showDate(s.throughMonth):"")).join(" · ")));
+          card.append(element("strong",null,place.name+" · "+visitCount+(visitCount===1?" visit":" visits")),
+            element("small",null,periods.join(" · ")));
           list.append(card);
         }
       }
       for (const e of [...shown].reverse()) {
-        const meta=[entryDate(e), e.venue || modes[e.kind].single].filter(Boolean);
-        const row=listRow(e,e.title,meta.join(" · "),()=>selectEntry(e));
+        const meta=[e.undated?"Date unknown":entryDate(e), e.venue || modes[e.kind].single].filter(Boolean);
+        const row=listRow(e,e.title,meta.join(" · "),()=>e.undated?selectPlace(e.place,row):selectEntry(e));
         row.dataset.entry=e.id;
         row.setAttribute("aria-pressed",String(e===frames[frameIndex]?.entry));
         list.append(row);
@@ -524,10 +548,13 @@ async function start() {
     ambientMotion=!globe.reduced.matches;syncMotion();globe.drawTraffic(progress,ambientTime);schedule();
   });
   syncMotion();showFilters();
+  getJSON("data/photos.json","no-cache").then(catalog=>{
+    photos.setCatalog(catalog);
+    photoStatus="No photos for this selection.";
+    if (selection) loadSelectionAlbums();
+    drawCaption();
+  }).catch(()=>{
+    photoStatus="Photos couldn’t load.";
+    byId("photo-empty").textContent=photoStatus;
+  });
 }
-start().catch(error=>{
-  byId("map-date").textContent="Atlas unavailable";
-  const msg=element("p","empty","The map data couldn’t load. Reload the page to try again.");
-  byId("journal-list").replaceChildren(msg); byId("status").textContent=msg.textContent;
-  byId("play").disabled=true;byId("timeline").disabled=true;console.error(error);
-});

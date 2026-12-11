@@ -12,23 +12,8 @@ export function scrapbookLayout(photos) {
 
 export class TripPhotos {
   constructor(catalog, places, pause) {
-    this.entries = catalog.entries;
     this.places = places;
-    this.albums = catalog.albums.map(album => ({
-      title: album.title,
-      photos: album.photos.map(photo => ({...photo, place: ""}))
-    }));
-    for (const {album, stops} of Object.values(this.entries)) {
-      for (const [id, indices] of Object.entries(stops)) {
-        for (const index of indices) this.albums[album].photos[index].place ||= places[id].name;
-      }
-    }
-    this.trips = this.albums.slice();
-    for (const {title, albums} of catalog.collections || []) {
-      const collection = {title, photos: albums.flatMap(index => this.albums[index].photos)};
-      for (const index of albums) this.trips[index] = collection;
-    }
-
+    this.setCatalog(catalog);
     this.pause = pause;
     this.figure = document.getElementById("trip-scrapbook");
     this.prints = document.getElementById("scrapbook-prints");
@@ -54,6 +39,24 @@ export class TripPhotos {
         this.step(event.key === "ArrowLeft" ? -1 : 1);
       }
     });
+  }
+
+  setCatalog(catalog) {
+    this.entries = catalog.entries;
+    this.albums = catalog.albums.map(album => ({
+      title: album.title,
+      photos: album.photos.map(photo => ({...photo, place: ""}))
+    }));
+    for (const {album, stops} of Object.values(this.entries)) {
+      for (const [id, indices] of Object.entries(stops)) {
+        for (const index of indices) this.albums[album].photos[index].place ||= this.places[id].name;
+      }
+    }
+    this.trips = this.albums.slice();
+    for (const {title, albums} of catalog.collections || []) {
+      const collection = {title, photos: albums.flatMap(index => this.albums[index].photos)};
+      for (const index of albums) this.trips[index] = collection;
+    }
   }
 
   tripFor(id) {

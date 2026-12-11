@@ -63,11 +63,12 @@ function coordinate(point) {
   assert.ok(Array.isArray(point) && point.length === 2 && point.every(Number.isFinite));
   assert.ok(Math.abs(point[0])<=180 && Math.abs(point[1])<=90);
 }
-const placeFields=new Set(["name","country","point","state","area","art","city","priority","landmark","stays","mapCity"]);
+const placeFields=new Set(["name","country","point","state","area","art","city","priority","landmark","stays","mapCity","undatedVisits"]);
 for (const [id,p] of Object.entries(places)) {
   coordinate(p.point);
   assert.ok(Object.keys(p).every(k=>placeFields.has(k)),"Unexpected public place field in "+id);
   if (p.landmark) assert.ok(symbols.has(p.landmark),"Missing landmark for "+id);
+  if ("undatedVisits" in p) assert.ok(Number.isSafeInteger(p.undatedVisits) && p.undatedVisits>0);
   if (p.mapCity) assert.ok(places[p.mapCity] && !places[p.mapCity].mapCity,"Unknown or nested map city for "+id);
 }
 for (const r of Object.values(routes)) {
@@ -203,6 +204,20 @@ for (const year of new Set(logged.map(e=>e.month.slice(0,4)))) checkReplay(logge
 for (const kind of new Set(logged.map(e=>e.kind))) checkReplay(logged.filter(e=>e.kind===kind));
 for (const entry of logged) checkReplay([entry]);
 const outing=id=>checkReplay(logged.filter(e=>e.id===id));
+const birthday=outing("massanutten-birthday-2024");
+assert.deepEqual(birthday.map(f=>f.entry?.id),[
+  "massanutten-birthday-drive-out","massanutten-birthday-2024","massanutten-birthday-drive-home"
+]);
+assert.deepEqual(birthday[0].start,birthday.at(-1).end);
+assert.deepEqual(places.massanutten.stays.map(s=>s.month),["2024-03","2026-02"]);
+assert.deepEqual(places["virginia-safari-park"].stays.map(s=>s.month),["2024-07","2025-04"]);
+assert.ok(places.harrisonburg.stays.length>=10);
+for (const [entry,stops] of [["road-18",["shenandoah-caverns","virginia-safari-park"]],
+  ["road-47",["luray"]],["massanutten-home",["harrisonburg"]]]) {
+  const ride=logged.find(e=>e.id===entry);
+  assert.ok(stops.every(id=>ride.visits.includes(id) &&
+    ride.route.points.some(p=>p.every((v,i)=>v===places[id].point[i]))));
+}
 const [toBeach,beach,fromBeach]=outing("outer-banks-august");
 const outbound=toBeach.transfer.route,homeward=fromBeach.transfer.route;
 assert.deepEqual([outbound.mode,homeward.mode],["road","road"]);
