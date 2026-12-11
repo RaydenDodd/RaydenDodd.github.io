@@ -4,6 +4,7 @@ import {prepare,sortedEntries,totals} from "./journal.js";
 import {buildJourney,replayFrames,slideIndex,indexVisitAccess,overviewRoutes,routeHistory,playbackTiming} from "./replay.js";
 import {categoryInfo,eventCategory,venueImage,venueKey} from "./markers.js";
 import {eventEffect} from "./event-effects.js";
+import {scrapbookLayout} from "./photos.js";
 import {placeHistory} from "./places.js";
 
 const {entries, places, routes} = JSON.parse(await readFile(new URL("./data/journal.json", import.meta.url), "utf8"));
@@ -13,7 +14,8 @@ for (const album of photos.albums) {
   assert.deepEqual(Object.keys(album).sort(),["photos","title"]);
   assert.ok(album.title && album.photos.length>0 && album.photos.length<=6);
   for (const photo of album.photos) {
-    assert.deepEqual(Object.keys(photo).sort(),["alt","file"]);
+    assert.deepEqual(Object.keys(photo).sort(),["alt","file","height","width"]);
+    assert.ok([photo.width,photo.height].every(n=>Number.isSafeInteger(n) && n>0));
     assert.match(photo.file,/^[0-9a-f]{20}\.webp$/);
     assert.ok(photo.alt && !photoFiles.has(photo.file));
     photoFiles.add(photo.file);
@@ -34,6 +36,20 @@ for (const [id,link] of Object.entries(photos.entries)) {
   }
 }
 photos.albums.forEach((album,i)=>assert.equal(linkedPhotos[i].size,album.photos.length,"Unreachable photo in "+album.title));
+const collectedAlbums=new Set();
+for (const collection of photos.collections) {
+  assert.ok(collection.title && collection.albums.length>=2);
+  for (const index of collection.albums) {
+    assert.ok(photos.albums[index] && !collectedAlbums.has(index));
+    collectedAlbums.add(index);
+  }
+}
+const tall={width:3,height:4},wide={width:4,height:3};
+for (const [set,layout] of [[[tall],"single-portrait"],[[wide],"single-landscape"],[[wide,tall],"mixed-pair"],
+  [[tall,tall],"portraits"],[[wide,wide,wide],"landscapes"],[[wide,tall,wide],"portrait-lead"],
+  [[tall,wide,tall],"landscape-lead"],[[wide,tall,wide,tall],"mosaic"],[[wide,tall,wide,tall,tall,wide],"mosaic"]]) {
+  assert.equal(scrapbookLayout(set),layout);
+}
 const sprite=await readFile(new URL("./landmarks.svg",import.meta.url),"utf8");
 const symbols=new Set([...sprite.matchAll(/<symbol id="([^"]+)"/g)].map(m=>m[1]));
 const icons=await readFile(new URL("./icons.svg",import.meta.url),"utf8");
@@ -206,6 +222,23 @@ const mall=outing("mall-bloomington").flatMap(f=>f.entry?[f.entry.id]:[]);
 assert.ok(mall.indexOf("air-01")<mall.indexOf("mall-bloomington") && mall.at(-1)==="air-02");
 const regional=outing("baltimore-feb").flatMap(f=>f.transfer?[f.transfer.kind]:[]);
 assert.deepEqual(regional,["connection","rail","connection","connection","rail","connection"]);
+const festival="guinness-oktoberfest",marylandGame="event-19";
+const festivalIndex=all.findIndex(f=>f.entry?.id===festival),gameIndex=all.findIndex(f=>f.entry?.id===marylandGame);
+const gameApproach=all.slice(festivalIndex+1,gameIndex).map(f=>f.transfer);
+assert.deepEqual(gameApproach.map(e=>e.kind),["connection","rail","connection"]);
+const marc=gameApproach[1];
+assert.equal(marc.title,"Halethorpe MARC station → Washington Union Station");
+assert.equal(marc.basis,"Confirmed MARC Penn Line");
+assert.ok(marc.route.points.length>8 && !marc.visits.length);
+assert.match(gameApproach[2].title,/Washington Union Station → SECU Stadium/);
+for (const id of [festival,marylandGame]) assert.equal(outing(id).filter(f=>f.transfer===marc).length,1);
+assert.equal(access.get(festival).out.includes(marc),true);
+assert.equal(access.get(marylandGame).in.includes(marc),true);
+assert.equal(totals(gameApproach).count,0);
+assert.equal(marc.when,all[festivalIndex].entry.month);
+const sampleRailDay=marc.when+"-17";
+const imported=buildJourney(journal.entries,places,links,{[marylandGame]:{in:[{from:"Halethorpe MARC station",to:"Washington Union Station",day:sampleRailDay}]}});
+assert.equal(imported.find(f=>f.transfer?.id===marc.id).date,sampleRailDay);
 const popUp=logged.find(e=>e.id==="nav-popup"),rideHome=links.access[popUp.id].out.find(s=>s.mode==="rail");
 const returnFrame=frames=>frames.find(f=>f.owner===popUp.id && f.side==="out" && f.transfer?.kind==="rail");
 const returnDate=(from,to,day)=>returnFrame(buildJourney(journal.entries,places,links,{

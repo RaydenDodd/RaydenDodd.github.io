@@ -56,23 +56,6 @@
             <div class="compass" aria-hidden="true"><span>N</span><svg viewBox="0 0 22 30"><path d="M11 2L18 24L11 20Z" fill="#f2b884"/><path d="M11 2L4 24L11 20Z" fill="#94b6b6"/></svg></div>
           </div>
           <section id="place-card" class="place-card" aria-label="Place details" hidden></section>
-          <details class="map-caption" id="map-caption" hidden>
-            <summary><svg class="caption-art" aria-hidden="true"><use/></svg><strong id="caption-title"></strong><svg class="caption-chevron" aria-hidden="true"><use href="icons.svg#down"/></svg></summary>
-            <div class="caption-body"><span id="caption-route"></span><small id="caption-metric"></small></div>
-          </details>
-          <button type="button" id="trip-postcard" class="trip-postcard" aria-haspopup="dialog" hidden>
-            <span class="postcard-prints"><img alt="" decoding="async"><img alt="" decoding="async" hidden></span>
-            <span class="postcard-text"><strong id="postcard-label"></strong><small id="postcard-count"></small></span>
-          </button>
-          <dialog id="photo-viewer" class="photo-viewer" aria-labelledby="viewer-title">
-            <div class="photo-sheet">
-              <header><h2 id="viewer-title"></h2><button type="button" id="photo-close" aria-label="Close photos">×</button></header>
-              <div class="photo-mat"><img id="viewer-image" alt=""></div>
-              <footer><div><p id="viewer-caption"></p><small id="viewer-position" aria-live="polite"></small></div>
-                <div class="photo-paging"><button type="button" id="photo-previous" aria-label="Previous photo">‹</button><button type="button" id="photo-next" aria-label="Next photo">›</button></div>
-              </footer>
-            </div>
-          </dialog>
         </div>
         <div class="player">
           <button id="play" class="play" type="button"><svg aria-hidden="true"><use href="icons.svg#play"/></svg><span>Play timeline</span></button>
@@ -80,13 +63,30 @@
           <button id="speed" class="speed" type="button" aria-label="Playback speed 1 times">1×</button>
         </div>
       </div>
-      <aside class="journal" aria-label="Journal entries">
-        <div class="journal-title"><p class="eyebrow"><span class="ink-rule"></span> Field notes</p><h2>The journal</h2></div>
-        <div class="journal-tabs" role="group" aria-label="Journal list"><button id="log-tab" type="button" aria-pressed="true">Entries</button><button id="routes-tab" type="button" aria-pressed="false">Routes</button><button id="places-tab" type="button" aria-pressed="false">Places</button></div>
-        <div class="filter-wrap"><label for="kind">Show</label><span class="select-wrap"><select id="kind"><option value="">All entries</option><option value="air">Flights</option><option value="rail">Train rides</option><option value="road">Drives</option><option value="sea">Cruises</option><option value="coach">Coach rides</option><option value="football">Football games</option><option value="sports">Other games</option><option value="concert">Concerts</option><option value="visit">Places &amp; festivals</option></select><svg class="chevron" aria-hidden="true"><use href="icons.svg#down"/></svg></span></div>
-        <label class="journal-search"><svg aria-hidden="true"><use href="icons.svg#search"/></svg><input id="search" type="search" placeholder="Find a place or event" aria-label="Find a place, route or event" autocomplete="off"></label>
-        <div id="journal-list" class="journal-list" tabindex="0" aria-label="Scrollable journal"></div>
-        <p id="list-count" class="list-count"></p>
+      <aside class="journal" id="journal" aria-label="Travel journal">
+        <div class="journal-title">
+          <div><p class="eyebrow"><span class="ink-rule"></span> Field notes</p><h2>The journal</h2></div>
+          <button type="button" id="journal-toggle" aria-controls="journal-browser journal-story" hidden>Browse journal</button>
+        </div>
+        <section id="journal-story" class="journal-story" aria-labelledby="caption-title" hidden>
+          <header class="story-heading">
+            <div class="story-date"><svg class="caption-art" aria-hidden="true"><use/></svg><span id="story-date"></span></div>
+            <h3 id="caption-title"></h3>
+            <p id="caption-metric"></p>
+            <small class="new-stamp" id="story-stamp" hidden></small>
+          </header>
+          <figure id="trip-scrapbook" aria-label="Trip photographs" hidden>
+            <div class="scrapbook-prints" id="scrapbook-prints"></div>
+            <figcaption><span id="scrapbook-title"></span><small id="scrapbook-count"></small></figcaption>
+          </figure>
+        </section>
+        <div class="journal-browser" id="journal-browser">
+          <div class="journal-tabs" role="group" aria-label="Journal list"><button id="log-tab" type="button" aria-pressed="true">Entries</button><button id="routes-tab" type="button" aria-pressed="false">Routes</button><button id="places-tab" type="button" aria-pressed="false">Places</button></div>
+          <div class="filter-wrap"><label for="kind">Show</label><span class="select-wrap"><select id="kind"><option value="">All entries</option><option value="air">Flights</option><option value="rail">Train rides</option><option value="road">Drives</option><option value="sea">Cruises</option><option value="coach">Coach rides</option><option value="football">Football games</option><option value="sports">Other games</option><option value="concert">Concerts</option><option value="visit">Places &amp; festivals</option></select><svg class="chevron" aria-hidden="true"><use href="icons.svg#down"/></svg></span></div>
+          <label class="journal-search"><svg aria-hidden="true"><use href="icons.svg#search"/></svg><input id="search" type="search" placeholder="Find a place or event" aria-label="Find a place, route or event" autocomplete="off"></label>
+          <div id="journal-list" class="journal-list" tabindex="0" aria-label="Scrollable journal"></div>
+          <p id="list-count" class="list-count"></p>
+        </div>
       </aside>
     </section>
     <div id="entry-details" class="entry-details" hidden></div>
@@ -112,6 +112,15 @@
       </div>
     </details>
   </main>
+  <dialog id="photo-viewer" class="photo-viewer" aria-labelledby="viewer-title">
+    <div class="photo-sheet">
+      <header><h2 id="viewer-title"></h2><button type="button" id="photo-close" aria-label="Close photos">×</button></header>
+      <div class="photo-mat"><img id="viewer-image" alt=""></div>
+      <footer><div><p id="viewer-caption"></p><small id="viewer-position" aria-live="polite"></small></div>
+        <div class="photo-paging"><button type="button" id="photo-previous" aria-label="Previous photo">‹</button><button type="button" id="photo-next" aria-label="Next photo">›</button></div>
+      </footer>
+    </div>
+  </dialog>
   <dialog id="fullscreen-dialog" aria-label="Fullscreen travel map"></dialog>
   <footer class="wrap atlas-footer"><a class="brand" href="../"><img src="compass.svg" width="24" height="24" alt=""> Rayden Dodd</a><span>Away Days · Travel atlas</span></footer>
 </body>

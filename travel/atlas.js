@@ -42,16 +42,14 @@ async function start() {
   let slides={starts:[],byFrame:[]};
   let timing=null,elapsed=0,inspectLocalRoad=false;
   let filteredRoutes=[];
-  let raf=0, lastFrameTime=0, lastAmbientDraw=0, ambientTime=0, mapOnscreen=true;
+  let raf=0, lastFrameTime=0, lastAmbientDraw=0, ambientTime=0, atlasOnscreen=true;
   let priorEntries=[], arrivals=[], appliedArrivals=-1;
   const card=new PlaceCard(byId("place-card"),places,()=>globe.seen);
-  let photoDwellUntil=0;
-  const photos=new TripPhotos(photoCatalog,()=>{playing=false;globe.tracking=false;syncPlayer();});
+  let browsing=false;
+  const journal=byId("journal"), browser=byId("journal-browser"), story=byId("journal-story"), journalToggle=byId("journal-toggle");
+  const photos=new TripPhotos(photoCatalog,places,()=>{playing=false;globe.tracking=false;syncPlayer();});
   const globe = new Globe(places,world,states,pins=>card.open(pins,true,globe.layer),pins=>card.open(pins),entries);
   setupFullscreen(byId("map"),()=>card.close());
-  const compact=window.matchMedia("(max-width:700px), (pointer:coarse) and (max-width:1000px) and (max-height:540px)"),caption=byId("map-caption");
-  caption.open=!compact.matches;
-  compact.addEventListener("change",()=>{caption.open=!compact.matches;drawCaption();});
   byId("map-play").onclick=()=>byId("play").click();
   let announcements=[], announced=0;
   const regions={
@@ -79,10 +77,10 @@ async function start() {
     links.append(a);
   }
   function selectEntry(entry) {
-    playing=false; go(frames.findIndex(f=>f.entry===entry),0,true,true); syncPlayer();
+    playing=false; browsing=false; go(frames.findIndex(f=>f.entry===entry),0,true,true); syncPlayer();
   }
   function showFilters() {
-    photos.reset();photoDwellUntil=0;
+    browsing=false;
     card.close();globe.markers.clearLabel();
     byId("region").value="";
     const year=byId("year").value, kind=byId("kind").value;
@@ -90,8 +88,9 @@ async function start() {
     const terms=searchText(byId("search").value.trim()).split(/\s+/).filter(Boolean);
     matchedPlace=terms.length?Object.values(places).find(p=>p.stays && terms.every(t=>searchText(p.name).includes(t))):null;
     filtered=sortedEntries(entries.filter(e=>{
+      const stopWithAccess=e.kind==="visit" || (kind==="rail" && !!e.place);
       const matchesKind=!kind || (kind==="sports" ? otherGames.includes(e.kind) : e.kind===kind) ||
-        (e.kind==="visit" && visitAccess.get(e.id)?.modes.has(kind));
+        (stopWithAccess && visitAccess.get(e.id)?.modes.has(kind));
       if ((year && !e.month.startsWith(year)) || !matchesKind) return false;
       if (!terms.length) return true;
       const stops=[e.from,e.to,e.place,...e.visits].filter(Boolean).map(id=>{
@@ -116,6 +115,31 @@ async function start() {
   function displayedFrame() {
     return inspectLocalRoad?frames[frameIndex]:frames[slides.starts[slides.byFrame[frameIndex]]];
   }
+  function syncJournal() {
+    const frame=displayedFrame(), item=frame?.entry || frame?.transfer;
+    if (!item) browsing=false;
+    const reading=!!item && !browsing, showPhotos=reading && !!photos.active;
+    const browserHadFocus=browser.contains(document.activeElement);
+    story.hidden=!reading;
+    browser.hidden=showPhotos;
+    journal.classList.toggle("reading",reading);
+    journal.classList.toggle("with-photos",showPhotos);
+    journalToggle.hidden=!item || (!photos.active && !browsing);
+    journalToggle.textContent=browsing?"Back to trip":"Browse journal";
+    if (showPhotos && browserHadFocus) journalToggle.focus({preventScroll:true});
+  }
+  journalToggle.onclick=()=>{
+    browsing=!browsing;
+    syncJournal();
+    if (browsing) {
+      const row=browser.querySelector('[data-entry][aria-pressed="true"]');
+      if (row) centerListRow(row);
+    }
+  };
+  function centerListRow(button) {
+    const list=byId("journal-list"), row=button.getBoundingClientRect(), box=list.getBoundingClientRect();
+    if (row.top<box.top || row.bottom>box.bottom) list.scrollTop+=row.top-box.top-(box.height-row.height)/2;
+  }
   function drawCaption() {
     const frame=displayedFrame(), entry=frame?.entry || frame?.transfer, date=byId("map-date");
     const day=replayDay(entry,progress);
@@ -123,7 +147,9 @@ async function start() {
     byId("all-time").setAttribute("aria-pressed",String(!frame));
     byId("motion").hidden=!!frame;
     byId("map-hint").hidden=!!entry;
-    caption.hidden=!entry;caption.querySelector(".new-stamp")?.remove();
+    photos.setFrame(frame);
+    syncJournal();
+    byId("story-stamp").hidden=true;
     const details=byId("entry-details");
     const local=entry && visitAccess.get(entry.id);
     details.replaceChildren();details.hidden=!entry?.note && !entry?.source && !local;
@@ -140,16 +166,14 @@ async function start() {
           const leg=f.entry || f.transfer;
           const name=f.transfer?leg.title:places[leg.from].name+" → "+places[leg.to].name;
           const button=element("button",null,modes[leg.kind].single+" · "+name);
-          button.type="button";button.onclick=()=>{playing=false;go(frames.indexOf(f),0,true);syncPlayer();};row.append(button);
+          button.type="button";button.onclick=()=>{playing=false;browsing=false;go(frames.indexOf(f),0,true);syncPlayer();};row.append(button);
         }
         details.append(row);
       }
     }
-    const destination=entry.route && entry.from!==entry.to && places[entry.to]?.name;
-    const title=compact.matches && destination?"To "+destination:entry.title;
-    byId("caption-title").textContent=title;
-    byId("caption-route").textContent=title===entry.title?"":entry.title;
-    caption.querySelector(".caption-art use").setAttribute("href",entry.route?"icons.svg#art-"+entry.kind:
+    byId("story-date").textContent=date.textContent;
+    byId("caption-title").textContent=entry.title;
+    story.querySelector(".caption-art use").setAttribute("href",entry.route?"icons.svg#art-"+entry.kind:
       entry.venue?venueImage(entry):placeImage(places[entry.place]));
     const metric=[entry.venue || modes[entry.kind].single,...printedMetrics(entry),entry.basis].filter(Boolean);
     byId("caption-metric").textContent=metric.join(" · ");
@@ -193,11 +217,9 @@ async function start() {
     }
     announced=0;
     appliedArrivals=-1;
-    photoDwellUntil=0;
-    photos.setEntry(entry,places,inspect);
     globe.recentArrival=null;
     if (!globe.quiet || !continuing) drawCaption();
-    updateStamps(entry,fraction,inspect);
+    updateStamps(entry,fraction);
     if (focus) {
       if (!frame) globe.focus(null);
       else if (globe.group) {
@@ -210,10 +232,7 @@ async function start() {
     for (const btn of list.querySelectorAll("[data-entry]")) {
       const chosen=btn.dataset.entry===displayedFrame()?.entry?.id;
       btn.setAttribute("aria-pressed",String(chosen));
-      if (chosen) {
-        const row=btn.getBoundingClientRect(),box=list.getBoundingClientRect();
-        if (row.top<box.top || row.bottom>box.bottom) list.scrollTop+=row.top-box.top-(box.height-row.height)/2;
-      }
+      if (chosen && !browser.hidden) centerListRow(btn);
     }
     if (!frame) list.scrollTop=0;
     const shown=displayedFrame(),item=shown?.entry || shown?.transfer;
@@ -221,10 +240,7 @@ async function start() {
     byId("timeline").setAttribute("aria-valuetext", item ? entryDate(item)+", "+item.title : frame?showDate(frame.date):"Overview");
     if (item && !globe.quiet) byId("status").textContent=entryDate(item)+". "+item.title+". "+(item.basis || "");
   }
-  function updateStamps(entry,fraction,inspect=false) {
-    if (!inspect && photos.update(fraction) && playing && (entry?.route || frames[frameIndex]?.brief)) {
-      photoDwellUntil=performance.now()+1700/speed;
-    }
+  function updateStamps(entry,fraction) {
     while (announced<announcements.length && announcements[announced].at<=fraction) {
       const arrival=announcements[announced++];
       globe.markers.announce(arrival.id);
@@ -237,11 +253,9 @@ async function start() {
     globe.recentArrival=available.at(-1);
     globe.setView(seen,entry || null,frameIndex<0,fraction,frames[frameIndex]?.hold); drawPassport(seen);
     if (advancing && globe.recentArrival) {
-      const caption=byId("map-caption");
-      caption.querySelector(".new-stamp")?.remove();
-      if (globe.recentArrival.firstVisit) {
-        caption.querySelector(".caption-body").append(element("small","new-stamp","New stamp · "+places[globe.recentArrival.id].name));
-      }
+      const stamp=byId("story-stamp");
+      stamp.hidden=!globe.recentArrival.firstVisit;
+      if (!stamp.hidden) stamp.textContent="New stamp · "+places[globe.recentArrival.id].name;
     }
   }
   function syncPlayer() {
@@ -255,14 +269,13 @@ async function start() {
     if (!playing) lastFrameTime=0;
   }
   function schedule() {
-    if (!raf && !document.hidden && mapOnscreen && (playing || (frameIndex<0 && ambientMotion))) raf=requestAnimationFrame(tick);
+    if (!raf && !document.hidden && atlasOnscreen && (playing || (frameIndex<0 && ambientMotion))) raf=requestAnimationFrame(tick);
   }
   function tick(now) {
     raf=0;
     const delta=lastFrameTime?Math.min(160,now-lastFrameTime):0;
     lastFrameTime=now;
     if (playing) {
-      if (now<photoDwellUntil) {schedule();return;}
       if (progress>=1) {
         if (frameIndex<frames.length-1) go(frameIndex+1,0);
         else { playing=false; syncPlayer(); }
@@ -272,7 +285,7 @@ async function start() {
         progress=elapsed>=timing.duration?1:timing.progressAt(elapsed);
         updateStamps(entry,progress);
         const day=replayDay(entry,progress);
-        if (day) byId("map-date").textContent=showDate(day);
+        if (day) byId("map-date").textContent=byId("story-date").textContent=showDate(day);
         globe.drawTraffic(progress,ambientTime);
       }
     } else if (frameIndex<0) {
@@ -397,10 +410,11 @@ async function start() {
   byId("motion").onclick=()=>{ambientMotion=!ambientMotion;syncMotion();schedule();};
   byId("play").onclick=()=>{
     if (!frames.length) return;
+    if (!playing && browsing) {browsing=false;syncJournal();}
     if (!playing && (frameIndex<0 || (frameIndex===frames.length-1 && progress>=1))) go(0);
     playing=!playing;globe.tracking=playing && globe.autoFocus;lastFrameTime=0;syncPlayer();schedule();
   };
-  byId("timeline").oninput=e=>{playing=false;go(slides.starts[Number(e.target.value)],0,false);syncPlayer();};
+  byId("timeline").oninput=e=>{playing=false;browsing=false;go(slides.starts[Number(e.target.value)],0,false);syncPlayer();};
   byId("timeline").onchange=()=>{
     const frame=frames[frameIndex];
     if (frame?.group) globe.focusGroup(frame.group,false);
@@ -461,7 +475,15 @@ async function start() {
     return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(day);
   }
   document.addEventListener("visibilitychange",()=>{lastFrameTime=0;schedule();});
-  new IntersectionObserver(([state])=>{mapOnscreen=state.isIntersecting;lastFrameTime=0;schedule();}).observe(byId("map"));
+  const visiblePanels=new Set();
+  const visibility=new IntersectionObserver(changes=>{
+    for (const state of changes) {
+      if (state.isIntersecting) visiblePanels.add(state.target);
+      else visiblePanels.delete(state.target);
+    }
+    atlasOnscreen=visiblePanels.size>0;lastFrameTime=0;schedule();
+  });
+  visibility.observe(byId("map"));visibility.observe(journal);
   globe.reduced.addEventListener("change",()=>{
     ambientMotion=!globe.reduced.matches;syncMotion();globe.drawTraffic(progress,ambientTime);schedule();
   });

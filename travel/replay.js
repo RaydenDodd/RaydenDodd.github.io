@@ -6,6 +6,15 @@ const keyOf=p=>p.join(",");
 const roadOrGround=mode=>mode==="road" || mode==="connection";
 const localHopMiles=18;
 
+function privateLegDay(accessDays,entry,side,piece) {
+  const rows=accessDays?.[entry.id]?.[side];
+  const day=Array.isArray(rows) && rows.find(row=>row?.from===piece.from && row.to===piece.to)?.day;
+  if (typeof day!=="string" || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return null;
+  const month=day.slice(0,7), time=Date.parse(day+"T12:00:00Z");
+  return month>=entry.month && month<=(entry.throughMonth || entry.month) &&
+    Number.isFinite(time) && new Date(time).toISOString().slice(0,10)===day ? day : null;
+}
+
 function transfer(piece, date, id) {
   const route={...makeTrack(piece.path),mode:piece.mode};
   return {id,kind:piece.mode,route,at:route.at,title:piece.from+" → "+piece.to,
@@ -64,7 +73,9 @@ export function buildJourney(entries, places, links, accessDays={}) {
         const valid=model && samePoint(previous.end,model.path[0]) && samePoint(start,model.path.at(-1));
         const piece=valid?model:{from:previous.to,to:from,mode:"connection",
           basis:"Route unrecorded",path:[previous.end,start]};
-        const bridge=transfer(piece,entry.month,id);
+        const bridgeDay=valid && (privateLegDay(accessDays,entry,"in",piece) ||
+          privateLegDay(accessDays,byId.get(previous.owner),"out",piece));
+        const bridge=transfer(piece,bridgeDay || entry.month,id);
         const lastMonth=previous.date.slice(0,7);
         if (lastMonth<entry.month) {bridge.month=lastMonth;bridge.throughMonth=entry.month;}
         const previousGroup=groups.get(previous.owner),nextGroup=groups.get(entry.id);
@@ -82,14 +93,7 @@ export function buildJourney(entries, places, links, accessDays={}) {
     const datedVisit=span && span[0]===entry.when && span[1]===entry.when && !entry.date &&
       !entry.approximateDay && !entry.dateWindow && !entry.endDay;
     const addAccess=side=>(access[side] || []).forEach((piece,i)=>{
-      const sides=accessDays?.[entry.id]?.[side];
-      const day=Array.isArray(sides) && sides.find(s=>s?.from===piece.from && s.to===piece.to)?.day;
-      const month=typeof day==="string" ? day.slice(0,7) : "";
-      const time=month && Date.parse(day+"T12:00:00Z");
-      const valid=typeof day==="string" && /^\d{4}-\d{2}-\d{2}$/.test(day) &&
-        month>=entry.month && month<=(entry.throughMonth || entry.month) &&
-        Number.isFinite(time) && new Date(time).toISOString().slice(0,10)===day;
-      const when=valid?day:datedVisit?entry.when:entry.month;
+      const when=privateLegDay(accessDays,entry,side,piece) || (datedVisit?entry.when:entry.month);
       add(transfer(piece,when,entry.id+"/"+side+"/"+i),false,piece.from,piece.to,side);
     });
     addAccess("in");
@@ -146,7 +150,9 @@ export function replayFrames(journey, selected) {
   const lastWanted=journey.findLastIndex(step=>wanted.has(step.owner));
   const edge=(i,direction)=>{
     const stop=journey[i].entry,neighbor=journey[i+direction];
-    return stop && !stop.route && neighbor?.transfer && !neighbor.owner;
+    // A shared train can sit just outside a stop's own short station transfer.
+    return neighbor?.transfer && !neighbor.owner &&
+      ((stop && !stop.route) || (journey[i].side && neighbor.transfer.kind==="rail"));
   };
   const result=[];
   let last=-1;

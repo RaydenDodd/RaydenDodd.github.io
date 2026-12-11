@@ -22,6 +22,12 @@ An outlying place can set `mapCity` to the city that hosts its event icons at ov
 
 Run `node travel/check.mjs` from the repository root after changing the data.
 
+## Trip photographs
+
+During replay, the journal displays the current trip’s approved photographs. Selecting a print pauses playback and opens the full picture. **Browse journal** returns to the entry list.
+
+Each photo has a public WebP filename, alt text, and its exported pixel width and height. An entry links to an album by index. Its `stops` map identifies where individual pictures were taken. An empty `stops` map lets a route or stop share the trip’s scrapbook. A `collections` item can join albums from the same outing. [Photo catalog](data/photos.json)
+
 ## Personal dates
 
 The **Open private dates** control under **About the travel records** accepts a local JSON file with `format` set to `away-days-private-dates-v1`. Its `dates` object maps stable entry IDs to travel days in their public month. Optional `ends` records multi-day journeys, `approximate` lists inferred days, and `windows` maps an ID to its earliest and latest plausible day. For multi-port trips, `portDays` can map an entry to ordered `{fraction, day}` pairs that synchronize the on-map date with the route. Optional `atPlaces` gives each visited place its own date range within an entry. The browser reads the file into memory for the current tab. Keep it outside this public repository.

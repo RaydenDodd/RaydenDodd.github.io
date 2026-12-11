@@ -5,7 +5,9 @@
       "photos": [
         {
           "file": "c78a006cfb8f0b34c1fa.webp",
-          "alt": "The view along the stadium concourse on game day"
+          "alt": "The view along the stadium concourse on game day",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -14,11 +16,15 @@
       "photos": [
         {
           "file": "d2bde98685a5147df6eb.webp",
-          "alt": "Friends packed into the car on the road trip"
+          "alt": "Friends packed into the car on the road trip",
+          "width": 1050,
+          "height": 788
         },
         {
           "file": "024338d612114c2464c8.webp",
-          "alt": "A friend outside a brightly lit shop after dark"
+          "alt": "A friend outside a brightly lit shop after dark",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -27,11 +33,15 @@
       "photos": [
         {
           "file": "3bdb01e348a2310152b5.webp",
-          "alt": "A performer silhouetted against a blue stage light"
+          "alt": "A performer silhouetted against a blue stage light",
+          "width": 788,
+          "height": 1050
         },
         {
           "file": "e5b1fa85da490445b9b3.webp",
-          "alt": "An aircraft on display inside the Air Force museum"
+          "alt": "An aircraft on display inside the Air Force museum",
+          "width": 1050,
+          "height": 788
         }
       ]
     },
@@ -40,7 +50,9 @@
       "photos": [
         {
           "file": "448334044164a4863592.webp",
-          "alt": "A hug on the steps outside"
+          "alt": "A hug on the steps outside",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -49,11 +61,15 @@
       "photos": [
         {
           "file": "a131cfedeadcb3cb9dc4.webp",
-          "alt": "A mountain valley framed by trees at the overlook"
+          "alt": "A mountain valley framed by trees at the overlook",
+          "width": 1050,
+          "height": 788
         },
         {
           "file": "753f2efe40968e65c096.webp",
-          "alt": "Posing with the pickup on the grass"
+          "alt": "Posing with the pickup on the grass",
+          "width": 1050,
+          "height": 788
         }
       ]
     },
@@ -62,7 +78,9 @@
       "photos": [
         {
           "file": "1577e06e5bbf35faf49f.webp",
-          "alt": "The lights outside a wooden gathering place in Floyd"
+          "alt": "The lights outside a wooden gathering place in Floyd",
+          "width": 311,
+          "height": 553
         }
       ]
     },
@@ -71,7 +89,9 @@
       "photos": [
         {
           "file": "264b1c4eab2a2e946070.webp",
-          "alt": "A campfire burning after dark"
+          "alt": "A campfire burning after dark",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -80,7 +100,9 @@
       "photos": [
         {
           "file": "9345e346eb67b3c5555e.webp",
-          "alt": "Friends seated beneath the warm lights of a lodge"
+          "alt": "Friends seated beneath the warm lights of a lodge",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -89,11 +111,15 @@
       "photos": [
         {
           "file": "31485976c54c7551ddc7.webp",
-          "alt": "Two friends in the back seat on the way to Natural Bridge"
+          "alt": "Two friends in the back seat on the way to Natural Bridge",
+          "width": 1050,
+          "height": 788
         },
         {
           "file": "8b7c7f83b91a3cef8119.webp",
-          "alt": "The river winding through the green valley"
+          "alt": "The river winding through the green valley",
+          "width": 1050,
+          "height": 788
         }
       ]
     },
@@ -102,11 +128,15 @@
       "photos": [
         {
           "file": "36cb603e5b1fe3fb0aaa.webp",
-          "alt": "A dog by the door, ready for an outing"
+          "alt": "A dog by the door, ready for an outing",
+          "width": 787,
+          "height": 1050
         },
         {
           "file": "22b46a71a80909078204.webp",
-          "alt": "Walking the dog along the ocean shore"
+          "alt": "Walking the dog along the ocean shore",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -115,11 +145,15 @@
       "photos": [
         {
           "file": "30191b3947549c809d0f.webp",
-          "alt": "A friend standing by the water after dark"
+          "alt": "A friend standing by the water after dark",
+          "width": 788,
+          "height": 1050
         },
         {
           "file": "6d0f1d300136a5935935.webp",
-          "alt": "Friends raising their drinks across the table"
+          "alt": "Friends raising their drinks across the table",
+          "width": 788,
+          "height": 1050
         }
       ]
     },
@@ -128,7 +162,9 @@
       "photos": [
         {
           "file": "d856ca7f53bf267364e1.webp",
-          "alt": "A moment browsing a shop in the Outer Banks"
+          "alt": "A moment browsing a shop in the Outer Banks",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -137,7 +173,9 @@
       "photos": [
         {
           "file": "f46940840a0db4011375.webp",
-          "alt": "Friends gathered around a tailgate"
+          "alt": "Friends gathered around a tailgate",
+          "width": 1050,
+          "height": 788
         }
       ]
     },
@@ -146,11 +184,15 @@
       "photos": [
         {
           "file": "bf063f41fa4fd3a00f2d.webp",
-          "alt": "Friends around the table with their food"
+          "alt": "Friends around the table with their food",
+          "width": 787,
+          "height": 1050
         },
         {
           "file": "ebbb37db554d7ff2ca6f.webp",
-          "alt": "Posing by the fence at an outdoor event"
+          "alt": "Posing by the fence at an outdoor event",
+          "width": 311,
+          "height": 553
         }
       ]
     },
@@ -159,7 +201,9 @@
       "photos": [
         {
           "file": "cdce2aaad50473f30dbf.webp",
-          "alt": "The game-day crowd beneath the stadium scoreboard"
+          "alt": "The game-day crowd beneath the stadium scoreboard",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -168,7 +212,9 @@
       "photos": [
         {
           "file": "41873b433469aca3ae50.webp",
-          "alt": "A crowded room beneath the balcony"
+          "alt": "A crowded room beneath the balcony",
+          "width": 311,
+          "height": 553
         }
       ]
     },
@@ -177,11 +223,15 @@
       "photos": [
         {
           "file": "93fd691037ceacc6ade4.webp",
-          "alt": "A wooden workbench in the garage"
+          "alt": "A wooden workbench in the garage",
+          "width": 1050,
+          "height": 788
         },
         {
           "file": "ceb6248e33c8167d6c39.webp",
-          "alt": "Relaxing indoors during the Blacksburg visit"
+          "alt": "Relaxing indoors during the Blacksburg visit",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -190,7 +240,9 @@
       "photos": [
         {
           "file": "bcae04d0c2523ed3ac3d.webp",
-          "alt": "Talking across the living room table"
+          "alt": "Talking across the living room table",
+          "width": 788,
+          "height": 1050
         }
       ]
     },
@@ -199,11 +251,15 @@
       "photos": [
         {
           "file": "09ecb2876803ecd9e4c4.webp",
-          "alt": "Friends beneath rows of glowing lights"
+          "alt": "Friends beneath rows of glowing lights",
+          "width": 789,
+          "height": 1050
         },
         {
           "file": "e6fd52721bfe65318e88.webp",
-          "alt": "A close-up at the evening gathering"
+          "alt": "A close-up at the evening gathering",
+          "width": 1050,
+          "height": 788
         }
       ]
     },
@@ -212,7 +268,9 @@
       "photos": [
         {
           "file": "45ad25471bd9abcd09db.webp",
-          "alt": "Watching the hockey rink from the suite"
+          "alt": "Watching the hockey rink from the suite",
+          "width": 1050,
+          "height": 788
         }
       ]
     },
@@ -221,7 +279,9 @@
       "photos": [
         {
           "file": "0aa7a6c0a9f1f17f110e.webp",
-          "alt": "Trying on a novelty hat at an outdoor event"
+          "alt": "Trying on a novelty hat at an outdoor event",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -230,7 +290,9 @@
       "photos": [
         {
           "file": "9048c093a821cc317eb3.webp",
-          "alt": "The Wizards court during the game"
+          "alt": "The Wizards court during the game",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -239,7 +301,9 @@
       "photos": [
         {
           "file": "e58e3c04960bb577459c.webp",
-          "alt": "A friend relaxing with a dog on the sofa"
+          "alt": "A friend relaxing with a dog on the sofa",
+          "width": 789,
+          "height": 1050
         }
       ]
     },
@@ -248,11 +312,15 @@
       "photos": [
         {
           "file": "3ed6743040595246de4b.webp",
-          "alt": "Friends beneath blue lights on the ship"
+          "alt": "Friends beneath blue lights on the ship",
+          "width": 787,
+          "height": 1050
         },
         {
           "file": "8385a682e8042321a25a.webp",
-          "alt": "An evening portrait outside a neon-lit building"
+          "alt": "An evening portrait outside a neon-lit building",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -261,11 +329,15 @@
       "photos": [
         {
           "file": "7a9cf938c388f34c5ea4.webp",
-          "alt": "A dog looking directly at the camera"
+          "alt": "A dog looking directly at the camera",
+          "width": 788,
+          "height": 1050
         },
         {
           "file": "3aece36aa633ba1e91d6.webp",
-          "alt": "A dog and its handler beside a colorful mural"
+          "alt": "A dog and its handler beside a colorful mural",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -274,7 +346,9 @@
       "photos": [
         {
           "file": "57c56c609d12d36a0ea6.webp",
-          "alt": "Sitting with a dog on the couch"
+          "alt": "Sitting with a dog on the couch",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -283,11 +357,15 @@
       "photos": [
         {
           "file": "0834f2567be6acc5bf93.webp",
-          "alt": "A group selfie in sunny stadium seats"
+          "alt": "A group selfie in sunny stadium seats",
+          "width": 787,
+          "height": 1050
         },
         {
           "file": "f9ab7c2d3afd1f92f710.webp",
-          "alt": "Friends posing together on the rocky trail"
+          "alt": "Friends posing together on the rocky trail",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -296,7 +374,9 @@
       "photos": [
         {
           "file": "a1613e04059f99372c3e.webp",
-          "alt": "Holding a dog outside on the lawn"
+          "alt": "Holding a dog outside on the lawn",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -305,11 +385,15 @@
       "photos": [
         {
           "file": "3836cdc4d7511c8198a4.webp",
-          "alt": "Four friends posing together in the gym"
+          "alt": "Four friends posing together in the gym",
+          "width": 1050,
+          "height": 788
         },
         {
           "file": "c3652c0a9b0ff32cb2cc.webp",
-          "alt": "Three friends together outside the house"
+          "alt": "Three friends together outside the house",
+          "width": 1050,
+          "height": 788
         }
       ]
     },
@@ -318,11 +402,15 @@
       "photos": [
         {
           "file": "cfed3ef83751500ea0bd.webp",
-          "alt": "A selfie in the purple light of the crowd"
+          "alt": "A selfie in the purple light of the crowd",
+          "width": 787,
+          "height": 1050
         },
         {
           "file": "b1c109b6dc4cf57e6f7a.webp",
-          "alt": "Friends leaning into a group photo indoors"
+          "alt": "Friends leaning into a group photo indoors",
+          "width": 789,
+          "height": 1050
         }
       ]
     },
@@ -331,11 +419,15 @@
       "photos": [
         {
           "file": "0ecb89c66d5a95cfe34f.webp",
-          "alt": "A dog watching the sunlit lawn"
+          "alt": "A dog watching the sunlit lawn",
+          "width": 360,
+          "height": 480
         },
         {
           "file": "cb168d9a8c88e1418dfe.webp",
-          "alt": "A dog relaxing on a striped beach towel by the ocean"
+          "alt": "A dog relaxing on a striped beach towel by the ocean",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -344,7 +436,9 @@
       "photos": [
         {
           "file": "934d742714b7675e0f05.webp",
-          "alt": "Parked cars beneath a cloudy sky"
+          "alt": "Parked cars beneath a cloudy sky",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -353,7 +447,9 @@
       "photos": [
         {
           "file": "a590fb13dcccf9fb7fad.webp",
-          "alt": "A selfie inside an Amtrak passenger car"
+          "alt": "A selfie inside an Amtrak passenger car",
+          "width": 788,
+          "height": 1050
         }
       ]
     },
@@ -362,7 +458,9 @@
       "photos": [
         {
           "file": "399bd568d2a5bf2eff35.webp",
-          "alt": "A portrait outdoors on a sunny afternoon"
+          "alt": "A portrait outdoors on a sunny afternoon",
+          "width": 788,
+          "height": 1050
         }
       ]
     },
@@ -371,11 +469,15 @@
       "photos": [
         {
           "file": "50b15655a2103e751368.webp",
-          "alt": "A friend leaning toward the camera in a baseball cap"
+          "alt": "A friend leaning toward the camera in a baseball cap",
+          "width": 788,
+          "height": 1050
         },
         {
           "file": "69c6b1a81a81c55a78e9.webp",
-          "alt": "A two-person selfie in the evening crowd"
+          "alt": "A two-person selfie in the evening crowd",
+          "width": 788,
+          "height": 1050
         }
       ]
     },
@@ -384,7 +486,9 @@
       "photos": [
         {
           "file": "d5fd4cb8fdf45c4611d6.webp",
-          "alt": "Friends outside a shop after dark"
+          "alt": "Friends outside a shop after dark",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -393,11 +497,15 @@
       "photos": [
         {
           "file": "8463b4fcaf6f621856fb.webp",
-          "alt": "Friends gathered around a table under colorful lights"
+          "alt": "Friends gathered around a table under colorful lights",
+          "width": 1050,
+          "height": 788
         },
         {
           "file": "53fe620812c060aebb60.webp",
-          "alt": "A group selfie in a lively street crowd"
+          "alt": "A group selfie in a lively street crowd",
+          "width": 1050,
+          "height": 788
         }
       ]
     },
@@ -406,11 +514,15 @@
       "photos": [
         {
           "file": "1d08ed1754a05c0a4cda.webp",
-          "alt": "The railway bridge above the riverside walkway"
+          "alt": "The railway bridge above the riverside walkway",
+          "width": 787,
+          "height": 1050
         },
         {
           "file": "cc91706fb8a91d99e4ab.webp",
-          "alt": "Looking along the water beneath the bridge"
+          "alt": "Looking along the water beneath the bridge",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -419,7 +531,9 @@
       "photos": [
         {
           "file": "56e5b8c8a25e11d7de82.webp",
-          "alt": "A leafy plant reflected in a round mirror"
+          "alt": "A leafy plant reflected in a round mirror",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -428,11 +542,15 @@
       "photos": [
         {
           "file": "271ddfe2c0430470b517.webp",
-          "alt": "Friends smiling in a crowded room"
+          "alt": "Friends smiling in a crowded room",
+          "width": 787,
+          "height": 1050
         },
         {
           "file": "5b26439463a294cf327f.webp",
-          "alt": "Friends in team colors during the game-day gathering"
+          "alt": "Friends in team colors during the game-day gathering",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -441,7 +559,9 @@
       "photos": [
         {
           "file": "6e2577a63a84fcc18eb1.webp",
-          "alt": "A wide view of the illuminated Commanders field"
+          "alt": "A wide view of the illuminated Commanders field",
+          "width": 553,
+          "height": 311
         }
       ]
     },
@@ -450,11 +570,15 @@
       "photos": [
         {
           "file": "c188a62aff64ec82cc1e.webp",
-          "alt": "A view of the hockey rink under red lights"
+          "alt": "A view of the hockey rink under red lights",
+          "width": 311,
+          "height": 553
         },
         {
           "file": "5f786500bd883a2cb2b2.webp",
-          "alt": "Friends talking in hockey jerseys"
+          "alt": "Friends talking in hockey jerseys",
+          "width": 1050,
+          "height": 788
         }
       ]
     },
@@ -463,11 +587,15 @@
       "photos": [
         {
           "file": "e419c7c1e990beee73ac.webp",
-          "alt": "Friends with a dog at a fall gathering"
+          "alt": "Friends with a dog at a fall gathering",
+          "width": 787,
+          "height": 1050
         },
         {
           "file": "673b3dc9a98c77196a48.webp",
-          "alt": "Tending to potted plants by the window"
+          "alt": "Tending to potted plants by the window",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -476,11 +604,15 @@
       "photos": [
         {
           "file": "cb2fbeadd8505290df55.webp",
-          "alt": "The formal ceremony at the Marine Corps birthday ball"
+          "alt": "The formal ceremony at the Marine Corps birthday ball",
+          "width": 787,
+          "height": 1050
         },
         {
           "file": "f8d51e8c2907a763e9eb.webp",
-          "alt": "Three guests posing together at the ball"
+          "alt": "Three guests posing together at the ball",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -489,11 +621,15 @@
       "photos": [
         {
           "file": "ff701f7207ddfb8a9ce3.webp",
-          "alt": "A gathering in a room lit in blue and green"
+          "alt": "A gathering in a room lit in blue and green",
+          "width": 787,
+          "height": 1050
         },
         {
           "file": "4b8cf6e476fd9fbdfaa9.webp",
-          "alt": "Friends sitting together on the couch"
+          "alt": "Friends sitting together on the couch",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -502,11 +638,15 @@
       "photos": [
         {
           "file": "44a1a9ced63a10ce0a22.webp",
-          "alt": "A beach find held up against the blue sky"
+          "alt": "A beach find held up against the blue sky",
+          "width": 787,
+          "height": 1050
         },
         {
           "file": "c1b45e28014925371780.webp",
-          "alt": "A portrait indoors during the Sneads Ferry visit"
+          "alt": "A portrait indoors during the Sneads Ferry visit",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -515,7 +655,9 @@
       "photos": [
         {
           "file": "43f78c83ea739ed9470d.webp",
-          "alt": "A group photo outside after dark"
+          "alt": "A group photo outside after dark",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -524,11 +666,15 @@
       "photos": [
         {
           "file": "c634c22e1fcd056e5af6.webp",
-          "alt": "Two travelers looking at a camera on a train"
+          "alt": "Two travelers looking at a camera on a train",
+          "width": 1050,
+          "height": 788
         },
         {
           "file": "24ee1912d6546a4e712a.webp",
-          "alt": "A group selfie outdoors in South Africa"
+          "alt": "A group selfie outdoors in South Africa",
+          "width": 1050,
+          "height": 788
         }
       ]
     },
@@ -537,7 +683,9 @@
       "photos": [
         {
           "file": "c237b2fef5646314ed44.webp",
-          "alt": "Evening lights by the covered entrance"
+          "alt": "Evening lights by the covered entrance",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -546,7 +694,9 @@
       "photos": [
         {
           "file": "d43a265d3fada6891b7c.webp",
-          "alt": "Watching the passing street from an open-sided vehicle"
+          "alt": "Watching the passing street from an open-sided vehicle",
+          "width": 1050,
+          "height": 788
         }
       ]
     },
@@ -555,11 +705,15 @@
       "photos": [
         {
           "file": "1933482cab65242db3d0.webp",
-          "alt": "A moving outdoor selfie in winter gear"
+          "alt": "A moving outdoor selfie in winter gear",
+          "width": 787,
+          "height": 1050
         },
         {
           "file": "be85a2d6c0dec8e65e28.webp",
-          "alt": "A clearer view of the winter outing beneath a blue sky"
+          "alt": "A clearer view of the winter outing beneath a blue sky",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -568,7 +722,9 @@
       "photos": [
         {
           "file": "afc9a265442e489c2052.webp",
-          "alt": "The crowd and stage under violet concert lights"
+          "alt": "The crowd and stage under violet concert lights",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -577,7 +733,9 @@
       "photos": [
         {
           "file": "f48c671002dcb5ae5f75.webp",
-          "alt": "Two friends posing together indoors"
+          "alt": "Two friends posing together indoors",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -586,11 +744,15 @@
       "photos": [
         {
           "file": "ac1ec0d9e618e89a5e11.webp",
-          "alt": "A puzzle spread across the table"
+          "alt": "A puzzle spread across the table",
+          "width": 1050,
+          "height": 788
         },
         {
           "file": "c6723369c68a44db03fc.webp",
-          "alt": "Two friends and a cat by a brick wall"
+          "alt": "Two friends and a cat by a brick wall",
+          "width": 1050,
+          "height": 788
         }
       ]
     },
@@ -599,11 +761,15 @@
       "photos": [
         {
           "file": "f0b0c5bb5d14dc9f026b.webp",
-          "alt": "Carrying snacks during the mountain trip"
+          "alt": "Carrying snacks during the mountain trip",
+          "width": 787,
+          "height": 1050
         },
         {
           "file": "8b16919bca76e6c970b9.webp",
-          "alt": "Goggles and a helmet on the snowy trail"
+          "alt": "Goggles and a helmet on the snowy trail",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -612,7 +778,9 @@
       "photos": [
         {
           "file": "1655b88d1e6adc2a6a81.webp",
-          "alt": "Travelers seated together on a shuttle"
+          "alt": "Travelers seated together on a shuttle",
+          "width": 1050,
+          "height": 788
         }
       ]
     },
@@ -621,7 +789,9 @@
       "photos": [
         {
           "file": "5751650f8c9fe9694c55.webp",
-          "alt": "The Washington Monument seen across the water"
+          "alt": "The Washington Monument seen across the water",
+          "width": 1050,
+          "height": 788
         }
       ]
     },
@@ -630,7 +800,9 @@
       "photos": [
         {
           "file": "85f56b3205c88215a6e4.webp",
-          "alt": "The entrance to the Beer Den"
+          "alt": "The entrance to the Beer Den",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -639,11 +811,15 @@
       "photos": [
         {
           "file": "1cd148764c4ad5ed5767.webp",
-          "alt": "A dog resting beside its owner at the ballpark"
+          "alt": "A dog resting beside its owner at the ballpark",
+          "width": 787,
+          "height": 1050
         },
         {
           "file": "cb4401234112f1d10248.webp",
-          "alt": "A dog between the ballpark seats"
+          "alt": "A dog between the ballpark seats",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -652,7 +828,9 @@
       "photos": [
         {
           "file": "0c64987b7d968ed3e2b2.webp",
-          "alt": "Colorful light sweeping across the concert arena"
+          "alt": "Colorful light sweeping across the concert arena",
+          "width": 1050,
+          "height": 591
         }
       ]
     },
@@ -661,11 +839,15 @@
       "photos": [
         {
           "file": "bfd0bacb7731418cb75e.webp",
-          "alt": "A close-up of friends at the stadium"
+          "alt": "A close-up of friends at the stadium",
+          "width": 787,
+          "height": 1050
         },
         {
           "file": "c97edfee053a93945bd5.webp",
-          "alt": "Friends in blue stadium seats before the concert"
+          "alt": "Friends in blue stadium seats before the concert",
+          "width": 1050,
+          "height": 788
         }
       ]
     },
@@ -674,11 +856,15 @@
       "photos": [
         {
           "file": "66f67532c678027f676f.webp",
-          "alt": "A performer onstage in front of blue curtains"
+          "alt": "A performer onstage in front of blue curtains",
+          "width": 1050,
+          "height": 591
         },
         {
           "file": "ce54a711c377a86bca65.webp",
-          "alt": "A close-up indoors during the Philadelphia visit"
+          "alt": "A close-up indoors during the Philadelphia visit",
+          "width": 1050,
+          "height": 591
         }
       ]
     },
@@ -687,7 +873,9 @@
       "photos": [
         {
           "file": "d6d9b49bb49711b4c9f8.webp",
-          "alt": "A performer raising an arm above the concert crowd"
+          "alt": "A performer raising an arm above the concert crowd",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -696,7 +884,9 @@
       "photos": [
         {
           "file": "27ea88c7362fb9620053.webp",
-          "alt": "Browsing the stalls at an indoor market"
+          "alt": "Browsing the stalls at an indoor market",
+          "width": 1050,
+          "height": 591
         }
       ]
     },
@@ -705,7 +895,9 @@
       "photos": [
         {
           "file": "4162ded2fa3e0c5baf56.webp",
-          "alt": "Sunlight on the road through the Shenandoah Valley"
+          "alt": "Sunlight on the road through the Shenandoah Valley",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -714,7 +906,9 @@
       "photos": [
         {
           "file": "284f029aac70e60bcb93.webp",
-          "alt": "Sunglasses and festival flags in the crowd"
+          "alt": "Sunglasses and festival flags in the crowd",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -723,7 +917,9 @@
       "photos": [
         {
           "file": "74d36cd32710af164fc0.webp",
-          "alt": "A candid moment in the hotel room during the trip"
+          "alt": "A candid moment in the hotel room during the trip",
+          "width": 553,
+          "height": 311
         }
       ]
     },
@@ -732,11 +928,15 @@
       "photos": [
         {
           "file": "adce9fd02ac3dbdd4bf5.webp",
-          "alt": "Sitting outside Newport News Transportation Center with luggage"
+          "alt": "Sitting outside Newport News Transportation Center with luggage",
+          "width": 1050,
+          "height": 788
         },
         {
           "file": "4c11fa174ca5d2b2099b.webp",
-          "alt": "A portrait beside a large gray naval ship"
+          "alt": "A portrait beside a large gray naval ship",
+          "width": 1050,
+          "height": 591
         }
       ]
     },
@@ -745,7 +945,9 @@
       "photos": [
         {
           "file": "828964da4fa721b93808.webp",
-          "alt": "A friend smiling at the table"
+          "alt": "A friend smiling at the table",
+          "width": 553,
+          "height": 311
         }
       ]
     },
@@ -754,11 +956,15 @@
       "photos": [
         {
           "file": "5f05fad75cf6850882ba.webp",
-          "alt": "Pointing out an exhibit on the museum visit"
+          "alt": "Pointing out an exhibit on the museum visit",
+          "width": 787,
+          "height": 1050
         },
         {
           "file": "0eab556fe94b04c5117f.webp",
-          "alt": "Two friends posing at a wooden doorway"
+          "alt": "Two friends posing at a wooden doorway",
+          "width": 1050,
+          "height": 788
         }
       ]
     },
@@ -767,11 +973,15 @@
       "photos": [
         {
           "file": "3312a15c27b9b03eb8a9.webp",
-          "alt": "Friends leaning in for a group selfie at the ballpark"
+          "alt": "Friends leaning in for a group selfie at the ballpark",
+          "width": 1050,
+          "height": 788
         },
         {
           "file": "acb5c4627773b00055b4.webp",
-          "alt": "Friends walking along a broad city street"
+          "alt": "Friends walking along a broad city street",
+          "width": 1050,
+          "height": 788
         }
       ]
     },
@@ -780,11 +990,15 @@
       "photos": [
         {
           "file": "3d8a2a3797a4e7ccfa71.webp",
-          "alt": "Friends chatting with drinks indoors"
+          "alt": "Friends chatting with drinks indoors",
+          "width": 787,
+          "height": 1050
         },
         {
           "file": "462e18d2f266bc325135.webp",
-          "alt": "The city skyline reflected in the water"
+          "alt": "The city skyline reflected in the water",
+          "width": 1050,
+          "height": 788
         }
       ]
     },
@@ -793,11 +1007,15 @@
       "photos": [
         {
           "file": "461a93bbec79a2ef7b8b.webp",
-          "alt": "Smiling from the stadium seats before the concert"
+          "alt": "Smiling from the stadium seats before the concert",
+          "width": 787,
+          "height": 1050
         },
         {
           "file": "695b6fa68637c6a0e989.webp",
-          "alt": "The full stadium facing a brightly lit concert stage"
+          "alt": "The full stadium facing a brightly lit concert stage",
+          "width": 553,
+          "height": 311
         }
       ]
     },
@@ -806,11 +1024,15 @@
       "photos": [
         {
           "file": "4d9e721199873776a183.webp",
-          "alt": "Friends beneath a canopy at the NASCAR tailgate"
+          "alt": "Friends beneath a canopy at the NASCAR tailgate",
+          "width": 787,
+          "height": 1050
         },
         {
           "file": "43b84c85acba4b904ba8.webp",
-          "alt": "A group photo on the grass beside the tailgate tents"
+          "alt": "A group photo on the grass beside the tailgate tents",
+          "width": 1050,
+          "height": 788
         }
       ]
     },
@@ -819,7 +1041,9 @@
       "photos": [
         {
           "file": "154611af1c18ed906cef.webp",
-          "alt": "Looking across Nationals Park toward the concert stage"
+          "alt": "Looking across Nationals Park toward the concert stage",
+          "width": 553,
+          "height": 311
         }
       ]
     },
@@ -828,11 +1052,15 @@
       "photos": [
         {
           "file": "85fd5a70533309082046.webp",
-          "alt": "A selfie beneath the illuminated Ferris wheel"
+          "alt": "A selfie beneath the illuminated Ferris wheel",
+          "width": 787,
+          "height": 1050
         },
         {
           "file": "23b58cd3637ddbdab93b.webp",
-          "alt": "A sunny portrait at an outdoor table"
+          "alt": "A sunny portrait at an outdoor table",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -841,11 +1069,15 @@
       "photos": [
         {
           "file": "ce0e5d01d472bb75670f.webp",
-          "alt": "Friends beside the Minnesota mascot statue"
+          "alt": "Friends beside the Minnesota mascot statue",
+          "width": 1050,
+          "height": 788
         },
         {
           "file": "3eba643d551f40644622.webp",
-          "alt": "Riding an elephant at the Renaissance festival"
+          "alt": "Riding an elephant at the Renaissance festival",
+          "width": 553,
+          "height": 311
         }
       ]
     },
@@ -854,7 +1086,9 @@
       "photos": [
         {
           "file": "1ec9cb9ba4c27d3009c5.webp",
-          "alt": "The rugby weekend gathering under red lights"
+          "alt": "The rugby weekend gathering under red lights",
+          "width": 553,
+          "height": 311
         }
       ]
     },
@@ -863,11 +1097,15 @@
       "photos": [
         {
           "file": "cd0e56586a64a4dfb1a5.webp",
-          "alt": "A wide view of Maryland’s football field from the stands"
+          "alt": "A wide view of Maryland’s football field from the stands",
+          "width": 553,
+          "height": 311
         },
         {
           "file": "34d91623a1ad51f5d92f.webp",
-          "alt": "Three friends in team jerseys after dark"
+          "alt": "Three friends in team jerseys after dark",
+          "width": 1050,
+          "height": 788
         }
       ]
     },
@@ -876,7 +1114,9 @@
       "photos": [
         {
           "file": "63b7ec8c2408da14e073.webp",
-          "alt": "A friend at the table with the game on overhead"
+          "alt": "A friend at the table with the game on overhead",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -885,7 +1125,9 @@
       "photos": [
         {
           "file": "5d1893cc5c02b5bda612.webp",
-          "alt": "A wide view of the concert stage and its lights"
+          "alt": "A wide view of the concert stage and its lights",
+          "width": 1050,
+          "height": 788
         }
       ]
     },
@@ -894,11 +1136,15 @@
       "photos": [
         {
           "file": "4f5d933d6c7ef04f9a31.webp",
-          "alt": "The dance floor beneath colorful lights"
+          "alt": "The dance floor beneath colorful lights",
+          "width": 787,
+          "height": 1050
         },
         {
           "file": "e9627fccdc2fd4d22439.webp",
-          "alt": "Friends talking over drinks at a crowded table"
+          "alt": "Friends talking over drinks at a crowded table",
+          "width": 553,
+          "height": 311
         }
       ]
     },
@@ -907,7 +1153,9 @@
       "photos": [
         {
           "file": "e333544c62dc9106c46d.webp",
-          "alt": "The Olivia Rodrigo stage beyond the concert crowd"
+          "alt": "The Olivia Rodrigo stage beyond the concert crowd",
+          "width": 1050,
+          "height": 788
         }
       ]
     },
@@ -916,7 +1164,9 @@
       "photos": [
         {
           "file": "1dbd816e4ecaeceaf1b7.webp",
-          "alt": "The White Out crowd around Penn State’s illuminated field"
+          "alt": "The White Out crowd around Penn State’s illuminated field",
+          "width": 311,
+          "height": 553
         }
       ]
     },
@@ -925,7 +1175,9 @@
       "photos": [
         {
           "file": "381013586bf1eba312ab.webp",
-          "alt": "Two fans in Virginia Tech jerseys at the stadium"
+          "alt": "Two fans in Virginia Tech jerseys at the stadium",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -934,11 +1186,15 @@
       "photos": [
         {
           "file": "9057fc6c120fff1a4be7.webp",
-          "alt": "A selfie in the crowd at the Waylon Wyatt show"
+          "alt": "A selfie in the crowd at the Waylon Wyatt show",
+          "width": 311,
+          "height": 553
         },
         {
           "file": "b7f9729efc0bfe87eea5.webp",
-          "alt": "Warm stage lights over the crowd at the Waylon Wyatt show"
+          "alt": "Warm stage lights over the crowd at the Waylon Wyatt show",
+          "width": 311,
+          "height": 553
         }
       ]
     },
@@ -947,11 +1203,15 @@
       "photos": [
         {
           "file": "9b6767e69f9219676699.webp",
-          "alt": "Thumbs up at the Renaissance festival"
+          "alt": "Thumbs up at the Renaissance festival",
+          "width": 787,
+          "height": 1050
         },
         {
           "file": "a2c82bb9f09c7508a318.webp",
-          "alt": "A group selfie at the outdoor festival tables"
+          "alt": "A group selfie at the outdoor festival tables",
+          "width": 1050,
+          "height": 788
         }
       ]
     },
@@ -960,11 +1220,15 @@
       "photos": [
         {
           "file": "a130a12ba374cbbf83c2.webp",
-          "alt": "Friends together at The National"
+          "alt": "Friends together at The National",
+          "width": 787,
+          "height": 1050
         },
         {
           "file": "2ffe89bcc423c7ba4195.webp",
-          "alt": "A friend in costume beside the bar at the show"
+          "alt": "A friend in costume beside the bar at the show",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -973,7 +1237,9 @@
       "photos": [
         {
           "file": "0692e6bbd11b9395914e.webp",
-          "alt": "The crowd on the street during the evening festivities"
+          "alt": "The crowd on the street during the evening festivities",
+          "width": 788,
+          "height": 1050
         }
       ]
     },
@@ -982,7 +1248,9 @@
       "photos": [
         {
           "file": "44fe89e985da00a42984.webp",
-          "alt": "Friends visiting a stall in Auburn"
+          "alt": "Friends visiting a stall in Auburn",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -991,7 +1259,9 @@
       "photos": [
         {
           "file": "e77fbae4b48ff9834fc8.webp",
-          "alt": "Three fans posing in front of a Virginia Tech backdrop"
+          "alt": "Three fans posing in front of a Virginia Tech backdrop",
+          "width": 787,
+          "height": 1050
         }
       ]
     }
@@ -2672,6 +2942,319 @@
           0
         ]
       }
+    },
+    "spring-blacksburg-safari": {
+      "album": 1,
+      "stops": {}
+    },
+    "spring-eudora": {
+      "album": 1,
+      "stops": {}
+    },
+    "spring-safari-florida": {
+      "album": 1,
+      "stops": {}
+    },
+    "spring-bucees": {
+      "album": 1,
+      "stops": {}
+    },
+    "treasure-island-spring": {
+      "album": 1,
+      "stops": {}
+    },
+    "spring-return-columbia": {
+      "album": 1,
+      "stops": {}
+    },
+    "sc-state-museum": {
+      "album": 1,
+      "stops": {}
+    },
+    "spring-columbia-blacksburg": {
+      "album": 1,
+      "stops": {}
+    },
+    "myrtle-aquarium": {
+      "album": 3,
+      "stops": {}
+    },
+    "grand-strand-home": {
+      "album": 3,
+      "stops": {}
+    },
+    "pre-seattle-dc": {
+      "album": 7,
+      "stops": {}
+    },
+    "alaska-flight-west": {
+      "album": 7,
+      "stops": {}
+    },
+    "rainier-day": {
+      "album": 7,
+      "stops": {}
+    },
+    "rainier-return": {
+      "album": 7,
+      "stops": {}
+    },
+    "alaska-flight-east": {
+      "album": 7,
+      "stops": {}
+    },
+    "road-07": {
+      "album": 20,
+      "stops": {}
+    },
+    "road-08": {
+      "album": 20,
+      "stops": {}
+    },
+    "sneads-new-year": {
+      "album": 20,
+      "stops": {}
+    },
+    "floyd-weekend": {
+      "album": 22,
+      "stops": {}
+    },
+    "florida-bburg-approach": {
+      "album": 23,
+      "stops": {}
+    },
+    "road-13": {
+      "album": 23,
+      "stops": {}
+    },
+    "miami-return-stop": {
+      "album": 23,
+      "stops": {}
+    },
+    "miami-return-home": {
+      "album": 23,
+      "stops": {}
+    },
+    "bb-june-midweek": {
+      "album": 32,
+      "stops": {}
+    },
+    "bb-smart-way": {
+      "album": 32,
+      "stops": {}
+    },
+    "bb-rail-weekend": {
+      "album": 32,
+      "stops": {}
+    },
+    "bb-car-home": {
+      "album": 32,
+      "stops": {}
+    },
+    "road-25": {
+      "album": 35,
+      "stops": {}
+    },
+    "road-26": {
+      "album": 35,
+      "stops": {}
+    },
+    "africa-out": {
+      "album": 47,
+      "stops": {}
+    },
+    "zurich-layover": {
+      "album": 47,
+      "stops": {}
+    },
+    "africa-south": {
+      "album": 47,
+      "stops": {}
+    },
+    "africa-road-2": {
+      "album": 47,
+      "stops": {}
+    },
+    "africa-road-3": {
+      "album": 47,
+      "stops": {}
+    },
+    "africa-road-4": {
+      "album": 47,
+      "stops": {}
+    },
+    "africa-road-5": {
+      "album": 47,
+      "stops": {}
+    },
+    "africa-road-6": {
+      "album": 47,
+      "stops": {}
+    },
+    "africa-road-7": {
+      "album": 47,
+      "stops": {}
+    },
+    "africa-return-europe": {
+      "album": 47,
+      "stops": {}
+    },
+    "frankfurt-layover": {
+      "album": 47,
+      "stops": {}
+    },
+    "africa-home": {
+      "album": 47,
+      "stops": {}
+    },
+    "rail-alx-wilson": {
+      "album": 49,
+      "stops": {}
+    },
+    "coach-wilson-jax": {
+      "album": 49,
+      "stops": {}
+    },
+    "road-38": {
+      "album": 49,
+      "stops": {}
+    },
+    "sea-02": {
+      "album": 55,
+      "stops": {}
+    },
+    "rail-02": {
+      "album": 55,
+      "stops": {}
+    },
+    "sea-03": {
+      "album": 55,
+      "stops": {}
+    },
+    "savannah-museum": {
+      "album": 55,
+      "stops": {}
+    },
+    "rail-03": {
+      "album": 55,
+      "stops": {}
+    },
+    "cape-carteret-spring": {
+      "album": 57,
+      "stops": {}
+    },
+    "ogden-spring": {
+      "album": 57,
+      "stops": {}
+    },
+    "rail-06": {
+      "album": 61,
+      "stops": {}
+    },
+    "rail-07": {
+      "album": 61,
+      "stops": {}
+    },
+    "valley-may-home": {
+      "album": 64,
+      "stops": {}
+    },
+    "rail-08": {
+      "album": 66,
+      "stops": {}
+    },
+    "rail-09": {
+      "album": 66,
+      "stops": {}
+    },
+    "pennsylvania-june-out": {
+      "album": 68,
+      "stops": {}
+    },
+    "muncy-june": {
+      "album": 68,
+      "stops": {}
+    },
+    "wormleysburg-pa": {
+      "album": 68,
+      "stops": {}
+    },
+    "camp-hill-pa": {
+      "album": 68,
+      "stops": {}
+    },
+    "pennsylvania-june-home": {
+      "album": 68,
+      "stops": {}
+    },
+    "jersey-city-july": {
+      "album": 71,
+      "stops": {}
+    },
+    "hoboken-july": {
+      "album": 71,
+      "stops": {}
+    },
+    "stop-falcon-heights": {
+      "album": 76,
+      "stops": {}
+    },
+    "mall-bloomington": {
+      "album": 76,
+      "stops": {}
+    },
+    "hanover-medieval-times": {
+      "album": 86,
+      "stops": {}
+    },
+    "rail-19": {
+      "album": 88,
+      "stops": {}
+    },
+    "air-03": {
+      "album": 89,
+      "stops": {}
+    },
+    "air-04": {
+      "album": 89,
+      "stops": {}
+    },
+    "rivalry-to-fredericksburg": {
+      "album": 90,
+      "stops": {}
+    },
+    "guinness-oktoberfest": {
+      "album": 78,
+      "stops": {}
+    },
+    "massanutten-ski-weekend": {
+      "album": 54,
+      "stops": {}
+    },
+    "york-graduation": {
+      "album": 63,
+      "stops": {}
+    },
+    "jmu-commencement": {
+      "album": 64,
+      "stops": {}
+    },
+    "new-york-july-visit": {
+      "album": 71,
+      "stops": {}
+    },
+    "savannah-pirates-museum": {
+      "album": 55,
+      "stops": {}
     }
-  }
+  },
+  "collections": [
+    {
+      "title": "Baltimore Oktoberfest and the Maryland game",
+      "albums": [
+        78,
+        79
+      ]
+    }
+  ]
 }
