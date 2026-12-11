@@ -15,6 +15,18 @@
       "title": "Blacksburg to Tampa and back",
       "photos": [
         {
+          "file": "6e597c2bb4588d53744f.webp",
+          "alt": "Sunlight between tall pines on a carpet of fallen needles",
+          "width": 311,
+          "height": 553
+        },
+        {
+          "file": "ae67f77da8a6d02ea70f.webp",
+          "alt": "Friends on wooden benches inside a trolley",
+          "width": 1050,
+          "height": 788
+        },
+        {
           "file": "d2bde98685a5147df6eb.webp",
           "alt": "Friends packed into the car on the road trip",
           "width": 1050,
@@ -24,6 +36,18 @@
           "file": "024338d612114c2464c8.webp",
           "alt": "A friend outside a brightly lit shop after dark",
           "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "ba8ba32a83bf6df31dec.webp",
+          "alt": "A dartboard and colored lights behind a barrel table",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "c7e1b172daba5976a87a.webp",
+          "alt": "One friend lifts another at the edge of the surf at sunset",
+          "width": 788,
           "height": 1050
         }
       ]
@@ -38,8 +62,26 @@
           "height": 1050
         },
         {
+          "file": "0f9708cfe80cd6817564.webp",
+          "alt": "A visitor pointing across a green campus lawn toward a brick building",
+          "width": 787,
+          "height": 1050
+        },
+        {
           "file": "e5b1fa85da490445b9b3.webp",
           "alt": "An aircraft on display inside the Air Force museum",
+          "width": 1050,
+          "height": 788
+        },
+        {
+          "file": "d886bd91533aeb73b65e.webp",
+          "alt": "A fighter jet on display in a dimly lit museum hangar",
+          "width": 1050,
+          "height": 788
+        },
+        {
+          "file": "0d46f10b4df49bc09d93.webp",
+          "alt": "Aircraft cockpits on an outdoor museum apron",
           "width": 1050,
           "height": 788
         }
@@ -53,6 +95,23 @@
           "alt": "A hug on the steps outside",
           "width": 787,
           "height": 1050
+        },
+        {
+          "file": "6dc075d033a7b60bb6d9.webp",
+          "alt": "A visitor in front of the upside-down WonderWorks building",
+          "width": 787,
+          "height": 1050
+        }
+      ]
+    },
+    {
+      "title": "Charlottesville in May",
+      "photos": [
+        {
+          "file": "3ffd86a5a43ffc0afaeb.webp",
+          "alt": "Tall arched windows beyond rows of seated people",
+          "width": 311,
+          "height": 553
         }
       ]
     },
@@ -66,10 +125,28 @@
           "height": 788
         },
         {
+          "file": "5d904310c3b94e1b3575.webp",
+          "alt": "Fields, houses and wooded ridges seen from a valley overlook",
+          "width": 1050,
+          "height": 788
+        },
+        {
+          "file": "df5b31a3213175b51da8.webp",
+          "alt": "A panoramic view of the sun setting beyond green ridges",
+          "width": 1050,
+          "height": 290
+        },
+        {
           "file": "753f2efe40968e65c096.webp",
           "alt": "Posing with the pickup on the grass",
           "width": 1050,
           "height": 788
+        },
+        {
+          "file": "4c14ceb01d15a350fdce.webp",
+          "alt": "A dog reaching up for a treat on a paved walkway",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -77,7 +154,13 @@
       "title": "Floyd in June",
       "photos": [
         {
-          "file": "1577e06e5bbf35faf49f.webp",
+          "file": "a41865ef2288f04ab56b.webp",
+          "alt": "Small tasting glasses on a wooden flight board outdoors",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "39b51cb774bd9c40268a.webp",
           "alt": "The lights outside a wooden gathering place in Floyd",
           "width": 311,
           "height": 553
@@ -87,6 +170,12 @@
     {
       "title": "Galax",
       "photos": [
+        {
+          "file": "caf8a892da7b3c83b02d.webp",
+          "alt": "A blue ridge framed by trees at dusk",
+          "width": 576,
+          "height": 768
+        },
         {
           "file": "264b1c4eab2a2e946070.webp",
           "alt": "A campfire burning after dark",
@@ -98,6 +187,30 @@
     {
       "title": "Seattle, Mount Rainier and Alaska cruise",
       "photos": [
+        {
+          "file": "2ebd96cb554ab663ea85.webp",
+          "alt": "Snow-covered slopes and evergreen trees under a clear blue sky",
+          "width": 1050,
+          "height": 788
+        },
+        {
+          "file": "db28a8bb8c77af10995a.webp",
+          "alt": "A view across Seattle from a rooftop beside a glass building",
+          "width": 1050,
+          "height": 788
+        },
+        {
+          "file": "759821f2e46fda85ac17.webp",
+          "alt": "Passengers looking from the ship toward a blue glacier between rocky slopes",
+          "width": 1050,
+          "height": 788
+        },
+        {
+          "file": "9ca495049a968939e888.webp",
+          "alt": "A panorama from the ship’s bow across blue water toward a glacier",
+          "width": 1050,
+          "height": 338
+        },
         {
           "file": "9345e346eb67b3c5555e.webp",
           "alt": "Friends seated beneath the warm lights of a lodge",
@@ -144,15 +257,27 @@
       "title": "Charlottesville summer weekend",
       "photos": [
         {
-          "file": "30191b3947549c809d0f.webp",
+          "file": "cb117b8123d565a8cede.webp",
           "alt": "A friend standing by the water after dark",
-          "width": 788,
+          "width": 787,
           "height": 1050
         },
         {
-          "file": "6d0f1d300136a5935935.webp",
+          "file": "9f8092318db5bc994b8f.webp",
+          "alt": "A person walking a dog down a sunny Charlottesville street",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "81a83d65a48445bf24a2.webp",
+          "alt": "A dog swimming toward the edge of a pool",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "90fe176222647f6f8f37.webp",
           "alt": "Friends raising their drinks across the table",
-          "width": 788,
+          "width": 787,
           "height": 1050
         }
       ]
@@ -215,6 +340,12 @@
           "alt": "A crowded room beneath the balcony",
           "width": 311,
           "height": 553
+        },
+        {
+          "file": "953a0f3230dce224ea8a.webp",
+          "alt": "Fans in maroon and orange beside the stadium video board",
+          "width": 432,
+          "height": 768
         }
       ]
     },
@@ -260,6 +391,29 @@
           "alt": "A close-up at the evening gathering",
           "width": 1050,
           "height": 788
+        },
+        {
+          "file": "a51667cb80693b25e11b.webp",
+          "alt": "A dog on a picnic table under string lights after dark",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "042af8bab0b2422c55d2.webp",
+          "alt": "Dogs exploring a leaf-covered yard beside a shed",
+          "width": 360,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "title": "Blacksburg visit",
+      "photos": [
+        {
+          "file": "ee48810843f277505ab8.webp",
+          "alt": "A basketball game seen from above the end of the court",
+          "width": 311,
+          "height": 553
         }
       ]
     },
@@ -271,12 +425,24 @@
           "alt": "Watching the hockey rink from the suite",
           "width": 1050,
           "height": 788
+        },
+        {
+          "file": "908e8e580f9dcd022285.webp",
+          "alt": "Friends posing with the hockey rink behind them",
+          "width": 1050,
+          "height": 788
         }
       ]
     },
     {
       "title": "Jacksonville, Sneads Ferry and the Charlotte bowl",
       "photos": [
+        {
+          "file": "671ee97eda5ea9a03ce3.webp",
+          "alt": "A visitor standing beside a brightly lit arcade machine",
+          "width": 787,
+          "height": 1050
+        },
         {
           "file": "0aa7a6c0a9f1f17f110e.webp",
           "alt": "Trying on a novelty hat at an outdoor event",
@@ -291,6 +457,12 @@
         {
           "file": "9048c093a821cc317eb3.webp",
           "alt": "The Wizards court during the game",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "c3450dbaf7c9158042fa.webp",
+          "alt": "Players gathering beneath the basket, seen from the stands",
           "width": 787,
           "height": 1050
         }
@@ -311,6 +483,18 @@
       "title": "Blacksburg, Orlando, Miami and the Bahamas",
       "photos": [
         {
+          "file": "820332e6c043b709bf84.webp",
+          "alt": "Bridge towers and cables seen through a windshield",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "85e9cbecf042bd8a366a.webp",
+          "alt": "Two people taking a selfie on deck with the waterfront behind them",
+          "width": 787,
+          "height": 1050
+        },
+        {
           "file": "3ed6743040595246de4b.webp",
           "alt": "Friends beneath blue lights on the ship",
           "width": 787,
@@ -321,6 +505,18 @@
           "alt": "An evening portrait outside a neon-lit building",
           "width": 787,
           "height": 1050
+        },
+        {
+          "file": "8632033ddd74473b2618.webp",
+          "alt": "Cloud banks over swimmers and a sunlit stretch of beach",
+          "width": 553,
+          "height": 311
+        },
+        {
+          "file": "14aae1e26df3a7d4fa91.webp",
+          "alt": "Palm trees around a yellow arched building and an outdoor patio",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -328,10 +524,34 @@
       "title": "Blacksburg visit",
       "photos": [
         {
+          "file": "d2120e2976fa0fb82273.webp",
+          "alt": "A dog standing on a wooden deck in the sunshine",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "9d971ebe73d3f967eb37.webp",
+          "alt": "A dog in a patterned harness looking up at the camera",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "611e887da04434c23de1.webp",
+          "alt": "A person resting their cheek against a dog’s head",
+          "width": 576,
+          "height": 768
+        },
+        {
           "file": "7a9cf938c388f34c5ea4.webp",
           "alt": "A dog looking directly at the camera",
           "width": 788,
           "height": 1050
+        },
+        {
+          "file": "af1901d6a4bd6b097c0d.webp",
+          "alt": "A low-angle selfie with a dog against a clear blue sky",
+          "width": 576,
+          "height": 768
         },
         {
           "file": "3aece36aa633ba1e91d6.webp",
@@ -349,6 +569,12 @@
           "alt": "Sitting with a dog on the couch",
           "width": 787,
           "height": 1050
+        },
+        {
+          "file": "89d2c9771ebd3d02c1bb.webp",
+          "alt": "Friends gathered around a coffee table in a living room",
+          "width": 576,
+          "height": 768
         }
       ]
     },
@@ -358,6 +584,18 @@
         {
           "file": "0834f2567be6acc5bf93.webp",
           "alt": "A group selfie in sunny stadium seats",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "5c571d62a33ca1357614.webp",
+          "alt": "A jagged rock face rising above a wooded trail",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "8608602599dba3cf2ab1.webp",
+          "alt": "Two visitors looking toward a waterfall from a wooden viewing deck",
           "width": 787,
           "height": 1050
         },
@@ -390,16 +628,40 @@
           "height": 788
         },
         {
+          "file": "9850a725215cf95dcfbd.webp",
+          "alt": "Three friends on the steps of a columned campus building",
+          "width": 787,
+          "height": 1050
+        },
+        {
           "file": "c3652c0a9b0ff32cb2cc.webp",
           "alt": "Three friends together outside the house",
           "width": 1050,
           "height": 788
+        },
+        {
+          "file": "4b424ff84bf087b5e7d1.webp",
+          "alt": "Waves meeting a rocky shoreline beneath a cloud-filled sky",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
     {
       "title": "Blacksburg visit",
       "photos": [
+        {
+          "file": "a7da7b557e0a9618b153.webp",
+          "alt": "A packed stadium with bright video screens above the crowd",
+          "width": 360,
+          "height": 480
+        },
+        {
+          "file": "22a77140ebac7bc39f21.webp",
+          "alt": "Fans in the stands under the stadium lights and the moon",
+          "width": 360,
+          "height": 480
+        },
         {
           "file": "cfed3ef83751500ea0bd.webp",
           "alt": "A selfie in the purple light of the crowd",
@@ -435,6 +697,12 @@
       "title": "Blacksburg visit",
       "photos": [
         {
+          "file": "3a53d6b42e06cfb21061.webp",
+          "alt": "A rope hammock hanging between trees on a green lawn",
+          "width": 787,
+          "height": 1050
+        },
+        {
           "file": "934d742714b7675e0f05.webp",
           "alt": "Parked cars beneath a cloudy sky",
           "width": 787,
@@ -457,6 +725,12 @@
       "title": "Charlottesville summer visit",
       "photos": [
         {
+          "file": "0cbe9d8a8184845a1b09.webp",
+          "alt": "A fan adjusting a backwards Washington cap",
+          "width": 788,
+          "height": 1050
+        },
+        {
           "file": "399bd568d2a5bf2eff35.webp",
           "alt": "A portrait outdoors on a sunny afternoon",
           "width": 788,
@@ -467,6 +741,12 @@
     {
       "title": "Ocean City summer weekend",
       "photos": [
+        {
+          "file": "9f5d37b94295fb29ee0a.webp",
+          "alt": "A boardwalk bench overlooking the beach and an open blue sky",
+          "width": 787,
+          "height": 1050
+        },
         {
           "file": "50b15655a2103e751368.webp",
           "alt": "A friend leaning toward the camera in a baseball cap",
@@ -489,12 +769,48 @@
           "alt": "Friends outside a shop after dark",
           "width": 787,
           "height": 1050
+        },
+        {
+          "file": "69a28a938f5c631688fe.webp",
+          "alt": "A smiling person behind a frosted cake topped with yellow flowers",
+          "width": 576,
+          "height": 768
+        },
+        {
+          "file": "2d59aceb543db7fa09e3.webp",
+          "alt": "A visitor on a wooden dock and the setting sun reflected in the water",
+          "width": 576,
+          "height": 768
+        },
+        {
+          "file": "b277587ff3b6af02e4c0.webp",
+          "alt": "A person and a dog on a covered dock beside moored boats",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "6ee3b4e9b448bb3223d3.webp",
+          "alt": "A smiling visitor in front of a wooden door",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
     {
       "title": "New York Labor Day weekend",
       "photos": [
+        {
+          "file": "ace65c73396772a9fe1b.webp",
+          "alt": "Friends seated together on a city train",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "4100d391c004495b2be0.webp",
+          "alt": "A group taking a reflection selfie on a New York street",
+          "width": 787,
+          "height": 1050
+        },
         {
           "file": "8463b4fcaf6f621856fb.webp",
           "alt": "Friends gathered around a table under colorful lights",
@@ -506,6 +822,12 @@
           "alt": "A group selfie in a lively street crowd",
           "width": 1050,
           "height": 788
+        },
+        {
+          "file": "b8d1fad954784b2ee7c2.webp",
+          "alt": "The Brooklyn Bridge and the opposite waterfront in the evening light",
+          "width": 1050,
+          "height": 788
         }
       ]
     },
@@ -513,8 +835,20 @@
       "title": "Richmond Riverfront Canal Cruise",
       "photos": [
         {
+          "file": "c051463724fa238d2d64.webp",
+          "alt": "People gathered around a stage in a room with purple lighting",
+          "width": 432,
+          "height": 768
+        },
+        {
           "file": "1d08ed1754a05c0a4cda.webp",
           "alt": "The railway bridge above the riverside walkway",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "65030a8f4c7c5871f2f1.webp",
+          "alt": "A passenger on a red tour boat with a bridge in the background",
           "width": 787,
           "height": 1050
         },
@@ -523,6 +857,12 @@
           "alt": "Looking along the water beneath the bridge",
           "width": 787,
           "height": 1050
+        },
+        {
+          "file": "aa388d61b71a471ee2de.webp",
+          "alt": "Friends sharing food at a blue-and-white checkered table",
+          "width": 576,
+          "height": 768
         }
       ]
     },
@@ -541,8 +881,26 @@
       "title": "Blacksburg visit",
       "photos": [
         {
+          "file": "327bfc5887063f79dd53.webp",
+          "alt": "A sunny view across Lane Stadium and its packed stands",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "file": "ff98395544ae43781e9f.webp",
+          "alt": "A sea of orange shirts in the stands beneath a blue sky",
+          "width": 311,
+          "height": 553
+        },
+        {
           "file": "271ddfe2c0430470b517.webp",
           "alt": "Friends smiling in a crowded room",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "e738713f19d26490e9cc.webp",
+          "alt": "A visitor at a table with a small tasting glass of beer",
           "width": 787,
           "height": 1050
         },
@@ -557,6 +915,12 @@
     {
       "title": "Chicago Bears at Washington Commanders",
       "photos": [
+        {
+          "file": "6b6101c0bbd66ce9bdb0.webp",
+          "alt": "A bright burst of stadium pyrotechnics beyond the crowd",
+          "width": 311,
+          "height": 553
+        },
         {
           "file": "6e2577a63a84fcc18eb1.webp",
           "alt": "A wide view of the illuminated Commanders field",
@@ -586,8 +950,26 @@
       "title": "Jacksonville autumn visit",
       "photos": [
         {
+          "file": "c824d24e036c64c6f32b.webp",
+          "alt": "A portrait in the sunlight beside a dark doorway",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "d96913580801a70f91b5.webp",
+          "alt": "A dog riding in the back seat in a patterned bandana",
+          "width": 787,
+          "height": 1050
+        },
+        {
           "file": "e419c7c1e990beee73ac.webp",
           "alt": "Friends with a dog at a fall gathering",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "df90cfb765350cd4f943.webp",
+          "alt": "Two visitors and a dog posing among pumpkins",
           "width": 787,
           "height": 1050
         },
@@ -605,6 +987,12 @@
         {
           "file": "cb2fbeadd8505290df55.webp",
           "alt": "The formal ceremony at the Marine Corps birthday ball",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "95388e20afb3f5e1ad1d.webp",
+          "alt": "Two friends in formal clothes taking a selfie under purple lights",
           "width": 787,
           "height": 1050
         },
@@ -628,6 +1016,12 @@
         {
           "file": "4b8cf6e476fd9fbdfaa9.webp",
           "alt": "Friends sitting together on the couch",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "ae92f227f573c3702557.webp",
+          "alt": "Two friends reclining on a couch in blue light",
           "width": 787,
           "height": 1050
         }
@@ -654,6 +1048,12 @@
       "title": "Blacksburg visit",
       "photos": [
         {
+          "file": "d418bd29f2ff41d196e7.webp",
+          "alt": "Spectators waving from metal bleachers beneath a cloudy sky",
+          "width": 787,
+          "height": 1050
+        },
+        {
           "file": "43f78c83ea739ed9470d.webp",
           "alt": "A group photo outside after dark",
           "width": 787,
@@ -675,6 +1075,30 @@
           "alt": "A group selfie outdoors in South Africa",
           "width": 1050,
           "height": 788
+        },
+        {
+          "file": "f4f62ae8c0b94fe00795.webp",
+          "alt": "Green highlands and a deep river gorge under scattered clouds",
+          "width": 1050,
+          "height": 788
+        },
+        {
+          "file": "919f87f4440eac5e8b41.webp",
+          "alt": "A trail-riding selfie in the Lesotho highlands",
+          "width": 311,
+          "height": 553
+        },
+        {
+          "file": "e98eed7de6e7b48a8207.webp",
+          "alt": "A waterfall dropping into a sheer-sided green canyon",
+          "width": 1050,
+          "height": 590
+        },
+        {
+          "file": "3a76b04bb523b8d62760.webp",
+          "alt": "A pedestrian walkway crossing a river on a steel bridge",
+          "width": 553,
+          "height": 311
         }
       ]
     },
@@ -692,6 +1116,24 @@
     {
       "title": "Jacksonville, Wilmington and Wrightsville Beach",
       "photos": [
+        {
+          "file": "42ef472c09a5bf5c3476.webp",
+          "alt": "An Amtrak Connection coach parked at a station",
+          "width": 1050,
+          "height": 788
+        },
+        {
+          "file": "719068e4f63323bf2022.webp",
+          "alt": "Two people showing off a gingerbread train",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "445bbf1b8c6e0605997e.webp",
+          "alt": "Passengers facing forward on an open-sided ride",
+          "width": 591,
+          "height": 1050
+        },
         {
           "file": "d43a265d3fada6891b7c.webp",
           "alt": "Watching the passing street from an open-sided vehicle",
@@ -753,6 +1195,12 @@
           "alt": "Two friends and a cat by a brick wall",
           "width": 1050,
           "height": 788
+        },
+        {
+          "file": "04d12ad280ca18ae3128.webp",
+          "alt": "A person sitting on a porch with a cat tucked into a blanket",
+          "width": 576,
+          "height": 768
         }
       ]
     },
@@ -770,6 +1218,18 @@
           "alt": "Goggles and a helmet on the snowy trail",
           "width": 787,
           "height": 1050
+        },
+        {
+          "file": "6658f79e998f7f39d397.webp",
+          "alt": "A skier beside a trail map at Massanutten",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "494943bc2ffc87e4a341.webp",
+          "alt": "Four friends posing together in team jerseys",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -781,6 +1241,18 @@
           "alt": "Travelers seated together on a shuttle",
           "width": 1050,
           "height": 788
+        },
+        {
+          "file": "a56fe32094ed0c78db3a.webp",
+          "alt": "Friends sitting together by clear blue water",
+          "width": 1050,
+          "height": 788
+        },
+        {
+          "file": "5919f8c0206f23f6b1d5.webp",
+          "alt": "A visitor beside the white decks and red trim of a riverboat",
+          "width": 553,
+          "height": 311
         }
       ]
     },
@@ -792,6 +1264,18 @@
           "alt": "The Washington Monument seen across the water",
           "width": 1050,
           "height": 788
+        },
+        {
+          "file": "fe954d3ca6c4d7146d1e.webp",
+          "alt": "A visitor standing between flowering cherry trees on the waterfront",
+          "width": 576,
+          "height": 768
+        },
+        {
+          "file": "9f68d2b5b5b44b83ddab.webp",
+          "alt": "The Jefferson Memorial framed by cherry blossoms across the Tidal Basin",
+          "width": 768,
+          "height": 576
         }
       ]
     },
@@ -820,12 +1304,42 @@
           "alt": "A dog between the ballpark seats",
           "width": 787,
           "height": 1050
+        },
+        {
+          "file": "d48042c701a72a2eb268.webp",
+          "alt": "Friends riding a train with a dog in a blue bandana",
+          "width": 576,
+          "height": 768
+        },
+        {
+          "file": "da4e0886c3a2323d803c.webp",
+          "alt": "A dog curled up on a train seat in a blue baseball bandana",
+          "width": 768,
+          "height": 576
         }
       ]
     },
     {
       "title": "Pittsburgh and Bailey Zimmerman",
       "photos": [
+        {
+          "file": "e196b0607f8c750ee079.webp",
+          "alt": "An overlook railing above Pittsburgh’s hillside neighborhoods",
+          "width": 768,
+          "height": 432
+        },
+        {
+          "file": "4177276617b5e7833120.webp",
+          "alt": "A smiling visitor beside a railing on a wooded hillside",
+          "width": 768,
+          "height": 432
+        },
+        {
+          "file": "96f652295673ae74947f.webp",
+          "alt": "A vaulted stone hall filled with tables and chairs",
+          "width": 576,
+          "height": 768
+        },
         {
           "file": "0c64987b7d968ed3e2b2.webp",
           "alt": "Colorful light sweeping across the concert arena",
@@ -848,12 +1362,42 @@
           "alt": "Friends in blue stadium seats before the concert",
           "width": 1050,
           "height": 788
+        },
+        {
+          "file": "09add3f21f637c6866f0.webp",
+          "alt": "Friends looking out over the concert setup and the Charlotte skyline",
+          "width": 1050,
+          "height": 788
+        },
+        {
+          "file": "cb500dea06e34227066e.webp",
+          "alt": "Blue stage lights shining in a dark stadium full of concertgoers",
+          "width": 768,
+          "height": 432
         }
       ]
     },
     {
       "title": "Philadelphia in April",
       "photos": [
+        {
+          "file": "4ee4abea52450ea8efcc.webp",
+          "alt": "Friends taking a group selfie in a red-lit room",
+          "width": 768,
+          "height": 576
+        },
+        {
+          "file": "de9dc5531f34440bbd9a.webp",
+          "alt": "A subway platform with blue columns and a yellow platform edge",
+          "width": 768,
+          "height": 432
+        },
+        {
+          "file": "6069e8a74b5fdf863fd2.webp",
+          "alt": "A purple stage curtain lit with the House of Magic emblem",
+          "width": 768,
+          "height": 432
+        },
         {
           "file": "66f67532c678027f676f.webp",
           "alt": "A performer onstage in front of blue curtains",
@@ -865,6 +1409,12 @@
           "alt": "A close-up indoors during the Philadelphia visit",
           "width": 1050,
           "height": 591
+        },
+        {
+          "file": "096b9ff0ef1fc3369be6.webp",
+          "alt": "The crowd and a disco ball under purple and pink lights",
+          "width": 768,
+          "height": 576
         }
       ]
     },
@@ -905,16 +1455,34 @@
       "title": "Project GLOW",
       "photos": [
         {
+          "file": "c99c5e86dab96d5af97b.webp",
+          "alt": "A festivalgoer wearing blue sunglasses with a friend on their shoulders",
+          "width": 787,
+          "height": 1050
+        },
+        {
           "file": "284f029aac70e60bcb93.webp",
           "alt": "Sunglasses and festival flags in the crowd",
           "width": 787,
           "height": 1050
+        },
+        {
+          "file": "55b35b4c8bc0d2cb10b8.webp",
+          "alt": "A crowd in front of the outdoor stage at Project GLOW",
+          "width": 576,
+          "height": 768
         }
       ]
     },
     {
       "title": "Philadelphia and Atlantic City",
       "photos": [
+        {
+          "file": "b2fc4013a51cd0b47013.webp",
+          "alt": "Friends posing together on the Atlantic City boardwalk",
+          "width": 591,
+          "height": 1050
+        },
         {
           "file": "74d36cd32710af164fc0.webp",
           "alt": "A candid moment in the hotel room during the trip",
@@ -929,6 +1497,12 @@
         {
           "file": "adce9fd02ac3dbdd4bf5.webp",
           "alt": "Sitting outside Newport News Transportation Center with luggage",
+          "width": 1050,
+          "height": 788
+        },
+        {
+          "file": "34284b3d23ae0e66ad2e.webp",
+          "alt": "A tall ship moored along the waterfront",
           "width": 1050,
           "height": 788
         },
@@ -948,6 +1522,12 @@
           "alt": "A friend smiling at the table",
           "width": 553,
           "height": 311
+        },
+        {
+          "file": "422cc13dbe63d9da61cf.webp",
+          "alt": "A restaurant table and an illuminated patio at dusk",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -965,6 +1545,12 @@
           "alt": "Two friends posing at a wooden doorway",
           "width": 1050,
           "height": 788
+        },
+        {
+          "file": "49c4e966c80cf78a734c.webp",
+          "alt": "Sunlight on rows of red and yellow seats inside a streetcar",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -982,6 +1568,12 @@
           "alt": "Friends walking along a broad city street",
           "width": 1050,
           "height": 788
+        },
+        {
+          "file": "152f5ac14c9af65780df.webp",
+          "alt": "A stone building with a columned entrance under an overcast sky",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
@@ -989,8 +1581,26 @@
       "title": "New York and New Jersey",
       "photos": [
         {
+          "file": "f34d7931ef761338b386.webp",
+          "alt": "Friends gathered around a long outdoor table between city buildings",
+          "width": 768,
+          "height": 576
+        },
+        {
           "file": "3d8a2a3797a4e7ccfa71.webp",
           "alt": "Friends chatting with drinks indoors",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "01fddf4878b97ead5cd7.webp",
+          "alt": "Two people walking along a shady tree-lined city street",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "a84a29b4196b20e5880f.webp",
+          "alt": "Three friends looking over the water from a waterfront railing",
           "width": 787,
           "height": 1050
         },
@@ -1012,6 +1622,12 @@
           "height": 1050
         },
         {
+          "file": "91054f030d3ad03af9a0.webp",
+          "alt": "The concert stage and floor crowd filling a baseball stadium",
+          "width": 1050,
+          "height": 788
+        },
+        {
           "file": "695b6fa68637c6a0e989.webp",
           "alt": "The full stadium facing a brightly lit concert stage",
           "width": 553,
@@ -1031,6 +1647,24 @@
         {
           "file": "43b84c85acba4b904ba8.webp",
           "alt": "A group photo on the grass beside the tailgate tents",
+          "width": 1050,
+          "height": 788
+        },
+        {
+          "file": "3ca88480db5a76025cd9.webp",
+          "alt": "A visitor posing beside a racing-driver display at the track",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "6f8db4e2831696ae3694.webp",
+          "alt": "Visitors beside a race car, with one pointing across the track",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "1aef116bfa5c60a97ad2.webp",
+          "alt": "The Richmond speedway and its infield seen from the stands",
           "width": 1050,
           "height": 788
         }
@@ -1057,10 +1691,22 @@
           "height": 1050
         },
         {
+          "file": "7d16cd58234599fa8d90.webp",
+          "alt": "Sunlight through tall windows overlooking the water in Ocean City",
+          "width": 787,
+          "height": 1050
+        },
+        {
           "file": "23b58cd3637ddbdab93b.webp",
           "alt": "A sunny portrait at an outdoor table",
           "width": 787,
           "height": 1050
+        },
+        {
+          "file": "50f06f4d0512dbfeac83.webp",
+          "alt": "A low mound of sand beside the ocean",
+          "width": 1050,
+          "height": 788
         }
       ]
     },
@@ -1072,6 +1718,24 @@
           "alt": "Friends beside the Minnesota mascot statue",
           "width": 1050,
           "height": 788
+        },
+        {
+          "file": "d07eb84d3c0d8e06b11f.webp",
+          "alt": "The dome of the Minnesota State Capitol beneath a hazy sun",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "42e38210c4fb845b4d13.webp",
+          "alt": "A visitor trying a green lawn tractor at the state fair",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "9c1a353cf3b426f8bfcf.webp",
+          "alt": "An outdoor Renaissance fair performance with spectators on hay bales",
+          "width": 553,
+          "height": 311
         },
         {
           "file": "3eba643d551f40644622.webp",
@@ -1095,6 +1759,12 @@
     {
       "title": "Virginia Tech at Maryland",
       "photos": [
+        {
+          "file": "0f29e6652070de76e954.webp",
+          "alt": "The football field and surrounding College Park buildings seen from above",
+          "width": 553,
+          "height": 311
+        },
         {
           "file": "cd0e56586a64a4dfb1a5.webp",
           "alt": "A wide view of Maryland’s football field from the stands",
@@ -1124,6 +1794,12 @@
       "title": "Charlottesville and Sam Barber",
       "photos": [
         {
+          "file": "0846c4730a84f1b6967c.webp",
+          "alt": "A concert crowd facing a stage lit by white and amber spotlights",
+          "width": 1050,
+          "height": 788
+        },
+        {
           "file": "5d1893cc5c02b5bda612.webp",
           "alt": "A wide view of the concert stage and its lights",
           "width": 1050,
@@ -1134,6 +1810,12 @@
     {
       "title": "New York in September",
       "photos": [
+        {
+          "file": "b8a8d8a3db1399039c23.webp",
+          "alt": "Four friends posing together in front of a tall window",
+          "width": 787,
+          "height": 1050
+        },
         {
           "file": "4f5d933d6c7ef04f9a31.webp",
           "alt": "The dance floor beneath colorful lights",
@@ -1152,6 +1834,12 @@
       "title": "Olivia Rodrigo in Washington",
       "photos": [
         {
+          "file": "46f67726068ded87d08e.webp",
+          "alt": "An illuminated concert runway extending through a packed arena",
+          "width": 480,
+          "height": 360
+        },
+        {
           "file": "e333544c62dc9106c46d.webp",
           "alt": "The Olivia Rodrigo stage beyond the concert crowd",
           "width": 1050,
@@ -1162,6 +1850,12 @@
     {
       "title": "USC at Penn State White Out",
       "photos": [
+        {
+          "file": "2fb512e5d6f28f17b87b.webp",
+          "alt": "The football field surrounded by white-clad fans at Penn State",
+          "width": 360,
+          "height": 480
+        },
         {
           "file": "1dbd816e4ecaeceaf1b7.webp",
           "alt": "The White Out crowd around Penn State’s illuminated field",
@@ -1212,12 +1906,42 @@
           "alt": "A group selfie at the outdoor festival tables",
           "width": 1050,
           "height": 788
+        },
+        {
+          "file": "fa0da37b2e8515385833.webp",
+          "alt": "Three festivalgoers taking a selfie in Renaissance costumes",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "029befb956c81ebf5fb9.webp",
+          "alt": "Three visitors in costume posing on a wooded fairground path",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "04838e464870c29fef5c.webp",
+          "alt": "Friends in Renaissance costumes looking over a map together",
+          "width": 787,
+          "height": 1050
+        },
+        {
+          "file": "2db00a77c2e0ac0fb6c1.webp",
+          "alt": "Visitors at the red-and-yellow Dart Blow game booth",
+          "width": 787,
+          "height": 1050
         }
       ]
     },
     {
       "title": "Avery Anna at The National",
       "photos": [
+        {
+          "file": "207b8921125937afec47.webp",
+          "alt": "The Avery Anna concert stage washed in red light",
+          "width": 553,
+          "height": 311
+        },
         {
           "file": "a130a12ba374cbbf83c2.webp",
           "alt": "Friends together at The National",
@@ -1229,6 +1953,23 @@
           "alt": "A friend in costume beside the bar at the show",
           "width": 787,
           "height": 1050
+        },
+        {
+          "file": "5a63535ff754e8de80f4.webp",
+          "alt": "Friends on a city sidewalk after dark",
+          "width": 787,
+          "height": 1050
+        }
+      ]
+    },
+    {
+      "title": "Hudson Westbrook in Washington",
+      "photos": [
+        {
+          "file": "739809d3f814a85ea7d8.webp",
+          "alt": "Blue stage lights over the crowd at the Hudson Westbrook show",
+          "width": 360,
+          "height": 480
         }
       ]
     },
@@ -1255,6 +1996,17 @@
       ]
     },
     {
+      "title": "Bengals at Washington Commanders",
+      "photos": [
+        {
+          "file": "b0218040e5a93a82b4db.webp",
+          "alt": "Fireworks above the football field and the stands at Northwest Stadium",
+          "width": 360,
+          "height": 480
+        }
+      ]
+    },
+    {
       "title": "Virginia at Virginia Tech · Charlottesville and Fredericksburg",
       "photos": [
         {
@@ -1275,11 +2027,36 @@
         ]
       }
     },
+    "spring-blacksburg-safari": {
+      "album": 1,
+      "stops": {
+        "eudora": [
+          0
+        ]
+      }
+    },
+    "spring-eudora": {
+      "album": 1,
+      "stops": {
+        "eudora": [
+          0
+        ]
+      }
+    },
+    "spring-safari-florida": {
+      "album": 1,
+      "stops": {
+        "eudora": [
+          0
+        ]
+      }
+    },
     "spring-florida-tampa": {
       "album": 1,
       "stops": {
         "tampa": [
-          0
+          1,
+          2
         ]
       }
     },
@@ -1287,7 +2064,8 @@
       "album": 1,
       "stops": {
         "tampa": [
-          0
+          1,
+          2
         ]
       }
     },
@@ -1295,7 +2073,16 @@
       "album": 1,
       "stops": {
         "clearwater": [
-          1
+          3,
+          5
+        ]
+      }
+    },
+    "treasure-island-spring": {
+      "album": 1,
+      "stops": {
+        "treasure-island": [
+          4
         ]
       }
     },
@@ -1303,7 +2090,8 @@
       "album": 1,
       "stops": {
         "tampa": [
-          0
+          1,
+          2
         ]
       }
     },
@@ -1311,6 +2099,7 @@
       "album": 2,
       "stops": {
         "oxford-oh": [
+          1,
           0
         ]
       }
@@ -1319,6 +2108,7 @@
       "album": 2,
       "stops": {
         "oxford-oh": [
+          1,
           0
         ]
       }
@@ -1327,9 +2117,12 @@
       "album": 2,
       "stops": {
         "riverside-oh": [
-          1
+          2,
+          3,
+          4
         ],
         "oxford-oh": [
+          1,
           0
         ]
       }
@@ -1338,7 +2131,9 @@
       "album": 2,
       "stops": {
         "riverside-oh": [
-          1
+          2,
+          3,
+          4
         ]
       }
     },
@@ -1346,7 +2141,9 @@
       "album": 2,
       "stops": {
         "riverside-oh": [
-          1
+          2,
+          3,
+          4
         ]
       }
     },
@@ -1366,64 +2163,156 @@
         ]
       }
     },
-    "bb-may-24": {
-      "album": 4,
+    "myrtle-aquarium": {
+      "album": 3,
       "stops": {
-        "blacksburg": [
-          0
-        ]
-      }
-    },
-    "pembroke-may": {
-      "album": 4,
-      "stops": {
-        "pembroke": [
+        "myrtle-beach": [
           1
         ]
       }
     },
-    "floyd-june": {
+    "grand-strand-home": {
+      "album": 3,
+      "stops": {
+        "myrtle-beach": [
+          1
+        ]
+      }
+    },
+    "may-cville-out": {
+      "album": 4,
+      "stops": {
+        "charlottesville": [
+          0
+        ]
+      }
+    },
+    "cville-may-24": {
+      "album": 4,
+      "stops": {
+        "charlottesville": [
+          0
+        ]
+      }
+    },
+    "may-cville-home": {
+      "album": 4,
+      "stops": {
+        "charlottesville": [
+          0
+        ]
+      }
+    },
+    "bb-may-24": {
       "album": 5,
       "stops": {
+        "blacksburg": [
+          4,
+          0,
+          1
+        ]
+      }
+    },
+    "pembroke-may": {
+      "album": 5,
+      "stops": {
+        "pembroke": [
+          2,
+          3
+        ]
+      }
+    },
+    "floyd-june": {
+      "album": 6,
+      "stops": {
         "floyd": [
-          0
+          0,
+          1
         ]
       }
     },
     "galax-drive-out": {
-      "album": 6,
+      "album": 7,
       "stops": {
         "galax": [
-          0
+          0,
+          1
         ]
       }
     },
     "galax-summer": {
-      "album": 6,
+      "album": 7,
       "stops": {
         "galax": [
-          0
+          0,
+          1
         ]
       }
     },
     "galax-drive-home": {
-      "album": 6,
+      "album": 7,
       "stops": {
         "galax": [
+          0,
+          1
+        ]
+      }
+    },
+    "alaska-flight-west": {
+      "album": 8,
+      "stops": {
+        "seattle": [
+          1
+        ]
+      }
+    },
+    "rainier-day": {
+      "album": 8,
+      "stops": {
+        "rainier": [
+          0
+        ],
+        "seattle": [
+          1
+        ]
+      }
+    },
+    "rainier-return": {
+      "album": 8,
+      "stops": {
+        "seattle": [
+          1
+        ],
+        "rainier": [
           0
         ]
       }
     },
     "alaska-sailing": {
-      "album": 7,
+      "album": 8,
       "stops": {
+        "seattle": [
+          1
+        ],
+        "tracy-arm": [
+          3,
+          2
+        ],
         "juneau": [
-          0
+          4
+        ]
+      }
+    },
+    "alaska-flight-east": {
+      "album": 8,
+      "stops": {
+        "seattle": [
+          1
         ]
       }
     },
     "natural-bridge-july": {
-      "album": 8,
+      "album": 9,
       "stops": {
         "natural-bridge": [
           0
@@ -1431,7 +2320,7 @@
       }
     },
     "natural-bridge-pembroke": {
-      "album": 8,
+      "album": 9,
       "stops": {
         "pembroke": [
           1
@@ -1442,7 +2331,7 @@
       }
     },
     "topsail-july": {
-      "album": 9,
+      "album": 10,
       "stops": {
         "north-topsail": [
           0,
@@ -1451,34 +2340,40 @@
       }
     },
     "july-cville-out": {
-      "album": 10,
+      "album": 11,
       "stops": {
         "charlottesville": [
+          2,
           1,
+          3,
           0
         ]
       }
     },
     "cville-summer-24": {
-      "album": 10,
+      "album": 11,
       "stops": {
         "charlottesville": [
+          2,
           1,
+          3,
           0
         ]
       }
     },
     "july-cville-home": {
-      "album": 10,
+      "album": 11,
       "stops": {
         "charlottesville": [
+          2,
           1,
+          3,
           0
         ]
       }
     },
     "outer-banks-august": {
-      "album": 11,
+      "album": 12,
       "stops": {
         "southern-shores": [
           0
@@ -1486,7 +2381,7 @@
       }
     },
     "marshall-game-out": {
-      "album": 12,
+      "album": 13,
       "stops": {
         "blacksburg": [
           0
@@ -1494,7 +2389,7 @@
       }
     },
     "vt-marshall": {
-      "album": 12,
+      "album": 13,
       "stops": {
         "blacksburg": [
           0
@@ -1502,7 +2397,7 @@
       }
     },
     "marshall-game-home": {
-      "album": 12,
+      "album": 13,
       "stops": {
         "blacksburg": [
           0
@@ -1510,7 +2405,7 @@
       }
     },
     "roanoke-sept-24": {
-      "album": 13,
+      "album": 14,
       "stops": {
         "roanoke": [
           0
@@ -1518,7 +2413,7 @@
       }
     },
     "salem-sept-24": {
-      "album": 13,
+      "album": 14,
       "stops": {
         "salem": [
           1
@@ -1526,7 +2421,7 @@
       }
     },
     "rutgers-game-out": {
-      "album": 14,
+      "album": 15,
       "stops": {
         "blacksburg": [
           0
@@ -1534,7 +2429,7 @@
       }
     },
     "vt-rutgers": {
-      "album": 14,
+      "album": 15,
       "stops": {
         "blacksburg": [
           0
@@ -1542,7 +2437,7 @@
       }
     },
     "rutgers-game-home": {
-      "album": 14,
+      "album": 15,
       "stops": {
         "blacksburg": [
           0
@@ -1550,31 +2445,34 @@
       }
     },
     "road-01": {
-      "album": 15,
+      "album": 16,
       "stops": {
         "blacksburg": [
+          1,
           0
         ]
       }
     },
     "event-01": {
-      "album": 15,
+      "album": 16,
       "stops": {
         "blacksburg": [
+          1,
           0
         ]
       }
     },
     "road-02": {
-      "album": 15,
+      "album": 16,
       "stops": {
         "blacksburg": [
+          1,
           0
         ]
       }
     },
     "bb-november-midweek": {
-      "album": 16,
+      "album": 17,
       "stops": {
         "blacksburg": [
           0,
@@ -1583,7 +2481,7 @@
       }
     },
     "bb-thanksgiving-24": {
-      "album": 16,
+      "album": 17,
       "stops": {
         "blacksburg": [
           0,
@@ -1592,7 +2490,7 @@
       }
     },
     "road-03": {
-      "album": 16,
+      "album": 17,
       "stops": {
         "blacksburg": [
           0,
@@ -1601,7 +2499,7 @@
       }
     },
     "harrisonburg-fall": {
-      "album": 17,
+      "album": 18,
       "stops": {
         "harrisonburg": [
           0
@@ -1609,74 +2507,101 @@
       }
     },
     "road-04": {
-      "album": 18,
+      "album": 19,
       "stops": {
         "blacksburg": [
+          3,
           0,
+          2,
           1
         ]
       }
     },
     "event-02": {
-      "album": 18,
+      "album": 19,
       "stops": {
         "blacksburg": [
+          3,
           0,
+          2,
           1
         ]
       }
     },
     "bburg-dec-home": {
-      "album": 18,
+      "album": 19,
       "stops": {
         "blacksburg": [
+          3,
           0,
+          2,
           1
         ]
       }
     },
+    "road-05": {
+      "album": 20,
+      "stops": {
+        "blacksburg": [
+          0
+        ]
+      }
+    },
+    "road-06": {
+      "album": 20,
+      "stops": {
+        "blacksburg": [
+          0
+        ]
+      }
+    },
     "caps-kings": {
-      "album": 19,
+      "album": 21,
       "stops": {
         "washington": [
+          1,
           0
         ]
       }
     },
     "road-09": {
-      "album": 20,
+      "album": 22,
       "stops": {
         "charlotte": [
+          1,
           0
         ]
       }
     },
     "event-03": {
-      "album": 20,
+      "album": 22,
       "stops": {
         "charlotte": [
+          1,
           0
         ]
       }
     },
     "road-10": {
-      "album": 20,
+      "album": 22,
       "stops": {
         "charlotte": [
+          1,
           0
         ]
       }
     },
     "wizards-suns": {
-      "album": 21,
+      "album": 23,
       "stops": {
         "washington": [
-          0
+          0,
+          1
         ]
       }
     },
     "road-11": {
-      "album": 22,
+      "album": 24,
       "stops": {
         "blacksburg": [
           0
@@ -1684,7 +2609,7 @@
       }
     },
     "road-12": {
-      "album": 22,
+      "album": 24,
       "stops": {
         "blacksburg": [
           0
@@ -1692,104 +2617,133 @@
       }
     },
     "road-14": {
-      "album": 23,
+      "album": 25,
       "stops": {
         "miami": [
-          1
+          5,
+          3,
+          1,
+          4
         ]
       }
     },
     "sea-01": {
-      "album": 23,
+      "album": 25,
       "stops": {
         "miami": [
-          1
+          5,
+          3,
+          1,
+          4
         ],
         "nassau": [
-          0
+          2
         ]
       }
     },
     "road-15": {
-      "album": 23,
+      "album": 25,
       "stops": {
         "miami": [
-          1
+          5,
+          3,
+          1,
+          4
         ]
       }
     },
     "march-bburg-out": {
-      "album": 24,
+      "album": 26,
       "stops": {
         "blacksburg": [
+          0,
           1,
-          0
+          5,
+          2,
+          4,
+          3
         ]
       }
     },
     "bb-march-25": {
-      "album": 24,
+      "album": 26,
       "stops": {
         "blacksburg": [
+          0,
           1,
-          0
+          5,
+          2,
+          4,
+          3
         ]
       }
     },
     "march-bburg-home": {
-      "album": 24,
+      "album": 26,
       "stops": {
         "blacksburg": [
+          0,
           1,
-          0
+          5,
+          2,
+          4,
+          3
         ]
       }
     },
     "road-16": {
-      "album": 25,
+      "album": 27,
       "stops": {
         "blacksburg": [
+          1,
           0
         ]
       }
     },
     "road-17": {
-      "album": 25,
+      "album": 27,
       "stops": {
         "blacksburg": [
+          1,
           0
         ]
       }
     },
     "road-18": {
-      "album": 26,
+      "album": 28,
       "stops": {
         "blacksburg": [
           1,
+          2,
+          3,
           0
         ]
       }
     },
     "vt-spring-2025": {
-      "album": 26,
+      "album": 28,
       "stops": {
         "blacksburg": [
           1,
+          2,
+          3,
           0
         ]
       }
     },
     "road-19": {
-      "album": 26,
+      "album": 28,
       "stops": {
         "blacksburg": [
           1,
+          2,
+          3,
           0
         ]
       }
     },
     "road-20": {
-      "album": 27,
+      "album": 29,
       "stops": {
         "blacksburg": [
           0
@@ -1797,7 +2751,7 @@
       }
     },
     "road-21": {
-      "album": 27,
+      "album": 29,
       "stops": {
         "blacksburg": [
           0
@@ -1805,52 +2759,62 @@
       }
     },
     "newport-news-out": {
-      "album": 28,
+      "album": 30,
       "stops": {
         "newport-news": [
+          2,
+          0,
           1,
-          0
+          3
         ]
       }
     },
     "newport-news-home": {
-      "album": 28,
+      "album": 30,
       "stops": {
         "newport-news": [
+          2,
+          0,
           1,
-          0
+          3
         ]
       }
     },
     "road-22": {
-      "album": 29,
+      "album": 31,
       "stops": {
         "blacksburg": [
+          0,
           1,
-          0
+          3,
+          2
         ]
       }
     },
     "event-04": {
-      "album": 29,
+      "album": 31,
       "stops": {
         "blacksburg": [
+          0,
           1,
-          0
+          3,
+          2
         ]
       }
     },
     "bburg-may-home": {
-      "album": 29,
+      "album": 31,
       "stops": {
         "blacksburg": [
+          0,
           1,
-          0
+          3,
+          2
         ]
       }
     },
     "sneads-spring-out": {
-      "album": 30,
+      "album": 32,
       "stops": {
         "sneads-ferry": [
           1,
@@ -1859,7 +2823,7 @@
       }
     },
     "sneads-may": {
-      "album": 30,
+      "album": 32,
       "stops": {
         "sneads-ferry": [
           1,
@@ -1868,7 +2832,7 @@
       }
     },
     "sneads-spring-home": {
-      "album": 30,
+      "album": 32,
       "stops": {
         "sneads-ferry": [
           1,
@@ -1877,15 +2841,16 @@
       }
     },
     "bb-june-25": {
-      "album": 31,
+      "album": 33,
       "stops": {
         "blacksburg": [
-          0
+          0,
+          1
         ]
       }
     },
     "bb-rail-south": {
-      "album": 32,
+      "album": 34,
       "stops": {
         "lynchburg": [
           0
@@ -1893,94 +2858,135 @@
       }
     },
     "road-23": {
-      "album": 33,
+      "album": 35,
       "stops": {
         "charlottesville": [
-          0
+          0,
+          1
         ]
       }
     },
     "cville-july-home": {
-      "album": 33,
+      "album": 35,
       "stops": {
         "charlottesville": [
-          0
+          0,
+          1
         ]
       }
     },
     "road-24": {
-      "album": 34,
+      "album": 36,
       "stops": {
         "ocean-city": [
+          2,
           1,
           0
         ]
       }
     },
     "shore-2025-home": {
-      "album": 34,
+      "album": 36,
       "stops": {
         "ocean-city": [
+          2,
           1,
           0
         ]
       }
     },
+    "road-25": {
+      "album": 37,
+      "stops": {
+        "jacksonville-nc": [
+          3,
+          1,
+          2,
+          4
+        ]
+      }
+    },
     "stop-new-bern": {
-      "album": 35,
+      "album": 37,
       "stops": {
         "new-bern": [
           0
         ]
       }
     },
+    "road-26": {
+      "album": 37,
+      "stops": {
+        "jacksonville-nc": [
+          3,
+          1,
+          2,
+          4
+        ]
+      }
+    },
     "labor-day-nyc-out": {
-      "album": 36,
+      "album": 38,
       "stops": {
         "new-york": [
-          0,
-          1
+          1,
+          2,
+          3,
+          4,
+          0
         ]
       }
     },
     "labor-day-nyc-back": {
-      "album": 36,
+      "album": 38,
       "stops": {
         "new-york": [
-          0,
-          1
+          1,
+          2,
+          3,
+          4,
+          0
         ]
       }
     },
     "richmond-canal-train": {
-      "album": 37,
+      "album": 39,
       "stops": {
         "richmond": [
+          1,
+          2,
+          4,
           0,
-          1
+          3
         ]
       }
     },
     "richmond-autumn": {
-      "album": 37,
+      "album": 39,
       "stops": {
         "richmond": [
+          1,
+          2,
+          4,
           0,
-          1
+          3
         ]
       }
     },
     "richmond-canal-home": {
-      "album": 37,
+      "album": 39,
       "stops": {
         "richmond": [
+          1,
+          2,
+          4,
           0,
-          1
+          3
         ]
       }
     },
     "jax-september-out": {
-      "album": 38,
+      "album": 40,
       "stops": {
         "jacksonville-nc": [
           0
@@ -1988,7 +2994,7 @@
       }
     },
     "jax-september-home": {
-      "album": 38,
+      "album": 40,
       "stops": {
         "jacksonville-nc": [
           0
@@ -1996,42 +3002,52 @@
       }
     },
     "road-27": {
-      "album": 39,
+      "album": 41,
       "stops": {
         "blacksburg": [
+          0,
           1,
-          0
+          4,
+          3,
+          2
         ]
       }
     },
     "event-05": {
-      "album": 39,
+      "album": 41,
       "stops": {
         "blacksburg": [
+          0,
           1,
-          0
+          4,
+          3,
+          2
         ]
       }
     },
     "road-28": {
-      "album": 39,
+      "album": 41,
       "stops": {
         "blacksburg": [
+          0,
           1,
-          0
+          4,
+          3,
+          2
         ]
       }
     },
     "football-bears": {
-      "album": 40,
+      "album": 42,
       "stops": {
         "landover": [
+          1,
           0
         ]
       }
     },
     "caps-lightning": {
-      "album": 41,
+      "album": 43,
       "stops": {
         "washington": [
           0,
@@ -2040,76 +3056,86 @@
       }
     },
     "road-29": {
-      "album": 42,
+      "album": 44,
       "stops": {
         "jacksonville-nc": [
-          1
+          1,
+          4,
+          0
         ]
       }
     },
     "richlands-autumn": {
-      "album": 42,
+      "album": 44,
       "stops": {
         "richlands-nc": [
-          0
+          2,
+          3
         ]
       }
     },
     "road-30": {
-      "album": 42,
+      "album": 44,
       "stops": {
         "jacksonville-nc": [
-          1
+          1,
+          4,
+          0
         ]
       }
     },
     "greenville-marine-ball": {
-      "album": 43,
+      "album": 45,
       "stops": {
         "greenville-nc": [
-          1,
-          0
+          2,
+          0,
+          1
         ]
       }
     },
     "ball-coastal-drive": {
-      "album": 43,
+      "album": 45,
       "stops": {
         "greenville-nc": [
-          1,
-          0
+          2,
+          0,
+          1
         ]
       }
     },
     "fredericksburg-weekend-out": {
-      "album": 44,
+      "album": 46,
       "stops": {
         "fredericksburg": [
+          2,
           0,
           1
         ]
       }
     },
     "fredericksburg-autumn": {
-      "album": 44,
+      "album": 46,
       "stops": {
         "fredericksburg": [
+          2,
           0,
           1
         ]
       }
     },
     "fredericksburg-weekend-home": {
-      "album": 44,
+      "album": 46,
       "stops": {
         "fredericksburg": [
+          2,
           0,
           1
         ]
       }
     },
     "sneads-fall-out": {
-      "album": 45,
+      "album": 47,
       "stops": {
         "sneads-ferry": [
           1,
@@ -2118,7 +3144,7 @@
       }
     },
     "sneads-november": {
-      "album": 45,
+      "album": 47,
       "stops": {
         "sneads-ferry": [
           1,
@@ -2127,7 +3153,7 @@
       }
     },
     "sneads-fall-home": {
-      "album": 45,
+      "album": 47,
       "stops": {
         "sneads-ferry": [
           1,
@@ -2136,31 +3162,34 @@
       }
     },
     "road-33": {
-      "album": 46,
+      "album": 48,
       "stops": {
         "blacksburg": [
-          0
+          0,
+          1
         ]
       }
     },
     "event-06": {
-      "album": 46,
+      "album": 48,
       "stops": {
         "blacksburg": [
-          0
+          0,
+          1
         ]
       }
     },
     "road-34": {
-      "album": 46,
+      "album": 48,
       "stops": {
         "blacksburg": [
-          0
+          0,
+          1
         ]
       }
     },
     "uetliberg-overlook": {
-      "album": 47,
+      "album": 49,
       "stops": {
         "uetliberg": [
           0
@@ -2168,7 +3197,7 @@
       }
     },
     "africa-coast": {
-      "album": 47,
+      "album": 49,
       "stops": {
         "durban": [
           1
@@ -2176,15 +3205,43 @@
       }
     },
     "africa-road-1": {
-      "album": 47,
+      "album": 49,
       "stops": {
         "durban": [
           1
         ]
       }
     },
+    "africa-road-4": {
+      "album": 49,
+      "stops": {
+        "semonkong": [
+          4,
+          3,
+          2
+        ]
+      }
+    },
+    "africa-road-5": {
+      "album": 49,
+      "stops": {
+        "semonkong": [
+          4,
+          3,
+          2
+        ]
+      }
+    },
+    "frankfurt-layover": {
+      "album": 49,
+      "stops": {
+        "frankfurt": [
+          5
+        ]
+      }
+    },
     "frederick-december-out": {
-      "album": 48,
+      "album": 50,
       "stops": {
         "frederick": [
           0
@@ -2192,7 +3249,7 @@
       }
     },
     "frederick-winter": {
-      "album": 48,
+      "album": 50,
       "stops": {
         "frederick": [
           0
@@ -2200,31 +3257,59 @@
       }
     },
     "frederick-december-home": {
-      "album": 48,
+      "album": 50,
       "stops": {
         "frederick": [
           0
         ]
       }
     },
-    "road-36": {
-      "album": 49,
+    "coach-wilson-jax": {
+      "album": 51,
       "stops": {
+        "jacksonville-nc": [
+          0,
+          1
+        ]
+      }
+    },
+    "road-36": {
+      "album": 51,
+      "stops": {
+        "jacksonville-nc": [
+          0,
+          1
+        ],
         "wilmington-nc": [
-          0
+          3,
+          2
         ]
       }
     },
     "road-37": {
-      "album": 49,
+      "album": 51,
       "stops": {
         "wilmington-nc": [
-          0
+          3,
+          2
+        ],
+        "jacksonville-nc": [
+          0,
+          1
+        ]
+      }
+    },
+    "road-38": {
+      "album": 51,
+      "stops": {
+        "jacksonville-nc": [
+          0,
+          1
         ]
       }
     },
     "jax-january-out": {
-      "album": 50,
+      "album": 52,
       "stops": {
         "jacksonville-nc": [
           1,
@@ -2233,7 +3318,7 @@
       }
     },
     "jax-january-home": {
-      "album": 50,
+      "album": 52,
       "stops": {
         "jacksonville-nc": [
           1,
@@ -2242,7 +3327,7 @@
       }
     },
     "road-39": {
-      "album": 51,
+      "album": 53,
       "stops": {
         "salem": [
           0
@@ -2250,7 +3335,7 @@
       }
     },
     "event-07": {
-      "album": 51,
+      "album": 53,
       "stops": {
         "salem": [
           0
@@ -2258,7 +3343,7 @@
       }
     },
     "road-40": {
-      "album": 51,
+      "album": 53,
       "stops": {
         "salem": [
           0
@@ -2266,7 +3351,7 @@
       }
     },
     "baltimore-feb": {
-      "album": 52,
+      "album": 54,
       "stops": {
         "baltimore": [
           0
@@ -2274,59 +3359,107 @@
       }
     },
     "road-41": {
-      "album": 53,
+      "album": 55,
       "stops": {
         "elizabeth-city": [
+          2,
           1,
           0
         ]
       }
     },
     "elizabeth-city-home": {
-      "album": 53,
+      "album": 55,
       "stops": {
         "elizabeth-city": [
+          2,
           1,
           0
         ]
       }
     },
     "road-42": {
-      "album": 54,
+      "album": 56,
       "stops": {
         "massanutten": [
+          3,
+          2,
           1,
           0
         ]
       }
     },
     "massanutten-home": {
-      "album": 54,
+      "album": 56,
       "stops": {
         "massanutten": [
+          3,
+          2,
           1,
           0
         ]
       }
     },
     "rail-01": {
-      "album": 55,
+      "album": 57,
       "stops": {
         "fort-lauderdale": [
           0
         ]
       }
     },
+    "sea-02": {
+      "album": 57,
+      "stops": {
+        "cococay": [
+          1
+        ]
+      }
+    },
+    "rail-02": {
+      "album": 57,
+      "stops": {
+        "savannah": [
+          2
+        ]
+      }
+    },
+    "sea-03": {
+      "album": 57,
+      "stops": {
+        "savannah": [
+          2
+        ]
+      }
+    },
+    "savannah-museum": {
+      "album": 57,
+      "stops": {
+        "savannah": [
+          2
+        ]
+      }
+    },
+    "rail-03": {
+      "album": 57,
+      "stops": {
+        "savannah": [
+          2
+        ]
+      }
+    },
     "dc-spring-weekend": {
-      "album": 56,
+      "album": 58,
       "stops": {
         "washington": [
+          2,
+          1,
           0
         ]
       }
     },
     "road-43": {
-      "album": 57,
+      "album": 59,
       "stops": {
         "jacksonville-nc": [
           0
@@ -2334,7 +3467,7 @@
       }
     },
     "road-44": {
-      "album": 57,
+      "album": 59,
       "stops": {
         "jacksonville-nc": [
           0
@@ -2342,76 +3475,114 @@
       }
     },
     "nationals-cardinals": {
-      "album": 58,
+      "album": 60,
       "stops": {
         "washington": [
+          2,
+          3,
           1,
           0
         ]
       }
     },
     "rail-04": {
-      "album": 59,
+      "album": 61,
       "stops": {
         "pittsburgh": [
-          0
+          1,
+          0,
+          2,
+          3
         ]
       }
     },
     "event-08": {
-      "album": 59,
+      "album": 61,
       "stops": {
         "pittsburgh": [
-          0
+          1,
+          0,
+          2,
+          3
         ]
       }
     },
     "pittsburgh-by-road": {
-      "album": 59,
+      "album": 61,
       "stops": {
         "pittsburgh": [
-          0
+          1,
+          0,
+          2,
+          3
         ]
       }
     },
     "rail-05": {
-      "album": 60,
+      "album": 62,
       "stops": {
         "charlotte": [
           0,
-          1
+          1,
+          2,
+          3
         ]
       }
     },
     "event-09": {
-      "album": 60,
+      "album": 62,
       "stops": {
         "charlotte": [
           0,
-          1
+          1,
+          2,
+          3
         ]
       }
     },
     "charlotte-via-cville": {
-      "album": 60,
+      "album": 62,
       "stops": {
         "charlotte": [
           0,
-          1
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "rail-06": {
+      "album": 63,
+      "stops": {
+        "philadelphia": [
+          1,
+          5,
+          0
         ]
       }
     },
     "show-magic": {
-      "album": 61,
+      "album": 63,
       "stops": {
         "glenside": [
+          4,
+          3,
+          2
+        ]
+      }
+    },
+    "rail-07": {
+      "album": 63,
+      "stops": {
+        "philadelphia": [
           1,
+          5,
           0
         ]
       }
     },
     "nav-popup": {
-      "album": 62,
+      "album": 64,
       "stops": {
         "arlington": [
           0
@@ -2419,7 +3590,7 @@
       }
     },
     "pa-york-out": {
-      "album": 63,
+      "album": 65,
       "stops": {
         "york": [
           0
@@ -2427,7 +3598,7 @@
       }
     },
     "york-spring": {
-      "album": 63,
+      "album": 65,
       "stops": {
         "york": [
           0
@@ -2435,7 +3606,7 @@
       }
     },
     "pa-york-home": {
-      "album": 63,
+      "album": 65,
       "stops": {
         "york": [
           0
@@ -2443,7 +3614,7 @@
       }
     },
     "valley-may-out": {
-      "album": 64,
+      "album": 66,
       "stops": {
         "shenandoah-shores": [
           0
@@ -2451,7 +3622,7 @@
       }
     },
     "shenandoah-shores-may": {
-      "album": 64,
+      "album": 66,
       "stops": {
         "shenandoah-shores": [
           0
@@ -2459,7 +3630,7 @@
       }
     },
     "shenandoah-harrisonburg": {
-      "album": 64,
+      "album": 66,
       "stops": {
         "shenandoah-shores": [
           0
@@ -2467,31 +3638,35 @@
       }
     },
     "event-17": {
-      "album": 65,
+      "album": 67,
       "stops": {
         "washington": [
+          2,
+          1,
           0
         ]
       }
     },
     "rail-20": {
-      "album": 66,
+      "album": 68,
       "stops": {
         "atlantic-city": [
-          0
+          0,
+          1
         ]
       }
     },
     "rail-21": {
-      "album": 66,
+      "album": 68,
       "stops": {
         "atlantic-city": [
-          0
+          0,
+          1
         ]
       }
     },
     "rail-10": {
-      "album": 67,
+      "album": 69,
       "stops": {
         "newport-news": [
           0
@@ -2499,7 +3674,7 @@
       }
     },
     "coach-01": {
-      "album": 67,
+      "album": 69,
       "stops": {
         "newport-news": [
           0
@@ -2507,138 +3682,163 @@
       }
     },
     "norfolk-festival": {
-      "album": 67,
+      "album": 69,
       "stops": {
         "norfolk": [
+          2,
           1
         ]
       }
     },
     "norfolk-sail250": {
-      "album": 67,
+      "album": 69,
       "stops": {
         "norfolk": [
+          2,
           1
         ]
       }
     },
     "rail-11": {
-      "album": 67,
+      "album": 69,
       "stops": {
         "norfolk": [
+          2,
           1
         ]
       }
     },
     "muncy-harrisburg": {
-      "album": 68,
+      "album": 70,
       "stops": {
         "harrisburg": [
-          0
+          0,
+          1
         ]
       }
     },
     "dc-bbq": {
-      "album": 69,
+      "album": 71,
       "stops": {
         "washington": [
           0,
-          1
+          1,
+          2
         ]
       }
     },
     "nationals-pirates": {
-      "album": 70,
+      "album": 72,
       "stops": {
         "washington": [
           1,
-          0
+          0,
+          2
         ]
       }
     },
     "dc-fourth": {
-      "album": 70,
+      "album": 72,
       "stops": {
         "washington": [
           1,
-          0
+          0,
+          2
         ]
       }
     },
     "rail-12": {
-      "album": 71,
+      "album": 73,
       "stops": {
         "new-york": [
           0,
-          1
+          2,
+          3,
+          1,
+          4
         ]
       }
     },
     "nyc-july-home": {
-      "album": 71,
+      "album": 73,
       "stops": {
         "new-york": [
           0,
-          1
+          2,
+          3,
+          1,
+          4
         ]
       }
     },
     "rail-13": {
-      "album": 72,
+      "album": 74,
       "stops": {
         "philadelphia": [
+          1,
           0,
-          1
+          2
         ]
       }
     },
     "event-10": {
-      "album": 72,
+      "album": 74,
       "stops": {
         "philadelphia": [
+          1,
           0,
-          1
+          2
         ]
       }
     },
     "rail-14": {
-      "album": 72,
+      "album": 74,
       "stops": {
         "philadelphia": [
+          1,
           0,
-          1
+          2
         ]
       }
     },
     "road-45": {
-      "album": 73,
+      "album": 75,
       "stops": {
         "richmond": [
+          2,
           1,
-          0
+          3,
+          0,
+          4
         ]
       }
     },
     "raceway-richmond": {
-      "album": 73,
+      "album": 75,
       "stops": {
         "richmond": [
+          2,
           1,
-          0
+          3,
+          0,
+          4
         ]
       }
     },
     "raceway-home": {
-      "album": 73,
+      "album": 75,
       "stops": {
         "richmond": [
+          2,
           1,
-          0
+          3,
+          0,
+          4
         ]
       }
     },
     "event-18": {
-      "album": 74,
+      "album": 76,
       "stops": {
         "washington": [
           0
@@ -2646,81 +3846,63 @@
       }
     },
     "road-46": {
-      "album": 75,
+      "album": 77,
       "stops": {
         "ocean-city": [
           0,
-          1
+          3,
+          1,
+          2
         ]
       }
     },
     "shore-2026-home": {
-      "album": 75,
+      "album": 77,
       "stops": {
         "ocean-city": [
           0,
-          1
+          3,
+          1,
+          2
         ]
       }
     },
     "air-01": {
-      "album": 76,
-      "stops": {
-        "minneapolis-saint-paul": [
-          0
-        ]
-      }
-    },
-    "festival-shakopee": {
-      "album": 76,
-      "stops": {
-        "shakopee": [
-          1
-        ]
-      }
-    },
-    "air-02": {
-      "album": 76,
-      "stops": {
-        "minneapolis-saint-paul": [
-          0
-        ]
-      }
-    },
-    "marc-was-camden": {
-      "album": 77,
-      "stops": {
-        "baltimore": [
-          0
-        ]
-      }
-    },
-    "baltimore-aquarium": {
-      "album": 77,
-      "stops": {
-        "baltimore": [
-          0
-        ]
-      }
-    },
-    "venue-baltimore": {
-      "album": 77,
-      "stops": {
-        "baltimore": [
-          0
-        ]
-      }
-    },
-    "event-19": {
       "album": 78,
       "stops": {
-        "college-park": [
+        "minneapolis-saint-paul": [
           0,
           1
         ]
       }
     },
-    "baltimore-sep": {
+    "stop-falcon-heights": {
+      "album": 78,
+      "stops": {
+        "falcon-heights": [
+          2
+        ]
+      }
+    },
+    "festival-shakopee": {
+      "album": 78,
+      "stops": {
+        "shakopee": [
+          3,
+          4
+        ]
+      }
+    },
+    "air-02": {
+      "album": 78,
+      "stops": {
+        "minneapolis-saint-paul": [
+          0,
+          1
+        ]
+      }
+    },
+    "marc-was-camden": {
       "album": 79,
       "stops": {
         "baltimore": [
@@ -2728,82 +3910,125 @@
         ]
       }
     },
-    "rail-15": {
+    "baltimore-aquarium": {
+      "album": 79,
+      "stops": {
+        "baltimore": [
+          0
+        ]
+      }
+    },
+    "venue-baltimore": {
+      "album": 79,
+      "stops": {
+        "baltimore": [
+          0
+        ]
+      }
+    },
+    "event-19": {
       "album": 80,
       "stops": {
+        "college-park": [
+          1,
+          2,
+          0
+        ]
+      }
+    },
+    "baltimore-sep": {
+      "album": 81,
+      "stops": {
+        "baltimore": [
+          0
+        ]
+      }
+    },
+    "rail-15": {
+      "album": 82,
+      "stops": {
         "charlottesville": [
+          1,
           0
         ]
       }
     },
     "event-11": {
-      "album": 80,
+      "album": 82,
       "stops": {
         "charlottesville": [
+          1,
           0
         ]
       }
     },
     "rail-16": {
-      "album": 80,
+      "album": 82,
       "stops": {
         "charlottesville": [
+          1,
           0
         ]
       }
     },
     "rail-17": {
-      "album": 81,
+      "album": 83,
       "stops": {
         "new-york": [
           0,
-          1
+          1,
+          2
         ]
       }
     },
     "rail-18": {
-      "album": 81,
+      "album": 83,
       "stops": {
         "new-york": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "event-20": {
+      "album": 84,
+      "stops": {
+        "washington": [
           0,
           1
         ]
       }
     },
-    "event-20": {
-      "album": 82,
-      "stops": {
-        "washington": [
-          0
-        ]
-      }
-    },
     "psu-road-out": {
-      "album": 83,
+      "album": 85,
       "stops": {
         "state-college": [
-          0
+          0,
+          1
         ]
       }
     },
     "psu-whiteout": {
-      "album": 83,
+      "album": 85,
       "stops": {
         "state-college": [
-          0
+          0,
+          1
         ]
       }
     },
     "psu-road-back": {
-      "album": 83,
+      "album": 85,
       "stops": {
         "state-college": [
-          0
+          0,
+          1
         ]
       }
     },
     "road-47": {
-      "album": 84,
+      "album": 86,
       "stops": {
         "blacksburg": [
           0
@@ -2811,7 +4036,7 @@
       }
     },
     "event-12": {
-      "album": 84,
+      "album": 86,
       "stops": {
         "blacksburg": [
           0
@@ -2819,7 +4044,7 @@
       }
     },
     "bburg-oct-home": {
-      "album": 84,
+      "album": 86,
       "stops": {
         "blacksburg": [
           0
@@ -2827,7 +4052,7 @@
       }
     },
     "event-21": {
-      "album": 85,
+      "album": 87,
       "stops": {
         "washington": [
           1,
@@ -2836,43 +4061,57 @@
       }
     },
     "festival-crownsville": {
-      "album": 86,
+      "album": 88,
       "stops": {
         "crownsville": [
+          3,
+          5,
+          4,
           1,
-          0
+          0,
+          2
         ]
       }
     },
     "road-48": {
-      "album": 87,
+      "album": 89,
       "stops": {
         "richmond": [
+          2,
+          3,
           1,
           0
         ]
       }
     },
     "event-13": {
-      "album": 87,
+      "album": 89,
       "stops": {
         "richmond": [
+          2,
+          3,
           1,
           0
         ]
       }
     },
     "rva-oct-home": {
-      "album": 87,
+      "album": 89,
       "stops": {
         "richmond": [
+          2,
+          3,
           1,
           0
         ]
       }
     },
+    "event-22": {
+      "album": 90,
+      "stops": {}
+    },
     "halloween-richmond-roanoke": {
-      "album": 88,
+      "album": 91,
       "stops": {
         "roanoke": [
           0
@@ -2880,7 +4119,7 @@
       }
     },
     "roanoke-halloween": {
-      "album": 88,
+      "album": 91,
       "stops": {
         "roanoke": [
           0
@@ -2888,7 +4127,7 @@
       }
     },
     "halloween-roanoke-home": {
-      "album": 88,
+      "album": 91,
       "stops": {
         "roanoke": [
           0
@@ -2896,7 +4135,7 @@
       }
     },
     "road-49": {
-      "album": 89,
+      "album": 92,
       "stops": {
         "auburn": [
           0
@@ -2904,7 +4143,7 @@
       }
     },
     "event-14": {
-      "album": 89,
+      "album": 92,
       "stops": {
         "auburn": [
           0
@@ -2912,15 +4151,23 @@
       }
     },
     "road-50": {
-      "album": 89,
+      "album": 92,
       "stops": {
         "auburn": [
           0
         ]
       }
     },
+    "commanders-bengals": {
+      "album": 93,
+      "stops": {
+        "landover": [
+          0
+        ]
+      }
+    },
     "road-51": {
-      "album": 90,
+      "album": 94,
       "stops": {
         "blacksburg": [
           0
@@ -2928,7 +4175,7 @@
       }
     },
     "event-15": {
-      "album": 90,
+      "album": 94,
       "stops": {
         "blacksburg": [
           0
@@ -2936,30 +4183,14 @@
       }
     },
     "bburg-nov-home": {
-      "album": 90,
+      "album": 94,
       "stops": {
         "blacksburg": [
           0
         ]
       }
     },
-    "spring-blacksburg-safari": {
-      "album": 1,
-      "stops": {}
-    },
-    "spring-eudora": {
-      "album": 1,
-      "stops": {}
-    },
-    "spring-safari-florida": {
-      "album": 1,
-      "stops": {}
-    },
     "spring-bucees": {
-      "album": 1,
-      "stops": {}
-    },
-    "treasure-island-spring": {
       "album": 1,
       "stops": {}
     },
@@ -2975,276 +4206,192 @@
       "album": 1,
       "stops": {}
     },
-    "myrtle-aquarium": {
-      "album": 3,
-      "stops": {}
-    },
-    "grand-strand-home": {
-      "album": 3,
-      "stops": {}
-    },
     "pre-seattle-dc": {
-      "album": 7,
-      "stops": {}
-    },
-    "alaska-flight-west": {
-      "album": 7,
-      "stops": {}
-    },
-    "rainier-day": {
-      "album": 7,
-      "stops": {}
-    },
-    "rainier-return": {
-      "album": 7,
-      "stops": {}
-    },
-    "alaska-flight-east": {
-      "album": 7,
+      "album": 8,
       "stops": {}
     },
     "road-07": {
-      "album": 20,
-      "stops": {}
-    },
-    "road-08": {
-      "album": 20,
-      "stops": {}
-    },
-    "sneads-new-year": {
-      "album": 20,
-      "stops": {}
-    },
-    "floyd-weekend": {
       "album": 22,
       "stops": {}
     },
+    "road-08": {
+      "album": 22,
+      "stops": {}
+    },
+    "sneads-new-year": {
+      "album": 22,
+      "stops": {}
+    },
+    "floyd-weekend": {
+      "album": 24,
+      "stops": {}
+    },
     "florida-bburg-approach": {
-      "album": 23,
+      "album": 25,
       "stops": {}
     },
     "road-13": {
-      "album": 23,
+      "album": 25,
       "stops": {}
     },
     "miami-return-stop": {
-      "album": 23,
+      "album": 25,
       "stops": {}
     },
     "miami-return-home": {
-      "album": 23,
+      "album": 25,
       "stops": {}
     },
     "bb-june-midweek": {
-      "album": 32,
+      "album": 34,
       "stops": {}
     },
     "bb-smart-way": {
-      "album": 32,
+      "album": 34,
       "stops": {}
     },
     "bb-rail-weekend": {
-      "album": 32,
+      "album": 34,
       "stops": {}
     },
     "bb-car-home": {
-      "album": 32,
-      "stops": {}
-    },
-    "road-25": {
-      "album": 35,
-      "stops": {}
-    },
-    "road-26": {
-      "album": 35,
+      "album": 34,
       "stops": {}
     },
     "africa-out": {
-      "album": 47,
+      "album": 49,
       "stops": {}
     },
     "zurich-layover": {
-      "album": 47,
+      "album": 49,
       "stops": {}
     },
     "africa-south": {
-      "album": 47,
+      "album": 49,
       "stops": {}
     },
     "africa-road-2": {
-      "album": 47,
+      "album": 49,
       "stops": {}
     },
     "africa-road-3": {
-      "album": 47,
-      "stops": {}
-    },
-    "africa-road-4": {
-      "album": 47,
-      "stops": {}
-    },
-    "africa-road-5": {
-      "album": 47,
+      "album": 49,
       "stops": {}
     },
     "africa-road-6": {
-      "album": 47,
+      "album": 49,
       "stops": {}
     },
     "africa-road-7": {
-      "album": 47,
+      "album": 49,
       "stops": {}
     },
     "africa-return-europe": {
-      "album": 47,
-      "stops": {}
-    },
-    "frankfurt-layover": {
-      "album": 47,
+      "album": 49,
       "stops": {}
     },
     "africa-home": {
-      "album": 47,
+      "album": 49,
       "stops": {}
     },
     "rail-alx-wilson": {
-      "album": 49,
-      "stops": {}
-    },
-    "coach-wilson-jax": {
-      "album": 49,
-      "stops": {}
-    },
-    "road-38": {
-      "album": 49,
-      "stops": {}
-    },
-    "sea-02": {
-      "album": 55,
-      "stops": {}
-    },
-    "rail-02": {
-      "album": 55,
-      "stops": {}
-    },
-    "sea-03": {
-      "album": 55,
-      "stops": {}
-    },
-    "savannah-museum": {
-      "album": 55,
-      "stops": {}
-    },
-    "rail-03": {
-      "album": 55,
+      "album": 51,
       "stops": {}
     },
     "cape-carteret-spring": {
-      "album": 57,
+      "album": 59,
       "stops": {}
     },
     "ogden-spring": {
-      "album": 57,
-      "stops": {}
-    },
-    "rail-06": {
-      "album": 61,
-      "stops": {}
-    },
-    "rail-07": {
-      "album": 61,
+      "album": 59,
       "stops": {}
     },
     "valley-may-home": {
-      "album": 64,
+      "album": 66,
       "stops": {}
     },
     "rail-08": {
-      "album": 66,
+      "album": 68,
       "stops": {}
     },
     "rail-09": {
-      "album": 66,
+      "album": 68,
       "stops": {}
     },
     "pennsylvania-june-out": {
-      "album": 68,
+      "album": 70,
       "stops": {}
     },
     "muncy-june": {
-      "album": 68,
+      "album": 70,
       "stops": {}
     },
     "wormleysburg-pa": {
-      "album": 68,
+      "album": 70,
       "stops": {}
     },
     "camp-hill-pa": {
-      "album": 68,
+      "album": 70,
       "stops": {}
     },
     "pennsylvania-june-home": {
-      "album": 68,
+      "album": 70,
       "stops": {}
     },
     "jersey-city-july": {
-      "album": 71,
+      "album": 73,
       "stops": {}
     },
     "hoboken-july": {
-      "album": 71,
-      "stops": {}
-    },
-    "stop-falcon-heights": {
-      "album": 76,
+      "album": 73,
       "stops": {}
     },
     "mall-bloomington": {
-      "album": 76,
-      "stops": {}
-    },
-    "hanover-medieval-times": {
-      "album": 86,
-      "stops": {}
-    },
-    "rail-19": {
-      "album": 88,
-      "stops": {}
-    },
-    "air-03": {
-      "album": 89,
-      "stops": {}
-    },
-    "air-04": {
-      "album": 89,
-      "stops": {}
-    },
-    "rivalry-to-fredericksburg": {
-      "album": 90,
-      "stops": {}
-    },
-    "guinness-oktoberfest": {
       "album": 78,
       "stops": {}
     },
+    "hanover-medieval-times": {
+      "album": 88,
+      "stops": {}
+    },
+    "rail-19": {
+      "album": 91,
+      "stops": {}
+    },
+    "air-03": {
+      "album": 92,
+      "stops": {}
+    },
+    "air-04": {
+      "album": 92,
+      "stops": {}
+    },
+    "rivalry-to-fredericksburg": {
+      "album": 94,
+      "stops": {}
+    },
+    "guinness-oktoberfest": {
+      "album": 80,
+      "stops": {}
+    },
     "massanutten-ski-weekend": {
-      "album": 54,
+      "album": 56,
       "stops": {}
     },
     "york-graduation": {
-      "album": 63,
+      "album": 65,
       "stops": {}
     },
     "jmu-commencement": {
-      "album": 64,
+      "album": 66,
       "stops": {}
     },
     "new-york-july-visit": {
-      "album": 71,
+      "album": 73,
       "stops": {}
     },
     "savannah-pirates-museum": {
-      "album": 55,
+      "album": 57,
       "stops": {}
     }
   },
@@ -3252,8 +4399,8 @@
     {
       "title": "Baltimore Oktoberfest and the Maryland game",
       "albums": [
-        78,
-        79
+        80,
+        81
       ]
     }
   ]

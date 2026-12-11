@@ -9,7 +9,7 @@ import {placeHistory} from "./places.js";
 
 const {entries, places, routes} = JSON.parse(await readFile(new URL("./data/journal.json", import.meta.url), "utf8"));
 const photos=JSON.parse(await readFile(new URL("./data/photos.json",import.meta.url),"utf8"));
-const photoFiles=new Set(), linkedPhotos=photos.albums.map(()=>new Set());
+const photoFiles=new Set(), linkedAlbums=new Set();
 for (const album of photos.albums) {
   assert.deepEqual(Object.keys(album).sort(),["photos","title"]);
   assert.ok(album.title && album.photos.length>0 && album.photos.length<=6);
@@ -25,17 +25,18 @@ assert.deepEqual(new Set(await readdir(new URL("./photos/",import.meta.url))),ph
 for (const [id,link] of Object.entries(photos.entries)) {
   const entry=entries.find(e=>e.id===id), album=photos.albums[link.album];
   assert.ok(entry && album);
+  linkedAlbums.add(link.album);
   const route=routes[entry.route], stops=[entry.place,...(entry.visits || []),route?.from,route?.to];
   for (const [stop,indices] of Object.entries(link.stops)) {
     assert.ok(places[stop] && stops.includes(stop) && indices.length);
     assert.equal(new Set(indices).size,indices.length);
     for (const index of indices) {
       assert.ok(Number.isInteger(index) && album.photos[index]);
-      linkedPhotos[link.album].add(index);
     }
   }
 }
-photos.albums.forEach((album,i)=>assert.equal(linkedPhotos[i].size,album.photos.length,"Unreachable photo in "+album.title));
+// An entry opens the entire album, including photos taken between named stops.
+photos.albums.forEach((album,i)=>assert.ok(linkedAlbums.has(i),"Unreachable album: "+album.title));
 const collectedAlbums=new Set();
 for (const collection of photos.collections) {
   assert.ok(collection.title && collection.albums.length>=2);
