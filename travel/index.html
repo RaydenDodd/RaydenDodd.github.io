@@ -60,6 +60,19 @@
             <summary><svg class="caption-art" aria-hidden="true"><use/></svg><strong id="caption-title"></strong><svg class="caption-chevron" aria-hidden="true"><use href="icons.svg#down"/></svg></summary>
             <div class="caption-body"><span id="caption-route"></span><small id="caption-metric"></small></div>
           </details>
+          <button type="button" id="trip-postcard" class="trip-postcard" aria-haspopup="dialog" hidden>
+            <span class="postcard-prints"><img alt="" decoding="async"><img alt="" decoding="async" hidden></span>
+            <span class="postcard-text"><strong id="postcard-label"></strong><small id="postcard-count"></small></span>
+          </button>
+          <dialog id="photo-viewer" class="photo-viewer" aria-labelledby="viewer-title">
+            <div class="photo-sheet">
+              <header><h2 id="viewer-title"></h2><button type="button" id="photo-close" aria-label="Close photos">×</button></header>
+              <div class="photo-mat"><img id="viewer-image" alt=""></div>
+              <footer><div><p id="viewer-caption"></p><small id="viewer-position" aria-live="polite"></small></div>
+                <div class="photo-paging"><button type="button" id="photo-previous" aria-label="Previous photo">‹</button><button type="button" id="photo-next" aria-label="Next photo">›</button></div>
+              </footer>
+            </div>
+          </dialog>
         </div>
         <div class="player">
           <button id="play" class="play" type="button"><svg aria-hidden="true"><use href="icons.svg#play"/></svg><span>Play timeline</span></button>
