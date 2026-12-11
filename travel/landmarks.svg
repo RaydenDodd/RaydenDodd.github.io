@@ -987,6 +987,23 @@
   </symbol>
 
   <!-- Stadium portraits use the structures visible from the stands and the street. -->
+  <!-- https://virginiasports.com/scott-stadium -->
+  <symbol id="scott-stadium" viewBox="0 0 40 40">
+    <title>Scott Stadium, with the grassy north-end Hill and its white pergola</title>
+    <g stroke="#35464a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="20" cy="33" rx="18" ry="2.3" fill="#88a48c" stroke="none"/>
+      <path d="M2.5 22 8 14l16-6 5 3-16 8-3 5 4 2 16-6 5-5 2.5 3-1.5 6.4-6 5.4-16.6 5-10-5Z" fill="#ad806d"/>
+      <path d="m3 21 5-6.6L24 8l3.5 2.4-15.7 7.8-4.2 5.6z" fill="#98aabb"/>
+      <path d="m6 20 4-4.2 13.6-5.6" fill="none" stroke="#d6d7c6" stroke-width=".9"/>
+      <path d="m21.4 15.2 6.8-5.6q5.8-.6 9 3.1l-7.1 8.2z" fill="#91b878"/>
+      <path d="m8.6 23.1 14.2-7.3 7.4 3.5-14.9 8Z" fill="#61916c"/>
+      <path d="m12.1 21.5 6.1 3m-1-5.6 5.9 3m.3-5.5 5.2 2.6" fill="none" stroke="#e2e6c8" stroke-width=".8"/>
+      <path d="m3 23 9.9 5.3 17.8-7.1 5.8-5.3.8 3.9-6.6 6.2-17.5 6.2-10-5.6Z" fill="#889bab"/>
+      <path d="m4.8 25.7 8.5 4.5 16.8-6.6m-15.8 5.7 13-5.1" fill="none" stroke="#e5a674" stroke-width=".95"/>
+      <path d="M25 11V7.2m3 3.3V6.7m3.3 3.8V6.8m3.1 4.7V7.6m2.3 5V8.8" fill="none" stroke="#f5e2bb" stroke-width="1.6"/>
+      <path d="M23.9 7.3q6.7-3.5 13.7 1.5l-.6 1.6q-6.5-4.2-12.6-1.5Z" fill="#f3dfb8" stroke-width=".85"/>
+    </g>
+  </symbol>
   <!-- https://hokiesports.com/lane-stadium-worsham-field -->
   <symbol id="lane-stadium" viewBox="0 0 40 40">
     <title>Lane Stadium, with its long west press box and Hokie Stone end wall</title>
