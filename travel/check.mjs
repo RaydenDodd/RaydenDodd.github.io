@@ -218,12 +218,27 @@ assert.deepEqual(logged.filter(e=>springAndSummer.includes(e.id)).map(e=>e.id),s
 assert.deepEqual(places.massanutten.stays.map(s=>s.month),["2024-03","2026-02"]);
 assert.deepEqual(places["virginia-safari-park"].stays.map(s=>s.month),["2024-07","2025-04"]);
 assert.ok(places.harrisonburg.stays.length>=10);
-for (const [entry,stops] of [["road-18",["shenandoah-caverns","virginia-safari-park"]],
+for (const [entry,stops] of [["road-18",["luray","virginia-safari-park"]],
   ["road-47",["luray"]],["massanutten-home",["harrisonburg"]]]) {
   const ride=logged.find(e=>e.id===entry);
   assert.ok(stops.every(id=>ride.visits.includes(id) &&
     ride.route.points.some(p=>p.every((v,i)=>v===places[id].point[i]))));
 }
+const opener=all.findIndex(f=>f.entry?.id==="football-cowboys");
+const openingRoads=[all[opener-2],all[opener-1],all[opener+1]];
+assert.deepEqual(openingRoads.map(f=>f.transfer?.title),[
+  "Blacksburg → Washington, DC","Washington, DC → Northwest Stadium","Northwest Stadium → Washington, DC"
+]);
+assert.ok(openingRoads.every(f=>f.transfer.kind==="road" && !f.quiet && f.transfer.route.points.length>=8));
+assert.deepEqual(openingRoads[0].start,places.blacksburg.point);
+assert.deepEqual(openingRoads.at(-1).end,places.washington.point);
+assert.deepEqual(outing("football-cowboys").flatMap(f=>f.transfer?[f.transfer.id]:[]),
+  openingRoads.map(f=>f.transfer.id));
+const theater=all.findIndex(f=>f.entry?.id==="almost-friday-arlington");
+assert.equal(all[theater-2].entry?.id,"road-17");
+assert.equal(all[theater-1].transfer?.title,"Alexandria → Arlington Drafthouse");
+assert.equal(all[theater+1].entry?.id,"almost-friday-drive-home");
+assert.deepEqual(all[theater+1].end,places.blacksburg.point);
 const [toBeach,beach,fromBeach]=outing("outer-banks-august");
 const outbound=toBeach.transfer.route,homeward=fromBeach.transfer.route;
 assert.deepEqual([outbound.mode,homeward.mode],["road","road"]);
@@ -354,7 +369,8 @@ assert.deepEqual(valley.map(f=>f.entry?.id),["bb-may-24","pembroke-may","floyd-j
 const early=outing("bb-winter-visit").find(f=>f.entry?.kind==="road");
 assert.equal(early.entry.from,"washington");assert.equal(early.entry.to,"blacksburg");
 assert.ok(!early.quiet && early.entry.basis==="Inferred drive" && early.entry.route.points.length>5);
-for (const key of ["alaska-flight-east>natural-bridge-july","bb-july-fourth-2024>topsail-july","topsail-july>july-cville-out"]) {
+for (const key of ["alaska-flight-east>natural-bridge-july","bb-july-fourth-2024>chester-tubing-july-24",
+  "chester-tubing-july-24>topsail-july","topsail-july>july-cville-out","harrisonburg-fall>bb-thanksgiving-24"]) {
   const leg=all.find(f=>f.transfer?.id===key);
   assert.ok(leg && !leg.quiet && leg.transfer.kind==="road" && leg.transfer.route.points.length>2,key);
 }
