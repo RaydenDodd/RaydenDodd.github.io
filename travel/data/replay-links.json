@@ -117,7 +117,7 @@
 "baltimore-feb>road-41":{"from":"Washington, DC","to":"Washington, DC","mode":"connection","basis":"Ground connection · modeled corridor","path":[[-77.04,38.91],[-77.04,38.9]]},
 "sea-02>rail-02":{"from":"Miami","to":"Miami","mode":"connection","basis":"Ground connection · modeled corridor","path":[[-80.162,25.774],[-80.162,25.773],[-80.204,25.791],[-80.207,25.847],[-80.26,25.85]]},
 "rail-02>sea-03":{"from":"Savannah","to":"Savannah","mode":"connection","basis":"Ground connection · modeled corridor","path":[[-81.15,32.08],[-81.091,32.082]]},
-"savannah-museum>rail-03":{"from":"American Prohibition Museum","to":"Savannah","mode":"connection","basis":"Ground connection · modeled corridor","path":[[-81.095,32.081],[-81.15,32.08]]},
+"savannah-pirates-museum>rail-03":{"from":"Savannah Pirates and Treasure Museum","to":"Savannah","mode":"connection","basis":"Ground connection · modeled corridor","path":[[-81.0948,32.08057],[-81.15,32.08]]},
 "rail-03>dc-spring-weekend":{"from":"Alexandria","to":"Washington, DC","mode":"connection","basis":"Ground connection · modeled corridor","path":[[-77.06,38.81],[-77.04,38.91]]},
 "road-43>cape-carteret-spring":{"from":"Jacksonville, NC","to":"Cape Carteret","mode":"road","basis":"Inferred drive","path":[[-77.429,34.751],[-77.281,34.707],[-77.187,34.716],[-77.104,34.677],[-77.063,34.692]]},
 "cape-carteret-spring>ogden-spring":{"from":"Cape Carteret","to":"Ogden, NC","mode":"road","basis":"Inferred drive","path":[[-77.063,34.692],[-77.104,34.677],[-77.187,34.717],[-77.467,34.738],[-77.511,34.522],[-77.818,34.272]]},

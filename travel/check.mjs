@@ -3,6 +3,7 @@ import {readFile,readdir} from "node:fs/promises";
 import {prepare,sortedEntries,totals} from "./journal.js";
 import {buildJourney,replayFrames,slideIndex,indexVisitAccess,overviewRoutes,routeHistory,playbackTiming} from "./replay.js";
 import {categoryInfo,eventCategory,venueImage,venueKey} from "./markers.js";
+import {eventEffect} from "./event-effects.js";
 
 const {entries, places, routes} = JSON.parse(await readFile(new URL("./data/journal.json", import.meta.url), "utf8"));
 const photos=JSON.parse(await readFile(new URL("./data/photos.json",import.meta.url),"utf8"));
@@ -103,6 +104,23 @@ for (const e of entries.filter(e=>e.kind==="football" && venueKey(e))) {
   footballVenues.set(e.venue,href);
 }
 assert.equal(new Set(footballVenues.values()).size,footballVenues.size,"Each football stadium needs a distinct illustration");
+for (const [id,portrait,cue] of [
+  ["caps-kings","capital-one-arena","goal-light"],["wizards-suns","capital-one-arena-court","swish"],
+  ["nationals-cardinals","nationals-park","home-run"],["venue-baltimore","mt-bank-stadium","conversion"],
+  ["raceway-richmond","richmond-raceway","checkered-lap"]
+]) {
+  const e=entries.find(e=>e.id===id);
+  assert.ok(symbols.has(portrait));
+  assert.equal(venueImage(e),"landmarks.svg#"+portrait);
+  assert.equal(categoryInfo(eventCategory(e),[e]).href,venueImage(e));
+  assert.equal(eventEffect(e),cue);
+}
+for (const e of entries) {
+  if (e.venueType==="museum" || e.basis==="Ticketed" || e.route) assert.equal(eventEffect(e),null,e.id);
+  else if (e.venue || e.kind==="visit") assert.ok(eventEffect(e),"Missing replay animation for "+e.id);
+}
+assert.equal(eventEffect(entries.find(e=>e.id==="dc-fourth")),"fireworks");
+assert.equal(eventEffect(entries.find(e=>e.id==="roanoke-halloween")),"halloween");
 for (const [id,p] of Object.entries(places)) {
   const stamped=entries.filter(e=>e.visits.includes(id)).map(e=>e.id).sort();
   const grouped=(p.stays || []).flatMap(stay=>{
@@ -210,6 +228,12 @@ for (const [airport,inbound,outbound] of [["zurich-airport","africa-out","africa
   assert.ok(!places[airport].stays);
 }
 const slides=slideIndex(all),visible=slides.starts.map(i=>all[i]);
+const museums=visible.filter(f=>f.entry?.place==="savannah" && f.entry.venueType==="museum");
+assert.deepEqual(museums.map(f=>f.entry.id),["savannah-museum","savannah-pirates-museum"]);
+assert.deepEqual(museums[0].start,museums[1].start);
+assert.equal(all.indexOf(museums[1]),all.indexOf(museums[0])+1);
+assert.ok(museums[0].group && museums[0].group===museums[1].group);
+assert.ok(places.savannah.stays.some(s=>s.month==="2026-03" && museums.every(f=>s.entries.includes(f.entry.id))));
 assert.equal(places.eudora.stays.length,1);
 assert.deepEqual(places.eudora.stays[0].entries,["spring-eudora"]);
 assert.ok(visible.find(f=>f.entry?.id==="spring-eudora").brief);
@@ -236,6 +260,12 @@ for (const key of ["alaska-flight-east>natural-bridge-july","natural-bridge-pemb
 for (const key of ["pittsburgh-winter-out","pittsburgh-december","pittsburgh-winter-home"]) assert.ok(!ids.has(key));
 assert.equal(logged.find(e=>e.id==="rail-04").to,"pittsburgh");
 assert.equal(playbackTiming(early,places).duration,3850);
+assert.deepEqual(places.cococay.stays.map(s=>[s.month,...s.entries]),[["2025-03","sea-01"],["2026-03","sea-02"]]);
+for (const [id,ports] of [["sea-01",["nassau","cococay"]],["sea-02",["cococay","nassau"]]]) {
+  const trip=logged.find(e=>e.id===id);
+  assert.deepEqual(trip.visits,["miami",...ports]);
+  assert.ok(trip.route.fractionNear(places[ports[0]].point)<trip.route.fractionNear(places[ports[1]].point));
+}
 for (const frame of all.filter(f=>f.entry?.kind==="sea")) {
   const e=frame.entry,timing=playbackTiming(frame,places);
   assert.ok(timing.duration>6500);

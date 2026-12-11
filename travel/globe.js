@@ -1,6 +1,7 @@
 import {feature, mesh, geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath} from "./vendor/geo.js";
-import {modes,otherGames} from "./journal.js";
-import {AtlasMarkers,eventCategory,venueKey} from "./markers.js";
+import {modes} from "./journal.js";
+import {AtlasMarkers} from "./markers.js";
+import {drawScene,eventEffect} from "./event-effects.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
@@ -181,7 +182,7 @@ export class Globe {
     if (!entry) { this.routeScale=null;this.markers.focusOn(null);this.cameraTo(home, animate); return; }
     if (!entry.route) {
       const point=entry.point || this.places[entry.place].point;
-      const key=venueKey(entry) || "city/"+entry.place;
+      const key=this.markers.catalog.siteKeys.get(entry.id) || "city/"+entry.place;
       if (continuing && this.stayFramed([point],brief?0:12,routeZoom)) {this.markers.focusOn(key);return;}
       const zoom=continuing?clamp(this.routeScale || this.camera.zoom,18,cityZoom):cityZoom;
       this.focusPlace(point,animate,key,zoom);
@@ -469,7 +470,6 @@ export class Globe {
       if (camera!==this.camera) {this.camera=camera;this.draw();return;}
     }
     const group=this.trafficLayer; group.replaceChildren();
-    const effects=this.effectsLayer;effects.replaceChildren();
     const selected=this.active;
     if (selected?.route && !this.quiet) this.vehicle(group,selected,progress,35);
     else if (!this.quiet && (this.hold || selected?.place || selected?.route)) {
@@ -483,43 +483,49 @@ export class Globe {
         this.vehicle(group,route,reverse?2-phase:phase,26,reverse);
       }
     }
-    if (!selected || this.overview || this.quiet || this.reduced.matches) return;
-    const football=selected.kind==="football",music=selected.venue && eventCategory(selected)==="concert";
-    if (football || music) {
-      const badge=this.markers.positionFor(selected);
-      const pos=badge?[badge.x,badge.y]:this.screen(selected.point || this.places[selected.place].point);
-      if (pos) {
-        const art=svg("g",{transform:`translate(${pos[0]} ${pos[1]})`,"data-effect":football?"fireworks":"music-notes","pointer-events":"none"});
-        if (football) stadiumFireworks(art,badge?.r || 10,progress);else concertNotes(art,badge?.r || 10,progress);
-        effects.append(art);
+    this.drawCelebration(selected,progress);
+  }
+  drawCelebration(entry,progress) {
+    const layer=this.effectsLayer;
+    if (entry && !this.overview && !this.quiet && !this.reduced.matches) {
+      const name=eventEffect(entry);
+      if (name) {
+        const badge=this.markers.positionFor(entry);
+        const pos=badge?[badge.x,badge.y]:this.screen(entry.point || this.places[entry.place].point);
+        if (pos) {
+          let art=layer.firstElementChild;
+          if (art?.dataset.effect!==name) {
+            art=svg("g",{"data-effect":name,"pointer-events":"none"});
+            layer.replaceChildren(art);
+          }
+          art.setAttribute("transform",`translate(${pos[0]} ${pos[1]})`);
+          const r=badge?.r || 10;
+          if (name==="fireworks" || name==="music-notes") {
+            art.replaceChildren();
+            if (name==="fireworks") stadiumFireworks(art,r,progress);else concertNotes(art,r,progress);
+          } else drawScene(art,name,r,progress);
+          return;
+        }
       }
-      return;
-    }
-    if (this.brief) return;
-    if (selected.kind==="visit") {
-      const badge=this.markers.positionFor(selected);
-      if (badge && progress<.75) effects.append(svg("circle",{cx:badge.x,cy:badge.y,r:badge.r+3+21*progress,fill:"none",stroke:"#efd19b","stroke-width":1.5,opacity:.9-progress}));
-      return;
-    }
-    const event=otherGames.includes(selected.kind);
-    const arrival=this.recentUnlock, arrived=selected.route && arrival && progress>=arrival.at && progress<arrival.at+.2;
-    if (!event && !arrived) return;
-    const id=event?selected.place:arrival.id;
-    const badge=event?this.markers.positionFor(selected):this.markers.pins.get("city/"+id)?.layout;
-    const pos=badge?[badge.x,badge.y]:this.screen(event && selected.point || this.places[id].point);
-    if (!pos) return;
-    const [x,y]=pos, t=event?progress:(progress-arrival.at)/.2, color=modes[selected.kind].color;
-    const wave=svg("g",{opacity:clamp(1-t*.65,0,1)});
-    const rim=(badge?.r || 7)+3;
-    wave.append(svg("circle",{cx:x,cy:y,r:rim+19*t,stroke:color,fill:"none","stroke-width":1.8,opacity:1-t*.8}));
-    if (event) {
-      for (let i=0;i<6;i++) {
-        const angle=(195+i*30)*Math.PI/180, radius=rim+6+16*t;
-        const sx=x+Math.cos(angle)*radius, sy=y+Math.sin(angle)*radius;
-        wave.append(svg("path",{d:"M"+sx+","+sy+"l"+Math.cos(angle)*5+","+Math.sin(angle)*5,stroke:i%2?color:"#ffd296","stroke-width":2.3}));
+      const arrival=this.recentArrival;
+      if (entry.route && arrival && progress>=arrival.at && progress<arrival.at+.2) {
+        const badge=this.markers.pins.get("city/"+arrival.id)?.layout;
+        const pos=badge?[badge.x,badge.y]:this.screen(this.places[arrival.id].point);
+        if (pos) {
+          const t=(progress-arrival.at)/.2;
+          let ring=layer.firstElementChild;
+          if (ring?.localName!=="circle") {
+            ring=svg("circle",{fill:"none","stroke-width":1.8});
+            layer.replaceChildren(ring);
+          }
+          ring.setAttribute("cx",pos[0]);ring.setAttribute("cy",pos[1]);
+          ring.setAttribute("stroke",modes[entry.kind].color);
+          ring.setAttribute("r",(badge?.r || 7)+3+19*t);ring.setAttribute("opacity",(1-t*.65)*(1-t*.8));
+          return;
+        }
       }
     }
-    effects.append(wave);
+    if (layer.firstChild) layer.replaceChildren();
   }
   vehicle(group,entry,f,size,reverse=false) {
     const pos=this.screen(entry.at(f));

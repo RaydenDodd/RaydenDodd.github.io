@@ -43,7 +43,7 @@ async function start() {
   let timing=null,elapsed=0,inspectLocalRoad=false;
   let filteredRoutes=[];
   let raf=0, lastFrameTime=0, lastAmbientDraw=0, ambientTime=0, mapOnscreen=true;
-  let priorEntries=[], unlocks=[], appliedUnlocks=-1;
+  let priorEntries=[], arrivals=[], appliedArrivals=-1;
   const card=new PlaceCard(byId("place-card"),places,()=>globe.seen);
   let photoDwellUntil=0;
   const photos=new TripPhotos(photoCatalog,()=>{playing=false;globe.tracking=false;syncPlayer();});
@@ -168,13 +168,17 @@ async function start() {
     priorEntries=frame?.entry?seen.slice(0,-1):seen;
     const known=new Set(priorEntries.flatMap(e=>e.visits));
     const entry=frame?.entry || frame?.transfer;
-    const arrivals=(entry?.visits || []).map(id=>{
-      if (!entry.route || id===entry.from) return {id,at:0};
-      if (id===entry.to) return {id,at:.94};
-      const near=entry.route.fractionNear(places[id].point);
-      return {id,at:Math.min(.99,Math.max(.01,entry.back?1-near:near))};
+    arrivals=(entry?.visits || []).map(id=>{
+      let at=0;
+      if (entry.route && id!==entry.from) {
+        if (id===entry.to) at=.94;
+        else {
+          const near=entry.route.fractionNear(places[id].point);
+          at=Math.min(.99,Math.max(.01,entry.back?1-near:near));
+        }
+      }
+      return {id,at,firstVisit:!known.has(id)};
     }).sort((a,b)=>a.at-b.at);
-    unlocks=arrivals.filter(a=>!known.has(a.id));
     announcements=arrivals.filter(a=>!entry.route || a.at>0);
     if (entry?.route && !entry.playbackOnly && !announcements.some(a=>a.id===entry.to)) {
       announcements.push({id:entry.to,at:entry.to===entry.from ? .99 : .94});
@@ -185,10 +189,10 @@ async function start() {
       announcements=announcements.filter(a=>a.id!==entry.to);
     }
     announced=0;
-    appliedUnlocks=-1;
+    appliedArrivals=-1;
     photoDwellUntil=0;
     photos.setEntry(entry,places,inspect);
-    globe.recentUnlock=null;
+    globe.recentArrival=null;
     if (!globe.quiet || !continuing) drawCaption();
     updateStamps(entry,fraction,inspect);
     if (focus) {
@@ -222,18 +226,19 @@ async function start() {
       const arrival=announcements[announced++];
       globe.markers.announce(arrival.id);
     }
-    const available=unlocks.filter(u=>u.at<=fraction);
-    if (available.length===appliedUnlocks) return;
-    const advancing=appliedUnlocks>=0;
-    appliedUnlocks=available.length;
-    const later=new Set(unlocks.slice(available.length).map(u=>u.id));
-    const seen=entry && !entry.playbackOnly ? [...priorEntries,{...entry,visits:entry.visits.filter(id=>!later.has(id))}] : priorEntries;
-    globe.recentUnlock=available.at(-1);
+    const available=arrivals.filter(a=>a.at<=fraction);
+    if (available.length===appliedArrivals) return;
+    const advancing=appliedArrivals>=0;
+    appliedArrivals=available.length;
+    const seen=entry && !entry.playbackOnly ? [...priorEntries,{...entry,visits:available.map(a=>a.id)}] : priorEntries;
+    globe.recentArrival=available.at(-1);
     globe.setView(seen,entry || null,frameIndex<0,fraction,frames[frameIndex]?.hold); drawPassport(seen);
-    if (advancing && globe.recentUnlock) {
+    if (advancing && globe.recentArrival) {
       const caption=byId("map-caption");
       caption.querySelector(".new-stamp")?.remove();
-      caption.querySelector(".caption-body").append(element("small","new-stamp","New stamp · "+places[globe.recentUnlock.id].name));
+      if (globe.recentArrival.firstVisit) {
+        caption.querySelector(".caption-body").append(element("small","new-stamp","New stamp · "+places[globe.recentArrival.id].name));
+      }
     }
   }
   function syncPlayer() {
