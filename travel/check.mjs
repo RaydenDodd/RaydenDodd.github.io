@@ -204,11 +204,17 @@ for (const year of new Set(logged.map(e=>e.month.slice(0,4)))) checkReplay(logge
 for (const kind of new Set(logged.map(e=>e.kind))) checkReplay(logged.filter(e=>e.kind===kind));
 for (const entry of logged) checkReplay([entry]);
 const outing=id=>checkReplay(logged.filter(e=>e.id===id));
-const birthday=outing("massanutten-birthday-2024");
-assert.deepEqual(birthday.map(f=>f.entry?.id),[
-  "massanutten-birthday-drive-out","massanutten-birthday-2024","massanutten-birthday-drive-home"
+const birthday=checkReplay(logged.filter(e=>["massanutten-birthday-2024","grand-caverns-march-24"].includes(e.id)));
+assert.deepEqual(birthday.map(f=>f.entry?.id || f.transfer?.id),[
+  "massanutten-birthday-drive-out","massanutten-birthday-2024","massanutten-birthday-2024>grand-caverns-march-24",
+  "grand-caverns-march-24","massanutten-birthday-drive-home"
 ]);
 assert.deepEqual(birthday[0].start,birthday.at(-1).end);
+assert.deepEqual(birthday[3].start,places["grand-caverns"].point);
+const springAndSummer=["bb-march-16-2024","massanutten-birthday-2024","grand-caverns-march-24",
+  "oxford-spring","bb-april-8-2024","grand-strand-north","bb-spring-visit","cville-may-24",
+  "may-cville-home","alaska-sailing","bb-july-fourth-2024","cville-summer-24"];
+assert.deepEqual(logged.filter(e=>springAndSummer.includes(e.id)).map(e=>e.id),springAndSummer);
 assert.deepEqual(places.massanutten.stays.map(s=>s.month),["2024-03","2026-02"]);
 assert.deepEqual(places["virginia-safari-park"].stays.map(s=>s.month),["2024-07","2025-04"]);
 assert.ok(places.harrisonburg.stays.length>=10);
@@ -348,7 +354,7 @@ assert.deepEqual(valley.map(f=>f.entry?.id),["bb-may-24","pembroke-may","floyd-j
 const early=outing("bb-winter-visit").find(f=>f.entry?.kind==="road");
 assert.equal(early.entry.from,"washington");assert.equal(early.entry.to,"blacksburg");
 assert.ok(!early.quiet && early.entry.basis==="Inferred drive" && early.entry.route.points.length>5);
-for (const key of ["alaska-flight-east>natural-bridge-july","natural-bridge-pembroke>topsail-july","topsail-july>july-cville-out"]) {
+for (const key of ["alaska-flight-east>natural-bridge-july","bb-july-fourth-2024>topsail-july","topsail-july>july-cville-out"]) {
   const leg=all.find(f=>f.transfer?.id===key);
   assert.ok(leg && !leg.quiet && leg.transfer.kind==="road" && leg.transfer.route.points.length>2,key);
 }

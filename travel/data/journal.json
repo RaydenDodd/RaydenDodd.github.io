@@ -1,5 +1,21 @@
 {
   "places": {
+    "grand-caverns": {
+      "name": "Grand Caverns",
+      "country": "United States",
+      "point": [-78.8353, 38.2603],
+      "state": "Virginia",
+      "landmark": "luray",
+      "city": false,
+      "stays": [
+        {
+          "month": "2024-03",
+          "entries": [
+            "grand-caverns-march-24"
+          ]
+        }
+      ]
+    },
     "skyline-caverns": {
       "name": "Skyline Caverns",
       "country": "United States",
@@ -696,9 +712,29 @@
           ]
         },
         {
+          "month": "2024-03",
+          "entries": [
+            "spring-columbia-blacksburg",
+            "bb-march-16-2024"
+          ]
+        },
+        {
+          "month": "2024-04",
+          "entries": [
+            "oxford-return",
+            "bb-april-8-2024"
+          ]
+        },
+        {
           "month": "2024-04",
           "entries": [
             "bb-spring-visit"
+          ]
+        },
+        {
+          "month": "2024-05",
+          "entries": [
+            "may-cville-home"
           ]
         },
         {
@@ -723,7 +759,7 @@
         {
           "month": "2024-07",
           "entries": [
-            "natural-bridge-pembroke"
+            "bb-july-fourth-2024"
           ]
         },
         {
@@ -2452,6 +2488,28 @@
     }
   },
   "routes": {
+    "road-grand-caverns-blacksburg": {
+      "mode": "road",
+      "from": "grand-caverns",
+      "to": "blacksburg",
+      "path": [
+        [-78.8353, 38.2603],
+        [-78.8318, 38.2627],
+        [-78.8358, 38.273],
+        [-78.891, 38.288],
+        [-78.938, 38.269],
+        [-79.02, 38.143],
+        [-79.362, 37.85],
+        [-79.437, 37.723],
+        [-79.921, 37.368],
+        [-80.233, 37.237],
+        [-80.355, 37.136],
+        [-80.412, 37.154],
+        [-80.414, 37.23]
+      ],
+      "minutes": 134,
+      "miles": 123
+    },
     "road-blacksburg-massanutten": {
       "mode": "road",
       "from": "blacksburg",
@@ -5980,12 +6038,24 @@
       "id": "spring-columbia-blacksburg",
       "route": "road-columbia-sc-blacksburg",
       "visits": [
-        "columbia-sc"
+        "columbia-sc",
+        "blacksburg"
       ],
       "basis": "Traveler-confirmed",
       "note": "The final leg of the drive from Tampa through Savannah and Columbia to Blacksburg. Distance and time use the road corridor.",
       "story": "The last leg home from Tampa, after stops in Savannah and Columbia.",
       "month": "2024-03"
+    },
+    {
+      "id": "bb-march-16-2024",
+      "month": "2024-03",
+      "kind": "visit",
+      "place": "blacksburg",
+      "title": "Blacksburg visit",
+      "visits": [
+        "blacksburg"
+      ],
+      "basis": "Traveler-confirmed"
     },
     {
       "id": "massanutten-birthday-drive-out",
@@ -6006,11 +6076,29 @@
         "massanutten"
       ],
       "basis": "Traveler-confirmed",
-      "story": "A birthday visit to Massanutten Resort.",
+      "story": "A birthday visit to Massanutten Resort and a stop at Grand Caverns in Grottoes.",
       "connections": {
         "in": [
           "massanutten-birthday-drive-out"
         ],
+        "out": []
+      }
+    },
+    {
+      "id": "grand-caverns-march-24",
+      "month": "2024-03",
+      "kind": "visit",
+      "place": "grand-caverns",
+      "title": "Grand Caverns in Grottoes",
+      "visits": [
+        "grand-caverns"
+      ],
+      "basis": "Traveler-confirmed",
+      "venue": "Grand Caverns",
+      "venueType": "attraction",
+      "source": "https://grandcaverns.com/visit/plan-your-visit/",
+      "connections": {
+        "in": [],
         "out": [
           "massanutten-birthday-drive-home"
         ]
@@ -6019,11 +6107,10 @@
     {
       "id": "massanutten-birthday-drive-home",
       "month": "2024-03",
-      "route": "road-blacksburg-massanutten",
-      "back": true,
+      "route": "road-grand-caverns-blacksburg",
       "visits": [],
       "basis": "Inferred drive",
-      "note": "Estimated travel via I-81 between Blacksburg and Massanutten."
+      "note": "Estimated return drive from Grand Caverns in Grottoes to Blacksburg via I-81."
     },
     {
       "id": "oxford-out",
@@ -6101,13 +6188,25 @@
       "id": "oxford-return",
       "route": "road-aviation-blacksburg",
       "visits": [
-        "riverside-oh"
+        "riverside-oh",
+        "blacksburg"
       ],
       "basis": "Traveler-confirmed",
       "note": "The drive home passed through southern West Virginia. The line and duration follow a modeled road corridor.",
       "story": "The drive home passed through southern West Virginia.",
       "month": "2024-04",
       "title": "Air Force museum → Blacksburg"
+    },
+    {
+      "id": "bb-april-8-2024",
+      "month": "2024-04",
+      "kind": "visit",
+      "place": "blacksburg",
+      "title": "Blacksburg visit",
+      "visits": [
+        "blacksburg"
+      ],
+      "basis": "Traveler-confirmed"
     },
     {
       "id": "grand-strand-out",
@@ -6199,7 +6298,7 @@
       "id": "cville-may-24",
       "kind": "visit",
       "place": "charlottesville",
-      "title": "Charlottesville in May",
+      "title": "University of Virginia Final Exercises",
       "visits": [
         "charlottesville"
       ],
@@ -6212,13 +6311,18 @@
         "out": [
           "may-cville-home"
         ]
-      }
+      },
+      "venue": "University of Virginia",
+      "venueType": "campus",
+      "source": "https://news.virginia.edu/content/messages-resiliency-greet-talented-and-passionate-class-final-day-lawn-ceremonies",
+      "story": "Celebrating friends graduating from the University of Virginia."
     },
     {
       "id": "may-cville-home",
       "route": "road-blacksburg-charlottesville",
       "visits": [
-        "charlottesville"
+        "charlottesville",
+        "blacksburg"
       ],
       "basis": "Inferred drive",
       "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
@@ -6389,12 +6493,22 @@
       "id": "natural-bridge-pembroke",
       "route": "road-natural-bridge-pembroke",
       "visits": [
-        "pembroke",
-        "blacksburg"
+        "pembroke"
       ],
       "basis": "Inferred drive",
       "note": "The road corridor connects the two documented parts of the Virginia outing. Driving and elapsed time are estimates.",
       "month": "2024-07"
+    },
+    {
+      "id": "bb-july-fourth-2024",
+      "month": "2024-07",
+      "kind": "visit",
+      "place": "blacksburg",
+      "title": "Blacksburg visit",
+      "visits": [
+        "blacksburg"
+      ],
+      "basis": "Traveler-confirmed"
     },
     {
       "id": "topsail-july",
@@ -6421,7 +6535,7 @@
       "id": "cville-summer-24",
       "kind": "visit",
       "place": "charlottesville",
-      "title": "Summer weekend in Charlottesville",
+      "title": "University of Virginia and Charlottesville",
       "visits": [
         "charlottesville"
       ],
@@ -6434,7 +6548,8 @@
         "out": [
           "july-cville-home"
         ]
-      }
+      },
+      "story": "A summer visit to the University of Virginia in Charlottesville."
     },
     {
       "id": "july-cville-home",
