@@ -49,8 +49,50 @@
   <symbol id="art-rail" viewBox="0 0 48 48">
     <g stroke="#23383a" stroke-width="1.7"><path fill="#78baa9" d="m5 15 27-7q3-1 6 2l5 6v16L13 41l-8-6Z"/><path fill="#b7e0c5" d="m5 15 28-7q3-1 5 2l4 5-29 8Z"/><path fill="#4d7b76" d="m13 23 29-8v17l-29 9Z"/><path fill="#e6f0cb" d="m16 24 6-2v6l-6 2Zm9-3 6-2v6l-6 2Zm9-3 6-2v6l-6 2ZM7 19l4 4v7l-4-3Z"/><path d="m14 35 27-8" stroke="#ecbe75" stroke-width="2"/><path d="m5 42 37-10m-30 13 32-9" stroke="#c1a782"/><circle cx="10" cy="33" r="1.5" fill="#f7d68a"/></g>
   </symbol>
-  <symbol id="art-road" viewBox="0 0 48 48">
-    <g stroke="#383c35" stroke-width="1.8"><path fill="#d09d53" d="m3 28 4-7 9-2 5-8 12-2 8 9 4 4v10l-31 7-10-5Z"/><path fill="#f6cb75" d="m4 26 12-4 26-4 4 5-32 9Z"/><path fill="#b7d6ca" d="m17 20 5-7 5-1v6Zm12-8 4-1 6 6-10 1Z"/><path fill="#e3ac61" d="m14 32 31-9v9l-31 7Z"/><ellipse cx="18" cy="35" rx="3" ry="4.3" fill="#283838"/><ellipse cx="39" cy="29.6" rx="3" ry="4.1" fill="#283838"/><path d="m6 29 4 2m28-7 4-1" stroke="#fff0ba" stroke-width="2.4"/></g>
+  <symbol id="art-road" viewBox="0 0 64 64">
+    <title>1997 Ford Explorer Eddie Bauer</title>
+    <g stroke="#263d36" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#293736" d="m4 38 14 3 36-9 4 4-39 12-13-4q-3-1-2-6Z"/>
+      <path fill="#699578" d="m19 15.3 23.5-5.6q1.2-.3 2.5.1l11 3.3-25.3 6.1Z"/>
+      <path fill="#244e40" d="m12.6 28 6-11.8q.5-1.2 1.8-.8l10.8 3.4-5.5 13.3Z"/>
+      <path fill="#a7c9ba" stroke="none" d="m15 27.1 4.9-9.8 9 2.7-4.5 9.8Z"/>
+      <path fill="#45835c" d="M2.8 33q1.6-3.2 10.5-6.1l12.4 4-9.2 6.7Z"/>
+      <path d="M5.8 32q3-2.1 7.2-3.4" fill="none" stroke="#77a584" stroke-width="1"/>
+      <g transform="matrix(1 -.23 0 1 16 37)">
+        <path fill="#296947" d="M0 1q0-2 2.6-3l6.7-2.1 4.9-9.6q.7-1.4 2-1.4h22.4q1.6 0 2.2 1.7L44-4q.8 2 .8 4v8.6q0 1.6-1.7 1.8H.7Z"/>
+        <g stroke-width="1.25">
+          <path fill="#9bbfb0" d="m11.7-4.8 4-8.1h4.9v8.1Z"/>
+          <path fill="#799f97" d="M22.4-12.9h6.7l.8 8.1h-7.5Z"/>
+          <path fill="#648d86" d="M31.3-12.9h7.1l2.5 8.1h-8.8Z"/>
+        </g>
+        <path d="M21.3-3.7v9m9.7-9 .5 5" stroke="#24553f" stroke-width=".85"/>
+        <path d="M11-.9h30.4" stroke="#cdb986" stroke-width=".7"/>
+        <path d="M17.7-2.4h1.8m7.2 0h1.8" stroke-width="1.25"/>
+        <path fill="#324d43" stroke-width=".9" d="m10.4-4.6 2.6-.5.7 2.4-2.5.4q-1 0-.8-2.3Z"/>
+        <path fill="#ddbe8b" stroke-width="1.25" d="M.4 5.6h.7c2-6.2 10.1-7 12.3-.1h15.7c2.2-6.5 10.4-6.8 12.4.1h3.3v3.6l-2 1.4H.7Z"/>
+        <path d="M13 10.4h16.5" stroke="#a88b65" stroke-width="2.2"/>
+        <path d="M43.7-.6v3.5" stroke="#df8063" stroke-width="1.9"/>
+        <g fill="#293636" stroke-width="1.35">
+          <ellipse cx="7.1" cy="9.6" rx="4.8" ry="5.8"/>
+          <ellipse cx="35.4" cy="9.6" rx="4.8" ry="5.8"/>
+        </g>
+        <g fill="#bfcac1" stroke="#64766d" stroke-width="1">
+          <ellipse cx="7.1" cy="9.6" rx="2.45" ry="3.05"/>
+          <ellipse cx="35.4" cy="9.6" rx="2.45" ry="3.05"/>
+        </g>
+      </g>
+      <g transform="matrix(1 .28 0 1 2.1 33)">
+        <path fill="#35694c" d="M.7 0h12.6q1.4 0 1.5 1.7v5.8L.1 7.2V1.8Q0 .8.7 0Z"/>
+        <rect x="3.6" y="1.25" width="7.4" height="3.7" rx="1.4" fill="#2a413c" stroke="#c6c8b1" stroke-width="1.05"/>
+        <path d="M4 3.1h6.4" stroke="#b6bdae" stroke-width=".65"/>
+        <path d="M.8 2q0-.6.7-.6h1.8v3.1H.6Zm10.6-.5h2.1q1.3 0 1.3 1.4 0 1.5-1.4 1.5h-2.1Z" fill="#ffe6b0" stroke-width=".7"/>
+        <path d="M13.7 2.1q.8.6 0 1.5" fill="none" stroke="#dc995b" stroke-width=".8"/>
+        <ellipse cx="7.35" cy="3.05" rx="1.65" ry=".85" fill="#33637a" stroke="#c0cabe" stroke-width=".55"/>
+        <path fill="#ceb184" stroke-width="1.3" d="M0 5.7h14.8v3.5q0 1-.9 1H2.1Q.2 9.9 0 8.5Z"/>
+        <path d="M3.5 8.1h6.2" stroke="#635f50" stroke-width="1.3"/>
+      </g>
+      <path d="m22.1 14.3.6-1.8 18.6-4.4 1.2 1.5m-14.2 7.1.6-1.8 18.6-4.4 1.3 1.5" fill="none" stroke="#34463c" stroke-width="1.65"/>
+    </g>
   </symbol>
   <symbol id="art-sea" viewBox="0 0 48 48">
     <g stroke="#34394b" stroke-width="1.6"><path fill="#dfa68d" d="m16 14 1-7 5-1 1 7m3-2 1-7 5-1 1 7"/><path fill="#eadfca" d="M8 23v-6l24-7 7 3v8Zm4-9v-3l19-5 4 3v3"/><path fill="#b3b4d7" d="m3 25 32-9 10 3-6 13-25 9-8-7Z"/><path fill="#777fa8" d="m3 25 12 5 30-11-6 13-25 9-8-7Z"/><path d="m15 30-1 10m-3-19 22-6" stroke="#f1e4bf"/><path d="m21 30 2-.7m4-1.3 2-.7m4-1.4 2-.7" stroke="#f3edd7" stroke-width="2"/><path d="m5 39 5 2m10 0 18-6m-10 7 13-4" stroke="#a2d7ce"/></g>
