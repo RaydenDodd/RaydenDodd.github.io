@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFile,readdir} from "node:fs/promises";
 import {prepare,sortedEntries,totals} from "./journal.js";
-import {buildJourney,replayFrames,slideIndex,indexVisitAccess,overviewRoutes,routeHistory,playbackTiming} from "./replay.js";
+import {buildJourney,replayFrames,slideIndex,indexVisitAccess,overviewRoutes,overviewCoachConnections,routeHistory,playbackTiming} from "./replay.js";
 import {categoryInfo,eventCategory,venueImage,venueKey} from "./markers.js";
 import {eventEffect} from "./event-effects.js";
 import {scrapbookLayout} from "./photos.js";
@@ -197,6 +197,14 @@ function checkReplay(selection) {
   return frames;
 }
 const all=checkReplay(journal.entries),logged=all.flatMap(f=>f.entry?[f.entry]:[]);
+const railAndCoach=overviewCoachConnections(journey,overviewRoutes(journey,logged,access));
+for (const id of ["rail-alx-rnk","rail-alx-wilson","rail-alx-ftl","rail-alx-npn"]) {
+  const [rail,whole]=[...railAndCoach].find(([route])=>route.id===id);
+  const stop=whole.at(whole.coachStart), station=rail.at(1);
+  assert.ok(whole.coachStart>0 && whole.coachStart<1);
+  assert.ok(Math.hypot(stop[0]-station[0],stop[1]-station[1])<1e-6);
+}
+assert.equal(overviewCoachConnections(journey,overviewRoutes(journey,logged,access,"rail")).size,0);
 assert.deepEqual(logged,sortedEntries(journal.entries));
 assert.deepEqual(totals(logged),totals(journal.entries));
 assert.deepEqual(totals(all.map(f=>f.entry || f.transfer).filter(Boolean)),totals(logged));

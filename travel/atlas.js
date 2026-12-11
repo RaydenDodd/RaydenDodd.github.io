@@ -4,7 +4,7 @@ import {Globe} from "./globe.js";
 import {setupFullscreen} from "./map-view.js";
 import {TripPhotos} from "./photos.js";
 import {prepare, modes, transport, otherGames, totals, routeGroups, passport, sortedEntries, showDate, entryDate, replayDay, formatNumber, formatTime} from "./journal.js";
-import {buildJourney,replayFrames,slideIndex,indexVisitAccess,overviewRoutes,routeHistory,playbackTiming} from "./replay.js";
+import {buildJourney,replayFrames,slideIndex,indexVisitAccess,overviewRoutes,overviewCoachConnections,routeHistory,playbackTiming} from "./replay.js";
 
 const byId = id => document.getElementById(id);
 const replayPixelsPerSecond={road:140,rail:150,air:190,sea:88,coach:140,connection:110};
@@ -124,6 +124,7 @@ export async function start() {
     overviewEntries=[...undatedVisits.filter(matches),...filtered];
     frames=replayFrames(journey,filtered); slides=slideIndex(frames); frameIndex=-1; playing=false; progress=0; inspectLocalRoad=false; openStamp=-1; groupFilter=null;
     filteredRoutes=overviewRoutes(journey,filtered,visitAccess,routeMode);
+    globe.overviewCoaches=overviewCoachConnections(journey,filteredRoutes);
     globe.routeList=filteredRoutes;
     globe.quiet=false;globe.brief=false;globe.group=null;
     byId("timeline").max=String(Math.max(0,slides.starts.length-1));

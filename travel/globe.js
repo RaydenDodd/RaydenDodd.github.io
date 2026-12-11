@@ -2,17 +2,22 @@ import {feature, mesh, geoDistance, geoGraticule10, geoInterpolate, geoOrthograp
 import {formatNumber, modes, totals} from "./journal.js";
 import {AtlasMarkers} from "./markers.js";
 import {drawScene,eventEffect} from "./event-effects.js";
+import {trackKey} from "./replay.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 const home = {lon:-34, lat:17, zoom:1};
 const routeZoom=100, cityZoom=68, maxZoom=4600;
 const overviewVehicles = [
-  {mode:"air", duration:19500, initialProgress:.4, pixelsPerSecond:55},
-  {mode:"sea", duration:36000, initialProgress:.58, pixelsPerSecond:28},
-  {mode:"rail", duration:19500, initialProgress:.47, pixelsPerSecond:44},
-  {mode:"road", duration:19500, initialProgress:.3, pixelsPerSecond:38}
+  {mode:"air", minimum:8500, milesPerSecond:200, pixelsPerSecond:52},
+  {mode:"sea", minimum:18000, milesPerSecond:33, pixelsPerSecond:28},
+  {mode:"rail", minimum:10000, milesPerSecond:43, pixelsPerSecond:36},
+  {mode:"road", minimum:13000, milesPerSecond:25, pixelsPerSecond:25}
 ];
+const coachPace = {minimum:13000, milesPerSecond:25, pixelsPerSecond:25};
+const overviewStorageKey = "travel-atlas-overview-routes";
+const vehicleKind=(entry,f)=>entry.coachStart!=null && f>=entry.coachStart?"coach":entry.kind || entry.mode;
+const ridePosition=phase=>phase<=1?phase:2-phase;
 const graticule = geoGraticule10();
 const sphere = {type:"Sphere"};
 const coasts = ["#739f91","#83a99a","#789e92","#8bab99","#719a8e","#85aa99"];
@@ -96,15 +101,22 @@ export class Globe {
     this.pinLayer = svg("g");
     this.trafficLayer = svg("g");
     this.vehicles = new Map();
+    this.overviewSelections = new Map();
+    this.pageRouteKeys = {};
+    try {
+      this.previousRouteKeys = JSON.parse(localStorage.getItem(overviewStorageKey)) || {};
+    } catch {
+      this.previousRouteKeys = {};
+    }
     this.trafficTargets = [];
     this.vehicleTip = document.createElement("div");
     this.vehicleTip.id = "vehicle-tip";
     this.vehicleTip.setAttribute("role","tooltip");
     this.vehicleTip.hidden = true;
     this.layer.after(this.vehicleTip);
-    this.vehicleLabels = new Map(overviewVehicles.map(({mode})=>{
+    this.vehicleLabels = new Map([...overviewVehicles.map(v=>v.mode),"coach"].map(mode=>{
       const count=totals(entries.filter(entry=>entry.kind===mode)).count;
-      const noun=mode==="rail"?"train ride":modes[mode].single.toLowerCase();
+      const noun=mode==="rail"?"train ride":mode==="coach"?"bus ride":modes[mode].single.toLowerCase();
       return [mode,formatNumber(count)+" "+noun+(count===1?"":"s")+" all time"];
     }));
     this.effectsLayer = svg("g",{"data-layer":"celebrations"});
@@ -520,50 +532,59 @@ export class Globe {
     }
     return bestEnd>bestStart?[bestStart/samples,bestEnd/samples]:null;
   }
-  nextOverviewRide(traffic,time,viewport) {
-    const {routes,index,initialProgress}=traffic;
-    for (let step=1;step<=routes.length;step++) {
-      const next=(index+step)%routes.length,route=routes[next];
-      const section=this.visibleRouteSection(route);
-      if (!section) continue;
-      const reverse=next===index?!traffic.reverse:!this.screen(route.at(0)) && !!this.screen(route.at(1));
-      const firstPosition=section[0]+(section[1]-section[0])*initialProgress;
-      const phase=index<0?(reverse?1-firstPosition:firstPosition):0;
-      traffic.ride={route,updatedAt:time,phase};
-      traffic.index=next;traffic.reverse=reverse;traffic.retryAt=time+800;
-      traffic.emptyViewport=null;
-      return;
+  selectOverviewVehicles(spec) {
+    const routes=this.routeList.filter(route=>route.mode===spec.mode && route.length>0).map(source=>{
+      const route=this.overviewCoaches?.get(source) || source;
+      return {key:source.id || trackKey(source),route};
+    });
+    if (!routes.length) return [];
+    const pool=JSON.stringify(routes.map(({key,route})=>[key,route.coachStart]));
+    if (this.overviewSelections.has(pool)) return this.overviewSelections.get(pool);
+    const previousPicks=Array.isArray(this.previousRouteKeys[spec.mode])?this.previousRouteKeys[spec.mode]:[];
+    const previous=new Set(previousPicks);
+    const available=routes.map(item=>({...item,section:this.visibleRouteSection(item.route)}));
+    const chosen=[];
+    const traffic=[.28,.68].map((initial,slot)=>{
+      let candidates=available.filter(item=>!chosen.includes(item));
+      if (!candidates.length) candidates=available;
+      const different=candidates.filter(item=>item.key!==previousPicks[slot]);
+      if (different.length) candidates=different;
+      const coachConnections=slot===0 && candidates.filter(item=>item.route.coachStart!=null && !previous.has(item.key));
+      if (coachConnections?.length) candidates=coachConnections;
+      const visible=candidates.filter(item=>item.section);
+      const fresh=candidates.filter(item=>!previous.has(item.key));
+      const options=[visible.filter(item=>!previous.has(item.key)),slot===0?visible:fresh,visible,fresh,candidates];
+      const choices=options.find(items=>items.length);
+      const pick=choices[Math.floor(Math.random()*choices.length)];
+      chosen.push(pick);
+      const [from,to]=pick.section || [0,1];
+      const position=from+(to-from)*initial;
+      return {...spec,id:"overview/"+spec.mode+"/"+slot,route:pick.route,phase:slot?2-position:position};
+    });
+    this.overviewSelections.set(pool,traffic);
+    if (!Object.hasOwn(this.pageRouteKeys,spec.mode)) {
+      this.pageRouteKeys[spec.mode]=chosen.map(item=>item.key);
+      try {localStorage.setItem(overviewStorageKey,JSON.stringify({...this.previousRouteKeys,...this.pageRouteKeys}));} catch {}
     }
-    traffic.ride=null;traffic.retryAt=time+800;
-    traffic.emptyViewport=viewport;
+    return traffic;
   }
   drawOverviewTraffic(time,visible) {
     if (this.overviewRoutes!==this.routeList) {
       this.overviewRoutes=this.routeList;
-      this.overviewTraffic=overviewVehicles.map(spec=>({...spec,index:-1,retryAt:0,
-        routes:this.routeList.filter(route=>route.mode===spec.mode && route.length>0).sort((a,b)=>b.length-a.length)
-      })).filter(spec=>spec.routes.length);
+      this.overviewTraffic=overviewVehicles.flatMap(spec=>this.selectOverviewVehicles(spec));
+      for (const vehicle of this.overviewTraffic) vehicle.updatedAt=time;
     }
-    const viewport=[this.camera.lon,this.camera.lat,this.camera.zoom,this.w,this.h].join(",");
     for (const traffic of this.overviewTraffic) {
-      if (traffic.ride) {
-        const ride=traffic.ride;
-        const travelTime=this.screenTravelTime(ride.route,traffic.duration,traffic.pixelsPerSecond);
-        // An offscreen vehicle keeps its route and continues to the same endpoint.
-        ride.phase=Math.min(1,ride.phase+Math.max(0,time-ride.updatedAt)/travelTime);
-        ride.updatedAt=time;
-        if (ride.phase===1) this.nextOverviewRide(traffic,time,viewport);
-      } else if (traffic.emptyViewport!==viewport && time>=traffic.retryAt) {
-        this.nextOverviewRide(traffic,time,viewport);
-      }
-      const ride=traffic.ride;
-      if (!ride) continue;
-      const phase=ride.phase;
-      const sprite=this.vehicle(ride.route,traffic.reverse?1-phase:phase,26,visible,traffic.reverse);
-      if (!sprite) continue;
-      const opacity=clamp(Math.min(phase,1-phase)*14,0,1);
-      sprite.actor.setAttribute("opacity",opacity.toFixed(3));
-      if (opacity>.35) this.trafficTargets.push({mode:traffic.mode,x:sprite.x,y:sprite.y});
+      const {route,phase}=traffic;
+      const pace=vehicleKind(route,ridePosition(phase))==="coach"?coachPace:traffic;
+      const duration=Math.max(pace.minimum,route.length*3959*1000/pace.milesPerSecond);
+      const travelTime=this.screenTravelTime(route,duration,pace.pixelsPerSecond);
+      // The phase reflects at both ends of this same route.
+      traffic.phase=(phase+Math.max(0,time-traffic.updatedAt)/travelTime)%2;
+      traffic.updatedAt=time;
+      const fraction=ridePosition(traffic.phase);
+      const sprite=this.vehicle(route,fraction,26,visible,traffic.phase>1,traffic.id);
+      if (sprite) this.trafficTargets.push({mode:vehicleKind(route,fraction),x:sprite.x,y:sprite.y});
     }
   }
   drawTraffic(progress,time,fromCamera=false) {
@@ -634,15 +655,18 @@ export class Globe {
     }
     if (layer.firstChild) layer.replaceChildren();
   }
-  vehicle(entry,f,size,visible,reverse=false) {
+  vehicle(entry,f,size,visible,reverse=false,slot) {
     const pos=this.screen(entry.at(f));
     if (!pos) return;
-    const [x,y]=pos,kind=entry.kind || entry.mode;
-    const key=kind+"/"+size;
+    const [x,y]=pos,kind=vehicleKind(entry,f);
+    const key=slot || kind+"/"+size;
     let actor=this.vehicles.get(key);
     if (!actor) {
       actor=svg("g",{"data-vehicle":kind});actor.append(illustration(kind,0,0,size));
       this.vehicles.set(key,actor);this.trafficLayer.append(actor);
+    } else if (actor.dataset.vehicle!==kind) {
+      actor.dataset.vehicle=kind;
+      actor.firstElementChild.setAttribute("href","icons.svg#art-"+kind);
     }
     visible.add(key);actor.setAttribute("transform",`translate(${x} ${y})`);
     if (kind==="air") {
