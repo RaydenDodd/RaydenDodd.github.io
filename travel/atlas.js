@@ -170,6 +170,9 @@ export async function start() {
     const event=pin.type==="event" && pin.events[0];
     selection={pin,title,href,event,location:city?[place.state,place.country].filter(Boolean).join(" · "):place.name};
     browsing=false;playing=false;globe.tracking=false;syncPlayer();
+    if (event?.venue==="Northwest Stadium") {
+      globe.focusPlace(event.point || place.point,true,globe.markers.catalog.siteKeys.get(event.id),Math.max(110,globe.camera.zoom));
+    }
     loadSelectionAlbums();
     drawCaption();
     byId("status").textContent=[title,photos.active?.title,byId("photo-empty").hidden?"":byId("photo-empty").textContent].filter(Boolean).join(". ");

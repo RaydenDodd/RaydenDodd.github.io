@@ -239,20 +239,35 @@ assert.equal(all[theater-2].entry?.id,"road-17");
 assert.equal(all[theater-1].transfer?.title,"Alexandria → Arlington Drafthouse");
 assert.equal(all[theater+1].entry?.id,"almost-friday-drive-home");
 assert.deepEqual(all[theater+1].end,places.blacksburg.point);
-const [toBeach,beach,fromBeach]=outing("outer-banks-august");
-const outbound=toBeach.transfer.route,homeward=fromBeach.transfer.route;
-assert.deepEqual([outbound.mode,homeward.mode],["road","road"]);
+const [toBeach,beach,toJamestown,jamestown,fromJamestown]=outing("outer-banks-august");
+const outbound=toBeach.transfer.route,returnRoutes=[toJamestown.entry.route,fromJamestown.entry.route];
+assert.equal(jamestown.entry.id,"jamestown-obx-return");
+assert.deepEqual(jamestown.start,places.jamestown.point);
+assert.ok([outbound,...returnRoutes].every(r=>r.mode==="road"));
 assert.deepEqual(access.get(beach.owner).in,[toBeach.transfer]);
-assert.deepEqual(access.get(beach.owner).out,[fromBeach.transfer]);
+assert.deepEqual(access.get(beach.owner).out,[toJamestown.entry,fromJamestown.entry]);
 assert.deepEqual(routeHistory([toBeach,beach]),[outbound]);
-assert.deepEqual(routeHistory([toBeach,beach],homeward),[outbound,homeward]);
+assert.deepEqual(routeHistory([toBeach,beach],returnRoutes[0]),[outbound,returnRoutes[0]]);
 const afterBeach=all.findIndex(f=>f.entry?.id==="marshall-game-out");
-assert.ok([outbound,homeward].every(r=>routeHistory(all.slice(0,afterBeach+1)).includes(r)));
-assert.deepEqual(overviewRoutes(journey,[beach.entry],access,"road"),[outbound,homeward]);
+assert.ok([outbound,...returnRoutes].every(r=>routeHistory(all.slice(0,afterBeach+1)).includes(r)));
+assert.deepEqual(overviewRoutes(journey,[beach.entry],access,"road"),[outbound,...returnRoutes]);
 assert.deepEqual(overviewRoutes(journey,[beach.entry],access,"air"),[]);
 const corolla=logged.find(e=>e.id==="corolla-spring");
 const corollaRoad=logged.find(e=>e.id==="outer-banks-corolla-out").route;
-assert.deepEqual(overviewRoutes(journey,[beach.entry,corolla],access),[outbound,homeward,corollaRoad]);
+assert.deepEqual(overviewRoutes(journey,[beach.entry,corolla],access),[outbound,...returnRoutes,corollaRoad]);
+for (const id of ["harrisonburg-august-24","harrisonburg-october-24","harrisonburg-april-25","harrisonburg-may-25"]) {
+  const [north,stop,south]=outing(id).filter(f=>f.entry || f.transfer?.id.startsWith(id+"/"));
+  assert.equal(stop.entry.id,id);
+  assert.deepEqual([north.transfer.title,south.transfer.title],["Washington, DC → Harrisonburg","Harrisonburg → Washington, DC"]);
+  assert.ok([north,south].every(f=>!f.quiet && f.transfer.kind==="road" && f.transfer.route.points.length>6));
+}
+const halloween=all.findIndex(f=>f.entry?.id==="rail-19");
+assert.deepEqual(all.slice(halloween,halloween+4).map(f=>[f.entry.id,f.entry.to]),[
+  ["rail-19","fredericksburg"],["halloween-richmond-roanoke","roanoke"],
+  ["roanoke-halloween",undefined],["halloween-roanoke-home","washington"]
+]);
+assert.ok(all.every(f=>f.transfer?.kind!=="connection" || f.transfer.route.length*3959<=15 ||
+  !/Frederick|Harrisonburg|Roanoke|Jamestown/.test(f.transfer.title)));
 assert.deepEqual(new Set(overviewRoutes(journey,logged,access)),new Set(routeHistory(all)));
 const bowl=outing("event-03"),bowlIDs=bowl.flatMap(f=>f.entry?[f.entry.id]:[]);
 assert.deepEqual(bowlIDs,["road-07","road-08","sneads-new-year","road-09","event-03","road-10"]);
@@ -307,7 +322,8 @@ assert.equal(returnDate(rideHome.from,rideHome.to,popUp.month+"-32"),popUp.month
 assert.equal(returnDate(rideHome.from,rideHome.to,"2001-01-02"),popUp.month);
 const bengals=outing("commanders-bengals").filter(f=>f.transfer && f.owner==="commanders-bengals");
 assert.ok(bengals.some(f=>f.side==="in" && f.transfer.kind==="rail" && f.transfer.basis.includes("Carolinian 80")));
-assert.ok(bengals.some(f=>f.side==="out" && f.transfer.kind==="connection" && f.transfer.basis.includes("unrecorded")));
+assert.ok(bengals.some(f=>f.side==="out" && f.transfer.kind==="road" && !f.quiet &&
+  f.transfer.title==="Northwest Stadium → Fredericksburg"));
 const graduation=outing("jax-may-graduation").flatMap(f=>f.entry?[f.entry.id]:[]);
 assert.deepEqual(graduation,["jax-may-out","jax-may-graduation","jax-may-home"]);
 function layover(arrival,departure) {

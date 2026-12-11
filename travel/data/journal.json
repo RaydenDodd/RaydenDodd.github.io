@@ -45,7 +45,14 @@
       "point": [-76.779, 37.21],
       "state": "Virginia",
       "landmark": "museum",
-      "undatedVisits": 1
+      "stays": [
+        {
+          "month": "2024-08",
+          "entries": [
+            "jamestown-obx-return"
+          ]
+        }
+      ]
     },
     "new-market": {
       "name": "New Market, Virginia",
@@ -526,12 +533,6 @@
             "event-13",
             "road-48",
             "rva-oct-home"
-          ]
-        },
-        {
-          "month": "2026-10",
-          "entries": [
-            "rail-19"
           ]
         }
       ],
@@ -1240,6 +1241,12 @@
           "month": "2026-10",
           "entries": [
             "fredericksburg-october"
+          ]
+        },
+        {
+          "month": "2026-10",
+          "entries": [
+            "rail-19"
           ]
         },
         {
@@ -2523,6 +2530,109 @@
     }
   },
   "routes": {
+    "road-southern-shores-jamestown": {
+      "mode": "road",
+      "from": "southern-shores",
+      "to": "jamestown",
+      "path": [
+        [-75.732, 36.139],
+        [-75.714, 36.1],
+        [-75.799, 36.082],
+        [-76.015, 36.447],
+        [-76.1, 36.46],
+        [-76.183, 36.529],
+        [-76.226, 36.722],
+        [-76.267, 36.765],
+        [-76.35, 36.759],
+        [-76.425, 36.788],
+        [-76.433, 36.876],
+        [-76.402, 36.94],
+        [-76.427, 36.987],
+        [-76.378, 37.031],
+        [-76.514, 37.121],
+        [-76.647, 37.219],
+        [-76.741, 37.232],
+        [-76.77, 37.23],
+        [-76.779, 37.21]
+      ],
+      "miles": 120,
+      "minutes": 149
+    },
+    "road-jamestown-washington": {
+      "mode": "road",
+      "from": "jamestown",
+      "to": "washington",
+      "path": [
+        [-76.779, 37.21],
+        [-76.77, 37.231],
+        [-76.728, 37.255],
+        [-76.716, 37.309],
+        [-76.779, 37.4],
+        [-76.923, 37.481],
+        [-77.265, 37.52],
+        [-77.372, 37.629],
+        [-77.447, 37.66],
+        [-77.459, 37.917],
+        [-77.517, 38.091],
+        [-77.503, 38.322],
+        [-77.174, 38.792],
+        [-77.085, 38.84],
+        [-77.04, 38.9]
+      ],
+      "miles": 153,
+      "minutes": 169
+    },
+    "rail-alexandria-fredericksburg-halloween": {
+      "mode": "rail",
+      "from": "alexandria",
+      "to": "fredericksburg",
+      "path": [
+        [-77.06, 38.81],
+        [-77.075, 38.798],
+        [-77.124, 38.781],
+        [-77.188, 38.729],
+        [-77.209, 38.653],
+        [-77.244, 38.599],
+        [-77.283, 38.551],
+        [-77.31, 38.507],
+        [-77.325, 38.457],
+        [-77.359, 38.399],
+        [-77.408, 38.36],
+        [-77.451, 38.335],
+        [-77.4568, 38.2984]
+      ],
+      "miles": 46,
+      "minutes": 62
+    },
+    "road-fredericksburg-roanoke-halloween": {
+      "mode": "road",
+      "from": "fredericksburg",
+      "to": "roanoke",
+      "path": [
+        [-77.4568, 38.2984],
+        [-77.461, 38.303],
+        [-77.561, 38.291],
+        [-77.728, 38.326],
+        [-77.898, 38.272],
+        [-78.229, 38.226],
+        [-78.335, 38.122],
+        [-78.49, 38.03],
+        [-78.554, 37.998],
+        [-78.708, 38.033],
+        [-78.878, 38.081],
+        [-79.021, 38.142],
+        [-79.228, 37.932],
+        [-79.362, 37.85],
+        [-79.437, 37.723],
+        [-79.689, 37.531],
+        [-79.861, 37.445],
+        [-79.921, 37.368],
+        [-79.994, 37.344],
+        [-79.942, 37.271]
+      ],
+      "miles": 184,
+      "minutes": 222
+    },
     "road-arlington-drafthouse-blacksburg": {
       "mode": "road",
       "from": "arlington",
@@ -6681,7 +6791,42 @@
         "southern-shores"
       ],
       "basis": "Traveler-confirmed",
-      "month": "2024-08"
+      "month": "2024-08",
+      "connections": {
+        "in": [],
+        "out": [
+          "obx-august-to-jamestown",
+          "jamestown-august-to-washington"
+        ]
+      }
+    },
+    {
+      "id": "obx-august-to-jamestown",
+      "month": "2024-08",
+      "route": "road-southern-shores-jamestown",
+      "visits": [],
+      "basis": "Inferred drive",
+      "note": "The return drive from the Outer Banks went through Hampton Roads."
+    },
+    {
+      "id": "jamestown-obx-return",
+      "month": "2024-08",
+      "kind": "visit",
+      "place": "jamestown",
+      "title": "Jamestown on the Outer Banks return",
+      "visits": [
+        "jamestown"
+      ],
+      "basis": "Traveler-confirmed",
+      "story": "A Jamestown stop on the drive home from Southern Shores."
+    },
+    {
+      "id": "jamestown-august-to-washington",
+      "month": "2024-08",
+      "route": "road-jamestown-washington",
+      "visits": [],
+      "basis": "Inferred drive",
+      "note": "The drive continued north to the Washington area."
     },
     {
       "id": "harrisonburg-august-24",
@@ -7493,11 +7638,12 @@
       "month": "2025-05",
       "kind": "visit",
       "place": "harrisonburg",
-      "title": "Harrisonburg stop",
+      "title": "Graduation visit in Harrisonburg",
       "visits": [
         "harrisonburg"
       ],
-      "basis": "Corroborated"
+      "basis": "Traveler-confirmed",
+      "story": "A drive from Northern Virginia to Harrisonburg for a graduation."
     },
     {
       "id": "road-22",
@@ -10323,24 +10469,23 @@
     {
       "id": "rail-19",
       "month": "2026-10",
-      "route": "rail-alx-rvr",
-      "minutes": 113,
+      "route": "rail-alexandria-fredericksburg-halloween",
       "visits": [
-        "richmond"
+        "fredericksburg"
       ],
-      "basis": "Travel record",
-      "note": "Amtrak Floridian 41. Elapsed time comes from the archived train run.",
-      "story": "Amtrak Floridian 41.",
-      "miles": 101
+      "basis": "Traveler-recalled route",
+      "note": "Modeled on the rail corridor to Fredericksburg. The train service is uncertain.",
+      "story": "The train leg ended in Fredericksburg before the drive to Roanoke.",
+      "title": "Alexandria → Fredericksburg · train"
     },
     {
       "id": "halloween-richmond-roanoke",
-      "route": "road-richmond-roanoke",
+      "route": "road-fredericksburg-roanoke-halloween",
       "visits": [
         "roanoke"
       ],
       "basis": "Traveler-confirmed",
-      "note": "Distance and time follow the modeled road corridor.",
+      "note": "Estimated route from Fredericksburg station via Charlottesville, I-64 and I-81.",
       "month": "2026-10"
     },
     {
