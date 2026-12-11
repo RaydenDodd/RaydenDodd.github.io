@@ -1246,7 +1246,7 @@
         {
           "month": "2026-10",
           "entries": [
-            "rail-19"
+            "halloween-dc-fredericksburg"
           ]
         },
         {
@@ -2582,34 +2582,11 @@
       "miles": 153,
       "minutes": 169
     },
-    "rail-alexandria-fredericksburg-halloween": {
-      "mode": "rail",
-      "from": "alexandria",
-      "to": "fredericksburg",
-      "path": [
-        [-77.06, 38.81],
-        [-77.075, 38.798],
-        [-77.124, 38.781],
-        [-77.188, 38.729],
-        [-77.209, 38.653],
-        [-77.244, 38.599],
-        [-77.283, 38.551],
-        [-77.31, 38.507],
-        [-77.325, 38.457],
-        [-77.359, 38.399],
-        [-77.408, 38.36],
-        [-77.451, 38.335],
-        [-77.4568, 38.2984]
-      ],
-      "miles": 46,
-      "minutes": 62
-    },
     "road-fredericksburg-roanoke-halloween": {
       "mode": "road",
       "from": "fredericksburg",
       "to": "roanoke",
       "path": [
-        [-77.4568, 38.2984],
         [-77.461, 38.303],
         [-77.561, 38.291],
         [-77.728, 38.326],
@@ -10467,16 +10444,14 @@
       "source": "https://www.ticketmaster.com/event/150064E8BD027A93"
     },
     {
-      "id": "rail-19",
+      "id": "halloween-dc-fredericksburg",
       "month": "2026-10",
-      "route": "rail-alexandria-fredericksburg-halloween",
+      "route": "road-washington-fredericksburg",
       "visits": [
         "fredericksburg"
       ],
-      "basis": "Traveler-recalled route",
-      "note": "Modeled on the rail corridor to Fredericksburg. The train service is uncertain.",
-      "story": "The train leg ended in Fredericksburg before the drive to Roanoke.",
-      "title": "Alexandria → Fredericksburg · train"
+      "basis": "Traveler-confirmed",
+      "story": "The Halloween road trip started in the Washington area and stopped in Fredericksburg before continuing to Roanoke."
     },
     {
       "id": "halloween-richmond-roanoke",
@@ -10485,7 +10460,7 @@
         "roanoke"
       ],
       "basis": "Traveler-confirmed",
-      "note": "Estimated route from Fredericksburg station via Charlottesville, I-64 and I-81.",
+      "note": "Estimated route from Fredericksburg via Charlottesville, I-64 and I-81.",
       "month": "2026-10"
     },
     {
@@ -10497,10 +10472,18 @@
         "roanoke"
       ],
       "basis": "Traveler-confirmed",
-      "note": "A Halloween visit in Roanoke. The journey continued by car after the train to Richmond.",
-      "story": "A Halloween visit in Roanoke. The journey continued by car after the train to Richmond.",
+      "story": "Halloween in Roanoke after driving from the Washington area via Fredericksburg.",
       "month": "2026-10",
-      "throughMonth": "2026-11"
+      "throughMonth": "2026-11",
+      "connections": {
+        "in": [
+          "halloween-dc-fredericksburg",
+          "halloween-richmond-roanoke"
+        ],
+        "out": [
+          "halloween-roanoke-home"
+        ]
+      }
     },
     {
       "id": "halloween-roanoke-home",

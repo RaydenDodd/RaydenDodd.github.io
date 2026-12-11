@@ -261,11 +261,13 @@ for (const id of ["harrisonburg-august-24","harrisonburg-october-24","harrisonbu
   assert.deepEqual([north.transfer.title,south.transfer.title],["Washington, DC → Harrisonburg","Harrisonburg → Washington, DC"]);
   assert.ok([north,south].every(f=>!f.quiet && f.transfer.kind==="road" && f.transfer.route.points.length>6));
 }
-const halloween=all.findIndex(f=>f.entry?.id==="rail-19");
-assert.deepEqual(all.slice(halloween,halloween+4).map(f=>[f.entry.id,f.entry.to]),[
-  ["rail-19","fredericksburg"],["halloween-richmond-roanoke","roanoke"],
-  ["roanoke-halloween",undefined],["halloween-roanoke-home","washington"]
+const halloween=outing("roanoke-halloween").filter(f=>f.entry).map(f=>f.entry);
+assert.deepEqual(halloween.map(e=>[e.id,e.kind,e.to]),[
+  ["halloween-dc-fredericksburg","road","fredericksburg"],["halloween-richmond-roanoke","road","roanoke"],
+  ["roanoke-halloween","visit",undefined],["halloween-roanoke-home","road","washington"]
 ]);
+assert.equal(halloween[0].from,"washington");
+assert.ok(!ids.has("rail-19"));
 assert.ok(all.every(f=>f.transfer?.kind!=="connection" || f.transfer.route.length*3959<=15 ||
   !/Frederick|Harrisonburg|Roanoke|Jamestown/.test(f.transfer.title)));
 assert.deepEqual(new Set(overviewRoutes(journey,logged,access)),new Set(routeHistory(all)));
