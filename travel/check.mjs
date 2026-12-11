@@ -4,6 +4,7 @@ import {prepare,sortedEntries,totals} from "./journal.js";
 import {buildJourney,replayFrames,slideIndex,indexVisitAccess,overviewRoutes,routeHistory,playbackTiming} from "./replay.js";
 import {categoryInfo,eventCategory,venueImage,venueKey} from "./markers.js";
 import {eventEffect} from "./event-effects.js";
+import {placeHistory} from "./places.js";
 
 const {entries, places, routes} = JSON.parse(await readFile(new URL("./data/journal.json", import.meta.url), "utf8"));
 const photos=JSON.parse(await readFile(new URL("./data/photos.json",import.meta.url),"utf8"));
@@ -45,11 +46,12 @@ function coordinate(point) {
   assert.ok(Array.isArray(point) && point.length === 2 && point.every(Number.isFinite));
   assert.ok(Math.abs(point[0])<=180 && Math.abs(point[1])<=90);
 }
-const placeFields=new Set(["name","country","point","state","area","art","city","priority","landmark","stays"]);
+const placeFields=new Set(["name","country","point","state","area","art","city","priority","landmark","stays","mapCity"]);
 for (const [id,p] of Object.entries(places)) {
   coordinate(p.point);
   assert.ok(Object.keys(p).every(k=>placeFields.has(k)),"Unexpected public place field in "+id);
   if (p.landmark) assert.ok(symbols.has(p.landmark),"Missing landmark for "+id);
+  if (p.mapCity) assert.ok(places[p.mapCity] && !places[p.mapCity].mapCity,"Unknown or nested map city for "+id);
 }
 for (const r of Object.values(routes)) {
   assert.ok(transport.has(r.mode) && places[r.from] && places[r.to]);
@@ -104,6 +106,16 @@ for (const e of entries.filter(e=>e.kind==="football" && venueKey(e))) {
   footballVenues.set(e.venue,href);
 }
 assert.equal(new Set(footballVenues.values()).size,footballVenues.size,"Each football stadium needs a distinct illustration");
+const commanders=entries.filter(e=>["football-cowboys","football-bears"].includes(e.id));
+assert.equal(commanders.length,2);
+assert.ok(commanders.every(e=>e.venue==="Northwest Stadium"));
+assert.equal(new Set(commanders.map(venueKey)).size,1);
+assert.equal(places.landover.mapCity,"washington");
+assert.ok(commanders.every(e=>e.place==="landover" && !e.visits.includes("washington")));
+const dcFootball=placeHistory("washington",places.washington,commanders,places);
+assert.deepEqual(dcFootball.events,commanders);
+assert.deepEqual(dcFootball.periods,[]);
+assert.equal(placeHistory("landover",places.landover,commanders,places).periods.length,2);
 for (const [id,portrait,cue] of [
   ["caps-kings","capital-one-arena","goal-light"],["wizards-suns","capital-one-arena-court","swish"],
   ["nationals-cardinals","nationals-park","home-run"],["venue-baltimore","mt-bank-stadium","conversion"],

@@ -1705,7 +1705,8 @@
           ]
         }
       ],
-      "landmark": "landover"
+      "landmark": "northwest-stadium",
+      "mapCity": "washington"
     },
     "arlington": {
       "name": "Arlington",

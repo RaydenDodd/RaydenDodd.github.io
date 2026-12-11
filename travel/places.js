@@ -16,7 +16,7 @@ export function miniature(href) {
   return svg;
 }
 
-export function placeHistory(id,place,records) {
+export function placeHistory(id,place,records,places={}) {
   const related=records.filter(e=>e.place===id || e.from===id || e.to===id || e.visits.includes(id));
   const visits=new Map(related.filter(e=>e.visits.includes(id)).map(e=>[e.id,e]));
   const stays=(place.stays || []).filter(s=>s.entries.some(key=>visits.has(key)));
@@ -28,15 +28,16 @@ export function placeHistory(id,place,records) {
     }
     return showDate(stay.month)+(stay.throughMonth?" – "+showDate(stay.throughMonth):"");
   });
-  const events=related.filter(e=>e.place===id && e.venue && e.basis!=="Ticketed");
+  const events=records.filter(e=>e.venue && e.basis!=="Ticketed" && (e.place===id || places[e.place]?.mapCity===id));
   return {related,periods,events};
 }
 
-function eventList(events,atVenue=false) {
+function eventList(events,places,cityId,atVenue=false) {
   const list=node("ul");
   for (const event of [...events].reverse()) {
     const li=node("li",null,atVenue?"selected-venue":null);
-    li.append(node("strong",event.title),node("small",event.venue+" · "+entryDate(event)));
+    const town=event.place!==cityId && places[event.place]?.name;
+    li.append(node("strong",event.title),node("small",[event.venue,town,entryDate(event)].filter(Boolean).join(" · ")));
     list.append(li);
   }
   return list;
@@ -86,10 +87,11 @@ export class PlaceCard {
     const body=node("div",null,"place-history");
     if (specific) {
       if (!category) body.append(node("strong",count+(count===1?" event here":" events here")));
-      body.append(eventList(active.events,active.type==="venue"));
+      body.append(eventList(active.events,this.places,active.id,active.type==="venue"));
       if (pinned) {
-        const back=node("button","All visits to "+place.name,"city-back");back.type="button";
-        back.onclick=()=>{this.open([{id:active.id}],true,trigger);el.querySelector(".place-close").focus({preventScroll:true});};
+        const metro=active.type==="venue" && place.mapCity;
+        const back=node("button",metro?this.places[metro].name+" area events":"All visits to "+place.name,"city-back");back.type="button";
+        back.onclick=()=>{this.open([{id:metro || active.id}],true,trigger);el.querySelector(".place-close").focus({preventScroll:true});};
         body.append(back);
       }
     } else {
@@ -104,13 +106,13 @@ export class PlaceCard {
     el.append(body);body.scrollTop=0;
   }
   cityDetails(body,active,place,pinned,trigger) {
-    const history=placeHistory(active.id,place,this.records());
+    const history=placeHistory(active.id,place,this.records(),this.places);
     if (history.periods.length) {
       const counts=new Map();
       for (const period of history.periods) counts.set(period,(counts.get(period)||0)+1);
       body.append(node("strong",history.periods.length+(history.periods.length===1?" visit":" visits")),
         node("p",[...counts].reverse().map(([period,n])=>period+(n>1?" ×"+n:"")).join(" · ")));
-    } else {
+    } else if (history.related.length) {
       const months=[...new Set(history.related.map(e=>showDate(e.month)))];
       body.append(node("strong","Route connection"),node("p",months.join(" · ")));
     }
@@ -135,6 +137,6 @@ export class PlaceCard {
       }
       body.append(choices);
     }
-    body.append(eventList(history.events));
+    body.append(eventList(history.events,this.places,active.id));
   }
 }

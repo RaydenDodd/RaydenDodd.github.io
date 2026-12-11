@@ -18,6 +18,8 @@ Games and concerts use `kind`, `place`, `point` (the public venue), `venue`, `ti
 
 Group each place’s stamped entry IDs into distinct outings in its `stays` array. Each stay has a `month`, an optional `throughMonth` and the associated `entries`. A city’s `landmark` is the symbol ID in the local landmark sprite. Hover or tap a drawing, or open the journal’s Places tab, to see visits and events. Airports used only for connections appear as dots.
 
+An outlying place can set `mapCity` to the city that hosts its event icons at overview zoom. Venues open at their own coordinates as you zoom in, and visits count toward their recorded town.
+
 Run `node travel/check.mjs` from the repository root after changing the data.
 
 ## Personal dates
