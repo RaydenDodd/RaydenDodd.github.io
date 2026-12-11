@@ -108,8 +108,10 @@ export function buildJourney(entries, places, links, accessDays={}) {
     const item=step.transfer || step.entry;
     const miles=item.route?.length*3959;
     if (miles>85) step.group=null;
-    step.quiet=!!item.route && !item.showInReplay && roadOrGround(item.kind) &&
-      (!!step.group || (!!step.transfer && miles<localHopMiles));
+    const shortTransfer=!!step.transfer && miles<localHopMiles;
+    const localMetro=shortTransfer && item.kind==="rail" && /^Metro\b/.test(item.service || "");
+    step.quiet=!!item.route && !item.showInReplay &&
+      ((roadOrGround(item.kind) && (!!step.group || shortTransfer)) || localMetro);
   }
   return steps;
 }

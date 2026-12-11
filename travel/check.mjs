@@ -229,17 +229,15 @@ const approach=firstGame[0];
 assert.equal(approach.transfer.kind,"road");
 assert.equal(approach.transfer.title,"Blacksburg → Washington, DC");
 assert.deepEqual(approach.start,places.blacksburg.point);
-assert.deepEqual(firstGame.at(-1).end,places.washington.point);
+assert.deepEqual(approach.end,places.washington.point);
 for (const id of ["football-cowboys","football-bears","commanders-bengals"]) {
-  const frames=outing(id), game=frames.findIndex(f=>f.entry?.id===id);
-  const local=[...frames.slice(game-2,game),...frames.slice(game+1,game+3)];
-  assert.deepEqual(local.map(f=>[f.transfer.kind,f.transfer.title]),[
-    ["rail","Metro Center → Morgan Boulevard"],["connection","Morgan Boulevard → Northwest Stadium"],
-    ["connection","Northwest Stadium → Morgan Boulevard"],["rail","Morgan Boulevard → Metro Center"]
-  ]);
-  assert.ok(local.every(f=>!f.quiet && f.transfer.showInReplay));
-  assert.ok(local.filter(f=>f.transfer.kind==="rail").every(f=>f.transfer.service==="Metro Blue / Silver Line"));
+  const frames=outing(id);
+  assert.match(frames.find(f=>f.entry?.id===id).entry.story,/Metro/);
+  assert.ok(frames.filter(f=>f.transfer && f.transfer.route.length*3959<18).every(f=>f.quiet));
+  assert.ok(frames.every(f=>!f.transfer?.service?.startsWith("Metro")));
 }
+assert.ok(journey.filter(f=>f.transfer?.service==="Metro").every(f=>f.quiet));
+assert.equal(places["busch-gardens-williamsburg"].undatedVisits,1);
 const theater=all.findIndex(f=>f.entry?.id==="almost-friday-arlington");
 assert.equal(all[theater-2].entry?.id,"road-17");
 assert.equal(all[theater-1].transfer?.title,"Alexandria → Arlington Drafthouse");
@@ -330,7 +328,6 @@ assert.equal(returnDate(rideHome.from,rideHome.to,popUp.month+"-32"),popUp.month
 assert.equal(returnDate(rideHome.from,rideHome.to,"2001-01-02"),popUp.month);
 const bengals=outing("commanders-bengals").filter(f=>f.transfer && f.owner==="commanders-bengals");
 assert.ok(bengals.some(f=>f.side==="in" && f.transfer.kind==="rail" && f.transfer.basis.includes("Carolinian 80")));
-assert.ok(bengals.some(f=>f.side==="in" && f.transfer.service==="Metro Red Line"));
 assert.ok(bengals.some(f=>f.side==="out" && f.transfer.kind==="road" && !f.quiet &&
   f.transfer.title==="Washington, DC → Fredericksburg"));
 const graduation=outing("jax-may-graduation").flatMap(f=>f.entry?[f.entry.id]:[]);
