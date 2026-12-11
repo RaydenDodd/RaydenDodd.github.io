@@ -118,7 +118,8 @@
         {
           "month": "2026-06",
           "entries": [
-            "dc-bbq"
+            "dc-bbq",
+            "dc-state-fair"
           ]
         },
         {
@@ -132,6 +133,12 @@
           "month": "2026-08",
           "entries": [
             "event-18"
+          ]
+        },
+        {
+          "month": "2026-08",
+          "entries": [
+            "dc-grand-prix"
           ]
         },
         {
@@ -165,7 +172,7 @@
     "pittsburgh": {
       "name": "Pittsburgh",
       "country": "United States",
-      "point": [-80.0, 40.44],
+      "point": [-80, 40.44],
       "state": "Pennsylvania",
       "stays": [
         {
@@ -252,7 +259,6 @@
         {
           "month": "2026-07",
           "entries": [
-            "hampton-july-out",
             "newport-news-july"
           ]
         }
@@ -271,6 +277,13 @@
             "norfolk-festival",
             "norfolk-sail250",
             "rail-11"
+          ]
+        },
+        {
+          "month": "2026-07",
+          "entries": [
+            "hampton-july-out",
+            "norfolk-july-ceremony"
           ]
         }
       ],
@@ -295,7 +308,8 @@
           "month": "2026-07",
           "entries": [
             "rail-12",
-            "nyc-july-home"
+            "nyc-july-home",
+            "new-york-july-visit"
           ]
         },
         {
@@ -492,7 +506,9 @@
       "stays": [
         {
           "month": "2025-03",
-          "entries": ["sea-01"]
+          "entries": [
+            "sea-01"
+          ]
         },
         {
           "month": "2026-03",
@@ -1014,6 +1030,14 @@
             "road-43",
             "road-44"
           ]
+        },
+        {
+          "month": "2026-05",
+          "entries": [
+            "jax-may-out",
+            "jax-may-graduation",
+            "jax-may-home"
+          ]
         }
       ],
       "landmark": "jacksonville-nc"
@@ -1028,7 +1052,8 @@
           "month": "2026-02",
           "entries": [
             "road-42",
-            "massanutten-home"
+            "massanutten-home",
+            "massanutten-ski-weekend"
           ]
         }
       ],
@@ -1078,11 +1103,41 @@
           ]
         },
         {
+          "month": "2026-05",
+          "entries": [
+            "fredericksburg-may-visit"
+          ]
+        },
+        {
+          "month": "2026-10",
+          "entries": [
+            "fredericksburg-october"
+          ]
+        },
+        {
+          "month": "2026-11",
+          "entries": [
+            "fredericksburg-nov-mid"
+          ]
+        },
+        {
+          "month": "2026-11",
+          "entries": [
+            "fredericksburg-nov-late"
+          ]
+        },
+        {
           "month": "2026-11",
           "throughMonth": "2026-12",
           "entries": [
             "road-51",
             "rivalry-to-fredericksburg"
+          ]
+        },
+        {
+          "month": "2026-12",
+          "entries": [
+            "fredericksburg-dec-parade"
           ]
         }
       ],
@@ -1534,7 +1589,8 @@
           "entries": [
             "pa-york-home",
             "pa-york-out",
-            "york-spring"
+            "york-spring",
+            "york-graduation"
           ]
         }
       ],
@@ -1758,12 +1814,13 @@
           ]
         },
         {
-          "month": "2026-11",
+          "month": "2026-10",
           "entries": [
             "halloween-richmond-roanoke",
             "halloween-roanoke-home",
             "roanoke-halloween"
-          ]
+          ],
+          "throughMonth": "2026-11"
         }
       ],
       "landmark": "roanoke"
@@ -1937,7 +1994,8 @@
           "month": "2026-05",
           "entries": [
             "shenandoah-harrisonburg",
-            "valley-may-home"
+            "valley-may-home",
+            "jmu-commencement"
           ]
         }
       ]
@@ -2196,6 +2254,50 @@
       "country": "Switzerland",
       "area": "756",
       "city": false
+    },
+    "vienna-va": {
+      "name": "Vienna",
+      "country": "United States",
+      "state": "Virginia",
+      "point": [-77.265, 38.902],
+      "mapCity": "washington",
+      "stays": [
+        {
+          "month": "2026-05",
+          "entries": [
+            "viva-vienna"
+          ]
+        }
+      ]
+    },
+    "culpeper-va": {
+      "name": "Culpeper",
+      "country": "United States",
+      "state": "Virginia",
+      "point": [-77.997, 38.473],
+      "stays": [
+        {
+          "month": "2026-10",
+          "entries": [
+            "culpeper-october"
+          ]
+        }
+      ]
+    },
+    "centreville-va": {
+      "name": "Centreville",
+      "country": "United States",
+      "state": "Virginia",
+      "point": [-77.431, 38.841],
+      "mapCity": "washington",
+      "stays": [
+        {
+          "month": "2026-10",
+          "entries": [
+            "cox-fields-of-fear"
+          ]
+        }
+      ]
     }
   },
   "routes": {
@@ -2230,7 +2332,7 @@
         [-79.74, 33.9],
         [-80.02, 33.16],
         [-80.04, 32.96],
-        [-80.0, 32.87],
+        [-80, 32.87],
         [-80.19, 32.77],
         [-80.84, 32.7],
         [-81.07, 32.3],
@@ -2240,7 +2342,7 @@
         [-81.89, 31.6],
         [-81.96, 31.32],
         [-82.03, 31.01],
-        [-82.0, 30.8],
+        [-82, 30.8],
         [-81.68, 30.33],
         [-81.72, 30.3],
         [-81.71, 30.17],
@@ -2306,7 +2408,7 @@
         [-81.71, 30.17],
         [-81.72, 30.3],
         [-81.68, 30.33],
-        [-82.0, 30.78],
+        [-82, 30.78],
         [-82.03, 31.01],
         [-81.89, 31.6],
         [-81.8, 31.68],
@@ -2325,7 +2427,7 @@
         [-81.07, 32.3],
         [-80.84, 32.7],
         [-80.19, 32.77],
-        [-80.0, 32.87],
+        [-80, 32.87],
         [-80.04, 32.96],
         [-80.02, 33.16],
         [-79.74, 33.9],
@@ -2625,9 +2727,9 @@
       "to": "atlantic-city",
       "path": [
         [-75.18, 39.96],
-        [-75.13, 40.0],
+        [-75.13, 40],
         [-75.05, 39.97],
-        [-75.0, 39.83],
+        [-75, 39.83],
         [-74.89, 39.77],
         [-74.85, 39.67],
         [-74.44, 39.36]
@@ -2642,9 +2744,9 @@
         [-74.44, 39.36],
         [-74.85, 39.67],
         [-74.89, 39.77],
-        [-75.0, 39.83],
+        [-75, 39.83],
         [-75.05, 39.97],
-        [-75.13, 40.0],
+        [-75.13, 40],
         [-75.18, 39.96]
       ],
       "miles": 68
@@ -3456,7 +3558,7 @@
         [-77.787, 35.29],
         [-77.874, 35.401],
         [-77.989, 35.428],
-        [-78.0, 35.504],
+        [-78, 35.504],
         [-77.956, 35.663],
         [-78.002, 35.779],
         [-77.566, 36.57],
@@ -3548,7 +3650,7 @@
         [-77.4565, 38.9531],
         [8.549, 47.458]
       ],
-      "miles": 4147.0,
+      "miles": 4147,
       "minutes": 428
     },
     "flight-zurich-johannesburg": {
@@ -3692,7 +3794,7 @@
         [27.61, -28.907],
         [27.811, -28.907],
         [27.927, -28.813],
-        [28.0, -28.824],
+        [28, -28.824],
         [28.2, -28.628],
         [28.369, -28.635],
         [28.403, -28.604],
@@ -3900,7 +4002,7 @@
       "from": "pittsburgh",
       "to": "washington",
       "path": [
-        [-80.0, 40.44],
+        [-80, 40.44],
         [-79.765, 40.443],
         [-79.676, 40.381],
         [-79.692, 40.339],
@@ -3916,7 +4018,7 @@
         [-78.535, 40.051],
         [-78.43, 40.003],
         [-78.284, 39.983],
-        [-78.232, 40.0],
+        [-78.232, 40],
         [-78.273, 39.81],
         [-78.213, 39.792],
         [-78.186, 39.709],
@@ -4323,7 +4425,7 @@
         [-80.639, 37.319]
       ],
       "minutes": 107,
-      "miles": 79.0
+      "miles": 79
     },
     "road-shenandoah-shores-harrisonburg": {
       "mode": "road",
@@ -4391,7 +4493,7 @@
         [-80.972, 34.935],
         [-81.039, 34.789],
         [-80.992, 34.453],
-        [-81.0, 34.244],
+        [-81, 34.244],
         [-80.956, 34.093],
         [-81.086, 33.973],
         [-81.062, 33.894],
@@ -4500,7 +4602,7 @@
         [-81.1, 32.08]
       ],
       "minutes": 420,
-      "miles": 365.0
+      "miles": 365
     },
     "road-columbia-sc-blacksburg": {
       "mode": "road",
@@ -4510,7 +4612,7 @@
         [-81.034, 34.001],
         [-81.036, 34.029],
         [-80.955, 34.094],
-        [-81.0, 34.244],
+        [-81, 34.244],
         [-80.992, 34.453],
         [-81.038, 34.789],
         [-80.971, 34.935],
@@ -4581,7 +4683,7 @@
         [-84.746, 39.507]
       ],
       "minutes": 440,
-      "miles": 361.0
+      "miles": 361
     },
     "road-oxford-aviation": {
       "mode": "road",
@@ -4799,7 +4901,7 @@
         [-77.985, 35.824],
         [-78.014, 35.735],
         [-77.956, 35.664],
-        [-78.0, 35.505],
+        [-78, 35.505],
         [-77.985, 35.437],
         [-78.062, 35.218],
         [-78.189, 35.116],
@@ -4813,7 +4915,7 @@
         [-77.945, 34.226]
       ],
       "minutes": 422,
-      "miles": 372.0
+      "miles": 372
     },
     "road-washington-york": {
       "mode": "road",
@@ -5030,7 +5132,7 @@
         [-81.105, 33.981],
         [-81.047, 34.002],
         [-80.955, 34.094],
-        [-81.0, 34.244],
+        [-81, 34.244],
         [-80.992, 34.453],
         [-81.038, 34.789],
         [-80.971, 34.935],
@@ -5088,7 +5190,7 @@
         [-78.49, 38.03]
       ],
       "minutes": 175,
-      "miles": 148.0
+      "miles": 148
     },
     "road-charlottesville-fredericksburg": {
       "mode": "road",
@@ -5313,6 +5415,38 @@
       ],
       "minutes": 93,
       "miles": 68.3
+    },
+    "road-washington-norfolk": {
+      "mode": "road",
+      "from": "washington",
+      "to": "norfolk",
+      "path": [
+        [-77.04, 38.91],
+        [-77.035, 38.88],
+        [-77.176, 38.791],
+        [-77.504, 38.321],
+        [-77.517, 38.088],
+        [-77.459, 37.917],
+        [-77.448, 37.661],
+        [-77.372, 37.629],
+        [-77.27, 37.518],
+        [-76.931, 37.481],
+        [-76.793, 37.409],
+        [-76.57, 37.201],
+        [-76.52, 37.12],
+        [-76.48, 37.11],
+        [-76.39, 37.03],
+        [-76.33, 37.03],
+        [-76.3, 36.97],
+        [-76.27, 36.96],
+        [-76.27, 36.92],
+        [-76.24, 36.89],
+        [-76.25, 36.88],
+        [-76.25, 36.86],
+        [-76.28, 36.84]
+      ],
+      "miles": 198,
+      "minutes": 239
     }
   },
   "entries": [
@@ -5320,7 +5454,9 @@
       "id": "scott-2023-approach",
       "month": "2023-11",
       "route": "road-washington-charlottesville",
-      "visits": ["charlottesville"],
+      "visits": [
+        "charlottesville"
+      ],
       "basis": "Inferred drive",
       "note": "The trip to Charlottesville is modeled from the Washington area."
     },
@@ -5330,7 +5466,9 @@
       "kind": "football",
       "place": "charlottesville",
       "point": [-78.513, 38.031],
-      "visits": ["charlottesville"],
+      "visits": [
+        "charlottesville"
+      ],
       "title": "Virginia Tech at Virginia · Commonwealth Cup",
       "venue": "Scott Stadium",
       "venueType": "stadium",
@@ -5338,8 +5476,12 @@
       "note": "My Charlottesville visit that weekend lines up with Tech’s 55–17 win at Scott Stadium.",
       "source": "https://virginiasports.com/news/2023/11/25/virginia-falls-in-season-finale-to-virginia-tech",
       "connections": {
-        "in": ["scott-2023-approach"],
-        "out": ["scott-2023-to-blacksburg"]
+        "in": [
+          "scott-2023-approach"
+        ],
+        "out": [
+          "scott-2023-to-blacksburg"
+        ]
       }
     },
     {
@@ -5347,7 +5489,10 @@
       "month": "2023-11",
       "route": "road-blacksburg-charlottesville",
       "back": true,
-      "visits": ["charlottesville", "blacksburg"],
+      "visits": [
+        "charlottesville",
+        "blacksburg"
+      ],
       "basis": "Inferred drive",
       "note": "Blacksburg was the next documented stop after Charlottesville. The road shown is a modeled route."
     },
@@ -7809,6 +7954,27 @@
       "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route."
     },
     {
+      "id": "massanutten-ski-weekend",
+      "month": "2026-02",
+      "kind": "visit",
+      "place": "massanutten",
+      "title": "Skiing at Massanutten",
+      "visits": [
+        "massanutten"
+      ],
+      "basis": "Corroborated",
+      "venue": "Massanutten Resort",
+      "source": "https://www.massresort.com/play/snow-sports/",
+      "connections": {
+        "in": [
+          "road-42"
+        ],
+        "out": [
+          "massanutten-home"
+        ]
+      }
+    },
+    {
       "id": "massanutten-home",
       "route": "road-dc-massanutten",
       "visits": [
@@ -7828,7 +7994,8 @@
         "fort-lauderdale"
       ],
       "basis": "Travel record",
-      "note": "Amtrak Silver Meteor. Elapsed time comes from the archived train run."
+      "note": "Amtrak Silver Meteor 97. Elapsed time comes from the archived train run.",
+      "miles": 1134
     },
     {
       "id": "sea-02",
@@ -7853,7 +8020,8 @@
         "savannah"
       ],
       "basis": "Corroborated",
-      "note": "Amtrak Floridian. Elapsed time comes from the archived train run."
+      "note": "Amtrak Floridian 40. Elapsed time comes from the archived train run.",
+      "miles": 651
     },
     {
       "id": "sea-03",
@@ -7886,7 +8054,9 @@
       "kind": "visit",
       "place": "savannah",
       "title": "Savannah Pirates and Treasure Museum",
-      "visits": ["savannah"],
+      "visits": [
+        "savannah"
+      ],
       "basis": "Traveler-confirmed",
       "venue": "Savannah Pirates and Treasure Museum",
       "point": [-81.0948, 32.08057],
@@ -7903,18 +8073,19 @@
         "savannah"
       ],
       "basis": "Corroborated",
-      "note": "Amtrak Palmetto. Elapsed time comes from the archived train run."
+      "note": "Amtrak Palmetto 90. Elapsed time comes from the archived train run.",
+      "miles": 596
     },
     {
       "id": "dc-spring-weekend",
       "kind": "visit",
       "place": "washington",
-      "title": "Washington waterfront in spring",
+      "title": "Cherry blossoms on the Washington waterfront",
       "visits": [
         "washington"
       ],
       "basis": "Traveler-confirmed",
-      "note": "A local waterfront visit. It adds no long-distance transport.",
+      "note": "A spring visit to see the cherry blossoms along the Washington waterfront.",
       "month": "2026-03"
     },
     {
@@ -7984,7 +8155,8 @@
         "pittsburgh"
       ],
       "basis": "Travel record",
-      "note": "Amtrak Floridian. Elapsed time comes from the archived train run."
+      "note": "Amtrak Floridian 40. Elapsed time comes from the archived train run.",
+      "miles": 299
     },
     {
       "id": "event-08",
@@ -8028,7 +8200,8 @@
         "charlotte"
       ],
       "basis": "Corroborated",
-      "note": "Amtrak Carolinian. Travel time comes from the dated ticket schedule."
+      "note": "Amtrak Carolinian 79. Travel time uses the dated ticket schedule.",
+      "miles": 471
     },
     {
       "id": "event-09",
@@ -8074,7 +8247,8 @@
         "philadelphia"
       ],
       "basis": "Travel record",
-      "note": "Amtrak Acela. Elapsed time comes from the archived train run."
+      "note": "Amtrak Acela 2126. Elapsed time comes from the archived train run.",
+      "miles": 135
     },
     {
       "id": "show-magic",
@@ -8108,7 +8282,19 @@
         "philadelphia"
       ],
       "basis": "Corroborated",
-      "note": "Amtrak Northeast Regional. Travel time comes from the dated ticket schedule."
+      "note": "Amtrak Northeast Regional 143. Travel time uses the dated ticket schedule.",
+      "miles": 135
+    },
+    {
+      "id": "fredericksburg-may-visit",
+      "month": "2026-05",
+      "kind": "visit",
+      "place": "fredericksburg",
+      "title": "Weekend in Fredericksburg",
+      "visits": [
+        "fredericksburg"
+      ],
+      "basis": "Traveler-confirmed"
     },
     {
       "id": "nav-popup",
@@ -8134,6 +8320,25 @@
       "basis": "Inferred drive",
       "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
       "month": "2026-05"
+    },
+    {
+      "id": "york-graduation",
+      "month": "2026-05",
+      "kind": "visit",
+      "place": "york",
+      "title": "Graduation in York",
+      "visits": [
+        "york"
+      ],
+      "basis": "Traveler-confirmed",
+      "connections": {
+        "in": [
+          "pa-york-out"
+        ],
+        "out": [
+          "pa-york-home"
+        ]
+      }
     },
     {
       "id": "york-spring",
@@ -8200,6 +8405,30 @@
       "month": "2026-05"
     },
     {
+      "id": "jmu-commencement",
+      "month": "2026-05",
+      "kind": "visit",
+      "place": "harrisonburg",
+      "title": "James Madison University commencement",
+      "visits": [
+        "harrisonburg"
+      ],
+      "basis": "Traveler-confirmed",
+      "venue": "Atlantic Union Bank Center",
+      "venueType": "campus",
+      "point": [-78.8596, 38.4304],
+      "source": "https://www.jmu.edu/news/2026/05/12-commencement-general-info.shtml",
+      "connections": {
+        "in": [
+          "valley-may-out",
+          "shenandoah-harrisonburg"
+        ],
+        "out": [
+          "valley-may-home"
+        ]
+      }
+    },
+    {
       "id": "valley-may-home",
       "route": "road-harrisonburg-washington",
       "visits": [
@@ -8208,6 +8437,60 @@
       "basis": "Inferred drive",
       "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
       "month": "2026-05"
+    },
+    {
+      "id": "viva-vienna",
+      "month": "2026-05",
+      "kind": "visit",
+      "place": "vienna-va",
+      "title": "ViVa! Vienna!",
+      "visits": [
+        "vienna-va"
+      ],
+      "basis": "Traveler-confirmed",
+      "venue": "Historic Church Street",
+      "venueType": "festival",
+      "point": [-77.265, 38.902],
+      "source": "https://vivavienna.org/"
+    },
+    {
+      "id": "jax-may-out",
+      "month": "2026-05",
+      "route": "road-dc-jax-direct",
+      "visits": [
+        "jacksonville-nc"
+      ],
+      "basis": "Inferred drive",
+      "note": "Driving to the graduation follows the modeled Washington–Jacksonville corridor."
+    },
+    {
+      "id": "jax-may-graduation",
+      "month": "2026-05",
+      "kind": "visit",
+      "place": "jacksonville-nc",
+      "title": "Graduation in Jacksonville",
+      "visits": [
+        "jacksonville-nc"
+      ],
+      "basis": "Traveler-confirmed",
+      "connections": {
+        "in": [
+          "jax-may-out"
+        ],
+        "out": [
+          "jax-may-home"
+        ]
+      }
+    },
+    {
+      "id": "jax-may-home",
+      "month": "2026-05",
+      "route": "road-jax-dc",
+      "visits": [
+        "jacksonville-nc"
+      ],
+      "basis": "Inferred drive",
+      "note": "The traveler confirmed the return to Washington for Project GLOW. Driving is inferred, with road mileage and time modeled."
     },
     {
       "id": "event-17",
@@ -8233,7 +8516,8 @@
         "philadelphia"
       ],
       "basis": "Travel record",
-      "note": "Amtrak Northeast Regional. Elapsed time comes from the archived train run."
+      "note": "Amtrak Northeast Regional 176. Elapsed time comes from the archived train run.",
+      "miles": 135
     },
     {
       "id": "rail-20",
@@ -8266,7 +8550,8 @@
         "philadelphia"
       ],
       "basis": "Corroborated",
-      "note": "Amtrak Northeast Regional. Travel time comes from the dated ticket schedule."
+      "note": "Amtrak Northeast Regional 105. Travel time uses the dated ticket schedule.",
+      "miles": 135
     },
     {
       "id": "rail-10",
@@ -8275,7 +8560,8 @@
       "minutes": 250,
       "visits": [],
       "basis": "Corroborated",
-      "note": "Amtrak Northeast Regional. Travel time comes from the dated ticket schedule."
+      "note": "Amtrak Northeast Regional 125. Travel time uses the dated ticket schedule.",
+      "miles": 179
     },
     {
       "id": "coach-01",
@@ -8345,7 +8631,8 @@
         "norfolk"
       ],
       "basis": "Corroborated",
-      "note": "Amtrak Northeast Regional. Elapsed time comes from the archived train run."
+      "note": "Amtrak Northeast Regional 128. Elapsed time comes from the archived train run.",
+      "miles": 222
     },
     {
       "id": "pennsylvania-june-out",
@@ -8411,6 +8698,21 @@
       "month": "2026-06"
     },
     {
+      "id": "dc-state-fair",
+      "month": "2026-06",
+      "kind": "visit",
+      "place": "washington",
+      "title": "Great American State Fair",
+      "visits": [
+        "washington"
+      ],
+      "basis": "Corroborated",
+      "venue": "National Mall",
+      "venueType": "fair",
+      "point": [-77.025, 38.8895],
+      "source": "https://www.freedom250.org/celebration/the-great-american-state-fair"
+    },
+    {
       "id": "dc-bbq",
       "kind": "visit",
       "place": "washington",
@@ -8452,13 +8754,24 @@
     },
     {
       "id": "hampton-july-out",
-      "route": "road-washington-newport-news",
+      "route": "road-washington-norfolk",
       "visits": [
-        "newport-news"
+        "norfolk"
       ],
       "basis": "Inferred drive",
-      "note": "Driving is inferred. Distance and time follow the modeled road corridor.",
+      "note": "Inferred drive via the Peninsula and the Hampton Roads Bridge–Tunnel. Distance and time are road estimates.",
       "month": "2026-07"
+    },
+    {
+      "id": "norfolk-july-ceremony",
+      "month": "2026-07",
+      "kind": "visit",
+      "place": "norfolk",
+      "title": "Change of command in Norfolk",
+      "visits": [
+        "norfolk"
+      ],
+      "basis": "Traveler-confirmed"
     },
     {
       "id": "newport-news-july",
@@ -8501,7 +8814,28 @@
         "new-york"
       ],
       "basis": "Travel record",
-      "note": "Amtrak Northeast Regional. Travel time comes from the dated ticket schedule."
+      "note": "Amtrak Northeast Regional 198. Travel time uses the dated ticket schedule.",
+      "miles": 226
+    },
+    {
+      "id": "new-york-july-visit",
+      "month": "2026-07",
+      "kind": "visit",
+      "place": "new-york",
+      "title": "Visiting a friend in New York",
+      "visits": [
+        "new-york"
+      ],
+      "basis": "Traveler-confirmed",
+      "note": "The weekend included Manhattan, Jersey City and Hoboken. The PATH stations are unrecorded.",
+      "connections": {
+        "in": [
+          "rail-12"
+        ],
+        "out": [
+          "nyc-july-home"
+        ]
+      }
     },
     {
       "id": "jersey-city-july",
@@ -8547,7 +8881,8 @@
         "philadelphia"
       ],
       "basis": "Travel record",
-      "note": "Amtrak Northeast Regional. Travel time comes from the dated ticket schedule."
+      "note": "Amtrak Northeast Regional 138. Travel time uses the dated ticket schedule.",
+      "miles": 135
     },
     {
       "id": "event-10",
@@ -8582,7 +8917,20 @@
         "philadelphia"
       ],
       "basis": "Corroborated",
-      "note": "Amtrak Northeast Regional. Elapsed time comes from the archived train run."
+      "note": "Amtrak Northeast Regional 99. Elapsed time comes from the archived train run.",
+      "miles": 135
+    },
+    {
+      "id": "aug-baltimore-by-amtrak",
+      "kind": "visit",
+      "place": "baltimore",
+      "title": "Baltimore by Amtrak",
+      "visits": [
+        "baltimore"
+      ],
+      "basis": "Traveler-confirmed",
+      "note": "Amtrak travel to Baltimore is confirmed. The boarding station, service and return mode are unrecorded.",
+      "month": "2026-08"
     },
     {
       "id": "road-45",
@@ -8645,16 +8993,19 @@
       "venueType": "stadium"
     },
     {
-      "id": "aug-baltimore-by-amtrak",
+      "id": "dc-grand-prix",
+      "month": "2026-08",
       "kind": "visit",
-      "place": "baltimore",
-      "title": "Baltimore by Amtrak",
+      "place": "washington",
+      "title": "Freedom 250 Grand Prix of Washington, DC",
       "visits": [
-        "baltimore"
+        "washington"
       ],
-      "basis": "Traveler-confirmed",
-      "note": "The traveler confirmed an August Amtrak visit. The service and duration are unknown.",
-      "month": "2026-08"
+      "basis": "Corroborated",
+      "venue": "National Mall street circuit",
+      "venueType": "motorsport",
+      "point": [-77.015, 38.8895],
+      "source": "https://www.indycar.com/Schedule/2026/Washington-DC"
     },
     {
       "id": "road-46",
@@ -8840,7 +9191,8 @@
         "baltimore"
       ],
       "basis": "Corroborated",
-      "month": "2026-09"
+      "month": "2026-09",
+      "note": "MARC fares covered Washington to West Baltimore and Halethorpe to Washington that weekend. The individual rides are unverified."
     },
     {
       "id": "dc-natgeo",
@@ -8879,7 +9231,8 @@
         "charlottesville"
       ],
       "basis": "Corroborated",
-      "note": "Amtrak Northeast Regional. Elapsed time comes from the archived train run."
+      "note": "Amtrak Northeast Regional 151. Elapsed time comes from the archived train run.",
+      "miles": 104
     },
     {
       "id": "event-11",
@@ -8913,7 +9266,8 @@
         "charlottesville"
       ],
       "basis": "Corroborated",
-      "note": "Amtrak Northeast Regional. Elapsed time comes from the archived train run."
+      "note": "Amtrak Northeast Regional 178. Elapsed time comes from the archived train run.",
+      "miles": 104
     },
     {
       "id": "rail-17",
@@ -8924,7 +9278,8 @@
         "new-york"
       ],
       "basis": "Corroborated",
-      "note": "Amtrak Acela. Travel time comes from the dated ticket schedule."
+      "note": "Amtrak Acela 2124. Travel time uses the dated ticket schedule.",
+      "miles": 226
     },
     {
       "id": "rail-18",
@@ -8935,7 +9290,30 @@
         "new-york"
       ],
       "basis": "Corroborated",
-      "note": "Amtrak Northeast Regional. Elapsed time comes from the archived train run."
+      "note": "Amtrak Northeast Regional 87. Elapsed time comes from the archived train run.",
+      "miles": 226
+    },
+    {
+      "id": "fredericksburg-october",
+      "month": "2026-10",
+      "kind": "visit",
+      "place": "fredericksburg",
+      "title": "Fredericksburg in October",
+      "visits": [
+        "fredericksburg"
+      ],
+      "basis": "Corroborated"
+    },
+    {
+      "id": "culpeper-october",
+      "month": "2026-10",
+      "kind": "visit",
+      "place": "culpeper-va",
+      "title": "Culpeper in October",
+      "visits": [
+        "culpeper-va"
+      ],
+      "basis": "Corroborated"
     },
     {
       "id": "event-20",
@@ -9057,6 +9435,21 @@
       "source": "https://www.axs.com/events/1457558/waylon-wyatt-tickets"
     },
     {
+      "id": "cox-fields-of-fear",
+      "month": "2026-10",
+      "kind": "visit",
+      "place": "centreville-va",
+      "title": "Fields of Fear",
+      "visits": [
+        "centreville-va"
+      ],
+      "basis": "Corroborated",
+      "venue": "Cox Farms",
+      "venueType": "festival",
+      "point": [-77.4866, 38.8814],
+      "source": "https://coxfarmsva.com/info/location-directions/"
+    },
+    {
       "id": "festival-crownsville",
       "kind": "visit",
       "place": "crownsville",
@@ -9071,6 +9464,22 @@
       "source": "https://rennfest.com/",
       "month": "2026-10",
       "note": "The round trip from the Washington area is local on the regional road model."
+    },
+    {
+      "id": "hanover-medieval-times",
+      "kind": "visit",
+      "place": "hanover-md",
+      "title": "Medieval Times · Maryland Castle",
+      "visits": [
+        "hanover-md"
+      ],
+      "basis": "Traveler-confirmed",
+      "venue": "Medieval Times Maryland Castle",
+      "point": [-76.725, 39.157],
+      "venueType": "castle",
+      "source": "https://www.medievaltimes.com/baltimore",
+      "note": "Dinner and a tournament at Arundel Mills. The performance day is unverified. The round trip from the Washington area is local on the regional road model.",
+      "month": "2026-10"
     },
     {
       "id": "road-48",
@@ -9117,22 +9526,6 @@
       "month": "2026-10"
     },
     {
-      "id": "hanover-medieval-times",
-      "kind": "visit",
-      "place": "hanover-md",
-      "title": "Medieval Times · Maryland Castle",
-      "visits": [
-        "hanover-md"
-      ],
-      "basis": "Traveler-confirmed",
-      "venue": "Medieval Times Maryland Castle",
-      "point": [-76.725, 39.157],
-      "venueType": "castle",
-      "source": "https://www.medievaltimes.com/baltimore",
-      "note": "Dinner and a tournament at Arundel Mills. The performance day is unverified. The round trip from the Washington area is local on the regional road model.",
-      "month": "2026-10"
-    },
-    {
       "id": "event-22",
       "date": "2026-10-30",
       "kind": "concert",
@@ -9156,7 +9549,8 @@
         "richmond"
       ],
       "basis": "Travel record",
-      "note": "Amtrak Floridian. Elapsed time comes from the archived train run."
+      "note": "Amtrak Floridian 41. Elapsed time comes from the archived train run.",
+      "miles": 101
     },
     {
       "id": "halloween-richmond-roanoke",
@@ -9178,7 +9572,8 @@
       ],
       "basis": "Traveler-confirmed",
       "note": "A Halloween visit in Roanoke. The journey continued by car after the train to Richmond.",
-      "month": "2026-11"
+      "month": "2026-10",
+      "throughMonth": "2026-11"
     },
     {
       "id": "halloween-roanoke-home",
@@ -9257,6 +9652,28 @@
       "source": "https://flyteam.jp/en/airline_route/atl_iad/flight_schedule/2026/11"
     },
     {
+      "id": "fredericksburg-nov-mid",
+      "month": "2026-11",
+      "kind": "visit",
+      "place": "fredericksburg",
+      "title": "Mid-November in Fredericksburg",
+      "visits": [
+        "fredericksburg"
+      ],
+      "basis": "Traveler-confirmed"
+    },
+    {
+      "id": "fredericksburg-nov-late",
+      "month": "2026-11",
+      "kind": "visit",
+      "place": "fredericksburg",
+      "title": "Fredericksburg and the Commanders weekend",
+      "visits": [
+        "fredericksburg"
+      ],
+      "basis": "Traveler-confirmed"
+    },
+    {
       "id": "commanders-bengals",
       "kind": "football",
       "place": "landover",
@@ -9270,18 +9687,18 @@
       "venueType": "stadium",
       "source": "https://www.bengals.com/game-day/2026/regular-season/week-11-commanders/",
       "date": "2026-11-23",
-      "note": "The round trip from the Washington area is local on the regional road model."
+      "note": "Amtrak’s Carolinian brought the traveler from Fredericksburg to Washington for the game. The return to Fredericksburg is documented. Its travel mode is open."
     },
     {
       "id": "road-51",
       "month": "2026-11",
       "route": "road-fb-bburg",
-      "basis": "Inferred drive",
+      "basis": "Traveler-confirmed",
       "visits": [
         "fredericksburg",
         "blacksburg"
       ],
-      "note": "Driving is inferred from the destination and travel records. Distance and time follow a modeled city-to-city road route."
+      "note": "The traveler drove from Fredericksburg to Blacksburg for the rivalry game and returned via Charlottesville. Road mileage and time are modeled."
     },
     {
       "id": "event-15",
@@ -9332,6 +9749,21 @@
       "note": "From Charlottesville to Fredericksburg after the rivalry game. Driving time and mileage are modeled.",
       "month": "2026-11",
       "throughMonth": "2026-12"
+    },
+    {
+      "id": "fredericksburg-dec-parade",
+      "month": "2026-12",
+      "kind": "visit",
+      "place": "fredericksburg",
+      "title": "Fredericksburg Christmas Parade",
+      "visits": [
+        "fredericksburg"
+      ],
+      "basis": "Corroborated",
+      "venue": "Downtown Fredericksburg",
+      "venueType": "festival",
+      "point": [-77.459, 38.302],
+      "source": "https://www.fredericksburgva.gov/1876/Christmas-Parade"
     }
   ],
   "sources": [

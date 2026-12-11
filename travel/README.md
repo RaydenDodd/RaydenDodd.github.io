@@ -26,6 +26,8 @@ Run `node travel/check.mjs` from the repository root after changing the data.
 
 The **Open private dates** control under **About the travel records** accepts a local JSON file with `format` set to `away-days-private-dates-v1`. Its `dates` object maps stable entry IDs to travel days in their public month. Optional `ends` records multi-day journeys, `approximate` lists inferred days, and `windows` maps an ID to its earliest and latest plausible day. For multi-port trips, `portDays` can map an entry to ordered `{fraction, day}` pairs that synchronize the on-map date with the route. Optional `atPlaces` gives each visited place its own date range within an entry. The browser reads the file into memory for the current tab. Keep it outside this public repository.
 
+Regional rides in the replay can have their own private dates, including a return the day after an event. In the private file, `accessDays` maps an entry ID to `in` or `out` lists of `{from, to, day}`. Use the endpoint names in the replay links. A date applies only to the matching leg within the entry’s public month or month range.
+
 ## Map assets
 
 The globe uses [D3 Geo](https://d3js.org/d3-geo), [TopoJSON Client](https://github.com/topojson/topojson-client), [Natural Earth via World Atlas](https://github.com/topojson/world-atlas), and [U.S. Census boundaries via US Atlas](https://github.com/topojson/us-atlas). The local Geo module bundles the D3 orthographic projection, path, graticule, distance and interpolation functions with TopoJSON feature and mesh conversion. Road estimates use [OSRM](https://project-osrm.org/) and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Font and library notices are in [vendor/LICENSES.txt](vendor/LICENSES.txt).

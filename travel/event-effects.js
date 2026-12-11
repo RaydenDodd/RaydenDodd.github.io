@@ -9,7 +9,8 @@ const effects={
   "travel-stop":"roadside-stop", attraction:"postmark"
 };
 const occasions={
-  "dc-fourth":"fireworks", "roanoke-halloween":"halloween", "dc-bbq":"cookout",
+  "dc-fourth":"fireworks", "roanoke-halloween":"halloween", "cox-fields-of-fear":"halloween", "dc-bbq":"cookout",
+  "york-graduation":"cap-toss", "jax-may-graduation":"cap-toss", "massanutten-ski-weekend":"mountain-sun",
   "greenville-marine-ball":"ballroom", "show-magic":"magic", "baltimore-sep":"shopping",
   "uetliberg-overlook":"mountain-sun", "clearwater-spring":"beach", "treasure-island-spring":"beach"
 };

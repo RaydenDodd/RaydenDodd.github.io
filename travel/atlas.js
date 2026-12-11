@@ -449,7 +449,7 @@ async function start() {
         }
         e.atPlaces=valid;
       }
-      journey=buildJourney(entries,places,access);
+      journey=buildJourney(entries,places,access,parsed.accessDays);
       visitAccess=indexVisitAccess(journey);
       byId("private-status").textContent=updates.length+" private dates loaded for this tab.";showFilters();
     } catch {

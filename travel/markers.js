@@ -88,7 +88,7 @@ const smooth=(lo,hi,value)=>{
 };
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 function baseOffset(index,count,radius,small) {
-  const columns=count>6?4:3,row=Math.floor(index/columns),n=Math.min(columns,count-row*columns);
+  const columns=clamp(Math.ceil(count/2),3,5),row=Math.floor(index/columns),n=Math.min(columns,count-row*columns);
   const gap=2*small+1;
   return [(index%columns-(n-1)/2+(count===1 ? .45 : 0))*gap,radius*.59+small*.5+row*gap];
 }
