@@ -1,6 +1,7 @@
 import {PlaceCard, placeHistory, miniature} from "./places.js";
 import {placeImage, venueImage} from "./markers.js";
 import {Globe} from "./globe.js";
+import {setupFullscreen} from "./map-view.js";
 import {prepare, modes, transport, otherGames, totals, routeGroups, passport, sortedEntries, showDate, entryDate, replayDay, formatNumber, formatTime} from "./journal.js";
 import {buildJourney,replayFrames,slideIndex,localRailRoutes,playbackTiming} from "./replay.js";
 
@@ -47,6 +48,11 @@ async function start() {
   let priorEntries=[], unlocks=[], appliedUnlocks=-1;
   const card=new PlaceCard(byId("place-card"),places,()=>globe.seen);
   const globe = new Globe(places,world,states,pins=>card.open(pins,true,globe.layer),pins=>card.open(pins),entries);
+  setupFullscreen(byId("map"),()=>card.close());
+  const compact=window.matchMedia("(max-width:700px), (pointer:coarse) and (max-width:1000px) and (max-height:540px)"),caption=byId("map-caption");
+  caption.open=!compact.matches;
+  compact.addEventListener("change",()=>{caption.open=!compact.matches;drawCaption();});
+  byId("map-play").onclick=()=>byId("play").click();
   let announcements=[], announced=0;
   const regions={
     east:["new-york","pittsburgh","corolla","blacksburg"],
@@ -105,13 +111,13 @@ async function start() {
     return inspectLocalRoad?frames[frameIndex]:frames[slides.starts[slides.byFrame[frameIndex]]];
   }
   function drawCaption() {
-    const frame=displayedFrame(), entry=frame?.entry || frame?.transfer, caption=byId("map-caption"), date=byId("map-date");
+    const frame=displayedFrame(), entry=frame?.entry || frame?.transfer, date=byId("map-date");
     const day=replayDay(entry,progress);
     date.textContent=day?showDate(day):entry?entryDate(entry):frame?showDate(frame.date):(byId("year").value || "All time");
     byId("all-time").setAttribute("aria-pressed",String(!frame));
     byId("motion").hidden=!!frame;
     byId("map-hint").hidden=!!entry;
-    caption.hidden=!entry; caption.replaceChildren();
+    caption.hidden=!entry;caption.querySelector(".new-stamp")?.remove();
     const details=byId("entry-details");
     const local=entry && localModes.has(entry.id);
     details.replaceChildren();details.hidden=!entry?.note && !entry?.source && !entry?.connections && !local;
@@ -135,9 +141,14 @@ async function start() {
         details.append(row);
       }
     }
-    caption.append(element("strong",null,entry.title));
+    const destination=entry.route && entry.from!==entry.to && places[entry.to]?.name;
+    const title=compact.matches && destination?"To "+destination:entry.title;
+    byId("caption-title").textContent=title;
+    byId("caption-route").textContent=title===entry.title?"":entry.title;
+    caption.querySelector(".caption-art use").setAttribute("href",entry.route?"icons.svg#art-"+entry.kind:
+      entry.venue?venueImage(entry):placeImage(places[entry.place]));
     const metric=[entry.venue || modes[entry.kind].single,...printedMetrics(entry),entry.basis].filter(Boolean);
-    caption.append(element("small",null,metric.join(" · ")));
+    byId("caption-metric").textContent=metric.join(" · ");
   }
   function go(index,fraction=0,focus=true,inspect=false) {
     card.close();if (!playing || index<0) globe.markers.clearLabel();
@@ -215,13 +226,16 @@ async function start() {
     if (advancing && globe.recentUnlock) {
       const caption=byId("map-caption");
       caption.querySelector(".new-stamp")?.remove();
-      caption.append(element("small","new-stamp","New stamp · "+places[globe.recentUnlock.id].name));
+      caption.querySelector(".caption-body").append(element("small","new-stamp","New stamp · "+places[globe.recentUnlock.id].name));
     }
   }
   function syncPlayer() {
     const button=byId("play"), finished=frameIndex===frames.length-1 && progress>=1 && frameIndex>=0;
     button.replaceChildren(icon(playing?"pause":"play"), element("span",null,playing?"Pause":finished?"Replay":frameIndex<0?"Play timeline":"Resume"));
     button.disabled=!frames.length; byId("timeline").disabled=!frames.length;
+    const mapPlay=byId("map-play"),label=button.textContent;
+    mapPlay.disabled=button.disabled;mapPlay.title=label;mapPlay.setAttribute("aria-label",label);
+    mapPlay.querySelector("use").setAttribute("href","icons.svg#"+(playing?"pause":"play"));
     byId("speed").disabled=!frames.length;
     if (!playing) lastFrameTime=0;
   }

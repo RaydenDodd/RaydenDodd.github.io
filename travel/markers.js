@@ -24,150 +24,245 @@ export function venueImage(entry) {
   return symbol ? "landmarks.svg#"+symbol : "icons.svg#art-city";
 }
 
-export function venueKey(entry) {
-  if (!entry?.venue || !entry.place || entry.basis==="Ticketed") return null;
-  const type=["concert","football"].includes(entry.kind)?entry.kind:entry.venueType || "venue";
-  return "venue/"+entry.place+"/"+entry.venue+"/"+type;
+// This order is also the reading order of the little icons along a city's base.
+const categories={
+  football:["Football game","Football games","icons.svg#badge-football"],
+  baseball:["Baseball game","Baseball games","icons.svg#badge-baseball"],
+  hockey:["Hockey game","Hockey games","icons.svg#badge-hockey"],
+  basketball:["Basketball game","Basketball games","icons.svg#badge-basketball"],
+  rugby:["Rugby match","Rugby matches","landmarks.svg#rugby"],
+  motorsport:["Race","Races","landmarks.svg#race"],
+  renaissance:["Renaissance fair","Renaissance fairs","icons.svg#badge-faire"],
+  festival:["Festival","Festivals","landmarks.svg#festival"],
+  park:["Theme park visit","Theme park visits","landmarks.svg#wheel"],
+  fair:["Fair visit","Fair visits","landmarks.svg#wheel"],
+  museum:["Museum visit","Museum visits","landmarks.svg#museum"],
+  aquarium:["Aquarium visit","Aquarium visits","landmarks.svg#aquarium"],
+  safari:["Wildlife park visit","Wildlife park visits","landmarks.svg#eudora-safari"],
+  campus:["Campus visit","Campus visits","landmarks.svg#campus-cupola"],
+  market:["Market or shopping visit","Market and shopping visits","landmarks.svg#market"],
+  tallship:["Tall ship visit","Tall ship visits","landmarks.svg#sail250"],
+  "boat-tour":["Boat tour","Boat tours","landmarks.svg#canal-boat"],
+  castle:["Castle visit","Castle visits","landmarks.svg#hanover-md"],
+  theater:["Theater event","Theater events","landmarks.svg#theater"],
+  "travel-stop":["Roadside stop","Roadside stops","landmarks.svg#florida-travel-stop"],
+  concert:["Music event","Music events","icons.svg#badge-music"],
+  attraction:["Attraction visit","Attraction visits","icons.svg#art-city"]
+};
+export const categoryOrder=Object.keys(categories);
+export function eventCategory(e) {
+  if (e.kind==="concert" || e.venueType==="music") return "concert";
+  if (e.kind!=="visit" && categories[e.kind]) return e.kind;
+  if (/renaissance|ren faire/i.test(e.title+" "+e.venue)) return "renaissance";
+  if (/busch gardens|theme park/i.test(e.venue)) return "park";
+  return categories[e.venueType]?e.venueType:"attraction";
 }
-
-function separateVenue(entry,places) {
-  const key=venueKey(entry);
-  if (!key) return null;
-  const place=places[entry.place],point=entry.point || place.point;
-  const sameLandmark=placeImage(place)===venueImage(entry) || place.name===entry.venue;
-  return sameLandmark && Math.hypot(point[0]-place.point[0],point[1]-place.point[1])<.0005?null:key;
+export function categoryInfo(key,events) {
+  const [singular,plural,href]=categories[key];
+  const concerts=key==="concert" && events.every(e=>e.kind==="concert");
+  return {label:concerts?(events.length===1?"Concert":"Concerts"):(events.length===1?singular:plural),href};
 }
-
-// Every position is chosen from the full journal once. Unlocking a stop or
-// driving past one never changes an illustration's offset from its map point.
-function mapLayout(entries,places) {
-  const venues=new Map(),counts=new Map();
+export function venueKey(e) {
+  if (!e?.venue || !e.place || e.basis==="Ticketed") return null;
+  return "venue/"+e.place+"/"+e.venue+"/"+(e.point || []).join(",");
+}
+const smooth=(lo,hi,value)=>{
+  const t=clamp((value-lo)/(hi-lo),0,1);
+  return t*t*(3-2*t);
+};
+const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function baseOffset(index,count,radius,small) {
+  const columns=count>6?4:3,row=Math.floor(index/columns),n=Math.min(columns,count-row*columns);
+  const gap=2*small+1;
+  return [(index%columns-(n-1)/2+(count===1 ? .45 : 0))*gap,radius*.59+small*.5+row*gap];
+}
+function unfold(city,offset,point,t) {
+  const dx=point[0]-city[0],dy=point[1]-city[1];
+  // Take a small arc around the skyline when a venue lies north of its base.
+  const bend=clamp(-dy/18,0,1)*(offset[0]<0?-1:1)*17*4*t*(1-t);
+  return [city[0]+offset[0]*(1-t)+dx*t+bend,city[1]+offset[1]*(1-t)+dy*t];
+}
+function catalog(entries,places) {
+  const siteKeys=new Map(),sitesByPoint=new Map(),types=new Map(),visits=new Map();
   for (const e of entries) {
-    for (const id of e.visits) counts.set(id,(counts.get(id) || 0)+1);
-    const key=separateVenue(e,places);
-    if (key && !venues.has(key)) venues.set(key,e);
+    for (const id of e.visits) visits.set(id,(visits.get(id) || 0)+1);
+    const key=venueKey(e);
+    if (!key) continue;
+    const place=places[e.place],point=e.point || place.point;
+    // Some places are the attraction itself. Keep their one illustrated pin.
+    if ((placeImage(place)===venueImage(e) || place.name===e.venue) && distance(place.point,point)<.0005) continue;
+    const location=e.place+"/"+point.join(",");
+    if (!sitesByPoint.has(location)) sitesByPoint.set(location,key);
+    siteKeys.set(e.id,sitesByPoint.get(location));
+    if (!types.has(e.place)) types.set(e.place,new Set());
+    types.get(e.place).add(eventCategory(e));
   }
-  const offsets=new Map(),byCity=new Map();
-  for (const [key,e] of [...venues].sort(([a],[b])=>a.localeCompare(b))) {
-    const center=places[e.place].point, point=e.point || center;
-    const east=(point[0]-center[0])*Math.cos(center[1]*Math.PI/180),south=center[1]-point[1];
-    const siblings=byCity.get(e.place) || [{east:0,south:0,dx:0,dy:0}];
-    const bearing=Math.atan2(south,east);
-    let best, minimum=Infinity;
-    for (const radius of [0,29,50,72]) {
-      for (let i=0;i<(radius?12:1);i++) {
-        const angle=bearing+i*Math.PI/6,dx=radius*Math.cos(angle),dy=radius*Math.sin(angle);
-        let crowding=0;
-        for (const p of siblings) {
-          const x=east-p.east,y=south-p.south,u=dx-p.dx,v=dy-p.dy;
-          // Closest spacing over all local zoom levels, in pixels per degree.
-          const scale=clamp(-(x*u+y*v)/(x*x+y*y || 1),45,18000);
-          crowding+=Math.max(0,28-Math.hypot(x*scale+u,y*scale+v))**2;
-        }
-        const cost=crowding*8+radius*.3+1-Math.cos(angle-bearing);
-        if (cost<minimum) {minimum=cost;best={east,south,dx,dy};}
-      }
-    }
-    siblings.push(best);byCity.set(e.place,siblings);offsets.set(key,best);
+  const rank=new Map();
+  for (const [id,place] of Object.entries(places)) {
+    const count=types.get(id)?.size || 0;
+    rank.set(id,(place.priority || 0)*25+Math.min(10,visits.get(id) || 0)+8*Math.min(4,count));
   }
-  const rank=id=>(places[id].priority || 0)*10+(counts.get(id) || 0)+(places[id].landmark?3:0);
-  const ranked=Object.keys(places).sort((a,b)=>rank(b)-rank(a) || a.localeCompare(b));
-  const levels=new Map(),higher=[];
-  for (const id of ranked) {
-    const [lon,lat]=places[id].point;
-    let nearest=Infinity;
-    for (const [x,y] of higher) {
-      const east=((lon-x+540)%360-180)*Math.cos((lat+y)*Math.PI/360);
-      nearest=Math.min(nearest,Math.hypot(east,lat-y));
-    }
-    levels.set(id,18/Math.max(nearest,.0001));
-    higher.push([lon,lat]);
-  }
-  return {offsets,levels};
+  return {siteKeys,rank};
 }
 
 export class AtlasMarkers {
   constructor(parent,places,screen,entries) {
-    this.places=places;this.screen=screen;this.pins=new Map();this.hits=[];
-    this.layout=mapLayout(entries,places);
+    this.places=places;this.screen=screen;this.pins=new Map();this.hits=[];this.groups=[];
+    this.catalog=catalog(entries,places);
     this.hoverSlot=document.createComment("Landmark paint order");
-    this.stems=node("g",{"data-layer":"anchors","aria-hidden":"true"});
-    this.cities=node("g",{"data-layer":"cities"});this.venues=node("g",{"data-layer":"venues"});
+    this.cities=node("g",{"data-layer":"cities"});this.categories=node("g",{"data-layer":"categories"});this.venues=node("g",{"data-layer":"venues"});
     this.label=node("g",{"data-layer":"arrival","pointer-events":"none",visibility:"hidden"});
     this.labelBox=node("rect",{height:23,y:-23,rx:5,fill:"#142b32",stroke:"#d8b993","stroke-width":1});
     this.labelText=node("text",{y:-7,"text-anchor":"middle",fill:"#fff1d6","font-size":12,"font-family":"DM Sans, sans-serif","font-weight":650});
-    this.label.append(this.labelBox,this.labelText);parent.append(this.stems,this.cities,this.venues,this.label);
+    this.label.append(this.labelBox,this.labelText);parent.append(this.cities,this.categories,this.venues,this.label);
   }
   setRecords(records,active) {
     const specs=new Map(),unlocked=new Set(records.flatMap(e=>e.visits));
-    for (const entry of records) {
-      for (const id of [entry.from,entry.to,entry.place,...entry.visits].filter(Boolean)) {
-        const key="city/"+id;
-        if (specs.has(key)) continue;
-        const place=this.places[id],visited=unlocked.has(id);
-        specs.set(key,{key,id,point:place.point,visited,href:visited?placeImage(place):null});
+    const ensure=(key,spec)=>{
+      if (!specs.has(key)) specs.set(key,{key,...spec,events:[]});
+      return specs.get(key);
+    };
+    for (const e of records) {
+      for (const id of [e.from,e.to,e.place,...e.visits].filter(Boolean)) {
+        const place=this.places[id];
+        ensure("city/"+id,{id,type:"city",point:place.point,href:unlocked.has(id)?placeImage(place):null});
       }
-      const key=separateVenue(entry,this.places);
-      if (key && !specs.has(key)) specs.set(key,{key,id:entry.place,venue:entry.venue,
-        point:entry.point || this.places[entry.place].point,href:venueImage(entry),visited:true});
+      const key=this.catalog.siteKeys.get(e.id);
+      if (!key) continue;
+      const id=e.place,category=eventCategory(e);
+      const group=ensure("category/"+id+"/"+category,{id,type:"category",category,sites:new Set(),href:categories[category][2]});
+      const point=e.point || this.places[id].point;
+      const site=ensure(key,{id,type:"venue",venue:e.venue,point,atCity:distance(point,this.places[id].point)<.00001,types:new Set(),href:venueImage(e)});
+      group.events.push(e);group.sites.add(key);
+      site.events.push(e);site.types.add(category);
+      if (e.kind!=="concert") site.href=venueImage(e);
     }
-    for (const [key,pin] of this.pins) if (!specs.has(key)) {
-      pin.el.remove();pin.stem?.remove();this.pins.delete(key);
-    }
-    this.selected=separateVenue(active,this.places) || (active?.place && "city/"+active.place);
+    for (const [key,pin] of this.pins) if (!specs.has(key)) {pin.el.remove();this.pins.delete(key);}
+    const groups=new Map();
     this.activeCity=active?.place;
+    this.selected=this.catalog.siteKeys.get(active?.id) || (this.activeCity && "city/"+this.activeCity);
     for (const [key,spec] of specs) {
       let pin=this.pins.get(key);
       if (!pin) {
-        const el=node("g",{"data-pin":key,class:"map-pin"});
-        const artwork=node("g",{class:"pin-artwork"});
-        const dot=node("circle",{r:2,class:"map-anchor"});
-        artwork.append(dot);el.append(artwork);
-        const stem=spec.venue?node("path",{class:"venue-stem"}):null;
-        if (stem) this.stems.append(stem);
-        (spec.venue?this.venues:this.cities).append(el);
-        pin={el,artwork,dot,stem};this.pins.set(key,pin);
+        const el=node("g",{"data-pin":key,class:"map-pin"}),artwork=node("g",{class:"pin-artwork"});
+        const dot=spec.type==="city"?node("circle",{r:2,class:"map-anchor"}):null;
+        if (dot) artwork.append(dot);
+        el.append(artwork);
+        const layer=spec.type==="city"?this.cities:spec.type==="category"?this.categories:this.venues;
+        layer.append(el);pin={el,artwork,dot};this.pins.set(key,pin);
       }
       if (spec.href!==pin.href) {
-        pin.art?.remove();pin.art=spec.href?use(spec.href,spec.venue?25:32):null;
+        pin.art?.remove();pin.art=spec.href?use(spec.href,32):null;
         if (pin.art) pin.artwork.append(pin.art);
       }
-      pin.el.classList.toggle("active-pin",key===this.selected);
       Object.assign(pin,spec);
+      pin.el.classList.toggle("active-pin",key===this.selected);
+      if (!groups.has(pin.id)) groups.set(pin.id,{id:pin.id,categories:[],sites:[]});
+      const group=groups.get(pin.id);
+      if (pin.type==="city") group.city=pin;
+      else if (pin.type==="venue") {
+        group.sites.push(pin);
+        if (pin.atCity) group.centerSite=pin;
+      }
+      else group.categories.push(pin);
     }
+    this.groups=[...groups.values()];
+    for (const group of this.groups) {
+      group.categories.sort((a,b)=>categoryOrder.indexOf(a.category)-categoryOrder.indexOf(b.category));
+      for (const category of group.categories) category.members=[...category.sites].map(key=>this.pins.get(key));
+    }
+    this.orderCities();
+  }
+  focusOn(key) {
+    const id=key?.split("/")[1];
+    if (this.focusCity===id) return;
+    this.focusCity=id;this.orderCities();
+  }
+  orderCities() {
+    const selected=this.activeCity || this.focusCity;
+    const score=g=>this.catalog.rank.get(g.id)+(g.id===selected?500:0);
+    this.groups.sort((a,b)=>score(b)-score(a) || a.id.localeCompare(b.id));
+  }
+  paint(pin,point,r,opacity,interactive=true) {
+    if (!point || opacity<.015 || point[0]<-r || point[0]>this.width+r || point[1]<-r || point[1]>this.height+r) {
+      if (pin.el.getAttribute("display")!=="none") pin.el.setAttribute("display","none");
+      pin.layout=null;return;
+    }
+    const [x,y]=point;
+    pin.el.removeAttribute("display");pin.el.setAttribute("transform",translate(x,y));
+    pin.el.setAttribute("opacity",opacity.toFixed(3));
+    if (pin.art) pin.art.setAttribute("transform","scale("+(r/16).toFixed(3)+")");
+    pin.layout={x,y,r};
+    if (interactive) this.hits.push({x,y,r,pin});
   }
   draw(zoom,width,height,radius) {
-    this.width=width;this.hits=[];
-    const resolution=radius*Math.PI/180,cityScale=clamp(.55+.12*Math.log2(Math.max(1,zoom)),.55,1.1);
-    for (const pin of this.pins.values()) {
-      const anchor=this.screen(pin.point),featured=pin.key===this.selected || pin.key===this.focusKey;
-      if (!anchor || (pin.venue && resolution<60 && pin.id!==this.activeCity && !featured)) {
-        pin.el.setAttribute("display","none");pin.stem?.setAttribute("display","none");pin.layout=null;continue;
+    this.width=width;this.height=height;this.hits=[];
+    const scale=radius*Math.PI/180,cityR=clamp(10.5+1.3*Math.log2(zoom+1),11,17),small=clamp(5.8+.45*Math.log2(zoom+1),6.2,9);
+    const occupied=[],dots=[];
+    for (const group of this.groups) {
+      const city=group.city,center=this.screen(city.point);
+      const footprint=cityR+(group.categories.length?9:1);
+      let prominence=center && city.art?1:0;
+      let dotOpacity=1;
+      let host=null,nearest=Infinity;
+      city.neighbors=[];
+      // Give the strongest city room first. Hidden neighbors can still be opened from its card.
+      if (center) {
+        for (const other of occupied) {
+          const d=distance(center,other.point),spacing=d/(footprint+other.radius);
+          prominence=Math.min(prominence,1-other.strength*(1-smooth(.42,1.06,spacing)));
+          dotOpacity=Math.min(dotOpacity,1-other.strength*(1-smooth(other.radius-1,other.radius+8,d)));
+          if (other.strength>.65 && d<nearest) {host=other.city;nearest=d;}
+        }
+        for (const other of dots) dotOpacity=Math.min(dotOpacity,smooth(4,10,distance(center,other)));
+        if (prominence<.35 && host && nearest<footprint*2 && city.art) host.neighbors.push(city);
+        if (prominence>.05) occupied.push({point:center,radius:footprint,strength:prominence,city});
+        if (prominence<.5 && dotOpacity>.5) dots.push(center);
       }
-      const offset=this.layout.offsets.get(pin.key);
-      const x=anchor[0]+(offset?.dx || 0),y=anchor[1]+(offset?.dy || 0);
-      const showArt=pin.art && (pin.venue || featured || resolution>=this.layout.levels.get(pin.id));
-      pin.el.removeAttribute("display");pin.el.setAttribute("transform",translate(x,y));
-      pin.dot.setAttribute("visibility",showArt?"hidden":"visible");
-      if (pin.art) {
-        pin.art.setAttribute("visibility",showArt?"visible":"hidden");
-        pin.art.setAttribute("transform","scale("+(pin.venue?1:cityScale)+")");
+      if (city.art) city.art.setAttribute("opacity",prominence.toFixed(3));
+      city.dot.setAttribute("opacity",((1-prominence)*dotOpacity).toFixed(3));
+      const centerSplit=group.centerSite?smooth(110,530,scale):0;
+      const cityOpacity=Math.max(prominence,dotOpacity)*(1-smooth(.22,.9,centerSplit));
+      this.paint(city,center,2.4+(cityR-2.4)*prominence,cityOpacity,cityOpacity>.4);
+      if (!group.sites.length) continue;
+      const offsets=new Map(group.categories.map((c,i)=>[c.category,baseOffset(i,group.categories.length,cityR,small)]));
+      for (const site of group.sites) site.projected=this.screen(site.point);
+      for (const site of group.sites) {
+        const point=site.projected;
+        // Unfold when there is room in screen pixels for the real venue to stand on its own.
+        let gap=point && center?distance(point,center):Infinity;
+        if (point) for (const neighbor of group.sites) {
+          if (neighbor!==site && neighbor.projected) gap=Math.min(gap,distance(point,neighbor.projected));
+        }
+        site.split=site.atCity?centerSplit:smooth(26,115,scale)*smooth(9,32,gap);
+        const offset=[0,0];
+        for (const type of site.types) {
+          const v=offsets.get(type);offset[0]+=v[0]/site.types.size;offset[1]+=v[1]/site.types.size;
+        }
+        site.position=center && point?unfold(center,offset,point,site.split):point;
+        site.reveal=smooth(.22,.9,site.split);
+        this.paint(site,site.position,small+(12-small)*site.split,site.reveal,site.reveal>=.5);
       }
-      if (pin.stem) {
-        const city=this.screen(this.places[pin.id].point);
-        const origin=city && Math.hypot(city[0]-x,city[1]-y)<105?city:anchor;
-        pin.stem.setAttribute("d",`M${origin[0]} ${origin[1]} L${anchor[0]} ${anchor[1]} L${x} ${y}`);
-        pin.stem.removeAttribute("display");
+      for (const category of group.categories) {
+        const sites=category.members;
+        let reveal=1;
+        for (const site of sites) reveal=Math.min(reveal,site.reveal);
+        // A single attraction travels as one icon. A multi-venue category stays until its last venue opens.
+        const one=sites.length===1 && sites[0].types.size===1;
+        const offset=offsets.get(category.category);
+        const position=one?sites[0].position:center && [center[0]+offset[0],center[1]+offset[1]];
+        const alpha=prominence*(1-reveal);
+        this.paint(category,position,small,alpha,alpha>=.32 && reveal<.5);
       }
-      const r=showArt?(pin.venue?12.5:16*cityScale):2.5;
-      pin.layout={x,y,r};this.hits.push({x,y,r,pin});
     }
     this.positionLabel();
   }
-  near(x,y) {
+  near(x,y,touch=false) {
     const hits=this.hits.map(h=>({...h,d:Math.hypot(x-h.x,y-h.y)}))
-      .filter(h=>h.d<=Math.max(7,h.r+2)).sort((a,b)=>a.d-b.d);
-    return hits.map(h=>h.pin);
+      .filter(h=>h.d<=Math.max(touch?15:6,h.r+(touch?4:2))).sort((a,b)=>a.d-b.d);
+    const pins=hits.map(h=>h.pin);
+    if (pins[0]?.type==="city") pins.push(...pins[0].neighbors);
+    return pins;
   }
   highlight(pin) {
     if (pin===this.hovered) return false;
@@ -187,7 +282,9 @@ export class AtlasMarkers {
     return true;
   }
   positionFor(entry) {
-    return this.pins.get(venueKey(entry))?.layout || this.pins.get("city/"+entry.place)?.layout;
+    const site=this.pins.get(this.catalog.siteKeys.get(entry.id));
+    if (site?.layout && site.reveal>=.5) return site.layout;
+    return this.pins.get("category/"+entry.place+"/"+eventCategory(entry))?.layout || this.pins.get("city/"+entry.place)?.layout;
   }
   announce(id,point) {
     if (!id || !this.places[id]) return;
@@ -205,8 +302,9 @@ export class AtlasMarkers {
   positionLabel() {
     const badge=this.anchor && this.pins.get("city/"+this.anchorId)?.layout;
     const p=badge?[badge.x,badge.y]:this.anchor && this.screen(this.anchor);
-    this.label.setAttribute("visibility",p?"visible":"hidden");
-    if (!p) return;
+    const visible=p && p[0]>=0 && p[0]<=this.width && p[1]>=0 && p[1]<=this.height;
+    this.label.setAttribute("visibility",visible?"visible":"hidden");
+    if (!visible) return;
     const gap=(badge?.r || 3)+4, half=this.labelWidth/2+2;
     const y=p[1]-gap>=24?p[1]-gap:p[1]+gap+23;
     this.label.setAttribute("transform",translate(clamp(p[0],half,this.width-half),y));

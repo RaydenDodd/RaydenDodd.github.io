@@ -2,10 +2,13 @@ import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {prepare,sortedEntries,totals} from "./journal.js";
 import {buildJourney,replayFrames,slideIndex,localRailRoutes,playbackTiming} from "./replay.js";
+import {categoryInfo,eventCategory,venueKey} from "./markers.js";
 
 const {entries, places, routes} = JSON.parse(await readFile(new URL("./data/journal.json", import.meta.url), "utf8"));
 const sprite=await readFile(new URL("./landmarks.svg",import.meta.url),"utf8");
 const symbols=new Set([...sprite.matchAll(/<symbol id="([^"]+)"/g)].map(m=>m[1]));
+const icons=await readFile(new URL("./icons.svg",import.meta.url),"utf8");
+const iconIds=new Set([...icons.matchAll(/<symbol id="([^"]+)"/g)].map(m=>m[1]));
 const transport = new Set(["road","rail","air","sea","coach"]);
 const events = new Set(["football","concert","baseball","rugby","hockey","basketball"]);
 const months = /^\d{4}-(0[1-9]|1[0-2])$/;
@@ -53,8 +56,17 @@ for (const e of entries) {
     if (miles!=null) assert.ok(Number.isFinite(miles) && miles>0);
   } else assert.ok(places[e.place] && (event || e.kind==="visit" || e.kind==="air"));
   if (e.point) coordinate(e.point);
+  if (venueKey(e)) {
+    const [file,id]=categoryInfo(eventCategory(e),[e]).href.split("#");
+    assert.ok((file==="landmarks.svg"?symbols:iconIds).has(id),"Missing city category artwork for "+e.id);
+  }
   if (e.throughMonth) assert.ok(months.test(e.throughMonth) && e.throughMonth>=e.month);
 }
+// A shared building represents one geographic venue across multiple event categories.
+const arena=entries.filter(e=>e.place==="washington" && e.venue==="Capital One Arena" && venueKey(e));
+assert.equal(new Set(arena.map(venueKey)).size,1);
+assert.ok(new Set(arena.map(eventCategory)).size>1);
+assert.equal(eventCategory(entries.find(e=>e.venue==="Busch Gardens Tampa Bay")),"park");
 for (const [id,p] of Object.entries(places)) {
   const stamped=entries.filter(e=>e.visits.includes(id)).map(e=>e.id).sort();
   const grouped=(p.stays || []).flatMap(stay=>{

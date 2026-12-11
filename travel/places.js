@@ -1,5 +1,5 @@
 import {entryDate, showDate} from "./journal.js";
-import {placeImage,venueKey} from "./markers.js";
+import {placeImage,eventCategory,categoryInfo,categoryOrder} from "./markers.js";
 
 function node(tag, text, className) {
   const el=document.createElement(tag);
@@ -32,6 +32,16 @@ export function placeHistory(id,place,records) {
   return {related,periods,events};
 }
 
+function eventList(events,atVenue=false) {
+  const list=node("ul");
+  for (const event of [...events].reverse()) {
+    const li=node("li",null,atVenue?"selected-venue":null);
+    li.append(node("strong",event.title),node("small",event.venue+" · "+entryDate(event)));
+    list.append(li);
+  }
+  return list;
+}
+
 export class PlaceCard {
   constructor(el,places,records) {
     this.el=el;this.places=places;this.records=records;
@@ -52,20 +62,46 @@ export class PlaceCard {
     clearTimeout(this.timer);
     if (!pins.length) {if (pinned) this.close();else this.leave();return;}
     const ids=[...new Set(pins.map(p=>p.id))], active=pins[0];
-    const signature=[...ids,active.key || "",pinned].join("/");
+    const signature=[...ids,active.key || "",active.events?.length,pinned].join("/");
     if (this.signature===signature) return;
     this.signature=signature;this.pinned=pinned;this.trigger=trigger;
-    const place=this.places[active.id], history=placeHistory(active.id,place,this.records());
+    const place=this.places[active.id],specific=active.type==="category" || active.type==="venue";
     const el=this.el;el.replaceChildren();el.hidden=false;
     el.classList.toggle("is-pinned",pinned);
     el.classList.toggle("place-card-right",!!active.layout && active.layout.x<el.parentElement.clientWidth/2);
-    const head=node("div",null,"place-head"), art=miniature(placeImage(place));
+    const category=active.type==="category"?categoryInfo(active.category,active.events):null;
+    const count=active.events?.length;
+    const heading=category?count+" "+category.label.toLowerCase():active.venue || place.name;
+    const head=node("div",null,"place-head"), art=miniature(category?.href || active.href || placeImage(place));
     const title=node("div");
-    title.append(node("small",[place.state,place.country].filter(Boolean).join(" · ")),node("h3",place.name));
+    const location=[specific?place.name:null,place.state,place.country].filter(Boolean).join(" · ");
+    title.append(node("small",location),node("h3",heading));
     const close=node("button","×","place-close");close.type="button";close.setAttribute("aria-label","Close place details");
+    close.hidden=!pinned;
     close.onclick=()=>this.close(true);
     head.append(art,title,close);el.append(head);
     const body=node("div",null,"place-history");
+    if (specific) {
+      if (!category) body.append(node("strong",count+(count===1?" event here":" events here")));
+      body.append(eventList(active.events,active.type==="venue"));
+      if (pinned) {
+        const back=node("button","All visits to "+place.name,"city-back");back.type="button";
+        back.onclick=()=>{this.open([{id:active.id}],true,trigger);el.querySelector(".place-close").focus({preventScroll:true});};
+        body.append(back);
+      }
+    } else {
+      this.cityDetails(body,active,place,pinned,trigger);
+    }
+    if (pinned && ids.length>1) {
+      const label=node("label","Nearby landmarks"), select=node("select");
+      for (const id of ids) select.add(new Option(this.places[id].name,id));
+      select.onchange=()=>this.open([{id:select.value},...pins.filter(p=>p.id!==select.value)],true,trigger);
+      label.append(select);body.append(label);
+    }
+    el.append(body);body.scrollTop=0;
+  }
+  cityDetails(body,active,place,pinned,trigger) {
+    const history=placeHistory(active.id,place,this.records());
     if (history.periods.length) {
       const counts=new Map();
       for (const period of history.periods) counts.set(period,(counts.get(period)||0)+1);
@@ -75,24 +111,27 @@ export class PlaceCard {
       const months=[...new Set(history.related.map(e=>showDate(e.month)))];
       body.append(node("strong","Route connection"),node("p",months.join(" · ")));
     }
-    if (history.events.length) {
-      const list=node("ul");
-      const events=[...history.events].reverse();
-      if (active.venue) events.sort((a,b)=>Number(venueKey(b)===active.key)-Number(venueKey(a)===active.key));
-      for (const event of events) {
-        const li=node("li");
-        if (active.venue && venueKey(event)===active.key) li.classList.add("selected-venue");
-        li.append(node("strong",event.title),node("small",event.venue+" · "+entryDate(event)));
-        list.append(li);
+    if (!history.events.length) return;
+    if (pinned) {
+      const byType=new Map();
+      for (const event of history.events) {
+        const key=eventCategory(event);
+        if (!byType.has(key)) byType.set(key,[]);
+        byType.get(key).push(event);
       }
-      body.append(list);
+      const choices=node("div",null,"city-categories");
+      for (const key of categoryOrder.filter(key=>byType.has(key))) {
+        const events=byType.get(key);
+        const info=categoryInfo(key,events),button=node("button");button.type="button";
+        button.append(miniature(info.href),document.createTextNode(events.length+" "+info.label.toLowerCase()));
+        button.onclick=()=>{
+          this.open([{id:active.id,key:"category/"+active.id+"/"+key,type:"category",category:key,events}],true,trigger);
+          this.el.querySelector(".place-close").focus({preventScroll:true});
+        };
+        choices.append(button);
+      }
+      body.append(choices);
     }
-    if (ids.length>1) {
-      const label=node("label","Nearby landmarks"), select=node("select");
-      for (const id of ids) select.add(new Option(this.places[id].name,id));
-      select.onchange=()=>this.open([{id:select.value},...pins.filter(p=>p.id!==select.value)],true,trigger);
-      label.append(select);body.append(label);
-    }
-    el.append(body);
+    body.append(eventList(history.events));
   }
 }

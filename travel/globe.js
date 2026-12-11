@@ -46,7 +46,7 @@ export class Globe {
     this.active = null;
     this.overview = true;
     this.progress = 0;
-    this.markers = new AtlasMarkers(this.pinLayer,places,point=>this.screen(point),entries);
+    this.markers = new AtlasMarkers(this.pinLayer,places,point=>this.screen(point,Infinity),entries);
     this.pointers = new Map();
     this.onPick = onPick;
     this.onHover = onHover;
@@ -69,13 +69,16 @@ export class Globe {
       this.overlay.setAttribute("viewBox", "0 0 " + this.w + " " + this.h);
     }
     if (resized && this.active && this.autoFocus && !this.quiet) {
-      if (this.group) this.focusGroup(this.group,true,false);else this.focus(this.active,false,true,this.brief);
+      if (this.group) this.focusGroup(this.group,false,false);else this.focus(this.active,false,false,this.brief);
       return;
     }
     this.draw();
   }
   setView(seen, active, overview, progress=0, hold=null) {
     this.seen = seen; this.active = active; this.overview = overview; this.progress=progress;this.hold=hold;
+    // The traveler leads the replay. In the overview, city miniatures cover passing traffic.
+    if (overview && this.trafficLayer.nextSibling!==this.pinLayer) this.pinLayer.before(this.trafficLayer);
+    if (!overview && this.pinLayer.nextSibling!==this.trafficLayer) this.pinLayer.after(this.trafficLayer);
     this.routeList = [...new Set([...seen.map(e=>e.route),...(this.localRail || []),this.quiet?null:active?.route].filter(Boolean))];
     this.chooseTraffic=overview;
     this.areas = new Set(seen.flatMap(e=>e.visits).map(id=>this.places[id].area).filter(Boolean));
@@ -84,6 +87,7 @@ export class Globe {
     this.draw();
   }
   cameraTo(target, animate = true, duration=390) {
+    this.stopZoom();
     cancelAnimationFrame(this.cameraFrame);
     this.target=target;
     if (!animate || this.reduced.matches) { this.camera = {...target};this.chooseTraffic=this.overview;this.draw();return; }
@@ -128,17 +132,18 @@ export class Globe {
       return p && Math.abs(p[0]-this.w*.5)<this.w*.38 && Math.abs(p[1]-this.h*.51)<this.h*.29;
     });
     if (!fits) return false;
+    this.stopZoom();
     cancelAnimationFrame(this.cameraFrame);
     this.target={...this.camera};
     return true;
   }
   focus(entry, animate = true, continuing=false, brief=false) {
     this.autoFocus=!!entry;
-    if (!entry) { this.routeScale=null;this.markers.focusKey=null;this.cameraTo(home, animate); return; }
+    if (!entry) { this.routeScale=null;this.markers.focusOn(null);this.cameraTo(home, animate); return; }
     if (!entry.route) {
       const point=entry.point || this.places[entry.place].point;
       const key=venueKey(entry) || "city/"+entry.place;
-      if (continuing && this.stayFramed([point],brief?0:12,routeZoom)) {this.markers.focusKey=key;return;}
+      if (continuing && this.stayFramed([point],brief?0:12,routeZoom)) {this.markers.focusOn(key);return;}
       const zoom=continuing?clamp(this.routeScale || this.camera.zoom,18,cityZoom):cityZoom;
       this.focusPlace(point,animate,key,zoom);
       return;
@@ -153,7 +158,7 @@ export class Globe {
     this.fitPoints(group.points,animate,null,limit,continuing);
   }
   focusPlace(point,animate=true,key=null,zoom=cityZoom) {
-    this.markers.focusKey=key;
+    this.markers.focusOn(key);
     this.cameraTo({lon:point[0],lat:point[1],zoom},animate);
   }
   fit(entries) {
@@ -163,7 +168,7 @@ export class Globe {
     this.fitPoints(pts);
   }
   fitPoints(pts,animate=true,center,limit=routeZoom,continuing=false) {
-    this.markers.focusKey=null;
+    this.markers.focusOn(null);
     if (!pts.length) {this.cameraTo(home,animate);return;}
     if (!center) {
       let x=0,y=0,z=0;const rad=Math.PI/180;
@@ -190,6 +195,30 @@ export class Globe {
     if (continuing && this.stayFramed(pts,zoom*.65,limit)) return;
     this.cameraTo({lon:center[0],lat:center[1],zoom},animate);
   }
+  stopZoom() {
+    cancelAnimationFrame(this.zoomFrame);
+    this.zoomFrame=0;this.zoomTarget=null;
+  }
+  zoomStep(factor,anchor) {
+    this.autoFocus=false;this.tracking=false;this.target=null;
+    cancelAnimationFrame(this.cameraFrame);
+    const target=clamp((this.zoomTarget ?? this.camera.zoom)*factor,.75,maxZoom);
+    if (this.reduced.matches) {
+      this.stopZoom();this.zoomBy(target/this.camera.zoom,anchor);return;
+    }
+    this.zoomTarget=target;this.zoomAnchor=anchor;this.zoomEnd=performance.now()+180;
+    if (this.zoomFrame) return;
+    let last=performance.now();
+    const step=now=>{
+      const change=Math.log(this.zoomTarget/this.camera.zoom);
+      const done=Math.abs(change)<.002 || now>=this.zoomEnd;
+      const fraction=done?1:1-Math.exp(-Math.max(1,now-last)/40);
+      this.zoomBy(Math.exp(change*fraction),this.zoomAnchor);
+      last=now;
+      if (done) this.stopZoom();else this.zoomFrame=requestAnimationFrame(step);
+    };
+    this.zoomFrame=requestAnimationFrame(step);
+  }
   zoomBy(factor,from,to=from) {
     this.autoFocus=false;this.tracking=false;
     cancelAnimationFrame(this.cameraFrame);
@@ -209,6 +238,7 @@ export class Globe {
     this.target=null;this.draw();
   }
   rotate(dx,dy) {
+    this.stopZoom();
     this.autoFocus=false;this.tracking=false;
     this.target=null;
     cancelAnimationFrame(this.cameraFrame);
@@ -255,6 +285,7 @@ export class Globe {
     el.addEventListener("dragstart", e => e.preventDefault());
     el.addEventListener("pointerdown", e => {
       if (e.button !== 0) return;
+      this.stopZoom();
       // Keep the browser's text/image drag from taking over the globe gesture.
       e.preventDefault();
       el.focus({preventScroll:true});
@@ -296,7 +327,7 @@ export class Globe {
       if (this.pointers.size) return;
       const onMap=document.elementFromPoint(e.clientX,e.clientY)===el;
       trackHover(onMap?e:null);
-      if (!this.dragged) this.onPick(onMap?this.markers.near(...local(e.clientX,e.clientY)):[]);
+      if (!this.dragged) this.onPick(onMap?this.markers.near(...local(e.clientX,e.clientY),e.pointerType==="touch"):[]);
     });
     for (const event of ["pointercancel", "lostpointercapture"]) {
       el.addEventListener(event, e => {
@@ -309,16 +340,16 @@ export class Globe {
       if (!e.ctrlKey && document.activeElement !== el) return;
       e.preventDefault();
       const pixels=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?this.h:1);
-      this.zoomBy(Math.exp(-clamp(pixels*(e.ctrlKey ? .026 : .008),-1.2,1.2)),local(e.clientX,e.clientY));
+      this.zoomStep(Math.exp(-clamp(pixels*(e.ctrlKey ? .026 : .008),-1.2,1.2)),local(e.clientX,e.clientY));
     }, {passive:false});
     el.addEventListener("keydown", e => {
       const keys = {ArrowLeft:[28,0],ArrowRight:[-28,0],ArrowUp:[0,28],ArrowDown:[0,-28]};
       if (keys[e.key]) { e.preventDefault(); this.rotate(...keys[e.key]); }
-      else if (["+", "=", "-"].includes(e.key)) { e.preventDefault(); this.zoomBy(e.key === "-" ? 1/2.25 : 2.25); }
+      else if (["+", "=", "-"].includes(e.key)) { e.preventDefault(); this.zoomStep(e.key === "-" ? 1/2.25 : 2.25); }
       else if (e.key === "Home") { e.preventDefault(); this.focus(this.active); }
     });
-    document.getElementById("zoom-in").onclick = () => this.zoomBy(2.25);
-    document.getElementById("zoom-out").onclick = () => this.zoomBy(1/2.25);
+    document.getElementById("zoom-in").onclick = () => this.zoomStep(2.25);
+    document.getElementById("zoom-out").onclick = () => this.zoomStep(1/2.25);
     document.getElementById("recenter").onclick = () => this.focus(this.active);
   }
   draw() {
@@ -368,9 +399,10 @@ export class Globe {
       shade.addColorStop(0,"#e2deb207");shade.addColorStop(.63,"#1e434906");shade.addColorStop(1,"#09263064");
       this.paint(sphere,shade,"#97b9a882",1);
     }
+    const routeOpacity=this.overview ? .66+.26*clamp((zoom-3)/12,0,1) : .92;
     for (const route of this.routeList || []) {
       const selected = this.active?.route === route;
-      c.globalAlpha = this.active && !selected ? .4 : .92;
+      c.globalAlpha = this.active && !selected ? .4 : routeOpacity;
       if (route.mode==="connection") c.setLineDash([1.5,4.5]);
       this.paint(route.line,null,"#163a43",route.mode==="connection" ? 2.8 : selected ? 4.6 : 3.5);
       if (route.mode==="air" || route.mode==="sea") c.setLineDash(route.mode==="air" ? [5,3] : [2,3]);
@@ -386,10 +418,10 @@ export class Globe {
     if (fill) { c.fillStyle=fill; c.fill(); }
     if (stroke) { c.strokeStyle=stroke; c.lineWidth=width; c.lineJoin="round"; c.stroke(); }
   }
-  screen(pt) {
+  screen(pt,margin=15) {
     if (geoDistance([this.camera.lon,this.camera.lat],pt)>1.565) return null;
     const p=this.project(pt);
-    return p[0]>-15 && p[0]<this.w+15 && p[1]>-15 && p[1]<this.h+15 ? p : null;
+    return p[0]>-margin && p[0]<this.w+margin && p[1]>-margin && p[1]<this.h+margin ? p : null;
   }
   drawTraffic(progress,time,fromCamera=false) {
     if (!this.w) return;

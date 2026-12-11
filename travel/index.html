@@ -37,20 +37,29 @@
             <button id="all-time" class="all-time" type="button" aria-pressed="true" title="Show all entries in the current filters">Overview</button></div>
         </div>
         <div id="map" class="map-stage">
-          <canvas id="earth" aria-hidden="true"></canvas>
-          <svg id="overlay" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
-          <div id="map-interaction" tabindex="0" role="group" aria-label="Travel globe. Drag or use arrow keys to rotate. Use plus and minus to zoom. The journal provides a text list."></div>
-          <div id="date-card" class="date-card"><span class="live-dot"></span><span id="map-date">All time</span></div>
-          <div class="map-buttons" aria-label="Map controls">
-            <button type="button" id="zoom-in" aria-label="Zoom in"><svg aria-hidden="true"><use href="icons.svg#plus"/></svg></button>
-            <button type="button" id="zoom-out" aria-label="Zoom out"><svg aria-hidden="true"><use href="icons.svg#minus"/></svg></button>
-            <button type="button" id="recenter" aria-label="Recenter globe" title="Recenter globe"><svg aria-hidden="true"><use href="icons.svg#locate"/></svg></button>
-            <button type="button" id="motion" aria-label="Pause map motion"><svg aria-hidden="true"><use href="icons.svg#pause"/></svg></button>
+          <div class="map-hud">
+            <div id="date-card" class="date-card"><span class="live-dot"></span><span id="map-date">All time</span></div>
+            <div class="map-buttons" role="group" aria-label="Map controls">
+              <button type="button" id="zoom-in" aria-label="Zoom in"><svg aria-hidden="true"><use href="icons.svg#plus"/></svg></button>
+              <button type="button" id="zoom-out" aria-label="Zoom out"><svg aria-hidden="true"><use href="icons.svg#minus"/></svg></button>
+              <button type="button" id="recenter" aria-label="Recenter globe" title="Recenter globe"><svg aria-hidden="true"><use href="icons.svg#locate"/></svg></button>
+              <button type="button" id="motion" aria-label="Pause map motion"><svg aria-hidden="true"><use href="icons.svg#pause"/></svg></button>
+              <button type="button" id="map-play" aria-label="Play timeline"><svg aria-hidden="true"><use href="icons.svg#play"/></svg></button>
+              <button type="button" id="map-fullscreen" aria-label="Enter fullscreen map" aria-pressed="false" title="Enter fullscreen map"><svg aria-hidden="true"><use href="icons.svg#expand"/></svg><span>Exit</span></button>
+            </div>
+          </div>
+          <div class="map-viewport">
+            <canvas id="earth" aria-hidden="true"></canvas>
+            <svg id="overlay" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
+            <div id="map-interaction" tabindex="0" role="group" aria-label="Travel globe. Drag or use arrow keys to rotate. Use plus and minus to zoom. The journal provides a text list."></div>
+            <div class="map-hint" id="map-hint"><svg aria-hidden="true"><use href="icons.svg#drag"/></svg> Drag to explore · Select a landmark</div>
+            <div class="compass" aria-hidden="true"><span>N</span><svg viewBox="0 0 22 30"><path d="M11 2L18 24L11 20Z" fill="#f2b884"/><path d="M11 2L4 24L11 20Z" fill="#94b6b6"/></svg></div>
           </div>
           <section id="place-card" class="place-card" aria-label="Place details" hidden></section>
-          <div class="map-caption" id="map-caption" hidden></div>
-          <div class="map-hint" id="map-hint"><svg aria-hidden="true"><use href="icons.svg#drag"/></svg> Drag to explore · Select a landmark</div>
-          <div class="compass" aria-hidden="true"><span>N</span><svg viewBox="0 0 22 30"><path d="M11 2L18 24L11 20Z" fill="#f2b884"/><path d="M11 2L4 24L11 20Z" fill="#94b6b6"/></svg></div>
+          <details class="map-caption" id="map-caption" hidden>
+            <summary><svg class="caption-art" aria-hidden="true"><use/></svg><strong id="caption-title"></strong><svg class="caption-chevron" aria-hidden="true"><use href="icons.svg#down"/></svg></summary>
+            <div class="caption-body"><span id="caption-route"></span><small id="caption-metric"></small></div>
+          </details>
         </div>
         <div class="player">
           <button id="play" class="play" type="button"><svg aria-hidden="true"><use href="icons.svg#play"/></svg><span>Play timeline</span></button>
@@ -90,6 +99,7 @@
       </div>
     </details>
   </main>
+  <dialog id="fullscreen-dialog" aria-label="Fullscreen travel map"></dialog>
   <footer class="wrap atlas-footer"><a class="brand" href="../"><img src="compass.svg" width="24" height="24" alt=""> Rayden Dodd</a><span>Away Days · Travel atlas</span></footer>
 </body>
 </html>
