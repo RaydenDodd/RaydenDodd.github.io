@@ -296,12 +296,9 @@ export function overviewCoachConnections(journey,routes) {
     const train=journey[i-1], bus=journey[i];
     const rail=train.entry || train.transfer, coach=bus.entry || bus.transfer;
     if (rail.kind!=="rail" || coach.kind!=="coach" || !samePoint(train.end,bus.start)) continue;
-    const route=shown.get(trackKey(rail.route));
-    if (!route || !shown.has(trackKey(coach.route))) continue;
-    const railPoints=rail.back?[...rail.route.points].reverse():rail.route.points;
-    const busPoints=coach.back?[...coach.route.points].reverse():coach.route.points;
-    const joined=makeTrack([...railPoints,...busPoints.slice(1)]);
-    connections.set(route,{...joined,mode:"rail",coachStart:rail.route.length/joined.length});
+    const coachKey=trackKey(coach.route), shownCoach=shown.get(coachKey);
+    if (!shown.has(trackKey(rail.route)) || !shownCoach) continue;
+    connections.set(coachKey,{coach:shownCoach,station:bus.start});
   }
-  return connections;
+  return [...connections.values()];
 }

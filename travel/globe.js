@@ -3,6 +3,7 @@ import {formatNumber, modes, totals} from "./journal.js";
 import {AtlasMarkers} from "./markers.js";
 import {drawScene,eventEffect} from "./event-effects.js";
 import {trackKey} from "./replay.js";
+import {advanceOverviewVehicle,overviewNetwork} from "./overview-traffic.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
@@ -16,8 +17,7 @@ const overviewVehicles = [
 ];
 const coachPace = {minimum:13000, milesPerSecond:25, pixelsPerSecond:25};
 const overviewStorageKey = "travel-atlas-overview-routes";
-const vehicleKind=(entry,f)=>entry.coachStart!=null && f>=entry.coachStart?"coach":entry.kind || entry.mode;
-const ridePosition=phase=>phase<=1?phase:2-phase;
+const vehicleKind=entry=>entry.kind || entry.mode;
 const graticule = geoGraticule10();
 const sphere = {type:"Sphere"};
 const coasts = ["#739f91","#83a99a","#789e92","#8bab99","#719a8e","#85aa99"];
@@ -533,24 +533,20 @@ export class Globe {
     return bestEnd>bestStart?[bestStart/samples,bestEnd/samples]:null;
   }
   selectOverviewVehicles(spec) {
-    const routes=this.routeList.filter(route=>route.mode===spec.mode && route.length>0).map(source=>{
-      const route=this.overviewCoaches?.get(source) || source;
-      return {key:source.id || trackKey(source),route};
-    });
+    const routes=this.routeList.filter(route=>route.mode===spec.mode && route.length>0);
     if (!routes.length) return [];
-    const pool=JSON.stringify(routes.map(({key,route})=>[key,route.coachStart]));
+    const coaches=spec.mode==="rail"?this.overviewCoaches || []:[];
+    const pool=JSON.stringify([routes.map(trackKey),coaches.map(({coach,station})=>[trackKey(coach),station])]);
     if (this.overviewSelections.has(pool)) return this.overviewSelections.get(pool);
     const previousPicks=Array.isArray(this.previousRouteKeys[spec.mode])?this.previousRouteKeys[spec.mode]:[];
     const previous=new Set(previousPicks);
-    const available=routes.map(item=>({...item,section:this.visibleRouteSection(item.route)}));
+    const available=overviewNetwork(routes,coaches).map(leg=>({key:leg.key,leg,section:this.visibleRouteSection(leg.route)}));
     const chosen=[];
     const traffic=[.28,.68].map((initial,slot)=>{
       let candidates=available.filter(item=>!chosen.includes(item));
       if (!candidates.length) candidates=available;
       const different=candidates.filter(item=>item.key!==previousPicks[slot]);
       if (different.length) candidates=different;
-      const coachConnections=slot===0 && candidates.filter(item=>item.route.coachStart!=null && !previous.has(item.key));
-      if (coachConnections?.length) candidates=coachConnections;
       const visible=candidates.filter(item=>item.section);
       const fresh=candidates.filter(item=>!previous.has(item.key));
       const options=[visible.filter(item=>!previous.has(item.key)),slot===0?visible:fresh,visible,fresh,candidates];
@@ -558,8 +554,8 @@ export class Globe {
       const pick=choices[Math.floor(Math.random()*choices.length)];
       chosen.push(pick);
       const [from,to]=pick.section || [0,1];
-      const position=from+(to-from)*initial;
-      return {...spec,id:"overview/"+spec.mode+"/"+slot,route:pick.route,phase:slot?2-position:position};
+      return {...spec,id:"overview/"+spec.mode+"/"+slot,leg:pick.leg,
+        fraction:from+(to-from)*initial,direction:slot?-1:1};
     });
     this.overviewSelections.set(pool,traffic);
     if (!Object.hasOwn(this.pageRouteKeys,spec.mode)) {
@@ -575,16 +571,15 @@ export class Globe {
       for (const vehicle of this.overviewTraffic) vehicle.updatedAt=time;
     }
     for (const traffic of this.overviewTraffic) {
-      const {route,phase}=traffic;
-      const pace=vehicleKind(route,ridePosition(phase))==="coach"?coachPace:traffic;
-      const duration=Math.max(pace.minimum,route.length*3959*1000/pace.milesPerSecond);
-      const travelTime=this.screenTravelTime(route,duration,pace.pixelsPerSecond);
-      // The phase reflects at both ends of this same route.
-      traffic.phase=(phase+Math.max(0,time-traffic.updatedAt)/travelTime)%2;
+      advanceOverviewVehicle(traffic,Math.max(0,time-traffic.updatedAt),({route,sourceLength})=>{
+        const pace=route.mode==="coach"?coachPace:traffic;
+        const duration=Math.max(pace.minimum,sourceLength*3959*1000/pace.milesPerSecond);
+        return this.screenTravelTime(route,duration*route.length/sourceLength,pace.pixelsPerSecond);
+      });
       traffic.updatedAt=time;
-      const fraction=ridePosition(traffic.phase);
-      const sprite=this.vehicle(route,fraction,26,visible,traffic.phase>1,traffic.id);
-      if (sprite) this.trafficTargets.push({mode:vehicleKind(route,fraction),x:sprite.x,y:sprite.y});
+      const {leg:{route},fraction,direction}=traffic;
+      const sprite=this.vehicle(route,fraction,26,visible,direction<0,traffic.id);
+      if (sprite) this.trafficTargets.push({mode:route.mode,x:sprite.x,y:sprite.y});
     }
   }
   drawTraffic(progress,time,fromCamera=false) {
@@ -658,7 +653,7 @@ export class Globe {
   vehicle(entry,f,size,visible,reverse=false,slot) {
     const pos=this.screen(entry.at(f));
     if (!pos) return;
-    const [x,y]=pos,kind=vehicleKind(entry,f);
+    const [x,y]=pos,kind=vehicleKind(entry);
     const key=slot || kind+"/"+size;
     let actor=this.vehicles.get(key);
     if (!actor) {

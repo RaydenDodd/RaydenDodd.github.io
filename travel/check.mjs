@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import {readFile,readdir} from "node:fs/promises";
-import {prepare,sortedEntries,totals} from "./journal.js";
+import {makeTrack,prepare,sortedEntries,totals} from "./journal.js";
 import {buildJourney,replayFrames,slideIndex,indexVisitAccess,overviewRoutes,overviewCoachConnections,routeHistory,playbackTiming} from "./replay.js";
+import {advanceOverviewVehicle,overviewNetwork} from "./overview-traffic.js";
 import {categoryInfo,eventCategory,venueImage,venueKey} from "./markers.js";
 import {eventEffect} from "./event-effects.js";
 import {scrapbookLayout} from "./photos.js";
@@ -197,14 +198,58 @@ function checkReplay(selection) {
   return frames;
 }
 const all=checkReplay(journal.entries),logged=all.flatMap(f=>f.entry?[f.entry]:[]);
-const railAndCoach=overviewCoachConnections(journey,overviewRoutes(journey,logged,access));
+const mappedRoutes=overviewRoutes(journey,logged,access);
+const railAndCoach=overviewCoachConnections(journey,mappedRoutes);
+const railLegs=overviewNetwork(mappedRoutes.filter(route=>route.mode==="rail"),railAndCoach);
 for (const id of ["rail-alx-rnk","rail-alx-wilson","rail-alx-ftl","rail-alx-npn"]) {
-  const [rail,whole]=[...railAndCoach].find(([route])=>route.id===id);
-  const stop=whole.at(whole.coachStart), station=rail.at(1);
-  assert.ok(whole.coachStart>0 && whole.coachStart<1);
-  assert.ok(Math.hypot(stop[0]-station[0],stop[1]-station[1])<1e-6);
+  const station=mappedRoutes.find(route=>route.id===id).at(1);
+  const {coach}=railAndCoach.find(link=>String(link.station)===String(station));
+  const leg=railLegs.find(leg=>String(leg.route.at(1))===String(station));
+  const bus=leg.end.legs.find(option=>option.leg.route===coach);
+  const randomBus=()=>.999;
+  const car={leg,fraction:.75,direction:1};
+  advanceOverviewVehicle(car,250,()=>1000,randomBus);
+  assert.equal(car.leg,bus.leg);
+  assert.deepEqual(car.leg.route.at(car.fraction),station);
+  advanceOverviewVehicle(car,1500,()=>1000,randomBus);
+  assert.equal(car.leg,bus.leg);
+  assert.equal(car.direction,-bus.direction);
+  advanceOverviewVehicle(car,500,()=>1000,randomBus);
+  assert.equal(car.leg.route.mode,"rail");
+  assert.deepEqual(car.leg.route.at(car.fraction),station);
 }
-assert.equal(overviewCoachConnections(journey,overviewRoutes(journey,logged,access,"rail")).size,0);
+assert.equal(overviewCoachConnections(journey,overviewRoutes(journey,logged,access,"rail")).length,0);
+
+const track=(mode,points)=>({...makeTrack(points),mode});
+const west=[-3,0], junction=[0,0], east=[3,0], north=[0,3];
+const roadLegs=overviewNetwork([track("road",[west,junction,east]),track("road",[junction,north])],[]);
+const [incoming,straight,turn]=roadLegs;
+const driver={leg:incoming,fraction:.75,direction:1};
+advanceOverviewVehicle(driver,500,()=>1000,()=>.99);
+assert.equal(driver.leg,turn);
+assert.equal(driver.direction,1);
+assert.equal(driver.fraction,.25);
+advanceOverviewVehicle(driver,750,()=>1000);
+assert.equal(driver.leg,turn);
+assert.equal(driver.direction,-1);
+assert.deepEqual(driver.leg.route.at(driver.fraction),north);
+advanceOverviewVehicle(driver,1000,()=>1000,()=>.99);
+assert.equal(driver.leg,straight);
+assert.deepEqual(driver.leg.route.at(driver.fraction),junction);
+
+const airLegs=overviewNetwork(mappedRoutes.filter(route=>route.mode==="air"),[]);
+const arrival=airLegs.find(leg=>leg.route.id==="flight-seattle-washington-dulles");
+const pilot={leg:arrival,fraction:1,direction:1};
+advanceOverviewVehicle(pilot,100,()=>1000,()=>0);
+assert.notEqual(pilot.leg,arrival);
+assert.deepEqual(pilot.leg.route.at(pilot.direction>0?0:1),arrival.route.at(1));
+for (const mode of ["air","sea"]) {
+  const nearby=overviewNetwork([track(mode,[west,east]),track(mode,[[0,-3],north])],[]);
+  const passing={leg:nearby[0],fraction:1,direction:1};
+  advanceOverviewVehicle(passing,100,()=>1000);
+  assert.equal(passing.leg,nearby[0]);
+  assert.equal(passing.direction,-1);
+}
 assert.deepEqual(logged,sortedEntries(journal.entries));
 assert.deepEqual(totals(logged),totals(journal.entries));
 assert.deepEqual(totals(all.map(f=>f.entry || f.transfer).filter(Boolean)),totals(logged));
