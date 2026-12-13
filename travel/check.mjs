@@ -351,6 +351,34 @@ assert.ok(outing("mall-bloomington").some(s=>s.transfer?.title==="Washington Uni
 assert.equal(totals(weekendRange.flatMap(f=>f.transfer?[f.transfer]:[])).count,0);
 const regional=outing("baltimore-feb").flatMap(f=>f.transfer?[f.transfer.kind]:[]);
 assert.deepEqual(regional,["connection","rail","connection","connection","rail","connection"]);
+const augustBaltimore="aug-baltimore-by-amtrak";
+const augustLegs=outing(augustBaltimore).filter(f=>f.transfer?.kind==="rail");
+assert.deepEqual(augustLegs.map(f=>[f.side,f.transfer.service,f.transfer.title]),[
+  ["in","Amtrak","Washington Union Station → Baltimore Penn Station"],
+  ["out","Amtrak","Baltimore Penn Station → Washington Union Station"]
+]);
+assert.deepEqual(augustLegs[0].transfer.route.points,augustLegs[1].transfer.route.points.toReversed());
+const augustSlice=all.slice(all.findIndex(f=>f.entry?.id==="rail-14")+1,all.findIndex(f=>f.entry?.id==="road-45"));
+assert.deepEqual(augustSlice.filter(f=>f.transfer?.kind==="rail"),augustLegs);
+assert.ok(augustLegs.every(f=>!f.quiet));
+assert.ok(augustSlice.filter(f=>f.transfer?.kind==="connection").every(f=>f.quiet));
+assert.equal(access.get(augustBaltimore).in[0],augustLegs[0].transfer);
+assert.equal(access.get(augustBaltimore).out[0],augustLegs[1].transfer);
+assert.equal(overviewRoutes(journey,logged.filter(e=>e.id===augustBaltimore),access,"rail").length,1);
+
+const rugby=outing("venue-baltimore");
+const rugbyTravel=rugby.filter(f=>(f.entry || f.transfer)?.kind==="rail");
+const [camdenOut,pennReturn]=rugbyTravel;
+assert.equal(rugbyTravel.length,2);
+assert.equal(camdenOut.entry.id,"marc-was-camden");
+assert.match(camdenOut.entry.title,/MARC Camden Line/);
+assert.equal(pennReturn.transfer.service,"MARC Penn Line");
+assert.equal(pennReturn.transfer.title,"Baltimore Penn Station → Washington Union Station");
+assert.ok(rugbyTravel.every(f=>!f.quiet));
+assert.ok(camdenOut.entry.route.points.some(p=>p[0]===-76.898 && p[1]===39.05));
+assert.ok(pennReturn.transfer.route.points.some(p=>p[0]===-76.6943 && p[1]===39.1923));
+assert.equal(overviewRoutes(journey,logged.filter(e=>e.id==="venue-baltimore"),access,"rail").length,2);
+
 const festival="guinness-oktoberfest",marylandGame="event-19";
 const festivalIndex=all.findIndex(f=>f.entry?.id===festival),gameIndex=all.findIndex(f=>f.entry?.id===marylandGame);
 const gameApproach=all.slice(festivalIndex+1,gameIndex).map(f=>f.transfer);

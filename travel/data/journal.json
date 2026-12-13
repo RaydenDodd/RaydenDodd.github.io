@@ -9802,8 +9802,8 @@
         "baltimore"
       ],
       "basis": "Traveler-confirmed",
-      "note": "Amtrak travel to Baltimore is confirmed. The boarding station, service and return mode are unrecorded.",
-      "story": "We took Amtrak into Baltimore.",
+      "note": "Round trip by Amtrak. The replay uses the Northeast Corridor between Washington Union Station and Baltimore Penn Station. Train numbers and times are unrecorded.",
+      "story": "We took Amtrak to Baltimore and back.",
       "month": "2026-08"
     },
     {
@@ -10004,7 +10004,7 @@
         "baltimore"
       ],
       "basis": "Corroborated",
-      "title": "Washington → Baltimore · MARC",
+      "title": "Washington → Baltimore · MARC Camden Line",
       "note": "MARC Camden Line to Baltimore. Distance follows the line and time comes from the period timetable.",
       "story": "MARC’s Camden Line into Baltimore.",
       "source": "https://www.mta.maryland.gov/schedule/timetable/marc-camden",
@@ -10042,8 +10042,8 @@
       "venue": "M&T Bank Stadium",
       "venueType": "stadium",
       "basis": "Corroborated",
-      "note": "Rugby at M&T Bank Stadium. An eligible MARC ride is logged separately. The Acela return to Washington was under one hour.",
-      "story": "On a separate weekend we took the Camden Line to Baltimore, visited the National Aquarium and went to the rugby match. We took Acela back to Washington.",
+      "note": "MARC Camden Line to Baltimore Camden Station and MARC Penn Line from Baltimore Penn Station back to Washington.",
+      "story": "We took the MARC Camden Line to Baltimore, visited the National Aquarium and went to the rugby match. We took the MARC Penn Line back to Washington.",
       "date": "2026-09-12",
       "source": "https://www.mandtbankstadium.com/news/detail/mt-bank-stadium-rugby-springboks-all-blacks-tour-press-release",
       "connections": {
