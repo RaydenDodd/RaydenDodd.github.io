@@ -319,7 +319,8 @@ html:has(.map-only){overflow:hidden}
 .scrapbook-prints[data-layout="mixed-pair"]{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:0}
 .scrapbook-prints[data-layout="mixed-pair"] [data-shape="portrait"]{grid-column:1;grid-row:1;transform:translate(3%,3%)}
 .scrapbook-prints[data-layout="mixed-pair"] [data-shape="landscape"]{grid-column:2;grid-row:1;transform:translate(-3%,-4%)}
-#trip-scrapbook figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:7px 2px 0;padding:8px 1px 0;border-top:1px solid #a69e86}
+#trip-scrapbook figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 10px;margin:7px 2px 0;padding:8px 1px 0;border-top:1px solid #a69e86}
+#scrapbook-scope{border:1px solid #a69e86;border-radius:5px;padding:3px 7px;color:#344a40;font-size:.75rem;white-space:nowrap}
 #scrapbook-title{font:italic 1.06rem/1.1 var(--display)}
 #scrapbook-count{flex:none;font-size:.66rem;font-weight:650;color:#4f5e50}
 @media(prefers-reduced-motion:no-preference){

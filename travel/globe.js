@@ -585,10 +585,16 @@ export class Globe {
       for (const vehicle of this.overviewTraffic) vehicle.updatedAt=time;
     }
     for (const traffic of this.overviewTraffic) {
-      advanceOverviewVehicle(traffic,Math.max(0,time-traffic.updatedAt),({route,sourceLength})=>{
+      advanceOverviewVehicle(traffic,Math.max(0,time-traffic.updatedAt),({route,sourceLength},fraction,direction,remaining)=>{
         const pace=route.mode==="coach"?coachPace:traffic;
-        const duration=Math.max(pace.minimum,sourceLength*3959*1000/pace.milesPerSecond);
-        return this.screenTravelTime(route,duration*route.length/sourceLength,pace.pixelsPerSecond);
+        const duration=Math.max(pace.minimum,sourceLength*3959*1000/pace.milesPerSecond)*route.length/sourceLength;
+        const capped=this.screenTravelTime(route,duration,pace.pixelsPerSecond);
+        if (capped===duration) return duration;
+        // Cover the projected sweep of this update, so a vehicle cannot skip
+        // through the edge of the viewport at uncapped speed.
+        const ahead=clamp(fraction+direction*remaining/duration,0,1);
+        const margin=32+this.r*route.length*Math.abs(ahead-fraction)/2;
+        return this.screen(route.at((fraction+ahead)/2),margin)?capped:duration;
       });
       traffic.updatedAt=time;
       const {leg:{route},fraction,direction}=traffic;

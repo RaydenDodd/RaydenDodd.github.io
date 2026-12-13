@@ -28,6 +28,10 @@ for (const [id,link] of Object.entries(photos.entries)) {
   assert.ok(entry && album);
   linkedAlbums.add(link.album);
   const route=routes[entry.route], stops=[entry.place,...(entry.visits || []),route?.from,route?.to];
+  if (link.prints) {
+    assert.ok(link.prints.length && new Set(link.prints).size===link.prints.length);
+    for (const index of link.prints) assert.ok(Number.isInteger(index) && album.photos[index]);
+  }
   for (const [stop,indices] of Object.entries(link.stops)) {
     assert.ok(places[stop] && stops.includes(stop) && indices.length);
     assert.equal(new Set(indices).size,indices.length);

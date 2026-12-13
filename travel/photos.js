@@ -21,6 +21,11 @@ export class TripPhotos {
     this.fullImage = document.getElementById("viewer-image");
     this.previous = document.getElementById("photo-previous");
     this.next = document.getElementById("photo-next");
+    this.scope = document.getElementById("scrapbook-scope");
+    this.scope.onclick = () => {
+      this.wholeTrip = !this.wholeTrip;
+      this.renderScope();
+    };
     const close = document.getElementById("photo-close");
     close.onclick = () => this.viewer.close();
     this.viewer.addEventListener("click", event => {
@@ -43,6 +48,7 @@ export class TripPhotos {
 
   setCatalog(catalog) {
     this.entries = catalog.entries;
+    this.segmentAlbums = new Map();
     this.albums = catalog.albums.map(album => ({
       title: album.title,
       photos: album.photos.map(photo => ({...photo, place: ""}))
@@ -93,15 +99,42 @@ export class TripPhotos {
   }
 
   setFrame(frame) {
-    let trip = this.tripFor(frame?.owner || frame?.entry?.id);
+    const entry = frame?.entry;
+    let trip = this.tripFor(frame?.owner || entry?.id);
     if (frame?.between) {
       const [from, to] = frame.between.map(entry => this.tripFor(entry.id));
       trip = from === to ? from : undefined;
     }
-    this.show(trip);
+    let segment;
+    const link = this.entries[entry?.id];
+    const indices = link?.prints || link?.stops[entry?.place];
+    if (trip && indices?.length && indices.length < trip.photos.length) {
+      if (!this.segmentAlbums.has(entry.id)) {
+        const album = this.albums[link.album];
+        const title = entry.venue || this.places[entry.place]?.name || entry.title;
+        this.segmentAlbums.set(entry.id, {title, photos: indices.map(index => album.photos[index])});
+      }
+      segment = this.segmentAlbums.get(entry.id);
+    }
+    this.present(trip, segment);
   }
 
   show(trip) {
+    this.present(trip);
+  }
+
+  present(trip, segment) {
+    if (trip === this.trip && segment === this.segment) return;
+    this.trip = trip;
+    this.segment = segment;
+    this.wholeTrip = false;
+    this.renderScope();
+  }
+
+  renderScope() {
+    this.scope.hidden = !this.segment;
+    this.scope.textContent = this.wholeTrip ? "This stop" : "Whole trip";
+    const trip = !this.wholeTrip && this.segment ? this.segment : this.trip;
     if (trip === this.active) return;
     if (this.viewer.open) this.viewer.close();
     this.active = trip;

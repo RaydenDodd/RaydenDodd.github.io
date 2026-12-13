@@ -63,7 +63,7 @@ export function overviewNetwork(routes, connections) {
 export function advanceOverviewVehicle(vehicle, remaining, travelTime, random=Math.random) {
   while (remaining>0) {
     const {leg,direction,fraction}=vehicle;
-    const duration=travelTime(leg);
+    const duration=travelTime(leg,fraction,direction,remaining);
     const timeToStop=(direction>0?1-fraction:fraction)*duration;
     if (remaining<timeToStop) {
       vehicle.fraction=fraction+direction*remaining/duration;
