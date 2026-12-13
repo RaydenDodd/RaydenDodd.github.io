@@ -1,7 +1,7 @@
 import {feature, mesh, geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath} from "./vendor/geo.js";
 import {formatNumber, modes, totals} from "./journal.js";
 import {AtlasMarkers} from "./markers.js";
-import {drawScene,eventEffect} from "./event-effects.js";
+import {drawScene,eventEffect,featuredEvent} from "./event-effects.js";
 import {trackKey} from "./replay.js";
 import {advanceOverviewVehicle,overviewNetwork} from "./overview-traffic.js";
 
@@ -153,7 +153,7 @@ export class Globe {
       this.overlay.setAttribute("viewBox", "0 0 " + this.w + " " + this.h);
     }
     if (resized && this.active && this.autoFocus && !this.quiet) {
-      if (this.group) this.focusGroup(this.group,false,false);else this.focus(this.active,false,false,this.brief);
+      this.focus(this.active,false,false,this.brief,this.group);
       return;
     }
     this.draw();
@@ -165,7 +165,7 @@ export class Globe {
     if (!overview && this.effectsLayer.nextSibling!==this.trafficLayer) this.effectsLayer.after(this.trafficLayer);
     this.areas = new Set(seen.flatMap(e=>e.visits).map(id=>this.places[id].area).filter(Boolean));
     this.visitedStates = new Set(seen.flatMap(e=>e.visits).map(id=>this.places[id].state).filter(Boolean));
-    this.markers.setRecords(seen,active);
+    this.markers.setRecords(seen,active,featuredEvent(active));
     this.draw();
   }
   cameraTo(target, animate = true, duration=390) {
@@ -218,9 +218,28 @@ export class Globe {
     this.target={...this.camera};
     return true;
   }
-  focus(entry, animate = true, continuing=false, brief=false) {
+  focus(entry, animate = true, continuing=false, brief=false, group=null) {
     this.autoFocus=!!entry;
     if (!entry) { this.routeScale=null;this.markers.focusOn(null);this.cameraTo(home, animate); return; }
+    if (featuredEvent(entry)) {
+      const point=entry.point || this.places[entry.place].point;
+      const key=this.markers.catalog.siteKeys.get(entry.id) || "city/"+entry.place;
+      const base=continuing?clamp(this.routeScale || this.camera.zoom,42,cityZoom):cityZoom;
+      const arrivalZoom=continuing?Math.min(this.routeScale || 0,this.camera.zoom)*1.10:0;
+      const zoom=Math.min(routeZoom*1.10,Math.max(continuing?this.camera.zoom:0,base*1.16,arrivalZoom));
+      const projected=this.screen(point);
+      const nearCenter=continuing && projected && Math.abs(projected[0]-this.w*.5)<this.w*.22 &&
+        Math.abs(projected[1]-this.h*.51)<this.h*.17;
+      const center=nearCenter?geoInterpolate([this.camera.lon,this.camera.lat],point)(.6):point;
+      this.markers.focusOn(key);
+      this.cameraTo({lon:center[0],lat:center[1],zoom},animate,620);
+      return;
+    }
+    if (group) {
+      const limit=continuing?clamp(this.routeScale || this.camera.zoom,32,cityZoom):cityZoom;
+      this.fitPoints(group.points,animate,null,limit,continuing);
+      return;
+    }
     if (!entry.route) {
       const point=entry.point || this.places[entry.place].point;
       const key=this.markers.catalog.siteKeys.get(entry.id) || "city/"+entry.place;
@@ -232,11 +251,6 @@ export class Globe {
     const route=entry.route;
     this.fitPoints([...route.points,route.at(.25),route.at(.5),route.at(.75)],animate,route.at(.5),routeZoom,continuing);
     this.routeScale=this.target.zoom;
-  }
-  focusGroup(group,continuing,animate=true) {
-    this.autoFocus=true;
-    const limit=continuing?clamp(this.routeScale || this.camera.zoom,32,cityZoom):cityZoom;
-    this.fitPoints(group.points,animate,null,limit,continuing);
   }
   focusPlace(point,animate=true,key=null,zoom=cityZoom) {
     this.markers.focusOn(key);

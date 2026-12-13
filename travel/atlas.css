@@ -72,9 +72,12 @@ option{color:var(--ink);background:#1b3038}
 @media(prefers-reduced-motion:reduce){[data-layer="celebrations"]{display:none}}
 .map-anchor{fill:#e9dab3;stroke:#37584e;stroke-width:1}
 [data-vehicle] use,.active-pin use{filter:drop-shadow(0 1px 1px #213f4780)}
+.map-pin use{scale:1;transform-origin:0 0}
+.map-pin.event-focus use{scale:1.16}
 .map-pin.is-hovered .pin-artwork{filter:drop-shadow(0 0 1.5px #fff1ce) drop-shadow(0 1px 1px #14343d)}
 .map-pin.is-hovered .map-anchor{fill:#fff1ce;stroke:#26443e;stroke-width:1.5}
 @media (prefers-reduced-motion:no-preference){
+  .map-pin use{transition:scale 280ms ease-in-out}
   .map-pin.is-hovered .pin-artwork{animation:landmark-hop 220ms ease-out;transform:translateY(-2px)}
   @keyframes landmark-hop{from{transform:translateY(0)}50%{transform:translateY(-4px)}to{transform:translateY(-2px)}}
 }

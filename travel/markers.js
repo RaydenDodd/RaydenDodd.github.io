@@ -19,7 +19,7 @@ const stadiums=new Map([
   ["Beaver Stadium","beaver-stadium"],["Jordan-Hare Stadium","jordan-hare"],
   ["Lincoln Financial Field","lincoln-financial-field"],["Nationals Park","nationals-park"],
   ["M&T Bank Stadium","mt-bank-stadium"],["Capital One Arena","capital-one-arena"],
-  ["Richmond Raceway","richmond-raceway"]
+  ["Richmond Raceway","richmond-raceway"],["MetLife Stadium","metlife-stadium"]
 ]);
 function stadiumImage(entry) {
   const id=entry.venue==="Capital One Arena" && entry.kind==="basketball"?"capital-one-arena-court":stadiums.get(entry.venue);
@@ -144,7 +144,7 @@ export class AtlasMarkers {
     this.labelText=node("text",{y:-7,"text-anchor":"middle",fill:"#fff1d6","font-size":12,"font-family":"DM Sans, sans-serif","font-weight":650});
     this.label.append(this.labelBox,this.labelText);parent.append(this.cities,this.categories,this.venues,this.hubs,this.label);
   }
-  setRecords(records,active) {
+  setRecords(records,active,featured=false) {
     const specs=new Map(),unlocked=new Set(records.flatMap(e=>e.visits));
     const ensure=(key,spec)=>{
       if (!specs.has(key)) specs.set(key,{key,...spec,events:[]});
@@ -172,8 +172,8 @@ export class AtlasMarkers {
     const groups=new Map();
     this.activeEntry=active;
     this.activeCity=this.places[active?.place]?.mapCity || active?.place;
-    this.gameCategory=active?.venue && eventCategory(active);
     this.selected=this.catalog.siteKeys.get(active?.id) || (this.activeCity && "city/"+this.activeCity);
+    const activeBadge=featured && "category/"+this.activeCity+"/"+eventCategory(active);
     for (const [key,spec] of specs) {
       if (sports.has(spec.category)) spec.href=categoryInfo(spec.category,spec.events).href;
       if (spec.activeHref) spec.href=spec.activeHref;
@@ -192,6 +192,7 @@ export class AtlasMarkers {
       }
       Object.assign(pin,spec);
       pin.el.classList.toggle("active-pin",key===this.selected);
+      pin.el.classList.toggle("event-focus",featured && (key===this.selected || key===activeBadge));
       const cityId=pin.cityId || pin.id;
       if (!groups.has(cityId)) groups.set(cityId,{id:cityId,categories:[],sites:[]});
       const group=groups.get(cityId);
@@ -300,8 +301,7 @@ export class AtlasMarkers {
         }
         site.position=center && point?unfold(center,offset,point,site.split):point;
         site.reveal=smooth(.22,.9,site.split);
-        const gameBadge=site.venueBadge && site.key===this.selected && sports.has(this.gameCategory);
-        const startRadius=fit*(gameBadge?small+4*smooth(25,100,scale):small);
+        const startRadius=fit*small;
         const siteRadius=startRadius+(12-startRadius)*site.split;
         const clear=clearOfSkyline(site.position);
         const alpha=clear*(site.venueBadge?Math.max(site.reveal,localOpacity):site.reveal);
@@ -317,9 +317,7 @@ export class AtlasMarkers {
         const offset=offsets.get(category.category);
         const position=one?sites[0].position:center && [center[0]+offset[0],center[1]+offset[1]];
         const alpha=localOpacity*badgeOpacity*clearOfSkyline(position)*(1-reveal);
-        const playingHere=city.id===this.activeCity && category.category===this.gameCategory && sports.has(category.category);
-        const badgeRadius=playingHere?small+4*smooth(25,100,scale):small;
-        this.paint(category,position,fit*badgeRadius,alpha,alpha>=.32 && reveal<.5);
+        this.paint(category,position,fit*small,alpha,alpha>=.32 && reveal<.5);
       }
     }
     this.positionLabel();

@@ -1,5 +1,36 @@
 {
   "places": {
+    "east-rutherford": {
+      "name": "East Rutherford",
+      "country": "United States",
+      "state": "New Jersey",
+      "point": [-74.0744, 40.8136],
+      "landmark": "metlife-stadium",
+      "stays": [
+        {
+          "month": "2026-12",
+          "entries": [
+            "army-navy-2026"
+          ]
+        }
+      ]
+    },
+    "newark-liberty": {
+      "name": "Newark Liberty (EWR)",
+      "country": "United States",
+      "state": "New Jersey",
+      "point": [-74.1687, 40.6895],
+      "art": "airport",
+      "city": false
+    },
+    "charlottesville-albemarle": {
+      "name": "Charlottesville–Albemarle (CHO)",
+      "country": "United States",
+      "state": "Virginia",
+      "point": [-78.4523, 38.1396],
+      "art": "airport",
+      "city": false
+    },
     "busch-gardens-williamsburg": {
       "name": "Busch Gardens Williamsburg",
       "country": "United States",
@@ -426,6 +457,12 @@
           "entries": [
             "rail-17",
             "rail-18"
+          ]
+        },
+        {
+          "month": "2026-12",
+          "entries": [
+            "army-navy-amtrak"
           ]
         }
       ],
@@ -2220,6 +2257,13 @@
             "valley-may-home",
             "jmu-commencement"
           ]
+        },
+        {
+          "month": "2026-12",
+          "entries": [
+            "army-navy-harrisonburg-drive",
+            "harrisonburg-birthday-dec"
+          ]
         }
       ]
     },
@@ -2539,6 +2583,66 @@
     }
   },
   "routes": {
+    "air-ewr-cho": {
+      "mode": "air",
+      "from": "newark-liberty",
+      "to": "charlottesville-albemarle",
+      "path": [
+        [-74.1687, 40.6895],
+        [-78.4523, 38.1396]
+      ],
+      "miles": 288,
+      "minutes": 75
+    },
+    "road-cho-harrisonburg": {
+      "mode": "road",
+      "from": "charlottesville-albemarle",
+      "to": "harrisonburg",
+      "path": [
+        [-78.4523, 38.1396],
+        [-78.436, 38.135],
+        [-78.383, 38.207],
+        [-78.41, 38.232],
+        [-78.441, 38.281],
+        [-78.514, 38.298],
+        [-78.604, 38.323],
+        [-78.622, 38.399],
+        [-78.739, 38.401],
+        [-78.804, 38.407],
+        [-78.869, 38.449]
+      ],
+      "miles": 48,
+      "minutes": 65
+    },
+    "coach-harrisonburg-was": {
+      "mode": "coach",
+      "from": "harrisonburg",
+      "to": "washington",
+      "path": [
+        [-78.8747, 38.4333],
+        [-78.852, 38.431],
+        [-78.824, 38.462],
+        [-78.681, 38.64],
+        [-78.65, 38.748],
+        [-78.599, 38.809],
+        [-78.357, 39.014],
+        [-78.252, 38.994],
+        [-78.122, 38.919],
+        [-77.927, 38.901],
+        [-77.874, 38.861],
+        [-77.583, 38.797],
+        [-77.461, 38.905],
+        [-77.454, 38.954],
+        [-77.438, 38.958],
+        [-77.273, 38.943],
+        [-77.189, 38.9],
+        [-77.129, 38.879],
+        [-77.041, 38.891],
+        [-77.007, 38.898]
+      ],
+      "miles": 145,
+      "minutes": 205
+    },
     "road-southern-shores-jamestown": {
       "mode": "road",
       "from": "southern-shores",
@@ -10691,6 +10795,93 @@
       "venueType": "festival",
       "point": [-77.459, 38.302],
       "source": "https://www.fredericksburgva.gov/1876/Christmas-Parade"
+    },
+    {
+      "id": "army-navy-amtrak",
+      "month": "2026-12",
+      "route": "rail-was-nyp",
+      "title": "Washington → New York · Overnight Amtrak",
+      "minutes": 420,
+      "visits": [
+        "new-york"
+      ],
+      "basis": "Traveler-reported",
+      "story": "Overnight Amtrak to New York. About seven hours on board.",
+      "source": "https://www.amtrak.com/northeastregional"
+    },
+    {
+      "id": "army-navy-2026",
+      "date": "2026-12-12",
+      "kind": "football",
+      "place": "east-rutherford",
+      "point": [-74.0744, 40.8136],
+      "visits": [
+        "east-rutherford"
+      ],
+      "title": "Army vs. Navy",
+      "venue": "MetLife Stadium",
+      "venueType": "stadium",
+      "basis": "Traveler itinerary",
+      "story": "NJ Transit from New York Penn Station via Secaucus Junction to the Meadowlands for the Army–Navy Game.",
+      "source": "https://www.metlifestadium.com/events/detail/army-navy",
+      "connections": {
+        "in": [
+          "army-navy-amtrak"
+        ],
+        "out": [
+          "army-navy-flight"
+        ]
+      }
+    },
+    {
+      "id": "army-navy-flight",
+      "month": "2026-12",
+      "route": "air-ewr-cho",
+      "title": "Newark (EWR) → Charlottesville (CHO)",
+      "visits": [],
+      "basis": "Traveler itinerary",
+      "note": "Flight duration is a traveler estimate.",
+      "source": "https://gocho.com/organization-info/public-notices/"
+    },
+    {
+      "id": "army-navy-harrisonburg-drive",
+      "month": "2026-12",
+      "route": "road-cho-harrisonburg",
+      "title": "Charlottesville airport → Harrisonburg",
+      "visits": [
+        "harrisonburg"
+      ],
+      "basis": "Traveler itinerary",
+      "note": "Modeled drive via US 29 and US 33."
+    },
+    {
+      "id": "harrisonburg-birthday-dec",
+      "month": "2026-12",
+      "kind": "visit",
+      "place": "harrisonburg",
+      "title": "Birthday gathering in Harrisonburg",
+      "visits": [
+        "harrisonburg"
+      ],
+      "basis": "Traveler itinerary",
+      "connections": {
+        "in": [
+          "army-navy-harrisonburg-drive"
+        ],
+        "out": [
+          "harrisonburg-dec-coach"
+        ]
+      }
+    },
+    {
+      "id": "harrisonburg-dec-coach",
+      "month": "2026-12",
+      "route": "coach-harrisonburg-was",
+      "title": "Harrisonburg → Washington Union Station · Bus",
+      "visits": [],
+      "basis": "Traveler itinerary",
+      "story": "Planned bus back to Washington Union Station. The map follows the Virginia Breeze Valley Flyer corridor.",
+      "source": "https://virginiabreeze.drpt.virginia.gov/routes/harrisonburg/washington-d-c/"
     }
   ],
   "sources": [

@@ -1040,6 +1040,20 @@
       <path d="M6 12V8m-2 0h5m21 3V6m-3 0h6" stroke="#e2d3b8"/>
     </g>
   </symbol>
+  <symbol id="metlife-stadium" viewBox="0 0 40 40">
+    <title>MetLife Stadium, with a silver louvered exterior and blue video boards</title>
+    <g stroke="#394854" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="20" cy="33" rx="18" ry="2.6" fill="#89a48d" stroke="none"/>
+      <path d="m3 15 8-7 18-1 8 6 1 11-8 7-18 1-8-6z" fill="#99a5aa"/>
+      <path d="m3 15 8-7 18-1 8 6-8 8-18 1z" fill="#c3c9c5"/>
+      <path d="m8 15 5-4 15-1 4 3-5 5-14 1z" fill="#47586a"/>
+      <path d="m13 15 12-3 4 2-12 3z" fill="#8cac78"/>
+      <path d="m19 13 3 3" stroke="#e9edd5" stroke-width=".65"/>
+      <path d="m4 20 8 6 17-1 8-6m-33 5 8 5 17-1 8-6M12 22v10m17-11v10" fill="none" stroke="#617481"/>
+      <path d="m14 23 12-1v3l-12 1z" fill="#5b8da7"/>
+      <path d="M6 12V7h7v4m15-1V5h6v4" fill="#6a91a6"/>
+    </g>
+  </symbol>
   <!-- https://www.panthers.com/stadium_old/facts -->
   <symbol id="bank-of-america-stadium" viewBox="0 0 40 40">
     <title>Bank of America Stadium, with silver-topped towers and the Panthers' arched entry</title>

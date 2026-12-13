@@ -22,6 +22,8 @@ export function eventEffect(entry) {
   return entry.kind==="visit"?"postmark":null;
 }
 
+export const featuredEvent=entry=>Boolean(entry?.venue && eventEffect(entry));
+
 // Each drawing is positioned relative to the top of the current landmark in CSS pixels.
 // Travel progress controls every pose, including when the visitor pauses or scrubs backwards.
 const turn=t=>2*Math.PI*t;

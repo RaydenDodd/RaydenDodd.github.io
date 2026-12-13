@@ -477,6 +477,28 @@ for (const key of ["alaska-flight-east>natural-bridge-july","bb-july-fourth-2024
   const leg=all.find(f=>f.transfer?.id===key);
   assert.ok(leg && !leg.quiet && leg.transfer.kind==="road" && leg.transfer.route.points.length>2,key);
 }
+const chesterReturn=outing("chester-tubing-july-24").find(f=>f.side==="out");
+const topsailApproach=all.find(f=>f.transfer?.id==="chester-tubing-july-24>topsail-july");
+assert.equal(chesterReturn.transfer.title,"Chester, Maryland → Washington, DC");
+assert.equal(topsailApproach.transfer.title,"Washington, DC → North Topsail Beach");
+assert.deepEqual(chesterReturn.end,topsailApproach.start);
+assert.deepEqual(outing("culpeper-october").filter(f=>f.side==="out").map(f=>[f.transfer.kind,f.transfer.title]),[
+  ["road","Culpeper → Fredericksburg"],["road","Fredericksburg → Washington, DC"]
+]);
+const decemberTrip=all.slice(all.findIndex(f=>f.entry?.id==="army-navy-amtrak"),
+  all.findIndex(f=>f.entry?.id==="harrisonburg-dec-coach")+1);
+assert.deepEqual(decemberTrip.filter(f=>!f.quiet).map(f=>[(f.entry || f.transfer).id,(f.entry || f.transfer).kind]),[
+  ["army-navy-amtrak","rail"],["army-navy-2026/in/0","rail"],["army-navy-2026/in/1","rail"],
+  ["army-navy-2026","football"],["army-navy-flight","air"],["army-navy-harrisonburg-drive","road"],
+  ["harrisonburg-birthday-dec","visit"],["harrisonburg-dec-coach","coach"]
+]);
+const armyNavy=decemberTrip.find(f=>f.entry?.id==="army-navy-2026").entry;
+assert.equal(venueImage(armyNavy),"landmarks.svg#metlife-stadium");
+assert.equal(eventEffect(armyNavy),"fireworks");
+assert.ok(outing(armyNavy.id).some(f=>f.transfer?.service==="NJ Transit Meadowlands Rail Line"));
+assert.equal(decemberTrip[0].entry.minutes,420);
+assert.equal(decemberTrip.find(f=>f.entry?.id==="army-navy-flight").entry.minutes,75);
+assert.deepEqual(decemberTrip.at(-1).end,[-77.007,38.898]);
 for (const key of ["pittsburgh-winter-out","pittsburgh-december","pittsburgh-winter-home"]) assert.ok(!ids.has(key));
 assert.equal(logged.find(e=>e.id==="rail-04").to,"pittsburgh");
 assert.equal(playbackTiming(early,places).duration,3850);

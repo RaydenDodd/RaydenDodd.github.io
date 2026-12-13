@@ -1,6 +1,7 @@
 import {PlaceCard, placeHistory, miniature} from "./places.js";
 import {placeImage, venueImage} from "./markers.js";
 import {Globe} from "./globe.js";
+import {featuredEvent} from "./event-effects.js";
 import {setupFullscreen} from "./map-view.js";
 import {TripPhotos} from "./photos.js";
 import {prepare, modes, transport, otherGames, totals, routeGroups, passport, sortedEntries, showDate, entryDate, replayDay, formatNumber, formatTime} from "./journal.js";
@@ -284,7 +285,9 @@ export async function start() {
     if (focus) {
       if (!frame) globe.focus(null);
       else if (globe.group) {
-        if (!continuing || previousGroup!==globe.group) globe.focusGroup(globe.group,continuing);
+        if (!continuing || previousGroup!==globe.group || featuredEvent(entry)) {
+          globe.focus(entry,true,continuing,frame.brief,globe.group);
+        }
       } else if (!globe.quiet && entry) globe.focus(entry,true,continuing,frame.brief);
       else if (globe.quiet && !previous) globe.focusPlace(frame.start,false);
     }
@@ -485,8 +488,7 @@ export async function start() {
   byId("timeline").oninput=e=>{playing=false;browsing=false;go(slides.starts[Number(e.target.value)],0,false);syncPlayer();};
   byId("timeline").onchange=()=>{
     const frame=frames[frameIndex];
-    if (frame?.group) globe.focusGroup(frame.group,false);
-    else if (!frame?.hold) globe.focus(frame?.entry || frame?.transfer);
+    if (!frame?.hold) globe.focus(frame?.entry || frame?.transfer,true,false,frame?.brief,frame?.group);
   };
   byId("speed").onclick=e=>{
     speed=speed===4?1:speed*2; const button=e.currentTarget;
