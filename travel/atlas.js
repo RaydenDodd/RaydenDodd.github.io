@@ -5,7 +5,7 @@ import {featuredEvent} from "./event-effects.js";
 import {setupFullscreen} from "./map-view.js";
 import {TripPhotos} from "./photos.js";
 import {prepare, modes, transport, otherGames, totals, routeGroups, passport, sortedEntries, showDate, entryDate, replayDay, formatNumber, formatTime} from "./journal.js";
-import {buildJourney,replayFrames,slideIndex,indexVisitAccess,overviewRoutes,overviewCoachConnections,routeHistory,playbackTiming} from "./replay.js";
+import {buildJourney,replayFrames,slideIndex,journalRows,indexVisitAccess,overviewRoutes,overviewCoachConnections,routeHistory,playbackTiming} from "./replay.js";
 
 const byId = id => document.getElementById(id);
 const replayPixelsPerSecond={road:140,rail:150,air:190,sea:88,coach:140,connection:110};
@@ -94,7 +94,7 @@ export async function start() {
     links.append(a);
   }
   function selectEntry(entry) {
-    playing=false; browsing=false; go(frames.findIndex(f=>f.entry===entry),0,true,true); syncPlayer();
+    playing=false; browsing=false; go(frames.findIndex(f=>(f.entry || f.transfer)===entry),0,true,true); syncPlayer();
   }
   function showFilters() {
     browsing=false;selection=null;
@@ -294,13 +294,13 @@ export async function start() {
     }
     globe.drawTraffic(fraction,ambientTime);
     const list=byId("journal-list");
+    const shown=displayedFrame(),item=shown?.entry || shown?.transfer;
     for (const btn of list.querySelectorAll("[data-entry]")) {
-      const chosen=btn.dataset.entry===displayedFrame()?.entry?.id;
+      const chosen=btn.dataset.entry===item?.id;
       btn.setAttribute("aria-pressed",String(chosen));
       if (chosen && !browser.hidden) centerListRow(btn);
     }
     if (!frame) list.scrollTop=0;
-    const shown=displayedFrame(),item=shown?.entry || shown?.transfer;
     byId("timeline").value=String(slides.byFrame[frameIndex] || 0);
     byId("timeline").setAttribute("aria-valuetext", item ? entryDate(item)+", "+item.title : frame?showDate(frame.date):"Overview");
     if (item && !globe.quiet) byId("status").textContent=entryDate(item)+". "+item.title;
@@ -402,7 +402,8 @@ export async function start() {
         const back=element("button","group-back","‹  All repeated routes"); back.type="button";
         back.onclick=()=>{groupFilter=null;renderList();};list.append(back);
       }
-      const shown=groupFilter || overviewEntries;
+      const shown=groupFilter || [...overviewEntries.filter(e=>e.undated),...journalRows(frames)];
+      const current=displayedFrame();
       let visitCount=null;
       if (matchedPlace && !groupFilter) {
         const place=places[matchedPlace];
@@ -419,7 +420,7 @@ export async function start() {
         const meta=[e.undated?"Date unknown":entryDate(e), e.venue || modes[e.kind].single].filter(Boolean);
         const row=listRow(e,e.title,meta.join(" · "),()=>e.undated?selectPlace(e.place,row):selectEntry(e));
         row.dataset.entry=e.id;
-        row.setAttribute("aria-pressed",String(e===frames[frameIndex]?.entry));
+        row.setAttribute("aria-pressed",String(e===(current?.entry || current?.transfer)));
         list.append(row);
       }
       byId("list-count").textContent=shown.length+" "+(shown.length===1?"entry":"entries")+(visitCount?" across "+visitCount+(visitCount===1?" visit":" visits"):groupFilter?" on this route":" in this view");

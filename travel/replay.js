@@ -217,6 +217,15 @@ export function slideIndex(frames) {
   return {starts,byFrame};
 }
 
+// Include a visit's featured access legs in the journal without counting
+// them as long-distance journeys or listing bridges across filtered results.
+export function journalRows(frames) {
+  return frames.flatMap(({entry,owner,transfer})=>{
+    if (entry) return [entry];
+    return owner && transfer?.showInReplay ? [transfer] : [];
+  });
+}
+
 function visibleTransfer(step) {
   return !step.quiet && step.transfer?.kind!=="connection" ? step.transfer : null;
 }

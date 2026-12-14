@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFile,readdir} from "node:fs/promises";
 import {makeTrack,prepare,sortedEntries,totals} from "./journal.js";
-import {buildJourney,replayFrames,slideIndex,indexVisitAccess,overviewRoutes,overviewCoachConnections,routeHistory,playbackTiming} from "./replay.js";
+import {buildJourney,replayFrames,slideIndex,journalRows,indexVisitAccess,overviewRoutes,overviewCoachConnections,routeHistory,playbackTiming} from "./replay.js";
 import {advanceOverviewVehicle,overviewNetwork} from "./overview-traffic.js";
 import {categoryInfo,eventCategory,venueImage,venueKey} from "./markers.js";
 import {eventEffect} from "./event-effects.js";
@@ -267,6 +267,17 @@ for (const year of new Set(logged.map(e=>e.month.slice(0,4)))) checkReplay(logge
 for (const kind of new Set(logged.map(e=>e.kind))) checkReplay(logged.filter(e=>e.kind===kind));
 for (const entry of logged) checkReplay([entry]);
 const outing=id=>checkReplay(logged.filter(e=>e.id===id));
+const mountainLake=outing("mountain-lake-2023");
+const lakeRows=journalRows(mountainLake);
+assert.deepEqual(lakeRows.map(e=>e.title),[
+  "Blacksburg → Mountain Lake","Off-roading near Mountain Lake Lodge","Mountain Lake → Blacksburg"
+]);
+assert.deepEqual(lakeRows.map(e=>e.kind),["road","visit","road"]);
+assert.deepEqual(mountainLake.filter(f=>!f.quiet).map(f=>f.entry || f.transfer),lakeRows);
+assert.deepEqual(lakeRows[0].at(0),places.blacksburg.point);
+assert.deepEqual(lakeRows[0].at(1),places["mountain-lake"].point);
+assert.deepEqual(lakeRows[2].at(1),places.blacksburg.point);
+assert.deepEqual(totals(journalRows(all)),totals(logged));
 const birthday=checkReplay(logged.filter(e=>["massanutten-birthday-2024","grand-caverns-march-24"].includes(e.id)));
 assert.deepEqual(birthday.map(f=>f.entry?.id || f.transfer?.id),[
   "massanutten-birthday-drive-out","massanutten-birthday-2024","massanutten-birthday-2024>grand-caverns-march-24",
