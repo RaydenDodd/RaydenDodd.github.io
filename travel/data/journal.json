@@ -233,6 +233,18 @@
       "priority": 12,
       "stays": [
         {
+          "month": "2023-08",
+          "entries": [
+            "nationals-red-sox"
+          ]
+        },
+        {
+          "month": "2023-11",
+          "entries": [
+            "joji-dc"
+          ]
+        },
+        {
           "month": "2024-12",
           "entries": [
             "caps-kings"
@@ -821,16 +833,23 @@
           ]
         },
         {
-          "month": "2023-10",
+          "month": "2023-09",
           "entries": [
             "fall-2023-blacksburg",
             "halloween-2023"
-          ]
+          ],
+          "throughMonth": "2023-10"
         },
         {
           "month": "2023-11",
           "entries": [
             "scott-2023-to-blacksburg"
+          ]
+        },
+        {
+          "month": "2023-11",
+          "entries": [
+            "vt-nc-state-2023"
           ]
         },
         {
@@ -843,7 +862,8 @@
           "month": "2024-03",
           "entries": [
             "spring-columbia-blacksburg",
-            "bb-march-16-2024"
+            "bb-march-16-2024",
+            "pandapas-2024"
           ]
         },
         {
@@ -870,6 +890,12 @@
           "throughMonth": "2024-06",
           "entries": [
             "bb-may-24"
+          ]
+        },
+        {
+          "month": "2024-05",
+          "entries": [
+            "vt-graduation-2024"
           ]
         },
         {
@@ -904,6 +930,12 @@
             "rutgers-game-home",
             "rutgers-game-out",
             "vt-rutgers"
+          ]
+        },
+        {
+          "month": "2024-09",
+          "entries": [
+            "blacksburg-late-september"
           ]
         },
         {
@@ -1354,6 +1386,12 @@
           "month": "2026-05",
           "entries": [
             "fredericksburg-may-visit"
+          ]
+        },
+        {
+          "month": "2026-07",
+          "entries": [
+            "fredericksburg-tubing"
           ]
         },
         {
@@ -2010,6 +2048,12 @@
           ]
         },
         {
+          "month": "2024-08",
+          "entries": [
+            "football-patriots"
+          ]
+        },
+        {
           "month": "2025-10",
           "entries": [
             "football-bears"
@@ -2215,6 +2259,12 @@
       "point": [-80.639, 37.319],
       "landmark": "pembroke",
       "stays": [
+        {
+          "month": "2024-05",
+          "entries": [
+            "pembroke-caving"
+          ]
+        },
         {
           "month": "2024-05",
           "entries": [
@@ -6648,8 +6698,23 @@
       "source": "https://parklifedc.com/2023/08/15/live-review-tyler-childers-merriweather-post-pavilion-8-11-23/"
     },
     {
+      "id": "nationals-red-sox",
+      "kind": "baseball",
+      "place": "washington",
+      "title": "Boston Red Sox at Washington Nationals",
+      "visits": [
+        "washington"
+      ],
+      "basis": "Corroborated",
+      "date": "2023-08-15",
+      "source": "https://www.mlb.com/gameday/red-sox-vs-nationals/2023/08/15/716993/final/wrap",
+      "point": [-77.007, 38.873],
+      "venue": "Nationals Park",
+      "venueType": "baseball"
+    },
+    {
       "id": "fall-2023-blacksburg",
-      "month": "2023-10",
+      "month": "2023-09",
       "route": "road-dc-bburg",
       "visits": [
         "blacksburg"
@@ -6702,6 +6767,65 @@
       "back": true,
       "visits": [],
       "basis": "Inferred drive"
+    },
+    {
+      "id": "joji-out",
+      "month": "2023-11",
+      "route": "road-bburg-dc",
+      "visits": [],
+      "basis": "Inferred drive"
+    },
+    {
+      "id": "joji-dc",
+      "kind": "concert",
+      "place": "washington",
+      "title": "Joji · Pandemonium Tour",
+      "visits": [
+        "washington"
+      ],
+      "basis": "Corroborated",
+      "date": "2023-11-01",
+      "source": "https://www.capitalonearena.com/events/detail/joji",
+      "point": [-77.021, 38.898],
+      "venue": "Capital One Arena",
+      "connections": {
+        "in": [
+          "joji-out"
+        ],
+        "out": [
+          "joji-home"
+        ]
+      }
+    },
+    {
+      "id": "joji-home",
+      "month": "2023-11",
+      "route": "road-dc-bburg",
+      "visits": [],
+      "basis": "Inferred drive"
+    },
+    {
+      "id": "vt-nc-state-2023",
+      "kind": "football",
+      "place": "blacksburg",
+      "title": "NC State at Virginia Tech",
+      "visits": [
+        "blacksburg"
+      ],
+      "basis": "Corroborated",
+      "date": "2023-11-18",
+      "source": "https://stats.hokiesports.com/football/records/schedule.html",
+      "point": [-80.418, 37.22],
+      "venue": "Lane Stadium",
+      "venueType": "stadium",
+      "connections": {
+        "in": [
+          "joji-home"
+        ],
+        "out": [
+          "november-2023-to-dc"
+        ]
+      }
     },
     {
       "id": "november-2023-to-dc",
@@ -7041,11 +7165,25 @@
       "month": "2024-03",
       "kind": "visit",
       "place": "blacksburg",
-      "title": "Blacksburg visit",
+      "title": "St. Patrick’s weekend in Blacksburg",
       "visits": [
         "blacksburg"
       ],
       "basis": "Traveler-confirmed"
+    },
+    {
+      "id": "pandapas-2024",
+      "month": "2024-03",
+      "kind": "visit",
+      "place": "blacksburg",
+      "title": "Pandapas Pond",
+      "visits": [
+        "blacksburg"
+      ],
+      "basis": "Traveler-confirmed",
+      "venue": "Pandapas Pond",
+      "point": [-80.475, 37.283],
+      "venueType": "attraction"
     },
     {
       "id": "massanutten-birthday-drive-out",
@@ -7266,13 +7404,39 @@
       "id": "bb-spring-visit",
       "kind": "visit",
       "place": "blacksburg",
-      "title": "Blacksburg visit",
+      "title": "Blacksburg Marathon",
       "visits": [
         "blacksburg"
       ],
       "basis": "Traveler-confirmed",
       "note": "The traveler confirmed this visit during the trip review.",
       "month": "2024-04"
+    },
+    {
+      "id": "vt-graduation-2024",
+      "month": "2024-05",
+      "kind": "visit",
+      "place": "blacksburg",
+      "title": "Virginia Tech graduation",
+      "visits": [
+        "blacksburg"
+      ],
+      "basis": "Traveler-confirmed",
+      "venue": "Lane Stadium",
+      "point": [-80.418, 37.22],
+      "venueType": "campus",
+      "source": "https://news.vt.edu/articles/2024/05/spring-commencement-2024.html"
+    },
+    {
+      "id": "pembroke-caving",
+      "month": "2024-05",
+      "kind": "visit",
+      "place": "pembroke",
+      "title": "Caving near Pembroke",
+      "visits": [
+        "pembroke"
+      ],
+      "basis": "Traveler-confirmed"
     },
     {
       "id": "may-cville-out",
@@ -7494,7 +7658,7 @@
       "month": "2024-07",
       "kind": "visit",
       "place": "blacksburg",
-      "title": "Blacksburg visit",
+      "title": "Fourth of July in Blacksburg",
       "visits": [
         "blacksburg"
       ],
@@ -7622,6 +7786,22 @@
       "basis": "Corroborated"
     },
     {
+      "id": "football-patriots",
+      "kind": "football",
+      "place": "landover",
+      "title": "New England Patriots at Washington Commanders · Preseason",
+      "visits": [
+        "landover"
+      ],
+      "basis": "Corroborated",
+      "date": "2024-08-25",
+      "source": "https://www.commanders.com/news/commanders-announce-34-players-will-not-dress-vs-patriots",
+      "point": [-76.864, 38.908],
+      "venue": "Northwest Stadium",
+      "venueType": "stadium",
+      "story": "We took Metro to the preseason finale in Landover."
+    },
+    {
       "id": "marshall-game-out",
       "route": "road-dc-bburg",
       "visits": [
@@ -7728,6 +7908,40 @@
       "basis": "Inferred drive",
       "note": "The road corridor supplies estimated miles and travel time.",
       "month": "2024-09"
+    },
+    {
+      "id": "blacksburg-late-september-out",
+      "month": "2024-09",
+      "route": "road-dc-bburg",
+      "visits": [],
+      "basis": "Inferred drive"
+    },
+    {
+      "id": "blacksburg-late-september",
+      "month": "2024-09",
+      "kind": "visit",
+      "place": "blacksburg",
+      "title": "Late September in Blacksburg",
+      "visits": [
+        "blacksburg"
+      ],
+      "basis": "Traveler-confirmed",
+      "connections": {
+        "in": [
+          "blacksburg-late-september-out"
+        ],
+        "out": [
+          "blacksburg-late-september-home"
+        ]
+      }
+    },
+    {
+      "id": "blacksburg-late-september-home",
+      "month": "2024-09",
+      "route": "road-dc-bburg",
+      "visits": [],
+      "basis": "Inferred drive",
+      "back": true
     },
     {
       "id": "harrisonburg-october-24",
@@ -10614,6 +10828,40 @@
       "source": "https://asm.transitdocs.com/",
       "month": "2026-07",
       "minutes": 206
+    },
+    {
+      "id": "fredericksburg-tubing-out",
+      "month": "2026-07",
+      "route": "road-washington-fredericksburg",
+      "visits": [],
+      "basis": "Inferred drive"
+    },
+    {
+      "id": "fredericksburg-tubing",
+      "month": "2026-07",
+      "kind": "visit",
+      "place": "fredericksburg",
+      "title": "Tubing in Fredericksburg",
+      "visits": [
+        "fredericksburg"
+      ],
+      "basis": "Traveler-confirmed",
+      "connections": {
+        "in": [
+          "fredericksburg-tubing-out"
+        ],
+        "out": [
+          "fredericksburg-tubing-home"
+        ]
+      }
+    },
+    {
+      "id": "fredericksburg-tubing-home",
+      "month": "2026-07",
+      "route": "road-washington-fredericksburg",
+      "visits": [],
+      "basis": "Inferred drive",
+      "back": true
     },
     {
       "id": "rail-13",

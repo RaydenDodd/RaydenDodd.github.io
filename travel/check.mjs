@@ -135,8 +135,8 @@ for (const e of entries.filter(e=>e.kind==="football" && venueKey(e))) {
   footballVenues.set(e.venue,href);
 }
 assert.equal(new Set(footballVenues.values()).size,footballVenues.size,"Each football stadium needs a distinct illustration");
-const commanders=entries.filter(e=>["football-cowboys","football-bears"].includes(e.id));
-assert.equal(commanders.length,2);
+const commanders=entries.filter(e=>e.kind==="football" && e.place==="landover");
+assert.deepEqual(commanders.map(e=>e.id),["football-cowboys","football-patriots","football-bears","commanders-bengals"]);
 assert.ok(commanders.every(e=>e.venue==="Northwest Stadium"));
 assert.equal(new Set(commanders.map(venueKey)).size,1);
 assert.equal(places.landover.mapCity,"washington");
@@ -144,7 +144,7 @@ assert.ok(commanders.every(e=>e.place==="landover" && !e.visits.includes("washin
 const dcFootball=placeHistory("washington",places.washington,commanders,places);
 assert.deepEqual(dcFootball.events,commanders);
 assert.deepEqual(dcFootball.periods,[]);
-assert.equal(placeHistory("landover",places.landover,commanders,places).periods.length,2);
+assert.equal(placeHistory("landover",places.landover,commanders,places).periods.length,commanders.length);
 for (const [id,portrait,cue] of [
   ["caps-kings","capital-one-arena","goal-light"],["wizards-suns","capital-one-arena-court","swish"],
   ["nationals-cardinals","nationals-park","home-run"],["venue-baltimore","mt-bank-stadium","conversion"],
@@ -267,6 +267,14 @@ for (const year of new Set(logged.map(e=>e.month.slice(0,4)))) checkReplay(logge
 for (const kind of new Set(logged.map(e=>e.kind))) checkReplay(logged.filter(e=>e.kind===kind));
 for (const entry of logged) checkReplay([entry]);
 const outing=id=>checkReplay(logged.filter(e=>e.id===id));
+for (const id of ["joji-dc","blacksburg-late-september","fredericksburg-tubing"]) {
+  const trip=outing(id).filter(f=>f.entry).map(f=>f.entry);
+  assert.deepEqual(trip.map(e=>e.kind),["road",id==="joji-dc"?"concert":"visit","road"]);
+  assert.equal(trip[0].to,trip[1].place);
+  assert.equal(trip[2].from,trip[1].place);
+  assert.equal(trip[0].from,trip[2].to);
+}
+assert.ok(all.every(f=>f.quiet || f.transfer?.kind!=="connection"),"Visible gaps in the full replay");
 const mountainLake=outing("mountain-lake-2023");
 const lakeRows=journalRows(mountainLake);
 assert.deepEqual(lakeRows.map(e=>e.title),[
@@ -316,7 +324,7 @@ assert.deepEqual(legend.visits,["baltimore","nassau","princess-cays","freeport"]
 const ports=legend.visits.slice(1).map(id=>legend.route.fractionNear(places[id].point));
 assert.ok(ports[0]>0 && ports[0]<ports[1] && ports[1]<ports[2] && ports[2]<1);
 assert.ok(all.every(f=>f.transfer?.month.slice(0,4)!=="2023" || f.transfer.kind!=="connection" || f.quiet));
-for (const id of ["football-cowboys","football-bears","commanders-bengals"]) {
+for (const {id} of commanders) {
   const frames=outing(id);
   assert.match(frames.find(f=>f.entry?.id===id).entry.story,/Metro/);
   assert.ok(frames.filter(f=>f.transfer && f.transfer.route.length*3959<18).every(f=>f.quiet));
