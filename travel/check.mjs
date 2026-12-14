@@ -537,8 +537,13 @@ assert.equal(returnDate(rideHome.from,rideHome.to,popUp.month+"-32"),popUp.month
 assert.equal(returnDate(rideHome.from,rideHome.to,"2001-01-02"),popUp.month);
 const bengals=outing("commanders-bengals").filter(f=>f.transfer && f.owner==="commanders-bengals");
 assert.ok(bengals.some(f=>f.side==="in" && f.transfer.kind==="rail" && f.transfer.basis.includes("Carolinian 80")));
-assert.ok(bengals.some(f=>f.side==="out" && f.transfer.kind==="road" && !f.quiet &&
-  f.transfer.title==="Washington, DC → Fredericksburg"));
+const bengalsReturn=bengals.find(f=>f.side==="out");
+assert.equal(bengalsReturn.transfer.kind,"rail");
+assert.equal(bengalsReturn.transfer.title,"Washington Union Station → Fredericksburg station");
+assert.deepEqual(bengalsReturn.transfer.route.points,[...bengals.find(f=>f.side==="in").transfer.route.points].reverse());
+assert.ok(!bengalsReturn.quiet && journalRows(bengals).includes(bengalsReturn.transfer));
+assert.deepEqual(all.slice(all.findIndex(f=>f.entry?.id==="commanders-bengals")+1,
+  all.findIndex(f=>f.entry?.id==="road-51")).filter(f=>!f.quiet).map(f=>f.transfer?.kind),["rail"]);
 const graduation=outing("jax-may-graduation").flatMap(f=>f.entry?[f.entry.id]:[]);
 assert.deepEqual(graduation,["jax-may-out","jax-may-graduation","jax-may-home"]);
 function layover(arrival,departure) {
