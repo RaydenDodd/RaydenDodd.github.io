@@ -14,6 +14,7 @@ export function placeImage(place) {
   return place.landmark ? "landmarks.svg#"+place.landmark : "icons.svg#art-"+(place.art || "city");
 }
 const stadiums=new Map([
+  ["Navy–Marine Corps Memorial Stadium","navy-marine-corps-stadium"],
   ["Northwest Stadium","northwest-stadium"],["Lane Stadium","lane-stadium"],["Scott Stadium","scott-stadium"],
   ["Bank of America Stadium","bank-of-america-stadium"],["SECU Stadium","secu-stadium"],
   ["Beaver Stadium","beaver-stadium"],["Jordan-Hare Stadium","jordan-hare"],

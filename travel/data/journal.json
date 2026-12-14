@@ -109,6 +109,13 @@
       "landmark": "eudora-safari",
       "stays": [
         {
+          "month": "2023-08",
+          "entries": [
+            "safari-park-drive",
+            "safari-2023"
+          ]
+        },
+        {
           "month": "2024-07",
           "entries": [
             "natural-bridge-july"
@@ -139,6 +146,12 @@
       "state": "Virginia",
       "landmark": "alexandria",
       "stays": [
+        {
+          "month": "2023-07",
+          "entries": [
+            "alexandria-2023"
+          ]
+        },
         {
           "month": "2025-03",
           "entries": [
@@ -232,10 +245,23 @@
           ]
         },
         {
+          "month": "2025-06",
+          "entries": [
+            "army-parade-2025"
+          ]
+        },
+        {
           "month": "2025-10",
           "entries": [
             "caps-lightning"
           ]
+        },
+        {
+          "month": "2025-12",
+          "entries": [
+            "new-year-dc-2025"
+          ],
+          "throughMonth": "2026-01"
         },
         {
           "month": "2026-03",
@@ -475,6 +501,20 @@
       "state": "Virginia",
       "stays": [
         {
+          "month": "2023-08",
+          "entries": [
+            "safari-cville-out",
+            "cville-aug-2023"
+          ]
+        },
+        {
+          "month": "2023-10",
+          "entries": [
+            "halloween-cville-out",
+            "halloween-cville-2023"
+          ]
+        },
+        {
           "month": "2023-11",
           "entries": [
             "scott-2023-approach",
@@ -623,6 +663,12 @@
       "priority": 8,
       "stays": [
         {
+          "month": "2023-12",
+          "entries": [
+            "legend-2023"
+          ]
+        },
+        {
           "month": "2025-03",
           "entries": [
             "sea-01"
@@ -665,6 +711,13 @@
       "point": [-76.61, 39.29],
       "state": "Maryland",
       "stays": [
+        {
+          "month": "2023-12",
+          "entries": [
+            "legend-port-out",
+            "legend-2023"
+          ]
+        },
         {
           "month": "2026-02",
           "entries": [
@@ -762,6 +815,19 @@
       "art": "football",
       "stays": [
         {
+          "month": "2023-05",
+          "entries": [
+            "vt-graduation-2023"
+          ]
+        },
+        {
+          "month": "2023-10",
+          "entries": [
+            "fall-2023-blacksburg",
+            "halloween-2023"
+          ]
+        },
+        {
           "month": "2023-11",
           "entries": [
             "scott-2023-to-blacksburg"
@@ -847,6 +913,13 @@
             "gt-2024-drive",
             "gt-game-home",
             "vt-gt-2024"
+          ]
+        },
+        {
+          "month": "2024-10",
+          "entries": [
+            "halloween-2024-out",
+            "halloween-2024"
           ]
         },
         {
@@ -2559,6 +2632,12 @@
       "mapCity": "washington",
       "stays": [
         {
+          "month": "2025-11",
+          "entries": [
+            "fields-of-fear-2025"
+          ]
+        },
+        {
           "month": "2026-10",
           "entries": [
             "cox-fields-of-fear"
@@ -2577,6 +2656,98 @@
           "month": "2026-09",
           "entries": [
             "guinness-oktoberfest"
+          ]
+        }
+      ]
+    },
+    "mountain-lake": {
+      "name": "Mountain Lake",
+      "country": "United States",
+      "state": "Virginia",
+      "point": [-80.538, 37.355],
+      "city": false,
+      "landmark": "mountain-lake",
+      "stays": [
+        {
+          "month": "2023-05",
+          "entries": [
+            "mountain-lake-2023"
+          ]
+        }
+      ]
+    },
+    "adirondack-high-peaks": {
+      "name": "Adirondack High Peaks",
+      "country": "United States",
+      "state": "New York",
+      "point": [-73.966, 44.137],
+      "city": false,
+      "landmark": "adirondack-lake",
+      "stays": [
+        {
+          "month": "2023-06",
+          "entries": [
+            "adirondacks-out",
+            "adirondacks-2023"
+          ]
+        }
+      ]
+    },
+    "columbia-md": {
+      "name": "Columbia",
+      "country": "United States",
+      "state": "Maryland",
+      "point": [-76.8625, 39.2087],
+      "landmark": "columbia-md",
+      "stays": [
+        {
+          "month": "2023-08",
+          "entries": [
+            "childers-2023"
+          ]
+        }
+      ]
+    },
+    "princess-cays": {
+      "name": "Princess Cays",
+      "country": "The Bahamas",
+      "point": [-76.175, 24.637],
+      "city": false,
+      "art": "island",
+      "stays": [
+        {
+          "month": "2023-12",
+          "entries": [
+            "legend-2023"
+          ]
+        }
+      ]
+    },
+    "freeport": {
+      "name": "Freeport",
+      "country": "The Bahamas",
+      "point": [-78.697, 26.521],
+      "art": "island",
+      "stays": [
+        {
+          "month": "2023-12",
+          "entries": [
+            "legend-2023"
+          ]
+        }
+      ]
+    },
+    "annapolis": {
+      "name": "Annapolis",
+      "country": "United States",
+      "state": "Maryland",
+      "point": [-76.492, 38.978],
+      "landmark": "annapolis",
+      "stays": [
+        {
+          "month": "2023-12",
+          "entries": [
+            "military-bowl-2023"
           ]
         }
       ]
@@ -6070,9 +6241,475 @@
       ],
       "miles": 198,
       "minutes": 239
+    },
+    "road-adirondacks": {
+      "mode": "road",
+      "from": "washington",
+      "to": "adirondack-high-peaks",
+      "path": [
+        [-77.04, 38.91],
+        [-76.8369, 39.1536],
+        [-76.5797, 39.2421],
+        [-76.1331, 39.5745],
+        [-75.4147, 39.6911],
+        [-75.0113, 39.8765],
+        [-74.5208, 40.2464],
+        [-74.4006, 40.4839],
+        [-74.0202, 40.8353],
+        [-74.1842, 41.2234],
+        [-74.0691, 41.4185],
+        [-74.0438, 41.9283],
+        [-73.6995, 42.7254],
+        [-73.8034, 42.9931],
+        [-73.6742, 43.2693],
+        [-73.8252, 43.7358],
+        [-73.6625, 44.0757],
+        [-73.8018, 44.2672],
+        [-73.955, 44.2436],
+        [-73.964, 44.182]
+      ],
+      "miles": 504,
+      "minutes": 623
+    },
+    "road-cville-safari": {
+      "mode": "road",
+      "from": "charlottesville",
+      "to": "virginia-safari-park",
+      "path": [
+        [-78.49, 38.03],
+        [-78.499, 38.0155],
+        [-78.5128, 38.0085],
+        [-78.5392, 38.0216],
+        [-78.5753, 38.0223],
+        [-78.6074, 38.0354],
+        [-78.6811, 38.032],
+        [-78.7347, 38.0473],
+        [-78.8168, 38.0444],
+        [-78.8663, 38.0329],
+        [-78.8746, 38.0411],
+        [-78.8935, 38.0395],
+        [-78.9213, 38.0549],
+        [-78.9724, 38.0715],
+        [-79.0092, 38.1028],
+        [-79.0492, 38.1208],
+        [-79.073, 38.0975],
+        [-79.0851, 38.0781],
+        [-79.1144, 38.0593],
+        [-79.1326, 38.0311],
+        [-79.1703, 38.0057],
+        [-79.1848, 37.979],
+        [-79.2273, 37.9336],
+        [-79.2818, 37.8878],
+        [-79.3319, 37.8685],
+        [-79.3624, 37.8501],
+        [-79.3983, 37.7931],
+        [-79.4099, 37.7567],
+        [-79.4348, 37.7256],
+        [-79.5023, 37.6743],
+        [-79.5062, 37.6722],
+        [-79.5174, 37.6773],
+        [-79.5195, 37.6714],
+        [-79.515, 37.674]
+      ],
+      "miles": 78,
+      "minutes": 104
+    },
+    "road-safari-dc": {
+      "mode": "road",
+      "from": "virginia-safari-park",
+      "to": "washington",
+      "path": [
+        [-79.515, 37.674],
+        [-79.5042, 37.6743],
+        [-79.506, 37.6688],
+        [-79.4349, 37.7246],
+        [-79.362, 37.8498],
+        [-79.2809, 37.8877],
+        [-79.2279, 37.9323],
+        [-79.1698, 38.0051],
+        [-79.1317, 38.0311],
+        [-79.1104, 38.061],
+        [-79.0257, 38.1357],
+        [-78.9897, 38.2163],
+        [-78.9383, 38.2679],
+        [-78.9334, 38.3453],
+        [-78.9086, 38.4005],
+        [-78.8244, 38.4618],
+        [-78.6819, 38.6393],
+        [-78.6547, 38.6919],
+        [-78.6602, 38.7189],
+        [-78.6497, 38.7479],
+        [-78.6179, 38.7761],
+        [-78.5993, 38.8086],
+        [-78.5381, 38.855],
+        [-78.4844, 38.9263],
+        [-78.4071, 38.9916],
+        [-78.3562, 39.0147],
+        [-78.3211, 39.0036],
+        [-78.2971, 39.0083],
+        [-78.2504, 38.9931],
+        [-78.1799, 38.9525],
+        [-78.1346, 38.9409],
+        [-78.1224, 38.9192],
+        [-77.9268, 38.9014],
+        [-77.8735, 38.8607],
+        [-77.7583, 38.8468],
+        [-77.729, 38.8279],
+        [-77.6475, 38.8204],
+        [-77.5818, 38.7972],
+        [-77.5095, 38.8024],
+        [-77.4647, 38.8205],
+        [-77.4341, 38.8458],
+        [-77.2372, 38.8803],
+        [-77.1926, 38.9002],
+        [-77.1285, 38.8793],
+        [-77.0947, 38.8976],
+        [-77.0395, 38.8954],
+        [-77.04, 38.91]
+      ],
+      "miles": 199,
+      "minutes": 234
+    },
+    "road-baltimore-cruise": {
+      "mode": "road",
+      "from": "washington",
+      "to": "baltimore",
+      "path": [
+        [-77.04, 38.91],
+        [-77.0365, 38.9263],
+        [-77.0259, 38.9269],
+        [-77.0267, 38.933],
+        [-76.9891, 38.9811],
+        [-76.9773, 39.0163],
+        [-76.9512, 39.0183],
+        [-76.9264, 39.0575],
+        [-76.9101, 39.0665],
+        [-76.8874, 39.1039],
+        [-76.8374, 39.1532],
+        [-76.791, 39.1768],
+        [-76.7636, 39.199],
+        [-76.7292, 39.2165],
+        [-76.7081, 39.2368],
+        [-76.6794, 39.2499],
+        [-76.6695, 39.2646],
+        [-76.6523, 39.2714],
+        [-76.598, 39.264]
+      ],
+      "miles": 38,
+      "minutes": 60
+    },
+    "sea-legend": {
+      "mode": "sea",
+      "from": "baltimore",
+      "to": "baltimore",
+      "path": [
+        [-76.598, 39.264],
+        [-76.579, 39.257],
+        [-76.527, 39.218],
+        [-76.43, 39.154],
+        [-76.397, 39.06],
+        [-76.389, 38.986],
+        [-76.419, 38.888],
+        [-76.429, 38.724],
+        [-76.383, 38.541],
+        [-76.335, 38.32],
+        [-76.222, 38.013],
+        [-76.165, 37.75],
+        [-76.122, 37.5],
+        [-76.103, 37.23],
+        [-76.097, 37.018],
+        [-75.92, 36.978],
+        [-75.67, 36.928],
+        [-75.29, 35.89],
+        [-75.08, 35.21],
+        [-75.04, 34.93],
+        [-76.07, 27.42],
+        [-76.37, 26.32],
+        [-76.63, 25.91],
+        [-77.1, 25.48],
+        [-77.39, 25.096],
+        [-77.362, 25.088],
+        [-77.343, 25.081],
+        [-77.362, 25.088],
+        [-77.39, 25.096],
+        [-77.39, 25.18],
+        [-77.07, 25.23],
+        [-76.843, 25.105],
+        [-76.696, 24.875],
+        [-76.319, 24.603],
+        [-76.175, 24.637],
+        [-76.319, 24.603],
+        [-76.696, 24.875],
+        [-76.843, 25.105],
+        [-77.07, 25.23],
+        [-77.39, 25.18],
+        [-77.39, 25.096],
+        [-77.362, 25.088],
+        [-77.15, 25.45],
+        [-77.5, 25.84],
+        [-78, 26.19],
+        [-78.69, 26.45],
+        [-78.697, 26.521],
+        [-78.705, 26.45],
+        [-79.109, 26.467],
+        [-79.258, 26.686],
+        [-79.35, 27.23],
+        [-79.24, 28.2],
+        [-78.55, 30.4],
+        [-77.51, 32.15],
+        [-76.34, 33.53],
+        [-75.04, 34.93],
+        [-75.08, 35.21],
+        [-75.29, 35.89],
+        [-75.67, 36.928],
+        [-75.92, 36.978],
+        [-76.097, 37.018],
+        [-76.103, 37.23],
+        [-76.122, 37.5],
+        [-76.165, 37.75],
+        [-76.222, 38.013],
+        [-76.335, 38.32],
+        [-76.383, 38.541],
+        [-76.429, 38.724],
+        [-76.419, 38.888],
+        [-76.389, 38.986],
+        [-76.397, 39.06],
+        [-76.43, 39.154],
+        [-76.527, 39.218],
+        [-76.579, 39.257],
+        [-76.598, 39.264]
+      ],
+      "miles": 2413,
+      "minutes": 10080
     }
   },
   "entries": [
+    {
+      "id": "vt-graduation-2023",
+      "month": "2023-05",
+      "kind": "visit",
+      "place": "blacksburg",
+      "title": "Virginia Tech graduation",
+      "visits": [
+        "blacksburg"
+      ],
+      "basis": "Traveler-confirmed",
+      "venue": "Torgersen Bridge",
+      "point": [-80.4195, 37.2295],
+      "venueType": "campus"
+    },
+    {
+      "id": "mountain-lake-2023",
+      "month": "2023-05",
+      "kind": "visit",
+      "place": "mountain-lake",
+      "title": "Off-roading near Mountain Lake Lodge",
+      "visits": [
+        "mountain-lake"
+      ],
+      "basis": "Traveler-confirmed",
+      "story": "A drive through the mountains above Pembroke, toward Wind Rock."
+    },
+    {
+      "id": "summer-2023-to-dc",
+      "month": "2023-06",
+      "route": "road-bburg-dc",
+      "visits": [],
+      "basis": "Inferred drive"
+    },
+    {
+      "id": "adirondacks-out",
+      "month": "2023-06",
+      "route": "road-adirondacks",
+      "visits": [
+        "adirondack-high-peaks"
+      ],
+      "basis": "Inferred drive"
+    },
+    {
+      "id": "adirondacks-2023",
+      "month": "2023-06",
+      "kind": "visit",
+      "place": "adirondack-high-peaks",
+      "title": "Hiking and camping in the Adirondacks",
+      "visits": [
+        "adirondack-high-peaks"
+      ],
+      "basis": "Traveler-confirmed",
+      "story": "From the Adirondak Loj trailhead to Avalanche Lake and on toward Lake Colden.",
+      "connections": {
+        "in": [
+          "adirondacks-out"
+        ],
+        "out": [
+          "adirondacks-home"
+        ]
+      }
+    },
+    {
+      "id": "adirondacks-home",
+      "month": "2023-06",
+      "route": "road-adirondacks",
+      "back": true,
+      "visits": [],
+      "basis": "Inferred drive"
+    },
+    {
+      "id": "alexandria-2023",
+      "month": "2023-07",
+      "kind": "visit",
+      "place": "alexandria",
+      "title": "Alexandria birthday fireworks",
+      "visits": [
+        "alexandria"
+      ],
+      "basis": "Traveler-confirmed",
+      "venue": "Alexandria waterfront",
+      "venueType": "festival",
+      "point": [-77.039, 38.81]
+    },
+    {
+      "id": "safari-cville-out",
+      "month": "2023-08",
+      "route": "road-washington-charlottesville",
+      "visits": [
+        "charlottesville"
+      ],
+      "basis": "Inferred drive"
+    },
+    {
+      "id": "cville-aug-2023",
+      "month": "2023-08",
+      "kind": "visit",
+      "place": "charlottesville",
+      "title": "Charlottesville weekend",
+      "visits": [
+        "charlottesville"
+      ],
+      "basis": "Traveler-confirmed",
+      "connections": {
+        "in": [
+          "safari-cville-out"
+        ],
+        "out": [
+          "safari-park-drive"
+        ]
+      }
+    },
+    {
+      "id": "safari-park-drive",
+      "month": "2023-08",
+      "route": "road-cville-safari",
+      "visits": [
+        "virginia-safari-park"
+      ],
+      "basis": "Inferred drive"
+    },
+    {
+      "id": "safari-2023",
+      "month": "2023-08",
+      "kind": "visit",
+      "place": "virginia-safari-park",
+      "title": "Virginia Safari Park",
+      "visits": [
+        "virginia-safari-park"
+      ],
+      "basis": "Traveler-confirmed",
+      "connections": {
+        "in": [
+          "safari-park-drive"
+        ],
+        "out": [
+          "safari-park-home"
+        ]
+      },
+      "story": "A drive through the wildlife park at Natural Bridge."
+    },
+    {
+      "id": "safari-park-home",
+      "month": "2023-08",
+      "route": "road-safari-dc",
+      "visits": [],
+      "basis": "Inferred drive"
+    },
+    {
+      "id": "childers-2023",
+      "kind": "concert",
+      "place": "columbia-md",
+      "title": "Tyler Childers",
+      "visits": [
+        "columbia-md"
+      ],
+      "basis": "Traveler-confirmed",
+      "date": "2023-08-11",
+      "venue": "Merriweather Post Pavilion",
+      "point": [-76.8625, 39.2087],
+      "venueType": "music",
+      "source": "https://parklifedc.com/2023/08/15/live-review-tyler-childers-merriweather-post-pavilion-8-11-23/"
+    },
+    {
+      "id": "fall-2023-blacksburg",
+      "month": "2023-10",
+      "route": "road-dc-bburg",
+      "visits": [
+        "blacksburg"
+      ],
+      "basis": "Inferred drive"
+    },
+    {
+      "id": "halloween-2023",
+      "month": "2023-10",
+      "kind": "visit",
+      "place": "blacksburg",
+      "title": "Halloween weekend in Blacksburg",
+      "visits": [
+        "blacksburg"
+      ],
+      "basis": "Traveler-confirmed"
+    },
+    {
+      "id": "halloween-cville-out",
+      "month": "2023-10",
+      "route": "road-blacksburg-charlottesville",
+      "visits": [
+        "charlottesville"
+      ],
+      "basis": "Inferred drive"
+    },
+    {
+      "id": "halloween-cville-2023",
+      "month": "2023-10",
+      "kind": "visit",
+      "place": "charlottesville",
+      "title": "Halloween weekend in Charlottesville",
+      "visits": [
+        "charlottesville"
+      ],
+      "basis": "Traveler-confirmed",
+      "connections": {
+        "in": [
+          "halloween-cville-out"
+        ],
+        "out": [
+          "halloween-cville-home"
+        ]
+      }
+    },
+    {
+      "id": "halloween-cville-home",
+      "month": "2023-10",
+      "route": "road-blacksburg-charlottesville",
+      "back": true,
+      "visits": [],
+      "basis": "Inferred drive"
+    },
+    {
+      "id": "november-2023-to-dc",
+      "month": "2023-11",
+      "route": "road-bburg-dc",
+      "visits": [],
+      "basis": "Inferred drive"
+    },
     {
       "id": "scott-2023-approach",
       "month": "2023-11",
@@ -6119,6 +6756,61 @@
       ],
       "basis": "Inferred drive",
       "note": "Blacksburg was the next documented stop after Charlottesville. The road shown is a modeled route."
+    },
+    {
+      "id": "winter-2023-to-dc",
+      "month": "2023-12",
+      "route": "road-bburg-dc",
+      "visits": [],
+      "basis": "Inferred drive"
+    },
+    {
+      "id": "legend-port-out",
+      "month": "2023-12",
+      "route": "road-baltimore-cruise",
+      "visits": [
+        "baltimore"
+      ],
+      "basis": "Inferred drive"
+    },
+    {
+      "id": "legend-2023",
+      "month": "2023-12",
+      "route": "sea-legend",
+      "title": "Carnival Legend · The Bahamas",
+      "visits": [
+        "baltimore",
+        "nassau",
+        "princess-cays",
+        "freeport"
+      ],
+      "basis": "Corroborated",
+      "story": "Seven nights from Baltimore through the Chesapeake Bay to Nassau, Princess Cays and Freeport, then back to Baltimore.",
+      "note": "The ship is the best match for the itinerary. Distance follows an approximate sailing route. Time covers the seven-night cruise, including port calls."
+    },
+    {
+      "id": "legend-port-home",
+      "month": "2023-12",
+      "route": "road-baltimore-cruise",
+      "back": true,
+      "visits": [],
+      "basis": "Inferred drive"
+    },
+    {
+      "id": "military-bowl-2023",
+      "kind": "football",
+      "place": "annapolis",
+      "title": "Virginia Tech vs. Tulane · Military Bowl",
+      "visits": [
+        "annapolis"
+      ],
+      "basis": "Traveler-confirmed",
+      "date": "2023-12-27",
+      "venue": "Navy–Marine Corps Memorial Stadium",
+      "point": [-76.506, 38.985],
+      "venueType": "stadium",
+      "story": "Virginia Tech beat Tulane 41–20 in Annapolis.",
+      "source": "https://hokiesports.com/news/2023/12/27/drones-leads-virginia-tech-to-41-20-win-over-no-23-tulane-in-the-military-bowl"
     },
     {
       "id": "football-cowboys",
@@ -7103,6 +7795,41 @@
       "month": "2024-10"
     },
     {
+      "id": "halloween-2024-out",
+      "month": "2024-10",
+      "route": "road-dc-bburg",
+      "visits": [
+        "blacksburg"
+      ],
+      "basis": "Inferred drive"
+    },
+    {
+      "id": "halloween-2024",
+      "month": "2024-10",
+      "kind": "visit",
+      "place": "blacksburg",
+      "title": "Halloween in Blacksburg",
+      "visits": [
+        "blacksburg"
+      ],
+      "basis": "Traveler-confirmed",
+      "connections": {
+        "in": [
+          "halloween-2024-out"
+        ],
+        "out": [
+          "halloween-2024-home"
+        ]
+      }
+    },
+    {
+      "id": "halloween-2024-home",
+      "month": "2024-10",
+      "route": "road-bburg-dc",
+      "visits": [],
+      "basis": "Inferred drive"
+    },
+    {
       "id": "road-01",
       "month": "2024-11",
       "route": "road-dc-bburg",
@@ -7978,6 +8705,20 @@
       "story": "A stop in Harrisonburg on the I-81 drive."
     },
     {
+      "id": "army-parade-2025",
+      "month": "2025-06",
+      "kind": "visit",
+      "place": "washington",
+      "title": "U.S. Army 250th birthday parade",
+      "visits": [
+        "washington"
+      ],
+      "basis": "Traveler-confirmed",
+      "venue": "Constitution Avenue",
+      "point": [-77.036, 38.892],
+      "venueType": "festival"
+    },
+    {
       "id": "wilmington-weekend-out",
       "route": "road-washington-wilmington-nc",
       "visits": [
@@ -8426,6 +9167,21 @@
       "note": "The Jacksonville road trips are traveler-confirmed. This leg is reconstructed from destination and corridor records. Mileage and time follow the modeled road route."
     },
     {
+      "id": "fields-of-fear-2025",
+      "month": "2025-11",
+      "kind": "visit",
+      "place": "centreville-va",
+      "title": "Fields of Fear",
+      "visits": [
+        "centreville-va"
+      ],
+      "basis": "Traveler-confirmed",
+      "venue": "Cox Farms",
+      "venueType": "festival",
+      "point": [-77.4866, 38.8814],
+      "source": "https://coxfarmsva.com/info/location-directions/"
+    },
+    {
       "id": "fredericksburg-weekend-out",
       "route": "road-washington-fredericksburg",
       "visits": [
@@ -8795,6 +9551,18 @@
       "note": "The outbound journey used the Palmetto and a connecting coach. The return was by car. Distance and time follow the road corridor.",
       "story": "The outbound journey used the Palmetto and a connecting coach. The return was by car.",
       "month": "2025-12"
+    },
+    {
+      "id": "new-year-dc-2025",
+      "month": "2025-12",
+      "kind": "visit",
+      "place": "washington",
+      "title": "New Year’s in the Washington area",
+      "visits": [
+        "washington"
+      ],
+      "basis": "Traveler-confirmed",
+      "throughMonth": "2026-01"
     },
     {
       "id": "jax-january-out",

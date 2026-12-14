@@ -9,6 +9,9 @@ const effects={
   "travel-stop":"roadside-stop", attraction:"postmark"
 };
 const occasions={
+  "alexandria-2023":"fireworks", "new-year-dc-2025":"fireworks", "fields-of-fear-2025":"halloween",
+  "halloween-2023":"halloween", "halloween-cville-2023":"halloween", "halloween-2024":"halloween",
+  "adirondacks-2023":"mountain-sun", "mountain-lake-2023":"mountain-sun", "safari-2023":"paw-trail",
   "dc-fourth":"fireworks", "roanoke-halloween":"halloween", "cox-fields-of-fear":"halloween", "dc-bbq":"cookout",
   "york-graduation":"cap-toss", "jax-may-graduation":"cap-toss", "harrisonburg-may-25":"cap-toss",
   "massanutten-ski-weekend":"mountain-sun",

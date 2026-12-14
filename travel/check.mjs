@@ -273,7 +273,7 @@ const springAndSummer=["bb-march-16-2024","massanutten-birthday-2024","grand-cav
   "may-cville-home","alaska-sailing","bb-july-fourth-2024","cville-summer-24"];
 assert.deepEqual(logged.filter(e=>springAndSummer.includes(e.id)).map(e=>e.id),springAndSummer);
 assert.deepEqual(places.massanutten.stays.map(s=>s.month),["2024-03","2026-02"]);
-assert.deepEqual(places["virginia-safari-park"].stays.map(s=>s.month),["2024-07","2025-04"]);
+assert.deepEqual(places["virginia-safari-park"].stays.map(s=>s.month),["2023-08","2024-07","2025-04"]);
 assert.ok(places.harrisonburg.stays.length>=10);
 for (const [entry,stops] of [["road-18",["luray","virginia-safari-park"]],
   ["road-47",["luray"]],["massanutten-home",["harrisonburg"]]]) {
@@ -281,12 +281,24 @@ for (const [entry,stops] of [["road-18",["luray","virginia-safari-park"]],
   assert.ok(stops.every(id=>ride.visits.includes(id) &&
     ride.route.points.some(p=>p.every((v,i)=>v===places[id].point[i]))));
 }
-const firstGame=outing("football-cowboys");
-const approach=firstGame[0];
-assert.equal(approach.transfer.kind,"road");
-assert.equal(approach.transfer.title,"Blacksburg → Washington, DC");
-assert.deepEqual(approach.start,places.blacksburg.point);
-assert.deepEqual(approach.end,places.washington.point);
+// The drive north now precedes the Baltimore sailing and Military Bowl.
+// The January game starts locally, without repeating the drive from campus.
+const winter=all.slice(all.findIndex(f=>f.entry?.id==="scott-2023-to-blacksburg"),
+  all.findIndex(f=>f.entry?.id==="football-cowboys")+1);
+assert.deepEqual(winter.flatMap(f=>f.entry?[f.entry.id]:[]),[
+  "scott-2023-to-blacksburg","winter-2023-to-dc","legend-port-out","legend-2023",
+  "legend-port-home","military-bowl-2023","football-cowboys"
+]);
+assert.deepEqual(winter[1].start,places.blacksburg.point);
+assert.ok(winter[1].entry.to==="washington" && winter[1].entry.kind==="road");
+assert.ok(outing("football-cowboys").every(f=>f.entry?.id==="football-cowboys" || f.quiet));
+assert.equal(venueImage(outing("military-bowl-2023").find(f=>f.entry).entry),"landmarks.svg#navy-marine-corps-stadium");
+const legend=logged.find(e=>e.id==="legend-2023");
+assert.deepEqual(legend.at(0),legend.at(1));
+assert.deepEqual(legend.visits,["baltimore","nassau","princess-cays","freeport"]);
+const ports=legend.visits.slice(1).map(id=>legend.route.fractionNear(places[id].point));
+assert.ok(ports[0]>0 && ports[0]<ports[1] && ports[1]<ports[2] && ports[2]<1);
+assert.ok(all.every(f=>f.transfer?.month.slice(0,4)!=="2023" || f.transfer.kind!=="connection" || f.quiet));
 for (const id of ["football-cowboys","football-bears","commanders-bengals"]) {
   const frames=outing(id);
   assert.match(frames.find(f=>f.entry?.id===id).entry.story,/Metro/);
