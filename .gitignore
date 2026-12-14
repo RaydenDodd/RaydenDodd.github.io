@@ -1,2 +1,4 @@
 private-replay-dates*.json
 /travel/private/
+/travel/photos/
+/travel/data/photos.json

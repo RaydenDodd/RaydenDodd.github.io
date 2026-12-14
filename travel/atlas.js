@@ -59,7 +59,8 @@ export async function start() {
   const card=new PlaceCard(byId("place-card"),places,()=>globe.seen,showMapPhotos);
   let browsing=false, selection=null;
   const journal=byId("journal"), browser=byId("journal-browser"), story=byId("journal-story"), journalToggle=byId("journal-toggle");
-  let photoStatus="Loading photos…";
+  const hasScrapbook=document.documentElement.hasAttribute("data-private-scrapbook");
+  let photoStatus=hasScrapbook?"Loading photos…":"";
   const photos=new TripPhotos({albums:[],entries:{}},places,()=>{playing=false;globe.tracking=false;syncPlayer();});
   const globe = new Globe(places,world,states,pins=>{
     card.open(pins,true,globe.layer);
@@ -198,7 +199,7 @@ export async function start() {
     byId("story-stamp").hidden=true;
     const details=byId("entry-details");
     byId("photo-album-label").hidden=!(selection?.albums.length>1);
-    byId("photo-empty").hidden=!selection || !!selection.albums.length;
+    byId("photo-empty").hidden=!hasScrapbook || !selection || !!selection.albums.length;
     byId("photo-empty").textContent=photoStatus;
     if (selection) {
       const choice=selection.albums[byId("photo-album").selectedIndex];
@@ -558,6 +559,7 @@ export async function start() {
     ambientMotion=!globe.reduced.matches;syncMotion();globe.drawTraffic(progress,ambientTime);schedule();
   });
   syncMotion();showFilters();
+  if (!hasScrapbook) return;
   getJSON("data/photos.json","no-cache").then(catalog=>{
     photos.setCatalog(catalog);
     photoStatus="No photos for this selection.";

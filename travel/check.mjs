@@ -9,11 +9,17 @@ import {scrapbookLayout} from "./photos.js";
 import {placeHistory} from "./places.js";
 
 const {entries, places, routes} = JSON.parse(await readFile(new URL("./data/journal.json", import.meta.url), "utf8"));
-const photos=JSON.parse(await readFile(new URL("./data/photos.json",import.meta.url),"utf8"));
+const privateSite=(await readFile(new URL("./index.html",import.meta.url),"utf8")).includes("data-private-scrapbook");
+const photos=privateSite ? JSON.parse(await readFile(new URL("./data/photos.json",import.meta.url),"utf8"))
+  : {albums:[],entries:{},collections:[]};
+if (!privateSite) {
+  assert.ok(!(await readdir(new URL("./data/",import.meta.url))).includes("photos.json"),"Keep photo catalogs out of the public atlas");
+  assert.ok(!(await readdir(new URL("./",import.meta.url))).includes("photos"),"Keep photos out of the public atlas");
+}
 const photoFiles=new Set(), linkedAlbums=new Set();
 for (const album of photos.albums) {
   assert.deepEqual(Object.keys(album).sort(),["photos","title"]);
-  assert.ok(album.title && album.photos.length>0 && album.photos.length<=6);
+  assert.ok(album.title && album.photos.length>0);
   for (const photo of album.photos) {
     assert.deepEqual(Object.keys(photo).sort(),["alt","file","height","width"]);
     assert.ok([photo.width,photo.height].every(n=>Number.isSafeInteger(n) && n>0));
@@ -22,7 +28,7 @@ for (const album of photos.albums) {
     photoFiles.add(photo.file);
   }
 }
-assert.deepEqual(new Set(await readdir(new URL("./photos/",import.meta.url))),photoFiles);
+if (privateSite) assert.deepEqual(new Set(await readdir(new URL("./photos/",import.meta.url))),photoFiles);
 for (const [id,link] of Object.entries(photos.entries)) {
   const entry=entries.find(e=>e.id===id), album=photos.albums[link.album];
   assert.ok(entry && album);

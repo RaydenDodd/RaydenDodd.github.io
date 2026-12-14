@@ -24,9 +24,9 @@ Run `node travel/check.mjs` from the repository root after changing the data.
 
 ## Trip photographs
 
-During replay, the journal displays the current trip’s approved photographs. Selecting a print pauses playback and opens the full picture. **Browse journal** returns to the entry list.
+The public atlas contains no personal photos or photo catalog. Keep private builds outside this checkout. Only the private copy of the page opts in with `data-private-scrapbook` on its HTML element. Selecting a print pauses playback and opens the full picture. **Browse journal** returns to the entry list.
 
-Each photo has a public WebP filename, alt text, and its exported pixel width and height. An entry links to an album by index. Its `stops` map identifies where individual pictures were taken. An empty `stops` map lets a route or stop share the trip’s scrapbook. A `collections` item can join albums from the same outing. [Photo catalog](data/photos.json)
+In the private build, each photo has a WebP filename, alt text, and its exported pixel width and height. An entry links to an album by index. Its `stops` map identifies where individual pictures were taken. An empty `stops` map lets a route or stop share the trip’s scrapbook. A `collections` item can join albums from the same outing.
 
 ## Personal dates
 
