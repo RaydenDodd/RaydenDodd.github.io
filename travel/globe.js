@@ -1,4 +1,5 @@
 import {feature, mesh, geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath} from "./vendor/geo.js";
+import {greatLakes} from "./vendor/great-lakes.js";
 import {formatNumber, modes, totals} from "./journal.js";
 import {AtlasMarkers} from "./markers.js";
 import {drawScene,eventEffect,featuredEvent} from "./event-effects.js";
@@ -495,6 +496,8 @@ export class Globe {
       for (const state of this.stateShapes) if (this.visitedStates?.has(state.properties.name)) this.paint(state,"#a5be944d");
       this.paint(this.states,null,"#547c72",.8);
     }
+    // Political boundaries cross open water. Cover them before drawing routes.
+    this.paint(greatLakes,ocean,"#355e63",Math.min(.85,zoom*.12));
     this.paint(graticule,null,"#d3dbc019",.55);
     if (zoom < 3) {
       const shade=c.createRadialGradient(cx-this.r*.28,cy-this.r*.36,this.r*.25,cx,cy,this.r);

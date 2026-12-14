@@ -7,6 +7,20 @@ import {categoryInfo,eventCategory,venueImage,venueKey} from "./markers.js";
 import {eventEffect} from "./event-effects.js";
 import {scrapbookLayout} from "./photos.js";
 import {placeHistory} from "./places.js";
+import {geoOrthographic,geoPath} from "./vendor/geo.js";
+import {greatLakes} from "./vendor/great-lakes.js";
+
+// Sample the projected water layer at close zoom, including an island and the far side of the globe.
+const lakeProbe=geoOrthographic().translate([0,0]).scale(6000).clipExtent([[-1,-1],[1,1]]);
+const lakePath=geoPath(lakeProbe);
+for (const [name,lon,lat,water] of [
+  ["Superior",-87,47.5,true],["Michigan",-87,44,true],["Huron",-82,44.5,true],
+  ["Erie",-81.5,42.1,true],["Ontario",-77.8,43.7,true],["St. Clair",-82.75,42.5,true],
+  ["Lower Peninsula",-85,44,false],["Manitoulin Island",-82.2,45.8,false],["Antipode",95,-45,false]
+]) {
+  lakeProbe.rotate([-lon,-lat]);
+  assert.equal(lakePath.area(greatLakes),water?4:0,"Great Lakes projection at "+name);
+}
 
 const {entries, places, routes} = JSON.parse(await readFile(new URL("./data/journal.json", import.meta.url), "utf8"));
 const privateSite=(await readFile(new URL("./index.html",import.meta.url),"utf8")).includes("data-private-scrapbook");
