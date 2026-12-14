@@ -2310,7 +2310,7 @@
         {
           "month": "2024-10",
           "entries": [
-            "harrisonburg-october-24"
+            "gt-2024-drive"
           ]
         },
         {
@@ -7944,24 +7944,15 @@
       "back": true
     },
     {
-      "id": "harrisonburg-october-24",
-      "month": "2024-10",
-      "kind": "visit",
-      "place": "harrisonburg",
-      "title": "Harrisonburg stop",
-      "visits": [
-        "harrisonburg"
-      ],
-      "basis": "Corroborated"
-    },
-    {
       "id": "gt-2024-drive",
-      "route": "road-dc-bburg",
+      "route": "road-dc-bburg-harrisonburg",
+      "title": "Washington, DC → Blacksburg via Harrisonburg",
       "visits": [
+        "harrisonburg",
         "blacksburg"
       ],
-      "basis": "Inferred drive",
-      "note": "The road corridor supplies estimated miles and travel time.",
+      "basis": "Traveler-confirmed",
+      "story": "A stop in Harrisonburg on the drive down I-81 to Blacksburg.",
       "month": "2024-10"
     },
     {

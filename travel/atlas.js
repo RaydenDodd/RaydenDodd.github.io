@@ -212,7 +212,11 @@ export async function start() {
       syncJournal();
       return;
     }
-    photos.setFrame(frame);
+    // A journal selection opens the whole drive immediately. In replay a
+    // roadside photo can wait for the same arrival that unlocks its pin.
+    const showAt=photos.entries[entry?.id]?.showAt;
+    if (playing && showAt && arrivals.some(a=>a.id===showAt && a.at>progress)) photos.show();
+    else photos.setFrame(frame);
     syncJournal();
     const local=entry && visitAccess.get(entry.id);
     details.replaceChildren();details.hidden=!entry?.story && !entry?.source && !local;
@@ -313,6 +317,11 @@ export async function start() {
     const available=arrivals.filter(a=>a.at<=fraction);
     if (available.length===appliedArrivals) return;
     const advancing=appliedArrivals>=0;
+    const showAt=photos.entries[entry?.id]?.showAt;
+    if (advancing && showAt && !selection && available.slice(appliedArrivals).some(a=>a.id===showAt)) {
+      photos.setFrame(displayedFrame());
+      syncJournal();
+    }
     appliedArrivals=available.length;
     const seen=frameIndex<0?overviewEntries:entry && !entry.playbackOnly ?
       [...priorEntries,{...entry,visits:available.map(a=>a.id)}]:priorEntries;

@@ -28,6 +28,8 @@ The public atlas contains no personal photos or photo catalog. Keep private buil
 
 In the private build, each photo has a WebP filename, alt text, and its exported pixel width and height. An entry links to an album by index. Its `stops` map identifies where individual pictures were taken. An empty `stops` map lets a route or stop share the trip’s scrapbook. A `collections` item can join albums from the same outing.
 
+For a photo taken at an intermediate stop, set the photo link's `showAt` to a place ID in both `stops` and the drive's `visits`. Playback reveals the scrapbook on arrival. Selecting the drive in the journal opens it immediately.
+
 ## Personal dates
 
 The **Open private dates** control under **About the travel records** accepts a local JSON file with `format` set to `away-days-private-dates-v1`. Its `dates` object maps stable entry IDs to travel days in their public month. Optional `ends` records multi-day journeys, `approximate` lists inferred days, and `windows` maps an ID to its earliest and latest plausible day. For multi-port trips, `portDays` can map an entry to ordered `{fraction, day}` pairs that synchronize the on-map date with the route. Optional `atPlaces` gives each visited place its own date range within an entry. The browser reads the file into memory for the current tab. Keep it outside this public repository.

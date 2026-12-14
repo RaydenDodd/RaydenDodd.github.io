@@ -49,6 +49,7 @@ for (const [id,link] of Object.entries(photos.entries)) {
   assert.ok(entry && album);
   linkedAlbums.add(link.album);
   const route=routes[entry.route], stops=[entry.place,...(entry.visits || []),route?.from,route?.to];
+  if (link.showAt) assert.ok(route && entry.visits.includes(link.showAt) && link.stops[link.showAt]?.length);
   if (link.prints) {
     assert.ok(link.prints.length && new Set(link.prints).size===link.prints.length);
     for (const index of link.prints) assert.ok(Number.isInteger(index) && album.photos[index]);
@@ -394,7 +395,13 @@ assert.deepEqual(overviewRoutes(journey,[beach.entry],access,"air"),[]);
 const corolla=logged.find(e=>e.id==="corolla-spring");
 const corollaRoad=logged.find(e=>e.id==="outer-banks-corolla-out").route;
 assert.deepEqual(overviewRoutes(journey,[beach.entry,corolla],access),[outbound,...returnRoutes,corollaRoad]);
-for (const id of ["harrisonburg-august-24","harrisonburg-october-24","harrisonburg-april-25","harrisonburg-may-25"]) {
+const gtDrive=logged.find(e=>e.id==="gt-2024-drive");
+assert.deepEqual([gtDrive.from,...gtDrive.visits],["washington","harrisonburg","blacksburg"]);
+assert.equal(gtDrive.to,"blacksburg");
+assert.ok(gtDrive.route.points.some(p=>p.every((v,i)=>v===places.harrisonburg.point[i])));
+assert.deepEqual(places.harrisonburg.stays.filter(s=>s.month==="2024-10").flatMap(s=>s.entries),[gtDrive.id]);
+assert.ok(!all.some(f=>f.owner==="harrisonburg-october-24"));
+for (const id of ["harrisonburg-august-24","harrisonburg-april-25","harrisonburg-may-25"]) {
   const [north,stop,south]=outing(id).filter(f=>f.entry || f.transfer?.id.startsWith(id+"/"));
   assert.equal(stop.entry.id,id);
   assert.deepEqual([north.transfer.title,south.transfer.title],["Washington, DC → Harrisonburg","Harrisonburg → Washington, DC"]);
