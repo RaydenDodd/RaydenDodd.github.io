@@ -88,13 +88,60 @@ const smooth=(lo,hi,value)=>{
   return t*t*(3-2*t);
 };
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
-function baseOffset(index,count,radius,small) {
+function baseOffset(index,count,radius,small,detail) {
   const columns=clamp(Math.ceil(count/2),3,5),row=Math.floor(index/columns),n=Math.min(columns,count-row*columns);
   const gap=2*small+.4;
-  return [(index%columns-(n-1)/2+(count===1 ? .45 : 0))*gap,radius*.72+small*.5+row*gap];
+  const y=radius*.72+small*.5+detail*(radius*.28+small*.5)+row*gap;
+  return [(index%columns-(n-1)/2+(count===1 ? .45 : 0))*gap,y];
 }
 function unfold(city,offset,point,t) {
   return [0,1].map(i=>(city[i]+offset[i])*(1-t)+point[i]*t);
+}
+
+// At street scale several illustrations can occupy the same few pixels.
+// Solve in local east/south coordinates, keeping cities fixed. Using the full
+// set of unlocked pins makes the result independent of the viewport edges.
+const stepsPerOctave=6;
+function venuePairs(groups) {
+  const cities=groups.filter(g=>g.city.art).map(g=>g.city);
+  const sites=groups.flatMap(g=>g.sites).sort((a,b)=>a.key.localeCompare(b.key));
+  const pairs=[],anchors=[...cities];
+  for (const a of sites) {
+    for (const b of anchors) {
+      const dy=b.point[1]-a.point[1];
+      if (Math.abs(dy)>2) continue;
+      const dx=(a.point[0]-b.point[0])*Math.cos(a.point[1]*Math.PI/180);
+      if (Math.abs(dx)>2) continue;
+      // Radii are 17px for a city and 12px for a venue. Leave a 2px gutter.
+      pairs.push({dx,dy,a,b,gap:b.type==="city"?31:26});
+    }
+    anchors.push(a);
+  }
+  return {sites,pairs};
+}
+function venueOffsets({sites,pairs},scale,previous) {
+  // Start close to the next finer layout so neighbors keep their order.
+  const shifts=new Map(sites.map(site=>[site,previous?previous.get(site).map(x=>x*.87):[0,0]]));
+  const nearby=[];
+  for (const {dx,dy,a,b,gap} of pairs) {
+    if (Math.abs(dy*scale)>180 || Math.abs(dx*scale)>180) continue;
+    nearby.push({dx:dx*scale,dy:dy*scale,shift:shifts.get(a),other:shifts.get(b),gap});
+  }
+  for (let pass=0;pass<40;pass++) {
+    let moved=false;
+    for (const {dx,dy,shift,other,gap} of nearby) {
+      const x=dx+shift[0]-(other?.[0] || 0),y=dy+shift[1]-(other?.[1] || 0);
+      if (x*x+y*y>=(gap-.05)**2) continue;
+      const length=Math.hypot(x,y),push=(gap-length)/(other?2:1);
+      // Venues recorded at the city center have no compass bearing.
+      const mx=push*(length?x/length:.8),my=push*(length?y/length:-.6);
+      shift[0]+=mx;shift[1]+=my;
+      if (other) {other[0]-=mx;other[1]-=my;}
+      moved=true;
+    }
+    if (!moved) break;
+  }
+  return shifts;
 }
 function catalog(entries,places) {
   const siteKeys=new Map(),sitesByPoint=new Map(),types=new Map(),visits=new Map();
@@ -205,6 +252,8 @@ export class AtlasMarkers {
       else group.categories.push(pin);
     }
     this.groups=[...groups.values()];
+    this.offsets=new Map();
+    this.neighbors=null;
     for (const group of this.groups) {
       group.categories.sort((a,b)=>categoryOrder.indexOf(a.category)-categoryOrder.indexOf(b.category));
       for (const category of group.categories) {
@@ -243,6 +292,23 @@ export class AtlasMarkers {
     this.width=width;this.height=height;this.hits=[];
     const scale=radius*Math.PI/180,cityR=clamp(10.5+1.3*Math.log2(zoom+1),11,17),small=clamp(5.8+.45*Math.log2(zoom+1),6.2,9);
     const categoryCenters=[];
+    // Blend neighboring zoom levels so a crowded block never rearranges in
+    // a single frame. Only the artwork moves, never the recorded coordinates.
+    const detail=smooth(95,300,scale);
+    const level=Math.log2(scale)*stepsPerOctave,lo=Math.floor(level);
+    if (detail && (!this.offsets.has(lo) || !this.offsets.has(lo+1))) {
+      this.neighbors ||= venuePairs(this.groups);
+      // At 2^17 pixels per degree even venues a block apart have room.
+      for (let i=Math.max(17*stepsPerOctave,lo+1);i>=lo;i--) {
+        if (!this.offsets.has(i)) this.offsets.set(i,venueOffsets(this.neighbors,2**(i/stepsPerOctave),this.offsets.get(i+1)));
+      }
+    }
+    const displaced=site=>{
+      const p=site.projected;
+      if (!detail || !p) return p;
+      const a=this.offsets.get(lo).get(site),b=this.offsets.get(lo+1).get(site);
+      return p.map((v,i)=>v+detail*(a[i]+(b[i]-a[i])*(level-lo)));
+    };
     const hubs=this.groups.filter(g=>g.city.art && this.places[g.id].priority).map(g=>({id:g.id,point:this.screen(g.city.point)})).filter(h=>h.point);
     const clearOfSkyline=(point,ownCity)=>{
       let alpha=1;
@@ -265,7 +331,7 @@ export class AtlasMarkers {
         for (const other of categoryCenters) badgeOpacity=Math.min(badgeOpacity,smooth(4,32,distance(center,other)));
         if (badgeOpacity>.4) categoryCenters.push(center);
       }
-      const offsets=new Map(group.categories.map((c,i)=>[c.category,baseOffset(i,group.categories.length,iconRadius,small)]));
+      const offsets=new Map(group.categories.map((c,i)=>[c.category,baseOffset(i,group.categories.length,iconRadius,small,detail)]));
       // At globe scale the city itself opens its events. Show separate badges only
       // when their illustrated footprint fits inside the local geographic area.
       const footprint=Math.max(...Array.from(offsets.values(),v=>Math.hypot(...v)+small+4));
@@ -283,7 +349,7 @@ export class AtlasMarkers {
           const footprint=iconRadius+small*.52;
           const separation=gap>=footprint?gap:Math.min(room,footprint);
           const bearing=gap?[(point[0]-center[0])/gap,(point[1]-center[1])/gap]:[1,0];
-          site.position=[center[0]+bearing[0]*separation,center[1]+bearing[1]*separation];
+          site.position=displaced(site).map((v,i)=>v+bearing[i]*(separation-gap));
           site.split=smooth(8,footprint,gap);
           site.reveal=smooth(8,19,room);
           const opacity=site.reveal*clearOfSkyline(site.position,city.id);
@@ -300,11 +366,13 @@ export class AtlasMarkers {
         for (const type of site.types) {
           const v=offsets.get(type);offset[0]+=v[0]/site.types.size;offset[1]+=v[1]/site.types.size;
         }
-        site.position=center && point?unfold(center,offset,point,site.split):point;
+        const target=displaced(site);
+        const open=site.split+detail*(smooth(0,.55,site.split)-site.split);
+        site.position=center && point?unfold(center,offset,target,open):target;
         site.reveal=smooth(.22,.9,site.split);
         const startRadius=fit*small;
         const siteRadius=startRadius+(12-startRadius)*site.split;
-        const clear=clearOfSkyline(site.position);
+        const clear=Math.max(detail,clearOfSkyline(site.position));
         const alpha=clear*(site.venueBadge?Math.max(site.reveal,localOpacity):site.reveal);
         this.paint(site,site.position,siteRadius,alpha,alpha>=.32 && (site.venueBadge || site.reveal>=.5));
       }
@@ -313,10 +381,12 @@ export class AtlasMarkers {
         const sites=category.members;
         let reveal=1;
         for (const site of sites) reveal=Math.min(reveal,site.reveal);
-        // A single attraction travels as one icon. A multi-venue category stays until its last venue opens.
+        // Keep a crowded badge at the base as its venue fades in, so the
+        // badge never has to travel across the skyline to get there.
         const one=sites.length===1 && sites[0].types.size===1;
         const offset=offsets.get(category.category);
-        const position=one?sites[0].position:center && [center[0]+offset[0],center[1]+offset[1]];
+        const position=one && center && sites[0].position?unfold(center,offset,sites[0].position,1-detail):
+          center && [center[0]+offset[0],center[1]+offset[1]];
         const alpha=localOpacity*badgeOpacity*clearOfSkyline(position)*(1-reveal);
         this.paint(category,position,fit*small,alpha,alpha>=.32 && reveal<.5);
       }

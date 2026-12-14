@@ -672,7 +672,7 @@ export class Globe {
       if (name) {
         const badge=this.markers.positionFor(entry);
         const point=entry.point || this.places[entry.place].point;
-        const pos=name==="music-notes"?this.screen(point):badge?[badge.x,badge.y]:this.screen(point);
+        const pos=badge?[badge.x,badge.y]:this.screen(point);
         if (pos) {
           let art=layer.firstElementChild;
           if (art?.dataset.effect!==name) {

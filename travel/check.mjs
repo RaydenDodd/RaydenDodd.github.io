@@ -3,7 +3,7 @@ import {readFile,readdir} from "node:fs/promises";
 import {makeTrack,prepare,sortedEntries,totals} from "./journal.js";
 import {buildJourney,replayFrames,slideIndex,journalRows,indexVisitAccess,overviewRoutes,overviewCoachConnections,routeHistory,playbackTiming} from "./replay.js";
 import {advanceOverviewVehicle,overviewNetwork} from "./overview-traffic.js";
-import {categoryInfo,eventCategory,venueImage,venueKey} from "./markers.js";
+import {AtlasMarkers,categoryInfo,eventCategory,venueImage,venueKey} from "./markers.js";
 import {eventEffect} from "./event-effects.js";
 import {scrapbookLayout} from "./photos.js";
 import {placeHistory} from "./places.js";
@@ -209,6 +209,45 @@ for (const leg of segments) {
   leg.path.forEach(coordinate);
 }
 const journal=prepare({entries,places,routes}),journey=buildJourney(journal.entries,places,links);
+// Exercise the actual projection, collision layout and pointer targets without a browser.
+{
+  const element=()=>({setAttribute(){},getAttribute(){},removeAttribute(){},append(){},classList:{toggle(){}}});
+  globalThis.document={createElementNS:element,createComment:element};
+  const globe=Object.assign(Object.create(Globe.prototype),{project:geoOrthographic()});
+  const pins=new AtlasMarkers(element(),places,p=>globe.screen(p,Infinity),journal.entries,p=>globe.localRoom(p));
+  pins.setRecords(journal.entries,null);
+  delete globalThis.document;
+  for (const [w,h] of [[1100,607],[390,470]]) {
+    for (const id of ["blacksburg","salem","richmond","washington","baltimore"]) {
+      const [lon,lat]=places[id].point;
+      const group=pins.groups.find(g=>g.id===id);
+      let first;
+      for (const scale of [550,1200,4000,550]) {
+        const r=scale*180/Math.PI;
+        Object.assign(globe,{w,h,r,camera:{lon,lat}});
+        globe.project.translate([w/2,h/2]).rotate([-lon,-lat]).scale(r);
+        pins.draw(r/Math.min(w*.385,h*.443),w,h,r);
+        assert.equal(group.city.layout.x,w/2);
+        assert.equal(group.city.layout.y,h/2);
+        for (const site of group.sites) {
+          const [px,py]=globe.project(site.point);
+          if (px<0 || py<0 || px>w || py>h) continue;
+          assert.ok(site.layout,"Missing venue "+site.key);
+          const {x,y,r:radius}=site.layout;
+          assert.equal(pins.near(x,y,true)[0]?.key,site.key);
+          for (const hit of pins.hits) if (hit.pin!==site && hit.pin.art) {
+            assert.ok(Math.hypot(x-hit.x,y-hit.y)>=radius+hit.r,site.key+" covers "+hit.pin.key);
+          }
+        }
+        if (scale===550) {
+          const layout=group.sites.map(s=>s.layout);
+          if (first) assert.deepEqual(layout,first,"Zooming back must restore the layout");
+          first=layout;
+        }
+      }
+    }
+  }
+}
 const access=indexVisitAccess(journey);
 function checkReplay(selection) {
   const frames=replayFrames(journey,selection);
