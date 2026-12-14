@@ -221,6 +221,7 @@ export class Globe {
   }
   focus(entry, animate = true, continuing=false, brief=false, group=null) {
     this.autoFocus=!!entry;
+    this.portView=null;
     if (!entry) { this.routeScale=null;this.markers.focusOn(null);this.cameraTo(home, animate); return; }
     if (featuredEvent(entry)) {
       const point=entry.point || this.places[entry.place].point;
@@ -250,8 +251,33 @@ export class Globe {
       return;
     }
     const route=entry.route;
+    if (route.id==="sea-legend" && !this.reduced.matches) {
+      this.markers.focusOn(null);
+      this.portView=this.bahamasView(entry);
+      this.routeScale=this.portView(0).zoom;
+      this.cameraTo(this.portView(this.progress),animate);
+      return;
+    }
     this.fitPoints([...route.points,route.at(.25),route.at(.5),route.at(.75)],animate,route.at(.5),routeZoom,continuing);
     this.routeScale=this.target.zoom;
+  }
+  bahamasView(entry) {
+    // Hold one island view from Nassau through Freeport, including the port pauses.
+    const ports=entry.visits.filter(id=>id!==entry.from).map(id=>this.places[id].point);
+    const calls=ports.map(point=>entry.route.fractionNear(point));
+    const first=Math.min(...calls),last=Math.max(...calls);
+    const wide=this.framePoints(entry.route.points,entry.at(.5));
+    // Include the westward turn out of Freeport so the ship stays in frame on phones.
+    const islands=this.framePoints([...ports,entry.at(last+.02)]);
+    const pan=geoInterpolate([wide.lon,wide.lat],[islands.lon,islands.lat]);
+    return progress=>{
+      const t=clamp(1-Math.max(first-progress,progress-last,0)/.12,0,1);
+      if (!t) return wide;
+      if (t===1) return islands;
+      const ease=t*t*(3-2*t);
+      const [lon,lat]=pan(ease);
+      return {lon,lat,zoom:wide.zoom*(islands.zoom/wide.zoom)**ease};
+    };
   }
   focusPlace(point,animate=true,key=null,zoom=cityZoom) {
     this.markers.focusOn(key);
@@ -265,13 +291,18 @@ export class Globe {
   fitPoints(pts,animate=true,center,limit=routeZoom,continuing=false) {
     this.markers.focusOn(null);
     if (!pts.length) {this.cameraTo(home,animate);return;}
+    const view=this.framePoints(pts,center,limit);
+    if (continuing && view.zoom>1 && this.stayFramed(pts,view.zoom*.65,limit)) return;
+    this.cameraTo(view,animate);
+  }
+  framePoints(pts,center,limit=routeZoom) {
     if (!center) {
       let x=0,y=0,z=0;const rad=Math.PI/180;
       for (const [lon,lat] of pts) {const cl=Math.cos(lat*rad);x+=cl*Math.cos(lon*rad);y+=cl*Math.sin(lon*rad);z+=Math.sin(lat*rad);}
       center=[Math.atan2(y,x)/rad,Math.atan2(z,Math.hypot(x,y))/rad];
     }
     if (pts.some(p=>geoDistance(center,p)>=Math.PI/2)) {
-      this.cameraTo({lon:center[0],lat:center[1],zoom:1},animate);return;
+      return {lon:center[0],lat:center[1],zoom:1};
     }
     const projection=geoOrthographic().scale(1).translate([0,0]).rotate([-center[0],-center[1]]);
     let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
@@ -287,8 +318,7 @@ export class Globe {
     // Fit the actual road or rail shape to this viewport, leaving space for the caption and controls.
     const halfWidth=this.w*.35,halfHeight=this.h*.255;
     const zoom=clamp(Math.min(halfWidth/(this.baseRadius*dx),halfHeight/(this.baseRadius*dy)),1,limit);
-    if (continuing && this.stayFramed(pts,zoom*.65,limit)) return;
-    this.cameraTo({lon:center[0],lat:center[1],zoom},animate);
+    return {lon:center[0],lat:center[1],zoom};
   }
   stopZoom() {
     cancelAnimationFrame(this.zoomFrame);
@@ -609,7 +639,12 @@ export class Globe {
     if (!this.w) return;
     this.progress=progress; this.clock=time;
     if (!fromCamera && this.tracking) {
-      const camera=this.keepTravelerVisible(this.camera);
+      let view=this.camera;
+      if (this.portView && this.active?.route?.id==="sea-legend" && this.autoFocus) {
+        const next=this.portView(progress);
+        if (next!==this.target) {this.target=next;view=next;}
+      }
+      const camera=this.keepTravelerVisible(view);
       if (camera!==this.camera) {this.camera=camera;this.draw();return;}
     }
     const visible=new Set();

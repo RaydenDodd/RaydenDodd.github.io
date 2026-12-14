@@ -36,6 +36,8 @@ Regional rides in the replay can have their own private dates, including a retur
 
 ## Map assets
 
+The Bahamas in `vendor/world.json` use [Natural Earth 1:10m country outlines](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/) simplified to 0.005° and quantized to the World Atlas grid. Keep the island outlines in both the land and country layers so the Baltimore cruise has visible shorelines at all three stops.
+
 The [Natural Earth 1:10m lakes](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/) layer in `vendor/great-lakes.js` covers the five Great Lakes and Lake St. Clair. It includes island cutouts and uses clockwise outer rings for D3. Draw it after political boundaries and before travel routes. The shared US–Canada border around the lakes in `vendor/world.json` uses [Natural Earth 1:10m boundary lines](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-boundary-lines/).
 
 The globe uses [D3 Geo](https://d3js.org/d3-geo), [TopoJSON Client](https://github.com/topojson/topojson-client), [Natural Earth via World Atlas](https://github.com/topojson/world-atlas), and [U.S. Census boundaries via US Atlas](https://github.com/topojson/us-atlas). The local Geo module bundles the D3 orthographic projection, path, graticule, distance and interpolation functions with TopoJSON feature and mesh conversion. Road estimates use [OSRM](https://project-osrm.org/) and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Font and library notices are in [vendor/LICENSES.txt](vendor/LICENSES.txt).

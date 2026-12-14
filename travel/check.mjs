@@ -7,7 +7,8 @@ import {categoryInfo,eventCategory,venueImage,venueKey} from "./markers.js";
 import {eventEffect} from "./event-effects.js";
 import {scrapbookLayout} from "./photos.js";
 import {placeHistory} from "./places.js";
-import {geoOrthographic,geoPath} from "./vendor/geo.js";
+import {Globe} from "./globe.js";
+import {feature,geoOrthographic,geoPath} from "./vendor/geo.js";
 import {greatLakes} from "./vendor/great-lakes.js";
 
 // Sample the projected water layer at close zoom, including an island and the far side of the globe.
@@ -337,6 +338,32 @@ assert.deepEqual(legend.at(0),legend.at(1));
 assert.deepEqual(legend.visits,["baltimore","nassau","princess-cays","freeport"]);
 const ports=legend.visits.slice(1).map(id=>legend.route.fractionNear(places[id].point));
 assert.ok(ports[0]>0 && ports[0]<ports[1] && ports[1]<ports[2] && ports[2]<1);
+// The Bahamas share a steady close-up, with room for the ship on both approaches.
+const sailing=all.find(f=>f.entry===legend);
+const world=JSON.parse(await readFile(new URL("./vendor/world.json",import.meta.url),"utf8"));
+const bahamas=feature(world,world.objects.countries.geometries.find(c=>c.id==="044"));
+const shore=geoOrthographic().translate([0,0]).scale(3000).clipExtent([[-2,-2],[2,2]]);
+for (const id of legend.visits.slice(1)) {
+  const [lon,lat]=places[id].point;
+  assert.ok(geoPath(shore.rotate([-lon,-lat])).area(bahamas)>0,"Missing shoreline near "+id);
+}
+for (const [w,h] of [[1100,607],[390,470],[320,525],[844,320]]) {
+  const globe=Object.assign(Object.create(Globe.prototype),{
+    places,w,h,baseRadius:Math.min(w*.385,h*.443),active:legend,tracking:true,
+    probe:geoOrthographic().translate([0,0]),progress:0,reduced:{matches:false},
+    markers:{focusOn(){}},cameraTo(target){this.target=target;}
+  });
+  globe.focus(legend,false,true,sailing.brief,sailing.group);
+  const view=globe.portView;
+  assert.equal(view(1),globe.target);
+  assert.ok(view(ports[0]).zoom>4*globe.target.zoom);
+  for (const at of ports) assert.equal(view(at),view(.5));
+  for (let i=0;i<=200;i++) {
+    globe.progress=i/200;
+    const camera=view(globe.progress);
+    assert.equal(globe.keepTravelerVisible(camera),camera,"Ship out of frame at "+globe.progress);
+  }
+}
 assert.ok(all.every(f=>f.transfer?.month.slice(0,4)!=="2023" || f.transfer.kind!=="connection" || f.quiet));
 for (const {id} of commanders) {
   const frames=outing(id);
