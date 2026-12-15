@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Game • Rayden Dodd</title>
+  <link rel="icon" href="../assets/favicons/game.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../css/style.css" />
 </head>
 <body>
@@ -78,6 +79,7 @@
     contentEl.innerHTML = "";
   } else {
     document.title = `${game.title || "Game"} • Rayden Dodd`;
+    document.querySelector('link[rel="icon"]').href = `../assets/favicons/${game.id}.svg`;
 
     titleEl.textContent = game.title || "Game";
     descEl.textContent = game.desc || "";
