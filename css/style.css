@@ -205,12 +205,7 @@ h1{ margin:16px 0 6px; font-size:clamp(30px,3vw,44px) }
   box-shadow:0 20px 70px rgba(0,0,0,.55);
   padding:30px;
   backdrop-filter:blur(10px);
-  background:
-    linear-gradient(rgba(10,10,20,.55), rgba(10,10,20,.78)),
-    var(--panel-bg) center / cover no-repeat;
 }
-
-.teaser-games{ --panel-bg:url("../assets/6A11BCEA-1445-43A3-BDBE-96F516B686C5.png") }
 
 .teaser-inner.illustrated{
   isolation:isolate;
@@ -241,12 +236,16 @@ h1{ margin:16px 0 6px; font-size:clamp(30px,3vw,44px) }
 
 .illustrated p{ text-wrap:balance }
 .teaser-projects .teaser-art{object-position:58% center}
+.teaser-games .teaser-art{image-rendering:auto}
 
 @media(min-width:761px){
   .illustrated p{max-width:36%}
   .teaser-projects p{max-width:28%}
   .teaser-projects .illustrated::before{
     background:linear-gradient(90deg, rgba(9,10,27,.87), rgba(9,10,27,.65) 24%, rgba(9,10,27,.12) 33%, rgba(9,10,27,.04) 70%);
+  }
+  .teaser-games .illustrated::before{
+    background:linear-gradient(90deg, #090a1bee, #090a1b9c 16%, #090a1b21 33%, #090a1b00 55%);
   }
 }
 
@@ -256,10 +255,11 @@ h1{ margin:16px 0 6px; font-size:clamp(30px,3vw,44px) }
     background:linear-gradient(0deg, #0a0b1c 28%, rgba(9,10,27,.76) 45%, transparent 64%);
   }
   .teaser-art{height:72%;object-position:77% center}
-  .teaser-projects .teaser-art{
+  .teaser-projects .teaser-art, .teaser-games .teaser-art{
     height:min(67%,55vw);
     mask-image:linear-gradient(black 80%, transparent);
   }
+  .teaser-games .teaser-art{object-position:82% center}
   .teaser-travel .teaser-art{object-position:72% center}
 }
 
