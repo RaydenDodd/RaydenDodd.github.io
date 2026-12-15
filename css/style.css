@@ -240,9 +240,14 @@ h1{ margin:16px 0 6px; font-size:clamp(30px,3vw,44px) }
 }
 
 .illustrated p{ text-wrap:balance }
+.teaser-projects .teaser-art{object-position:58% center}
 
 @media(min-width:761px){
   .illustrated p{max-width:36%}
+  .teaser-projects p{max-width:28%}
+  .teaser-projects .illustrated::before{
+    background:linear-gradient(90deg, rgba(9,10,27,.87), rgba(9,10,27,.65) 24%, rgba(9,10,27,.12) 33%, rgba(9,10,27,.04) 70%);
+  }
 }
 
 @media(max-width:760px){
@@ -251,6 +256,10 @@ h1{ margin:16px 0 6px; font-size:clamp(30px,3vw,44px) }
     background:linear-gradient(0deg, #0a0b1c 28%, rgba(9,10,27,.76) 45%, transparent 64%);
   }
   .teaser-art{height:72%;object-position:77% center}
+  .teaser-projects .teaser-art{
+    height:min(67%,55vw);
+    mask-image:linear-gradient(black 80%, transparent);
+  }
   .teaser-travel .teaser-art{object-position:72% center}
 }
 
