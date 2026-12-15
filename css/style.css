@@ -210,10 +210,49 @@ h1{ margin:16px 0 6px; font-size:clamp(30px,3vw,44px) }
     var(--panel-bg) center / cover no-repeat;
 }
 
-.teaser-projects{ --panel-bg:url("../assets/1C15215B-51D5-48B0-B963-667BA2DA95B7.png") }
 .teaser-games{ --panel-bg:url("../assets/6A11BCEA-1445-43A3-BDBE-96F516B686C5.png") }
-.teaser-travel{ --panel-bg:url("../assets/travel-atlas.png") }
-.teaser-travel .teaser-inner{ background-position:center, 78% center }
+
+.teaser-inner.illustrated{
+  isolation:isolate;
+  background:#141730;
+  text-shadow:0 1px 4px #090a1b;
+}
+
+.teaser-art, .illustrated::before{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+
+.teaser-art{
+  z-index:-2;
+  object-fit:cover;
+  object-position:76% center;
+  image-rendering:pixelated;
+}
+
+.illustrated::before{
+  content:"";
+  z-index:-1;
+  background:linear-gradient(90deg, rgba(9,10,27,.85), rgba(9,10,27,.63) 32%, rgba(9,10,27,.06) 65%);
+}
+
+.illustrated p{ text-wrap:balance }
+
+@media(min-width:761px){
+  .illustrated p{max-width:36%}
+}
+
+@media(max-width:760px){
+  .teaser-inner.illustrated{padding:148px 24px 24px}
+  .illustrated::before{
+    background:linear-gradient(0deg, #0a0b1c 28%, rgba(9,10,27,.76) 45%, transparent 64%);
+  }
+  .teaser-art{height:72%;object-position:77% center}
+  .teaser-travel .teaser-art{object-position:72% center}
+}
 
 .page{
   width:min(1100px,100%);
