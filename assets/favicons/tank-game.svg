@@ -1,6 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
-  <circle cx="20" cy="20" r="18.5" fill="#152b32" stroke="#a1d47e" stroke-width="1.8"/>
-  <path fill="#a1d47e" d="M8 11h6v19H8zm18 0h6v19h-6zM15 14h10v13H15z"/>
-  <path fill="#ffdb86" d="M18 5h4v15h-4z"/>
-  <circle cx="20" cy="20" r="5" fill="#ffdb86"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-34 -34 72 72">
+  <title>Red tank</title>
+  <!-- Based on the red sprite in sketch.js, with brighter highlights for tab sizes. -->
+  <g transform="rotate(-22.5)" fill="#19171c">
+    <path d="M-30-10H30V24H20V26H-20V24H-30Z"/>
+    <path fill="#868489" d="M-30 18H30V23H-30Z"/>
+    <path fill="#9e3034" d="M-30-8H30V15H-30Z"/>
+    <path d="M-25-16H25V18H-25Z"/>
+    <path fill="#969398" d="M-25-16h5v34h-5zm10 0h5v34h-5zm10 0h5v34h-5zm10 0h5v34H5zm10 0h5v34h-5z"/>
+    <path fill="#e7655c" d="M-25-10H25V10H-25Z"/>
+    <path fill="#b33a3a" d="M-25-10h5v20h-5zm10 0h5v20h-5zm25 0h5v20h-5zm10 0h5v20h-5z"/>
+  </g>
+  <g transform="translate(-8 -4) rotate(-45)">
+    <path fill="#50151b" fill-opacity=".7" d="M-10 0H9V4H13V12H9V17H-10V13H-14V5H-10Z"/>
+    <path fill="#c23d39" d="M-9-9H8V-4H39V4H12V7H8V12H-9V7H-14V-4H-9Z"/>
+    <path fill="#ff8270" d="M-5-8H5V-3H10V3H5V8H-5V3H-10V-3H-5Z"/>
+  </g>
 </svg>

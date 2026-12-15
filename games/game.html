@@ -79,7 +79,7 @@
     contentEl.innerHTML = "";
   } else {
     document.title = `${game.title || "Game"} • Rayden Dodd`;
-    document.querySelector('link[rel="icon"]').href = `../assets/favicons/${game.id}.svg`;
+    document.querySelector('link[rel="icon"]').href = `../assets/favicons/${game.id}.svg?v=2`;
 
     titleEl.textContent = game.title || "Game";
     descEl.textContent = game.desc || "";
